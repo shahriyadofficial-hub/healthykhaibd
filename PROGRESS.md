@@ -20,3 +20,10 @@
 - **Files Created/Modified:** `src/lib/motion.ts`, `src/components/BottomNav.tsx`, `src/components/TopNav.tsx`, `src/components/GlassSheet.tsx`, `src/components/MacroRing.tsx`, `src/components/DisclaimerBanner.tsx`, `src/app/layout.tsx`, `src/app/page.tsx`
 - **Key Decisions / Gotchas:** Used `onCloseRef` in `GlassSheet` so inline `onClose` callbacks don't re-run focus-trap effects on parent re-renders; all mobile interactive controls verified `>= 44x44px` with zero horizontal overflow.
 - **Next Unchecked Task:** `T-04` (while awaiting Supabase project creation confirmation for `T-03`)
+
+## [2026-12-17] T-04 — Bangladesh Phone Normalizer, Rate Limiter & PostHog Client
+- **Branch:** `feat/T-04-core-utilities` (merged to `main`)
+- **Status:** Completed & Verified (`test` 13/13, `lint`, `typecheck`, `build` green)
+- **Files Created/Modified:** `src/lib/bd-phone.ts`, `src/lib/rate-limit.ts`, `src/lib/analytics.ts`, `src/lib/image-compress.ts`, `src/lib/__tests__/bd-phone.test.ts`, `vitest.config.ts`
+- **Key Decisions / Gotchas:** Implemented Upstash Redis REST `EVAL` Lua sliding-window rate limiter with SHA-256 IP hashing and automatic in-memory dev fallback; Bengali digit `০-৯` normalization + `01[3-9]` validation covered by 13 Vitest tests.
+- **Next Unchecked Task:** `T-03` (authoring SQL + typed Supabase clients while awaiting Supabase project creation confirmation)

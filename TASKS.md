@@ -33,7 +33,7 @@
   * **Verify:** `npm run typecheck` + Supabase MCP RLS verification query confirming `anon` cannot read `kitchen_contacts` or write `wallet_ledger`
   * **Complexity:** Medium
 
-* \[ \] **T-04: Bangladesh Phone Normalizer, Rate Limiter & PostHog Client**
+* \[x\] **T-04: Bangladesh Phone Normalizer, Rate Limiter & PostHog Client**
 
   * **Branch:** `feat/T-04-core-utilities`
   * **Files:** `src/lib/bd-phone.ts`, `src/lib/rate-limit.ts`, `src/lib/analytics.ts`, `src/lib/image-compress.ts`, `src/lib/__tests__/bd-phone.test.ts`
