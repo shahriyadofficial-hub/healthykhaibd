@@ -9,7 +9,12 @@ import { unstable_cache } from "next/cache";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseAnonClient } from "@/lib/supabase/server";
-import type { PublicKitchenDTO, Tables } from "@/lib/supabase/types";
+import type {
+  PublicKitchenDTO,
+  PublicMenuItemDTO,
+  PublicReviewDTO,
+  Tables,
+} from "@/lib/supabase/types";
 import { DHAKA_AREAS } from "@/modules/ojon-profile/calculations";
 
 /**
@@ -19,6 +24,30 @@ import { DHAKA_AREAS } from "@/modules/ojon-profile/calculations";
  */
 export const PUBLIC_KITCHEN_COLUMNS =
   "id, slug, name, tagline, description, hero_image_url, area_slugs, min_meal_price, demo_price, demo_offer_text, diet_tags, delivery_slots, verification_tier, avg_rating, review_count" as const;
+
+/**
+ * Explicit column allow-list for public kitchen menu items (`public.menu_items`).
+ * Keeps SSR/ISR payloads strictly limited to menu display & macro estimates.
+ */
+export const PUBLIC_MENU_ITEM_COLUMNS =
+  "id, kitchen_id, name, description, category, price_bdt, calories_est, protein_g_est, image_url, is_available" as const;
+
+/**
+ * Explicit column allow-list for approved public meal reviews (`public.reviews`).
+ * Strictly excludes `user_id`, `lead_reveal_id`, `demo_code`, `receipt_path`,
+ * `photo_sha256`, and moderation metadata (`AGENTS.md` §4.1, §4.4–§4.5).
+ */
+export const PUBLIC_REVIEW_COLUMNS =
+  "id, kitchen_id, rating_overall, rating_taste, rating_hygiene, rating_portion, rating_delivery, comment, meal_photo_url, created_at" as const;
+
+/**
+ * Combined public kitchen detail payload safe for SSR/ISR serialization on `/kitchen/[slug]`.
+ */
+export interface PublicKitchenDetailDTO {
+  readonly kitchen: PublicKitchenDTO;
+  readonly menuItems: readonly PublicMenuItemDTO[];
+  readonly reviews: readonly PublicReviewDTO[];
+}
 
 /**
  * Explicit public column projection for Dhaka neighborhoods (`public.areas`).
@@ -103,6 +132,45 @@ export const FALLBACK_SAMPLE_KITCHENS: readonly PublicKitchenDTO[] = [
     review_count: 12,
   },
 ] as const;
+
+/**
+ * Offline/CI sample seed menu items matching `003_seed_dhaka_areas_and_sample_data.sql`
+ * for `sample-fit-tiffin-mirpur`. Zero private contact fields.
+ */
+export const FALLBACK_SAMPLE_MENU_ITEMS: readonly PublicMenuItemDTO[] = [
+  {
+    id: "00000000-0000-4000-8000-000000000101",
+    kitchen_id: "00000000-0000-4000-8000-000000000001",
+    name: "First-Time Demo Grilled Chicken Box",
+    description:
+      "150g grilled chicken breast, 1 cup brown/miniket rice, sauteed seasonal veg (1 tsp olive/soy oil)",
+    category: "demo",
+    price_bdt: 135,
+    calories_est: 510,
+    protein_g_est: 39,
+    image_url: null,
+    is_available: true,
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000102",
+    kitchen_id: "00000000-0000-4000-8000-000000000001",
+    name: "5-Day Student Gym Lunch Plan",
+    description:
+      "Mon–Fri high-protein deshi lunch box delivered to Mirpur 10 / Kazipara",
+    category: "weekly",
+    price_bdt: 750,
+    calories_est: 520,
+    protein_g_est: 38,
+    image_url: null,
+    is_available: true,
+  },
+] as const;
+
+/**
+ * Offline/CI fallback for approved public reviews (empty by default so sample seed
+ * renders the honest first-reviewer invitation state with zero fabricated reviews).
+ */
+export const FALLBACK_SAMPLE_REVIEWS: readonly PublicReviewDTO[] = [] as const;
 
 /**
  * Offline/CI fallback for all 19 Dhaka neighborhoods matching migration 003.
@@ -191,6 +259,51 @@ export function toPublicKitchenDTO(row: PublicKitchenDTO): PublicKitchenDTO {
     verification_tier: row.verification_tier,
     avg_rating: Number(row.avg_rating ?? 0),
     review_count: Number(row.review_count ?? 0),
+  };
+}
+
+/**
+ * Explicitly projects any raw database row down to `PublicMenuItemDTO` fields only.
+ * Ensures no private or unprojected database columns cross the RSC boundary.
+ *
+ * @param row - Raw row returned from Supabase `menu_items` query.
+ * @returns Strictly narrowed `PublicMenuItemDTO`.
+ */
+export function toPublicMenuItemDTO(row: PublicMenuItemDTO): PublicMenuItemDTO {
+  return {
+    id: row.id,
+    kitchen_id: row.kitchen_id,
+    name: row.name,
+    description: row.description ?? null,
+    category: row.category,
+    price_bdt: Number(row.price_bdt),
+    calories_est: row.calories_est === null ? null : Number(row.calories_est),
+    protein_g_est: row.protein_g_est === null ? null : Number(row.protein_g_est),
+    image_url: row.image_url?.trim() || null,
+    is_available: Boolean(row.is_available),
+  };
+}
+
+/**
+ * Explicitly projects any raw database row down to `PublicReviewDTO` fields only.
+ * Defense-in-depth guarantee: strips private `receipt_path`, `photo_sha256`, `user_id`,
+ * `demo_code`, and reviewer phone/contact fields before leaving the server data layer.
+ *
+ * @param row - Raw row returned from Supabase `reviews` query.
+ * @returns Strictly narrowed `PublicReviewDTO`.
+ */
+export function toPublicReviewDTO(row: PublicReviewDTO): PublicReviewDTO {
+  return {
+    id: row.id,
+    kitchen_id: row.kitchen_id,
+    rating_overall: Number(row.rating_overall),
+    rating_taste: row.rating_taste === null ? null : Number(row.rating_taste),
+    rating_hygiene: row.rating_hygiene === null ? null : Number(row.rating_hygiene),
+    rating_portion: row.rating_portion === null ? null : Number(row.rating_portion),
+    rating_delivery: row.rating_delivery === null ? null : Number(row.rating_delivery),
+    comment: row.comment,
+    meal_photo_url: row.meal_photo_url?.trim() ?? "",
+    created_at: row.created_at,
   };
 }
 
@@ -392,6 +505,183 @@ export async function listActiveAreas(): Promise<PublicAreaDTO[]> {
     return await getCachedActiveAreas();
   } catch {
     return fetchAllActiveAreasRaw();
+  }
+}
+
+function getFallbackKitchenDetailBySlug(
+  normalizedSlug: string
+): PublicKitchenDetailDTO | null {
+  const sampleKitchen = FALLBACK_SAMPLE_KITCHENS.find(
+    (kitchen) => kitchen.slug === normalizedSlug
+  );
+  if (!sampleKitchen) {
+    return null;
+  }
+
+  const menuItems = FALLBACK_SAMPLE_MENU_ITEMS.filter(
+    (item) => item.kitchen_id === sampleKitchen.id && item.is_available
+  ).map(toPublicMenuItemDTO);
+
+  const reviews = FALLBACK_SAMPLE_REVIEWS.filter(
+    (review) => review.kitchen_id === sampleKitchen.id
+  ).map(toPublicReviewDTO);
+
+  return {
+    kitchen: toPublicKitchenDTO(sampleKitchen),
+    menuItems,
+    reviews,
+  };
+}
+
+async function fetchPublicKitchenSlugsRaw(): Promise<string[]> {
+  if (!hasPublicSupabaseEnv()) {
+    return FALLBACK_SAMPLE_KITCHENS.map((kitchen) => kitchen.slug);
+  }
+
+  try {
+    const supabase = createSupabaseAnonClient();
+    const { data, error } = await supabase
+      .from("kitchens")
+      .select("slug")
+      .eq("is_active", true)
+      .order("slug", { ascending: true });
+
+    if (error || !data || data.length === 0) {
+      return FALLBACK_SAMPLE_KITCHENS.map((kitchen) => kitchen.slug);
+    }
+
+    return data.map((row) => row.slug);
+  } catch {
+    return FALLBACK_SAMPLE_KITCHENS.map((kitchen) => kitchen.slug);
+  }
+}
+
+const getCachedPublicKitchenSlugs = unstable_cache(
+  fetchPublicKitchenSlugsRaw,
+  ["hk-public-kitchen-slugs-v1"],
+  { revalidate: 300, tags: ["kitchens"] }
+);
+
+/**
+ * Lists all active public kitchen slugs for Next.js `generateStaticParams()` on `/kitchen/[slug]`.
+ * Falls back to `["sample-fit-tiffin-mirpur"]` when Supabase env vars are unconfigured.
+ *
+ * @returns Array of active kitchen URL slugs.
+ */
+export async function listPublicKitchenSlugs(): Promise<string[]> {
+  if (process.env.VITEST) {
+    return fetchPublicKitchenSlugsRaw();
+  }
+
+  try {
+    return await getCachedPublicKitchenSlugs();
+  } catch {
+    return fetchPublicKitchenSlugsRaw();
+  }
+}
+
+async function fetchPublicKitchenDetailRaw(
+  normalizedSlug: string
+): Promise<PublicKitchenDetailDTO | null> {
+  if (!hasPublicSupabaseEnv()) {
+    return getFallbackKitchenDetailBySlug(normalizedSlug);
+  }
+
+  try {
+    const supabase = createSupabaseAnonClient();
+
+    // Fetch kitchen profile using explicit public allow-list (never SELECT * or kitchen_contacts).
+    const { data: kitchenRow, error: kitchenError } = await supabase
+      .from("kitchens")
+      .select(PUBLIC_KITCHEN_COLUMNS)
+      .eq("slug", normalizedSlug)
+      .eq("is_active", true)
+      .maybeSingle();
+
+    if (kitchenError) {
+      console.warn(
+        `[kitchens/service] Detail query failed for "${normalizedSlug}", checking offline fallback: ${kitchenError.message}`
+      );
+      return getFallbackKitchenDetailBySlug(normalizedSlug);
+    }
+
+    if (!kitchenRow) {
+      return null;
+    }
+
+    const kitchen = toPublicKitchenDTO(kitchenRow as PublicKitchenDTO);
+
+    // Parallelize independent menu & approved review queries to avoid request waterfalls (TRD §5).
+    const [menuResult, reviewResult] = await Promise.all([
+      supabase
+        .from("menu_items")
+        .select(PUBLIC_MENU_ITEM_COLUMNS)
+        .eq("kitchen_id", kitchen.id)
+        .eq("is_available", true)
+        .order("price_bdt", { ascending: true }),
+      supabase
+        .from("reviews")
+        .select(PUBLIC_REVIEW_COLUMNS)
+        .eq("kitchen_id", kitchen.id)
+        .eq("status", "approved")
+        .order("created_at", { ascending: false })
+        .limit(20),
+    ]);
+
+    const menuItems =
+      !menuResult.error && Array.isArray(menuResult.data)
+        ? (menuResult.data as PublicMenuItemDTO[]).map(toPublicMenuItemDTO)
+        : [];
+
+    const reviews =
+      !reviewResult.error && Array.isArray(reviewResult.data)
+        ? (reviewResult.data as PublicReviewDTO[]).map(toPublicReviewDTO)
+        : [];
+
+    return {
+      kitchen,
+      menuItems,
+      reviews,
+    };
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : "unknown error";
+    console.warn(
+      `[kitchens/service] Detail lookup threw for "${normalizedSlug}", checking offline fallback: ${reason}`
+    );
+    return getFallbackKitchenDetailBySlug(normalizedSlug);
+  }
+}
+
+/**
+ * Fetches an active kitchen's full public detail payload (`kitchen`, available `menuItems`,
+ * and approved `reviews`) by URL slug using explicit zero-PII column projections.
+ * Tagged with `["kitchens", "kitchen:<slug>"]` for 5-minute ISR + on-demand admin invalidation.
+ * Returns `null` for unknown or inactive slugs so callers can trigger `notFound()`.
+ *
+ * @param slug - URL slug from `/kitchen/[slug]`.
+ * @returns Strictly public detail payload (zero contact/phone/receipt/hash fields), or `null`.
+ */
+export async function getPublicKitchenDetailBySlug(
+  slug: string
+): Promise<PublicKitchenDetailDTO | null> {
+  const normalizedSlug = slug.trim().toLowerCase();
+  if (!normalizedSlug || normalizedSlug.length > 120) {
+    return null;
+  }
+
+  if (process.env.VITEST) {
+    return fetchPublicKitchenDetailRaw(normalizedSlug);
+  }
+
+  try {
+    const getCachedDetail = unstable_cache(
+      () => fetchPublicKitchenDetailRaw(normalizedSlug),
+      ["hk-public-kitchen-detail-v1", normalizedSlug],
+      { revalidate: 300, tags: ["kitchens", `kitchen:${normalizedSlug}`] }
+    );
+    return await getCachedDetail();
+  } catch {
+    return fetchPublicKitchenDetailRaw(normalizedSlug);
   }
 }
 

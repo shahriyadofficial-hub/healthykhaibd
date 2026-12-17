@@ -7,7 +7,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { resetInMemoryRateLimiter } from "@/lib/rate-limit";
-import type { PublicKitchenDTO } from "@/lib/supabase/types";
+import type {
+  PublicKitchenDTO,
+  PublicMenuItemDTO,
+  PublicReviewDTO,
+} from "@/lib/supabase/types";
 
 // Mock `server-only` so Vitest (node environment without react-server condition) can import server modules.
 vi.mock("server-only", () => ({}));
@@ -16,12 +20,18 @@ import { POST as postAreaVote } from "@/app/api/areas/vote/route";
 import {
   FALLBACK_DHAKA_AREAS,
   PUBLIC_KITCHEN_COLUMNS,
+  PUBLIC_MENU_ITEM_COLUMNS,
+  PUBLIC_REVIEW_COLUMNS,
   escapeLikePattern,
   filterAndSortPublicKitchens,
+  getPublicKitchenDetailBySlug,
   listActiveAreas,
+  listPublicKitchenSlugs,
   listPublicKitchens,
   resetInMemoryAreaVotes,
   toPublicKitchenDTO,
+  toPublicMenuItemDTO,
+  toPublicReviewDTO,
 } from "../service";
 
 const BD_PHONE_PATTERN = /(?:\+?88)?01[3-9]\d{8}/;
@@ -232,6 +242,129 @@ describe("kitchens public service (T-07)", () => {
     expect(escapeLikePattern("%%")).toBe("\\%\\%");
     expect(escapeLikePattern("Uttara_Sector\\7%")).toBe("Uttara\\_Sector\\\\7\\%");
     expect(escapeLikePattern("Mirpur 10")).toBe("Mirpur 10");
+  });
+});
+
+describe("kitchen detail public service (T-09)", () => {
+  beforeEach(() => {
+    delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+    delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+  });
+
+  afterEach(() => {
+    restoreEnv();
+  });
+
+  it("enforces explicit PUBLIC_MENU_ITEM_COLUMNS and PUBLIC_REVIEW_COLUMNS without SELECT * or private PII fields", () => {
+    expect(PUBLIC_MENU_ITEM_COLUMNS).not.toContain("*");
+    expect(PUBLIC_MENU_ITEM_COLUMNS).not.toMatch(/whatsapp|phone|kitchen_contacts/i);
+    expect(PUBLIC_MENU_ITEM_COLUMNS).toContain("price_bdt");
+    expect(PUBLIC_MENU_ITEM_COLUMNS).toContain("calories_est");
+    expect(PUBLIC_MENU_ITEM_COLUMNS).toContain("protein_g_est");
+
+    expect(PUBLIC_REVIEW_COLUMNS).not.toContain("*");
+    expect(PUBLIC_REVIEW_COLUMNS).not.toMatch(
+      /receipt_path|photo_sha256|user_id|whatsapp|phone|demo_code|moderation_note/i
+    );
+    expect(PUBLIC_REVIEW_COLUMNS).toContain("rating_overall");
+    expect(PUBLIC_REVIEW_COLUMNS).toContain("meal_photo_url");
+    expect(PUBLIC_REVIEW_COLUMNS).toContain("comment");
+  });
+
+  it("strips unexpected private fields in toPublicMenuItemDTO and toPublicReviewDTO", () => {
+    const dirtyMenu = {
+      id: "m-1",
+      kitchen_id: "k-1",
+      name: "Demo Box",
+      description: "Grilled chicken",
+      category: "demo" as const,
+      price_bdt: 135,
+      calories_est: 510,
+      protein_g_est: 39,
+      image_url: null,
+      is_available: true,
+      whatsapp_number: "+8801700000001",
+      owner_phone: "01700000001",
+    };
+
+    const sanitizedMenu = toPublicMenuItemDTO(dirtyMenu as PublicMenuItemDTO);
+    const serializedMenu = JSON.stringify(sanitizedMenu);
+    expect(serializedMenu).not.toContain("whatsapp_number");
+    expect(serializedMenu).not.toContain("owner_phone");
+    expect(serializedMenu).not.toMatch(BD_PHONE_PATTERN);
+
+    const dirtyReview = {
+      id: "r-1",
+      kitchen_id: "k-1",
+      rating_overall: 5,
+      rating_taste: 5,
+      rating_hygiene: 5,
+      rating_portion: 4,
+      rating_delivery: 5,
+      comment: "Khube bhalo, tel ekdom kom chilo.",
+      meal_photo_url: "/images/sample-meal-1.svg",
+      created_at: "2026-12-17T10:00:00.000Z",
+      user_id: "u-secret",
+      receipt_path: "private-uploads/receipt-123.jpg",
+      photo_sha256: "abc123deadbeef",
+      whatsapp_number: "+8801700000001",
+      demo_code: "HK-MIR42",
+    };
+
+    const sanitizedReview = toPublicReviewDTO(dirtyReview as PublicReviewDTO);
+    const serializedReview = JSON.stringify(sanitizedReview);
+    expect(serializedReview).not.toContain("receipt_path");
+    expect(serializedReview).not.toContain("photo_sha256");
+    expect(serializedReview).not.toContain("user_id");
+    expect(serializedReview).not.toContain("demo_code");
+    expect(serializedReview).not.toContain("whatsapp_number");
+    expect(serializedReview).not.toMatch(BD_PHONE_PATTERN);
+  });
+
+  it("lists public kitchen slugs offline including sample-fit-tiffin-mirpur", async () => {
+    const slugs = await listPublicKitchenSlugs();
+    expect(slugs).toContain("sample-fit-tiffin-mirpur");
+  });
+
+  it("returns sample kitchen detail with demo & weekly menu items and zero contact leakage", async () => {
+    const detail = await getPublicKitchenDetailBySlug("sample-fit-tiffin-mirpur");
+
+    expect(detail).not.toBeNull();
+    expect(detail?.kitchen.slug).toBe("sample-fit-tiffin-mirpur");
+    expect(detail?.kitchen.demo_price).toBe(135);
+    expect(detail?.menuItems).toHaveLength(2);
+    expect(detail?.menuItems.map((item) => item.category)).toEqual([
+      "demo",
+      "weekly",
+    ]);
+    expect(detail?.menuItems[0]).toMatchObject({
+      name: "First-Time Demo Grilled Chicken Box",
+      price_bdt: 135,
+      calories_est: 510,
+      protein_g_est: 39,
+    });
+    expect(detail?.menuItems[1]).toMatchObject({
+      name: "5-Day Student Gym Lunch Plan",
+      price_bdt: 750,
+      calories_est: 520,
+      protein_g_est: 38,
+    });
+    expect(Array.isArray(detail?.reviews)).toBe(true);
+
+    const serialized = JSON.stringify(detail);
+    expect(serialized).not.toContain("kitchen_contacts");
+    expect(serialized).not.toContain("whatsapp_number");
+    expect(serialized).not.toContain("receipt_path");
+    expect(serialized).not.toContain("photo_sha256");
+    expect(serialized).not.toContain("+8801700000001");
+    expect(serialized).not.toContain("01700000001");
+    expect(serialized).not.toMatch(BD_PHONE_PATTERN);
+  });
+
+  it("returns null for unknown or blank kitchen slugs", async () => {
+    expect(await getPublicKitchenDetailBySlug("unknown-kitchen-slug")).toBeNull();
+    expect(await getPublicKitchenDetailBySlug("   ")).toBeNull();
   });
 });
 
