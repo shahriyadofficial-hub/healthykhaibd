@@ -15,7 +15,7 @@
   * **Verify:** `npm run lint && npm run typecheck && npm run build`
   * **Complexity:** Small
 
-* \[ \] **T-02: Shared Apple-Grade UI Primitives & Mobile Bottom Navigation**
+* \[x\] **T-02: Shared Apple-Grade UI Primitives & Mobile Bottom Navigation**
 
   * **Branch:** `feat/T-02-apple-ui-primitives`
   * **Files:** `src/lib/motion.ts`, `src/components/BottomNav.tsx`, `src/components/TopNav.tsx`, `src/components/GlassSheet.tsx`, `src/components/MacroRing.tsx`, `src/components/DisclaimerBanner.tsx`

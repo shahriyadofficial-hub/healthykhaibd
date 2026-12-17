@@ -13,3 +13,10 @@
 - **Files Created/Modified:** `package.json`, `package-lock.json`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `eslint.config.mjs`, `.env.example`, `src/app/layout.tsx`, `src/app/globals.css`, `src/app/page.tsx`, `src/components/MotionProvider.tsx`, `src/modules/**`, `src/modules/_future_stubs/README.md`
 - **Key Decisions / Gotchas:** Initialized Next.js 16.5.3 + React 19.3.1 + Tailwind v4 `@theme inline` tokens + `next/font/google` (`Plus Jakarta Sans`, `DM Sans`, `Hind Siliguri`) + `<MotionProvider>` (`LazyMotion` strict + `MotionConfig reducedMotion="user"`).
 - **Next Unchecked Task:** `T-02` (parallel M1 batch: `T-02`, `T-03`, `T-04`)
+
+## [2026-12-17] T-02 — Shared Apple-Grade UI Primitives & Mobile Bottom Navigation
+- **Branch:** `feat/T-02-apple-ui-primitives` (merged to `main`)
+- **Status:** Completed & Verified (`lint`, `typecheck`, `build`, Playwright `390x844` & `1440x900` green)
+- **Files Created/Modified:** `src/lib/motion.ts`, `src/components/BottomNav.tsx`, `src/components/TopNav.tsx`, `src/components/GlassSheet.tsx`, `src/components/MacroRing.tsx`, `src/components/DisclaimerBanner.tsx`, `src/app/layout.tsx`, `src/app/page.tsx`
+- **Key Decisions / Gotchas:** Used `onCloseRef` in `GlassSheet` so inline `onClose` callbacks don't re-run focus-trap effects on parent re-renders; all mobile interactive controls verified `>= 44x44px` with zero horizontal overflow.
+- **Next Unchecked Task:** `T-04` (while awaiting Supabase project creation confirmation for `T-03`)
