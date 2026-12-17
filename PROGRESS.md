@@ -118,3 +118,10 @@
 - **Files Created/Modified:** `src/modules/admin/schemas.ts`, `src/modules/admin/service.ts`, `src/modules/admin/components/AdminDashboard.tsx`, `src/modules/admin/__tests__/admin-auth.test.ts`, `src/app/admin/page.tsx`, `src/app/api/admin/reviews/[id]/moderate/route.ts`, `src/app/api/admin/withdrawals/[id]/pay/route.ts`, `src/app/api/admin/kitchens/route.ts`, `src/app/api/admin/kitchens/[id]/route.ts`, `src/app/api/admin/leads/export/route.ts`, `src/app/api/admin/ad-pool/route.ts`
 - **Key Decisions / Gotchas:** DB-verified `requireAdminSession()` enforces `401` (guest) and `403` (non-admin) across all 8 admin handlers + SSR 403 gate on `/admin`; 60s server-only signed URLs for `private-uploads` receipts; `moderate_review_atomic` + Next.js 16 `revalidateTag("kitchens", "max")`; shared `payout_number` fraud detection; CSV formula-injection neutralization (`=`, `+`, `-`, `@`); `AdminDashboard` resyncs collections on `initialData.generatedAt` refresh.
 - **Next Unchecked Task:** `T-16` (Milestone 4: Diet 3-Mode Engine, Deshi Calories & Viral Ojon Card)
+
+## [2026-12-17] T-16 — Diet Plan Tab — Option 1 (Upload Existing Plan) & Kitchen Matcher
+- **Branch:** `feat/T-16-diet-upload` (merged to `main`)
+- **Status:** Completed & Verified (`test` 107/107, `lint`, `typecheck`, `build`, Playwright `390x844` & `1440x900` green)
+- **Files Created/Modified:** `src/modules/diet-engine/matcher.ts`, `src/app/api/diet/upload/route.ts`, `src/modules/diet-engine/components/DietPageClient.tsx`, `src/modules/diet-engine/components/UploadDietTab.tsx`, `src/app/diet/page.tsx`, `src/modules/diet-engine/__tests__/matcher.test.ts`
+- **Key Decisions / Gotchas:** Built zero-wall `/diet` ISR page (`revalidate = 300`) with 3-tab Apple segmented control (`builderSlot`/`coachesSlot` ready for T-17/T-18); instant guest tag/area/budget kitchen matching synced with `useOjonProfile()`; private PDF/image cloud save enforces magic-byte check + JPEG EXIF strip + `private-uploads` + 60s signed URL (`no-store`).
+- **Next Unchecked Task:** `T-17`

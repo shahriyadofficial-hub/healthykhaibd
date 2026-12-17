@@ -153,7 +153,7 @@
 
 ## Milestone 4: Diet 3-Mode Engine, Deshi Calories & Viral Ojon Card (Days 10–12)
 
-* \[ \] **T-16: Diet Plan Tab — Option 1 (Upload Existing Plan) & Kitchen Matcher**
+* \[x\] **T-16: Diet Plan Tab — Option 1 (Upload Existing Plan) & Kitchen Matcher**
 
   * **Branch:** `feat/T-16-diet-upload`
   * **Files:** `src/modules/diet-engine/matcher.ts`, `src/app/api/diet/upload/route.ts`, `src/modules/diet-engine/components/UploadDietTab.tsx`, `src/app/diet/page.tsx`
