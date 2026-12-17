@@ -48,6 +48,7 @@ import {
 import { DHAKA_AREAS } from "@/modules/ojon-profile/calculations";
 
 type AdminTabId = "reviews" | "kitchens" | "payouts" | "leads" | "ad-pool";
+type KitchenFilterId = "all" | "pending" | "alerts";
 
 interface AdminDashboardProps {
   readonly initialData: AdminDashboardData;
@@ -156,6 +157,7 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
   }
 
   // Per-item busy & input states
+  const [kitchenFilter, setKitchenFilter] = useState<KitchenFilterId>("all");
   const [busyId, setBusyId] = useState<string | null>(null);
   const [reviewNotes, setReviewNotes] = useState<Record<string, string>>({});
   const [openReceiptId, setOpenReceiptId] = useState<string | null>(null);
@@ -199,10 +201,16 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
   const [isPublishingAd, setIsPublishingAd] = useState(false);
 
   const flaggedKitchensCount = kitchens.filter((k) => k.complaintAlert).length;
+  const pendingApplicationsCount = kitchens.filter((k) => !k.isActive).length;
   const flaggedPayoutsCount = withdrawals.filter(
     (w) => w.isSharedPayoutFlagged
   ).length;
   const activeKitchensCount = kitchens.filter((k) => k.isActive).length;
+  const filteredKitchens = kitchens.filter((k) => {
+    if (kitchenFilter === "pending") return !k.isActive;
+    if (kitchenFilter === "alerts") return k.complaintAlert;
+    return true;
+  });
 
   function showSuccess(message: string) {
     setBanner({ tone: "success", message });
@@ -543,8 +551,13 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
     {
       id: "kitchens",
       label: "Kitchens",
-      badge: flaggedKitchensCount > 0 ? flaggedKitchensCount : kitchens.length,
-      alert: flaggedKitchensCount > 0,
+      badge:
+        flaggedKitchensCount > 0
+          ? flaggedKitchensCount
+          : pendingApplicationsCount > 0
+            ? pendingApplicationsCount
+            : kitchens.length,
+      alert: flaggedKitchensCount > 0 || pendingApplicationsCount > 0,
     },
     {
       id: "payouts",
@@ -653,14 +666,16 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
           </p>
           <p
             className={`mt-0.5 text-xs ${
-              flaggedKitchensCount > 0
+              flaggedKitchensCount > 0 || pendingApplicationsCount > 0
                 ? "font-semibold text-terracotta"
                 : "text-ink-secondary"
             }`}
           >
             {flaggedKitchensCount > 0
               ? `${flaggedKitchensCount} with 2+ complaints`
-              : "All healthy"}
+              : pendingApplicationsCount > 0
+                ? `${pendingApplicationsCount} pending application${pendingApplicationsCount === 1 ? "" : "s"}`
+                : "All healthy"}
           </p>
         </div>
 
@@ -955,6 +970,56 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
             </button>
           </div>
 
+          {/* Kitchen Queue Filter Pills (All vs Pending Applications vs Complaint Alerts) */}
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setKitchenFilter("all")}
+              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-4 text-xs font-semibold transition-colors ${
+                kitchenFilter === "all"
+                  ? "border-emerald-brand bg-emerald-brand text-surface"
+                  : "border-ink/15 bg-surface text-ink-secondary hover:bg-subtle"
+              }`}
+            >
+              <span>All Kitchens</span>
+              <span className="tnum rounded-full bg-surface/20 px-1.5 py-0.5 text-[11px] font-bold">
+                {kitchens.length}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setKitchenFilter("pending")}
+              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-4 text-xs font-semibold transition-colors ${
+                kitchenFilter === "pending"
+                  ? "border-terracotta bg-terracotta text-surface"
+                  : pendingApplicationsCount > 0
+                    ? "border-terracotta/40 bg-apricot-soft text-[#9A3412] hover:bg-apricot-soft/80"
+                    : "border-ink/15 bg-surface text-ink-secondary hover:bg-subtle"
+              }`}
+            >
+              <span>Pending Applications</span>
+              <span className="tnum rounded-full bg-surface/25 px-1.5 py-0.5 text-[11px] font-bold">
+                {pendingApplicationsCount}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setKitchenFilter("alerts")}
+              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-4 text-xs font-semibold transition-colors ${
+                kitchenFilter === "alerts"
+                  ? "border-terracotta bg-terracotta text-surface"
+                  : "border-ink/15 bg-surface text-ink-secondary hover:bg-subtle"
+              }`}
+            >
+              <span>Complaint Alerts</span>
+              <span className="tnum rounded-full bg-surface/20 px-1.5 py-0.5 text-[11px] font-bold">
+                {flaggedKitchensCount}
+              </span>
+            </button>
+          </div>
+
           {showAddKitchen ? (
             <form
               onSubmit={handleCreateKitchen}
@@ -1210,111 +1275,119 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
           ) : null}
 
           <div className="space-y-3">
-            {kitchens.map((kitchen) => {
-              const isBusy = busyId === kitchen.id;
-              return (
-                <article
-                  key={kitchen.id}
-                  className={`rounded-[24px] border p-5 ${
-                    kitchen.complaintAlert
-                      ? "border-terracotta bg-apricot-soft/70"
-                      : "border-ink/10 bg-surface"
-                  }`}
-                >
-                  <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                    <div className="min-w-0 space-y-1.5">
+            {filteredKitchens.length === 0 ? (
+              <div className="rounded-[24px] border border-ink/10 bg-surface p-8 text-center text-sm text-ink-secondary">
+                No kitchens match the selected filter.
+              </div>
+            ) : (
+              filteredKitchens.map((kitchen) => {
+                const isBusy = busyId === kitchen.id;
+                return (
+                  <article
+                    key={kitchen.id}
+                    className={`rounded-[24px] border p-5 ${
+                      kitchen.complaintAlert
+                        ? "border-terracotta bg-apricot-soft/70"
+                        : !kitchen.isActive
+                          ? "border-terracotta/35 bg-apricot-soft/40"
+                          : "border-ink/10 bg-surface"
+                    }`}
+                  >
+                    <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                      <div className="min-w-0 space-y-1.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Store
+                            className="h-4 w-4 text-emerald-brand"
+                            aria-hidden="true"
+                          />
+                          <h3 className="font-display text-base font-bold text-ink">
+                            {kitchen.name}
+                          </h3>
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                              kitchen.isActive
+                                ? "bg-mint-soft text-emerald-deep"
+                                : "bg-apricot-soft text-[#9A3412]"
+                            }`}
+                          >
+                            {kitchen.isActive ? "Live" : "Pending Application / Draft"}
+                          </span>
+                          {kitchen.complaintAlert ? (
+                            <span className="tnum inline-flex items-center gap-1 rounded-full bg-terracotta px-2.5 py-0.5 text-xs font-bold text-surface">
+                              <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                              Delist review · {kitchen.complaintCount} complaints
+                            </span>
+                          ) : null}
+                        </div>
+
+                        <p className="text-sm text-ink-secondary">
+                          {kitchen.tagline}
+                        </p>
+
+                        <div className="tnum flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-muted">
+                          <span>Starts ৳{kitchen.minMealPrice}</span>
+                          {kitchen.demoPrice ? (
+                            <span>Demo ৳{kitchen.demoPrice}</span>
+                          ) : null}
+                          <span>
+                            Rating {kitchen.avgRating.toFixed(1)} ({kitchen.reviewCount}{" "}
+                            reviews)
+                          </span>
+                          <span>Areas: {kitchen.areaSlugs.join(", ")}</span>
+                          {kitchen.contact.whatsappNumber ? (
+                            <span className="font-semibold text-ink">
+                              Locked WA: {kitchen.contact.whatsappNumber}
+                            </span>
+                          ) : null}
+                        </div>
+                      </div>
+
                       <div className="flex flex-wrap items-center gap-2">
-                        <Store
-                          className="h-4 w-4 text-emerald-brand"
-                          aria-hidden="true"
-                        />
-                        <h3 className="font-display text-base font-bold text-ink">
-                          {kitchen.name}
-                        </h3>
-                        <span
-                          className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                        <select
+                          aria-label={`Verification tier for ${kitchen.name}`}
+                          disabled={isBusy}
+                          value={kitchen.verificationTier}
+                          onChange={(e) =>
+                            handleChangeKitchenTier(
+                              kitchen,
+                              e.target.value as KitchenVerificationTier
+                            )
+                          }
+                          className="min-h-[44px] rounded-full border border-ink/15 bg-surface px-3.5 text-xs font-semibold text-ink focus:border-emerald-brand focus:outline-none"
+                        >
+                          <option value="listed">Listed</option>
+                          <option value="tasted">HealthyKhai Tasted</option>
+                          <option value="verified_partner">Verified Partner</option>
+                        </select>
+
+                        <button
+                          type="button"
+                          disabled={isBusy}
+                          onClick={() => handleToggleKitchenActive(kitchen)}
+                          className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-colors disabled:opacity-50 ${
                             kitchen.isActive
-                              ? "bg-mint-soft text-emerald-deep"
-                              : "bg-subtle text-ink-secondary"
+                              ? "border border-terracotta/40 bg-apricot-soft text-terracotta hover:bg-terracotta hover:text-surface"
+                              : "bg-emerald-brand text-surface hover:opacity-95"
                           }`}
                         >
-                          {kitchen.isActive ? "Live" : "Paused / Draft"}
-                        </span>
-                        {kitchen.complaintAlert ? (
-                          <span className="tnum inline-flex items-center gap-1 rounded-full bg-terracotta px-2.5 py-0.5 text-xs font-bold text-surface">
-                            <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
-                            Delist review · {kitchen.complaintCount} complaints
-                          </span>
-                        ) : null}
-                      </div>
-
-                      <p className="text-sm text-ink-secondary">
-                        {kitchen.tagline}
-                      </p>
-
-                      <div className="tnum flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-muted">
-                        <span>Starts ৳{kitchen.minMealPrice}</span>
-                        {kitchen.demoPrice ? (
-                          <span>Demo ৳{kitchen.demoPrice}</span>
-                        ) : null}
-                        <span>
-                          Rating {kitchen.avgRating.toFixed(1)} ({kitchen.reviewCount}{" "}
-                          reviews)
-                        </span>
-                        <span>Areas: {kitchen.areaSlugs.join(", ")}</span>
-                        {kitchen.contact.whatsappNumber ? (
-                          <span className="font-semibold text-ink">
-                            Locked WA: {kitchen.contact.whatsappNumber}
-                          </span>
-                        ) : null}
+                          {kitchen.isActive ? (
+                            <>
+                              <PauseCircle className="h-4 w-4" aria-hidden="true" />
+                              <span>Pause / Delist</span>
+                            </>
+                          ) : (
+                            <>
+                              <PlayCircle className="h-4 w-4" aria-hidden="true" />
+                              <span>Approve &amp; Go Live</span>
+                            </>
+                          )}
+                        </button>
                       </div>
                     </div>
-
-                    <div className="flex flex-wrap items-center gap-2">
-                      <select
-                        aria-label={`Verification tier for ${kitchen.name}`}
-                        disabled={isBusy}
-                        value={kitchen.verificationTier}
-                        onChange={(e) =>
-                          handleChangeKitchenTier(
-                            kitchen,
-                            e.target.value as KitchenVerificationTier
-                          )
-                        }
-                        className="min-h-[44px] rounded-full border border-ink/15 bg-surface px-3.5 text-xs font-semibold text-ink focus:border-emerald-brand focus:outline-none"
-                      >
-                        <option value="listed">Listed</option>
-                        <option value="tasted">HealthyKhai Tasted</option>
-                        <option value="verified_partner">Verified Partner</option>
-                      </select>
-
-                      <button
-                        type="button"
-                        disabled={isBusy}
-                        onClick={() => handleToggleKitchenActive(kitchen)}
-                        className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-colors disabled:opacity-50 ${
-                          kitchen.isActive
-                            ? "border border-terracotta/40 bg-apricot-soft text-terracotta hover:bg-terracotta hover:text-surface"
-                            : "bg-emerald-brand text-surface hover:opacity-95"
-                        }`}
-                      >
-                        {kitchen.isActive ? (
-                          <>
-                            <PauseCircle className="h-4 w-4" aria-hidden="true" />
-                            <span>Pause / Delist</span>
-                          </>
-                        ) : (
-                          <>
-                            <PlayCircle className="h-4 w-4" aria-hidden="true" />
-                            <span>Activate live</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
+                  </article>
+                );
+              })
+            )}
           </div>
         </section>
       ) : null}

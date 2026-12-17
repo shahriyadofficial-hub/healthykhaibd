@@ -9,6 +9,7 @@
 import { m } from "framer-motion";
 import {
   BadgeCheck,
+  CalendarDays,
   Check,
   Flame,
   Lock,
@@ -16,6 +17,7 @@ import {
   ShieldCheck,
   Utensils,
 } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
 import { trackEvent } from "@/lib/analytics";
@@ -304,10 +306,21 @@ export function MenuSection({
           </p>
         </div>
 
-        <span className="tnum inline-flex items-center rounded-full border border-[rgba(17,24,21,0.08)] bg-canvas px-3 py-1 text-xs font-semibold text-ink-secondary">
-          {sortedItems.length}{" "}
-          {sortedItems.length === 1 ? "meal option" : "meal options"}
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/subscriptions"
+            prefetch={false}
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.22)] bg-apricot-soft/75 px-3.5 py-1.5 text-xs font-semibold text-[#9A3412] transition-colors hover:bg-apricot-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+          >
+            <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>Upcoming: Weekly/Monthly Custom Dates</span>
+          </Link>
+
+          <span className="tnum inline-flex items-center rounded-full border border-[rgba(17,24,21,0.08)] bg-canvas px-3 py-1 text-xs font-semibold text-ink-secondary">
+            {sortedItems.length}{" "}
+            {sortedItems.length === 1 ? "meal option" : "meal options"}
+          </span>
+        </div>
       </div>
 
       {/* Category Filter Pills (>= 44x44px touch targets, >= 8px gap) */}
