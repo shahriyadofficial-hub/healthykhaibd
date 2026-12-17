@@ -7,6 +7,7 @@
  */
 import { ImageResponse } from "next/og";
 
+import { getBrandSymbolDataUri } from "@/lib/brand-og";
 import {
   getPublicKitchenDetailBySlug,
   listActiveAreas,
@@ -34,9 +35,10 @@ export default async function KitchenOpenGraphImage({
 }: KitchenOgProps) {
   const { slug } = await params;
 
-  const [detail, areas] = await Promise.all([
+  const [detail, areas, symbolDataUri] = await Promise.all([
     getPublicKitchenDetailBySlug(slug),
     listActiveAreas(),
+    getBrandSymbolDataUri(),
   ]);
 
   const kitchen = detail?.kitchen ?? null;
@@ -140,22 +142,19 @@ export default async function KitchenOpenGraphImage({
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-              <div
+              {/* Official HealthyKhai pin+bowl mark */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={symbolDataUri}
+                width={52}
+                height={52}
+                alt="HealthyKhai"
                 style={{
-                  width: "44px",
-                  height: "44px",
-                  borderRadius: "14px",
-                  backgroundColor: "#0F766E",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "#FFFFFF",
-                  fontSize: "20px",
-                  fontWeight: 700,
+                  width: "52px",
+                  height: "52px",
+                  objectFit: "contain",
                 }}
-              >
-                HK
-              </div>
+              />
               <div style={{ display: "flex", flexDirection: "column" }}>
                 <span
                   style={{
@@ -170,7 +169,7 @@ export default async function KitchenOpenGraphImage({
                 <span
                   style={{
                     fontSize: "16px",
-                    color: "#0F766E",
+                    color: "#065F46",
                     fontWeight: 600,
                   }}
                 >
@@ -186,7 +185,7 @@ export default async function KitchenOpenGraphImage({
                 borderRadius: "9999px",
                 backgroundColor: "#ECFDF5",
                 border: "1.5px solid rgba(15, 118, 110, 0.24)",
-                color: "#064E3B",
+                color: "#065F46",
                 padding: "10px 22px",
                 fontSize: "20px",
                 fontWeight: 700,
@@ -261,7 +260,7 @@ export default async function KitchenOpenGraphImage({
                   borderRadius: "9999px",
                   backgroundColor: "#ECFDF5",
                   border: "1.5px solid rgba(15, 118, 110, 0.24)",
-                  color: "#0F766E",
+                  color: "#065F46",
                   padding: "14px 24px",
                   fontSize: "22px",
                   fontWeight: 700,

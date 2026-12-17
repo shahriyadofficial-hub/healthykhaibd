@@ -45,11 +45,11 @@ export default async function AdminPage() {
           aria-labelledby="admin-gate-heading"
           className="w-full rounded-[28px] border border-ink/10 bg-surface p-6 text-center shadow-[0_2px_12px_rgba(17,24,21,0.04)] sm:p-8"
         >
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-terracotta/25 bg-apricot-soft text-terracotta">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-terracotta/25 bg-apricot-soft text-[#9A3412]">
             <ShieldAlert className="h-7 w-7" aria-hidden="true" />
           </div>
 
-          <p className="tnum mt-4 text-xs font-bold text-terracotta">
+          <p className="tnum mt-4 text-xs font-bold text-[#9A3412]">
             HTTP 403 · Access Restricted
           </p>
           <h1

@@ -41,8 +41,8 @@ const REACTION_VARIANTS = {
 };
 
 const ZONE_TONE_CLASSES: Record<WeightZoneTone, string> = {
-  mint: "border-[rgba(15,118,110,0.18)] bg-mint-soft text-emerald-deep",
-  emerald: "border-[rgba(15,118,110,0.18)] bg-mint-soft text-emerald-deep",
+  mint: "border-[rgba(15,118,110,0.18)] bg-mint-soft text-[#065F46]",
+  emerald: "border-[rgba(15,118,110,0.18)] bg-mint-soft text-[#065F46]",
   terracotta: "border-[rgba(234,88,12,0.20)] bg-apricot-soft text-[#9A3412]",
   amber: "border-[rgba(234,88,12,0.22)] bg-apricot-soft text-[#9A3412]",
 };
@@ -108,6 +108,7 @@ export function OjonHeroDial({
 
   const dialAnalyticsTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastVibratedKgRef = useRef<number>(profile.weightKg);
+  const areaSelectRef = useRef<HTMLSelectElement | null>(null);
 
   // Drive ruler progress fill & thumb transform via MotionValues for 60fps Android dragging.
   const progressMv = useMotionValue(toDialProgress(profile.weightKg));
@@ -208,6 +209,13 @@ export function OjonHeroDial({
 
   const numberFormatter = useMemo(() => new Intl.NumberFormat("en-US"), []);
 
+  const handleJumpToAreaSelector = useCallback(() => {
+    const selectEl = areaSelectRef.current;
+    if (!selectEl) return;
+    selectEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    selectEl.focus({ preventScroll: true });
+  }, []);
+
   return (
     <section
       aria-labelledby="ojon-hero-heading"
@@ -215,6 +223,32 @@ export function OjonHeroDial({
       style={{ backgroundImage: "var(--grad-hero-mesh)" }}
     >
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 pb-8 pt-4 sm:px-6 sm:pb-10 sm:pt-6">
+        {/* Sleek mobile-only brand bar so HealthyKhai leads on 390px viewports where TopNav is hidden */}
+        <div className="flex items-center justify-between gap-3 md:hidden">
+          <div className="flex min-w-0 items-center gap-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/healthykhai-logo-horizontal.png"
+              alt="HealthyKhai"
+              width={131}
+              height={28}
+              className="h-7 w-auto object-contain"
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={handleJumpToAreaSelector}
+            aria-label={`Selected Dhaka area: ${targets.area ? targets.area.nameEn : "All Dhaka"}. Tap to change area`}
+            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.22)] bg-mint-soft px-3.5 py-2 text-xs font-bold text-[#065F46] transition-colors duration-150 hover:bg-emerald-brand hover:text-surface touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+          >
+            <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={1.9} aria-hidden="true" />
+            <span className="max-w-[120px] truncate">
+              {targets.area ? targets.area.nameEn : "All Dhaka"}
+            </span>
+          </button>
+        </div>
+
         {/* New Year Jan 1, 2027 urgency banner — exact copy from docs/01-BRANDING-DESIGN.md (§2.2 #20) */}
         <div
           role="note"
@@ -222,7 +256,7 @@ export function OjonHeroDial({
           className="flex items-start gap-2.5 rounded-2xl border border-[rgba(234,88,12,0.18)] bg-apricot-soft px-3.5 py-2.5 sm:items-center"
         >
           <Calendar
-            className="mt-0.5 h-4 w-4 shrink-0 text-terracotta sm:mt-0"
+            className="mt-0.5 h-4 w-4 shrink-0 text-[#9A3412] sm:mt-0"
             strokeWidth={1.75}
             aria-hidden="true"
           />
@@ -234,10 +268,13 @@ export function OjonHeroDial({
 
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Left column: Interactive Weight Dial, Banglish Zone, Goal & Dhaka Area controls */}
-          <div className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-7 lg:col-span-7">
+          <div className="rounded-3xl border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-7 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-display text-xs font-bold tracking-tight text-emerald-brand sm:text-sm">
-                HealthyKhai by Ojon · Dhaka
+              <p className="bangla-safe inline-flex items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.18)] bg-mint-soft px-3 py-1 font-display text-xs font-bold tracking-tight text-[#065F46]">
+                <span>Ojon</span>
+                <span lang="bn">ওজন</span>
+                <span aria-hidden="true">·</span>
+                <span>Dhaka Meal Match</span>
               </p>
               <span className="rounded-full border border-[rgba(17,24,21,0.08)] bg-subtle px-3 py-1 text-xs font-semibold text-ink-secondary">
                 Zero login · 0% commission
@@ -462,6 +499,7 @@ export function OjonHeroDial({
 
               <div className="relative mt-2">
                 <select
+                  ref={areaSelectRef}
                   id="ojon-area-select"
                   data-testid="ojon-area-select"
                   value={profile.areaSlug}
@@ -493,44 +531,44 @@ export function OjonHeroDial({
                   type="button"
                   aria-pressed={profile.areaSlug === DEFAULT_AREA_SLUG}
                   onClick={() => handleAreaSelect(DEFAULT_AREA_SLUG)}
-                  className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
-                    profile.areaSlug === DEFAULT_AREA_SLUG
-                      ? "border-[rgba(15,118,110,0.24)] bg-mint-soft text-emerald-deep"
-                      : "border-[rgba(17,24,21,0.08)] bg-subtle text-ink-secondary hover:text-ink"
-                  }`}
-                >
-                  All Dhaka
-                </button>
-                {FEATURED_AREAS.map((area) => {
-                  const active = profile.areaSlug === area.slug;
-                  return (
-                    <button
-                      key={area.slug}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => handleAreaSelect(area.slug)}
-                      className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
-                        active
-                          ? "border-[rgba(15,118,110,0.24)] bg-mint-soft text-emerald-deep"
-                          : "border-[rgba(17,24,21,0.08)] bg-subtle text-ink-secondary hover:text-ink"
-                      }`}
-                    >
-                      {area.nameEn}
-                    </button>
-                  );
-                })}
+                    className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
+                      profile.areaSlug === DEFAULT_AREA_SLUG
+                        ? "border-[rgba(15,118,110,0.24)] bg-mint-soft text-[#065F46]"
+                        : "border-[rgba(17,24,21,0.08)] bg-subtle text-ink-secondary hover:text-ink"
+                    }`}
+                  >
+                    All Dhaka
+                  </button>
+                  {FEATURED_AREAS.map((area) => {
+                    const active = profile.areaSlug === area.slug;
+                    return (
+                      <button
+                        key={area.slug}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => handleAreaSelect(area.slug)}
+                        className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
+                          active
+                            ? "border-[rgba(15,118,110,0.24)] bg-mint-soft text-[#065F46]"
+                            : "border-[rgba(17,24,21,0.08)] bg-subtle text-ink-secondary hover:text-ink"
+                        }`}
+                      >
+                        {area.nameEn}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
-          </div>
 
           {/* Right column: Instant Daily Targets */}
           <div className="flex flex-col gap-4 lg:col-span-5">
-            <div className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6">
+            <div className="rounded-3xl border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6">
               <div className="flex items-baseline justify-between gap-2">
                 <h2 className="font-display text-lg font-bold tracking-tight text-ink">
                   Apnar Daily Target
                 </h2>
-                <span className="tnum rounded-full bg-mint-soft px-2.5 py-1 text-xs font-semibold text-emerald-deep">
+                <span className="tnum rounded-full bg-mint-soft px-2.5 py-1 text-xs font-semibold text-[#065F46]">
                   {targets.budgetLabel}
                 </span>
               </div>
@@ -597,7 +635,7 @@ export function OjonHeroDial({
               ) : null}
             </div>
 
-            <div className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6">
+            <div className="rounded-3xl border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6">
               <p className="font-display text-sm font-bold tracking-tight text-ink">
                 1 HealthyKhai Demo Box Match
               </p>

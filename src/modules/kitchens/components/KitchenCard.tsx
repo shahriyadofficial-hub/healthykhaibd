@@ -17,7 +17,7 @@ import {
 import Link from "next/link";
 import { useState } from "react";
 
-import { SPRING_SNAPPY } from "@/lib/motion";
+import { EASE_OUT_APPLE, SPRING_SNAPPY } from "@/lib/motion";
 import type { PublicKitchenDTO } from "@/lib/supabase/types";
 import { getDhakaAreaBySlug } from "@/modules/ojon-profile/calculations";
 
@@ -159,6 +159,8 @@ export interface KitchenCardProps {
   kitchen: PublicKitchenDTO;
   /** Optional highlight badge when this kitchen matches the user's current Ojon goal. */
   matchesOjonGoal?: boolean;
+  /** Optional grid position for smooth, capped GPU-composited entrance stagger. */
+  index?: number;
 }
 
 /**
@@ -168,6 +170,7 @@ export interface KitchenCardProps {
 export function KitchenCard({
   kitchen,
   matchesOjonGoal = false,
+  index = 0,
 }: KitchenCardProps) {
   const [imageError, setImageError] = useState(false);
 
@@ -181,14 +184,22 @@ export function KitchenCard({
   const demoLabel =
     kitchen.demo_offer_text ??
     (kitchen.demo_price !== null ? `Demo ৳${kitchen.demo_price}` : null);
+  const staggerDelay = Math.min(Math.max(index, 0), 5) * 0.04;
 
   return (
     <m.article
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
       whileHover={{ y: -3 }}
       whileTap={{ scale: 0.985 }}
-      transition={SPRING_SNAPPY}
+      transition={{
+        ...SPRING_SNAPPY,
+        opacity: { duration: 0.28, ease: EASE_OUT_APPLE, delay: staggerDelay },
+        y: { duration: 0.32, ease: EASE_OUT_APPLE, delay: staggerDelay },
+      }}
       data-testid={`kitchen-card-${kitchen.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface transition-[border-color,box-shadow] duration-200 hover:border-[rgba(15,118,110,0.22)] hover:shadow-[0_12px_32px_-20px_rgba(17,24,21,0.22)]"
+      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[rgba(17,24,21,0.08)] bg-surface transition-colors duration-200 hover:border-[rgba(15,118,110,0.24)]"
     >
       {/* Top 16:10 food photography container — fixed aspect prevents CLS on Dhaka 4G */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EFECE6]">
@@ -210,7 +221,7 @@ export function KitchenCard({
         {/* Top-left frosted verification badge */}
         <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
           {isVerifiedPartner ? (
-            <span className="surface-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-emerald-deep">
+            <span className="surface-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-[#065F46]">
               <ShieldCheck
                 className="h-3.5 w-3.5 text-emerald-brand"
                 strokeWidth={1.9}
@@ -219,7 +230,7 @@ export function KitchenCard({
               <span>Verified Partner</span>
             </span>
           ) : isTasted ? (
-            <span className="surface-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-emerald-deep">
+            <span className="surface-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-[#065F46]">
               <BadgeCheck
                 className="h-3.5 w-3.5 text-emerald-brand"
                 strokeWidth={1.9}
@@ -234,7 +245,7 @@ export function KitchenCard({
           )}
         </div>
 
-        {/* Bottom-left Demo Offer pill (Warm Apricot / Terracotta) */}
+        {/* Bottom-left Demo Offer pill (Warm Apricot / Terracotta AA) */}
         {hasDemoOffer && demoLabel ? (
           <div className="pointer-events-none absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)]">
             <span className="tnum inline-flex items-center truncate rounded-full border border-[rgba(234,88,12,0.24)] bg-apricot-soft/95 px-3 py-1 text-xs font-bold text-[#9A3412] backdrop-blur-sm">
@@ -262,12 +273,12 @@ export function KitchenCard({
                 aria-hidden="true"
               />
               <span>{kitchen.avg_rating.toFixed(1)}</span>
-              <span className="font-medium text-ink-muted">
+              <span className="font-medium text-ink-secondary">
                 ({kitchen.review_count})
               </span>
             </span>
           ) : (
-            <span className="inline-flex shrink-0 items-center rounded-full bg-mint-soft px-2.5 py-1 text-xs font-semibold text-emerald-deep">
+            <span className="inline-flex shrink-0 items-center rounded-full bg-mint-soft px-2.5 py-1 text-xs font-semibold text-[#065F46]">
               New
             </span>
           )}
@@ -308,7 +319,7 @@ export function KitchenCard({
             </span>
           ))}
           {matchesOjonGoal ? (
-            <span className="inline-flex items-center rounded-full bg-mint-soft px-2.5 py-1 text-xs font-semibold text-emerald-deep">
+            <span className="inline-flex items-center rounded-full bg-mint-soft px-2.5 py-1 text-xs font-semibold text-[#065F46]">
               Goal Match
             </span>
           ) : null}

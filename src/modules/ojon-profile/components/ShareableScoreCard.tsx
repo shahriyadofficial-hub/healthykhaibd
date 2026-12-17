@@ -2,7 +2,7 @@
  * 9:16 ("Ojon Check") Story Card preview & 1080x1920 PNG exporter.
  * Dynamically imports `html-to-image` inside user click handlers to keep initial Dhaka 4G bundles lean,
  * enforces zero-PII defaults (no name/phone; optional weight/kcal/area toggle OFF by default),
- * and preserves [LOGO_SVG_TBD] + healthykhaibd.com footer invariants (AGENTS.md §1.4).
+ * and renders the official HealthyKhai symbol + healthykhaibd.com footer invariants (AGENTS.md §1.4).
  *
  * Implements docs/02-PRD.md (Story 1.2, §4) and docs/01-BRANDING-DESIGN.md (§5.2 #6).
  */
@@ -233,7 +233,7 @@ export function ShareableScoreCard({
           <p className="text-xs font-semibold text-ink">
             Show weight, kcal &amp; Dhaka area
           </p>
-          <p className="text-[11px] text-ink-muted">
+          <p className="text-[11px] text-ink-secondary">
             Off by default. Phone number &amp; name are never added.
           </p>
         </div>
@@ -280,25 +280,31 @@ export function ShareableScoreCard({
         >
           {/* Card Top Header */}
           <div className="flex items-center justify-between gap-2">
-            {/* [LOGO_SVG_TBD] — Replace typographic wordmark with founder-approved SVG logo mark when finalized */}
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-display text-[15px] font-extrabold tracking-tight text-[#111815]">
-                HealthyKhai
-              </span>
-              <span className="text-[11px] font-semibold text-[#0F766E]">
-                (by Ojon)
+            <div className="flex min-w-0 items-center gap-2">
+              {/* Official HealthyKhai pin+bowl symbol with crossOrigin="anonymous" for html-to-image */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/healthykhai-symbol.png"
+                alt="HealthyKhai"
+                crossOrigin="anonymous"
+                width={28}
+                height={28}
+                className="h-7 w-7 shrink-0 object-contain"
+              />
+              <span className="truncate font-display text-[13px] font-extrabold tracking-tight text-[#111815]">
+                HealthyKhai · Ojon Check
               </span>
             </div>
 
-            <span className="rounded-full border border-[rgba(15,118,110,0.20)] bg-[#ECFDF5] px-2.5 py-1 text-[10px] font-bold tracking-wide text-[#064E3B]">
-              Ojon Check
+            <span className="shrink-0 rounded-full border border-[rgba(15,118,110,0.20)] bg-[#ECFDF5] px-2.5 py-1 text-[10px] font-bold tracking-wide text-[#065F46]">
+              Dhaka 2027
             </span>
           </div>
 
           {/* Card Score & Archetype Centerpiece */}
           <div className="mt-2 rounded-[20px] border border-[rgba(17,24,21,0.08)] bg-white/95 px-4 py-3.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-semibold text-[#6B7872]">
+              <span className="text-[11px] font-semibold text-[#4B5953]">
                 Dhaka Health Score
               </span>
               <span className="rounded-full bg-[#FFF7ED] px-2 py-0.5 text-[10px] font-bold text-[#9A3412]">
@@ -333,15 +339,15 @@ export function ShareableScoreCard({
                   {scoreResult.score}
                 </text>
               </svg>
-              <span className="tnum font-display text-lg font-bold text-[#6B7872]">
+              <span className="tnum font-display text-lg font-bold text-[#4B5953]">
                 / 100
               </span>
             </div>
 
-            <p className="mt-1 font-display text-base font-extrabold leading-tight tracking-tight text-[#111815]">
+            <p className="mt-1 font-[family-name:var(--font-campaign)] text-base font-extrabold leading-tight tracking-tight text-[#111815]">
               {scoreResult.archetype}
             </p>
-            <p className="bangla-safe text-xs font-semibold text-[#0F766E]">
+            <p className="bangla-safe text-xs font-semibold text-[#065F46]">
               {scoreResult.archetypeBn}
             </p>
           </div>
@@ -374,7 +380,7 @@ export function ShareableScoreCard({
           {/* Optional Opt-In Context Row (never phone/name PII) */}
           {includeOptionalMetrics && optionalSummaryParts.length > 0 ? (
             <div className="mt-2 rounded-xl border border-[rgba(15,118,110,0.16)] bg-[#ECFDF5] px-3 py-1.5 text-center">
-              <p className="tnum text-[11px] font-semibold text-[#064E3B]">
+              <p className="tnum text-[11px] font-semibold text-[#065F46]">
                 {optionalSummaryParts.join(" · ")}
               </p>
             </div>
@@ -386,7 +392,7 @@ export function ShareableScoreCard({
               <p className="font-display text-xs font-extrabold tracking-tight text-[#064E3B]">
                 healthykhaibd.com
               </p>
-              <p className="text-[10px] font-medium text-[#6B7872]">
+              <p className="text-[10px] font-medium text-[#4B5953]">
                 Dhaka Homemade Healthy Meals
               </p>
             </div>

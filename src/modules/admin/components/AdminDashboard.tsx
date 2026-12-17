@@ -840,7 +840,7 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
                           </span>
                         )}
                         {review.hygieneFlag ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-apricot-soft px-2.5 py-1 text-xs font-semibold text-terracotta">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-apricot-soft px-2.5 py-1 text-xs font-semibold text-[#9A3412]">
                             <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
                             Hygiene flag
                           </span>
@@ -916,7 +916,7 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
                             type="button"
                             disabled={isBusy}
                             onClick={() => handleModerateReview(review.id, "reject")}
-                            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full border border-terracotta/40 bg-apricot-soft px-4 py-2 text-sm font-semibold text-terracotta transition-colors hover:bg-terracotta hover:text-surface disabled:opacity-50 sm:flex-none"
+                            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full border border-terracotta/40 bg-apricot-soft px-4 py-2 text-sm font-semibold text-[#9A3412] transition-colors hover:bg-terracotta hover:text-surface disabled:opacity-50 sm:flex-none"
                           >
                             <X className="h-4 w-4" aria-hidden="true" />
                             <span>Reject</span>

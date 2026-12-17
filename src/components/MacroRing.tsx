@@ -134,7 +134,7 @@ export function MacroRing({
   return (
     <section
       aria-label={title}
-      className={`rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6 ${className}`}
+      className={`rounded-3xl border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6 ${className}`}
     >
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative mx-auto flex h-44 w-44 shrink-0 items-center justify-center sm:mx-0">
@@ -195,7 +195,7 @@ export function MacroRing({
             <h3 className="font-display text-lg font-bold tracking-tight text-ink">
               {title}
             </h3>
-            <span className="tnum rounded-full bg-mint-soft px-2.5 py-1 text-xs font-semibold text-emerald-deep">
+            <span className="tnum rounded-full bg-mint-soft px-2.5 py-1 text-xs font-semibold text-[#065F46]">
               {numberFormatter.format(remainingKcal)} kcal left
             </span>
           </div>
@@ -203,6 +203,7 @@ export function MacroRing({
             {subtitle}
           </p>
 
+          {/* Two-line metric tiles prevent "Calories"/"Protein" truncation inside narrow 7-col desktop cards */}
           <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {activeRings.map((ring) => {
               const percent = Math.round(computeRatio(ring.current, ring.target) * 100);
@@ -210,25 +211,29 @@ export function MacroRing({
               return (
                 <li
                   key={ring.id}
-                  className="flex items-center justify-between gap-2 rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas px-3 py-2.5"
+                  className="flex min-w-0 flex-col justify-between gap-1 rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas px-3.5 py-2.5"
                 >
-                  <div className="flex min-w-0 items-center gap-2">
-                    <span
-                      aria-hidden="true"
-                      className="h-2.5 w-2.5 shrink-0 rounded-full"
-                      style={{ backgroundColor: ring.color }}
-                    />
-                    <span className="truncate text-sm font-semibold text-ink">
-                      {ring.label}
+                  <div className="flex min-w-0 items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: ring.color }}
+                      />
+                      <span className="text-sm font-semibold text-ink">
+                        {ring.label}
+                      </span>
+                    </div>
+                    <span className="tnum shrink-0 text-xs font-semibold text-ink-secondary">
+                      {percent}%
                     </span>
                   </div>
-                  <div className="shrink-0 text-right">
-                    <span className="tnum text-sm font-bold text-ink">
-                      {ring.current}
+                  <div className="tnum flex flex-wrap items-baseline gap-x-1 pl-[18px]">
+                    <span className="text-sm font-bold text-ink">
+                      {numberFormatter.format(Math.round(ring.current))}
                     </span>
-                    <span className="tnum text-xs text-ink-muted">
-                      /{ring.target}
-                      {ring.unit} · {percent}%
+                    <span className="text-xs font-medium text-ink-secondary">
+                      / {numberFormatter.format(Math.round(ring.target))} {ring.unit}
                     </span>
                   </div>
                 </li>

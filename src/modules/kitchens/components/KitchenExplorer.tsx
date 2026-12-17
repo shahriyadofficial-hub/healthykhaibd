@@ -637,15 +637,16 @@ export function KitchenExplorer({
                 <h3 className="font-display text-base font-bold tracking-tight text-ink">
                   Meanwhile, active tasted kitchens in Dhaka
                 </h3>
-                <p className="mt-1 text-xs text-ink-muted">
+                <p className="mt-1 text-xs text-ink-secondary">
                   Check out live partner kitchens in neighboring areas while we
                   onboard {selectedArea.name_en}.
                 </p>
                 <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-                  {initialKitchens.map((kitchen) => (
+                  {initialKitchens.map((kitchen, idx) => (
                     <KitchenCard
                       key={kitchen.id}
                       kitchen={kitchen}
+                      index={idx}
                       matchesOjonGoal={kitchen.diet_tags.includes(
                         targets.recommendedDietTag
                       )}
@@ -681,10 +682,11 @@ export function KitchenExplorer({
             data-testid="kitchen-grid"
             className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
           >
-            {visibleKitchens.map((kitchen) => (
+            {visibleKitchens.map((kitchen, idx) => (
               <KitchenCard
                 key={kitchen.id}
                 kitchen={kitchen}
+                index={idx}
                 matchesOjonGoal={kitchen.diet_tags.includes(
                   targets.recommendedDietTag
                 )}

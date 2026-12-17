@@ -284,7 +284,7 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
           {/* Semantic Breadcrumb (>= 44px touch targets) */}
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1 text-xs font-medium text-ink-muted"
+            className="flex flex-wrap items-center gap-1 text-xs font-medium text-ink-secondary"
           >
             <Link
               href="/"
@@ -293,7 +293,7 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
               Home
             </Link>
             <ChevronRight
-              className="h-3.5 w-3.5 shrink-0 text-ink-muted"
+              className="h-3.5 w-3.5 shrink-0 text-ink-secondary"
               strokeWidth={1.75}
               aria-hidden="true"
             />
@@ -304,7 +304,7 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
               Dhaka Kitchens
             </Link>
             <ChevronRight
-              className="h-3.5 w-3.5 shrink-0 text-ink-muted"
+              className="h-3.5 w-3.5 shrink-0 text-ink-secondary"
               strokeWidth={1.75}
               aria-hidden="true"
             />
@@ -320,7 +320,7 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
           <div className="mt-3 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3 py-1 text-xs font-semibold text-emerald-deep">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3 py-1 text-xs font-semibold text-[#065F46]">
                   <MapPin
                     className="h-3.5 w-3.5 text-emerald-brand"
                     strokeWidth={1.85}

@@ -157,7 +157,7 @@ export default async function PartnersAdPoolPage() {
         {/* Semantic Breadcrumb (>= 44px touch targets) */}
         <nav
           aria-label="Breadcrumb"
-          className="mb-4 flex flex-wrap items-center gap-1 text-xs font-medium text-ink-muted"
+          className="mb-4 flex flex-wrap items-center gap-1 text-xs font-medium text-ink-secondary"
         >
           <Link
             href="/"
@@ -166,7 +166,7 @@ export default async function PartnersAdPoolPage() {
             Home
           </Link>
           <ChevronRight
-            className="h-3.5 w-3.5 shrink-0 text-ink-muted"
+            className="h-3.5 w-3.5 shrink-0 text-ink-secondary"
             strokeWidth={1.75}
             aria-hidden="true"
           />
@@ -177,7 +177,7 @@ export default async function PartnersAdPoolPage() {
             List Kitchen
           </Link>
           <ChevronRight
-            className="h-3.5 w-3.5 shrink-0 text-ink-muted"
+            className="h-3.5 w-3.5 shrink-0 text-ink-secondary"
             strokeWidth={1.75}
             aria-hidden="true"
           />
@@ -190,9 +190,9 @@ export default async function PartnersAdPoolPage() {
         </nav>
 
         {/* Editorial Hero Header */}
-        <header className="mb-6 rounded-[28px] border border-[rgba(17,24,21,0.08)] bg-surface p-6 shadow-[0_8px_32px_rgba(17,24,21,0.04)] sm:p-8 lg:p-10">
+        <header className="mb-6 rounded-3xl border border-[rgba(17,24,21,0.08)] bg-surface p-6 sm:p-8 lg:p-10">
           <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-[rgba(15,118,110,0.18)] bg-mint-soft px-3.5 py-1.5 text-xs font-semibold text-emerald-deep sm:text-sm">
+            <p className="inline-flex items-center gap-2 rounded-full border border-[rgba(15,118,110,0.18)] bg-mint-soft px-3.5 py-1.5 text-xs font-semibold text-[#065F46] sm:text-sm">
               <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-brand" />
               <span>Open Dhaka Cluster Ad Ledger</span>
             </p>

@@ -109,19 +109,19 @@ const INSIGHT_TONE_STYLES: Record<
   { badge: string; iconWrap: string; swap: string }
 > = {
   emerald: {
-    badge: "bg-mint-soft text-emerald-deep",
+    badge: "bg-mint-soft text-[#065F46]",
     iconWrap: "bg-mint-soft text-emerald-brand",
-    swap: "border-[rgba(15,118,110,0.16)] bg-mint-soft/70 text-emerald-deep",
+    swap: "border-[rgba(15,118,110,0.16)] bg-mint-soft/70 text-[#065F46]",
   },
   terracotta: {
     badge: "bg-apricot-soft text-[#9A3412]",
-    iconWrap: "bg-apricot-soft text-terracotta",
+    iconWrap: "bg-apricot-soft text-[#9A3412]",
     swap: "border-[rgba(234,88,12,0.18)] bg-apricot-soft/80 text-[#9A3412]",
   },
   mint: {
-    badge: "bg-mint-soft text-emerald-deep",
-    iconWrap: "bg-mint-soft text-mint-brand",
-    swap: "border-[rgba(16,185,129,0.2)] bg-mint-soft/70 text-emerald-deep",
+    badge: "bg-mint-soft text-[#065F46]",
+    iconWrap: "bg-mint-soft text-[#065F46]",
+    swap: "border-[rgba(16,185,129,0.2)] bg-mint-soft/70 text-[#065F46]",
   },
   turmeric: {
     badge: "bg-[#FEF3C7] text-[#92400E]",
@@ -753,7 +753,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                           <span className="truncate text-sm font-semibold text-ink">
                             {entry.foodName}
                           </span>
-                          <span className="tnum rounded-full bg-mint-soft px-2 py-0.5 text-[11px] font-bold text-emerald-deep">
+                          <span className="tnum rounded-full bg-mint-soft px-2 py-0.5 text-[11px] font-bold text-[#065F46]">
                             {formatServingBadge(entry.servings)}
                           </span>
                         </div>
@@ -767,7 +767,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                         type="button"
                         onClick={() => handleRemoveEntry(entry)}
                         aria-label={`Remove ${entry.foodName}`}
-                        className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                        className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full text-ink-secondary transition-colors hover:bg-surface hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
                       >
                         <Trash2 className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                       </button>
