@@ -1,0 +1,88 @@
+/**
+ * Global design tokens, Tailwind v4 @theme definitions, and utility classes.
+ * Implements the Light-First Organic Alabaster design system from docs/01-BRANDING-DESIGN.md (§3–§4).
+ */
+@import "tailwindcss";
+
+@theme inline {
+  /* Typography — distinct next/font variables prevent CSS custom property cycles on :root */
+  --font-display: var(--font-jakarta), var(--font-hind-siliguri), system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), var(--font-hind-siliguri), system-ui, sans-serif;
+  --font-bangla: var(--font-hind-siliguri), system-ui, sans-serif;
+
+  /* Core Organic Palette */
+  --color-canvas: #FAF9F6;
+  --color-surface: #FFFFFF;
+  --color-subtle: #F2F1EC;
+  --color-ink: #111815;
+  --color-ink-secondary: #4B5953;
+  --color-ink-muted: #6B7872;
+
+  /* Brand Vitality & Appetite Accents */
+  --color-emerald-brand: #0F766E;
+  --color-emerald-deep: #064E3B;
+  --color-mint-brand: #10B981;
+  --color-mint-soft: #ECFDF5;
+  --color-terracotta: #EA580C;
+  --color-turmeric: #D97706;
+  --color-apricot-soft: #FFF7ED;
+  --color-danger: #DC2626;
+
+  /* Radii (Apple Squircle-Inspired Soft Geometry) */
+  --radius-card: 1.5rem;   /* 24px */
+  --radius-sheet: 1.75rem; /* 28px */
+  --radius-pill: 9999px;
+}
+
+:root {
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --border-hairline: rgba(17, 24, 21, 0.08);
+  --grad-ojon-text: linear-gradient(135deg, #064E3B 0%, #0F766E 48%, #EA580C 100%);
+  --grad-vitality: linear-gradient(135deg, #0F766E 0%, #059669 100%);
+  --grad-hero-mesh:
+    radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.10) 0%, transparent 45%),
+    radial-gradient(circle at 88% 18%, rgba(234, 88, 12, 0.08) 0%, transparent 42%);
+}
+
+html {
+  background-color: #FAF9F6;
+  color: #111815;
+}
+
+body {
+  background-color: #FAF9F6;
+  color: #111815;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Signature display gradient text — reserve strictly for hero headlines & score numbers */
+.text-ojon-gradient {
+  background-image: var(--grad-ojon-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Apple-style frosted glass surface */
+.surface-glass {
+  background: var(--bg-glass);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--border-hairline);
+}
+
+/* Enforce tabular numbers on sliders, prices, and nutrition readouts */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cushion Bengali matra & vowel signs inside pills, badges, and buttons */
+.bangla-safe,
+[lang="bn"] {
+  font-family: var(--font-bangla), system-ui, sans-serif;
+  line-height: 1.55;
+}
