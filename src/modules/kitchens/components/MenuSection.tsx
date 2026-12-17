@@ -14,13 +14,10 @@ import {
   Lock,
   MessageCircle,
   ShieldCheck,
-  Sparkles,
   Utensils,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
-import { DisclaimerBanner } from "@/components/DisclaimerBanner";
-import { GlassSheet } from "@/components/GlassSheet";
 import { trackEvent } from "@/lib/analytics";
 import { SPRING_SNAPPY } from "@/lib/motion";
 import type {
@@ -28,6 +25,7 @@ import type {
   MenuItemCategory,
   PublicMenuItemDTO,
 } from "@/lib/supabase/types";
+import { RevealWhatsAppSheet } from "./RevealWhatsAppSheet";
 
 type MenuTabKey = "all" | MenuItemCategory;
 
@@ -710,74 +708,22 @@ export function MaskedWhatsAppCta({
         </div>
       </div>
 
-      {/* Isolated T-10 Reveal Gate Preview Sheet (Zero contact leakage — no phone numbers present) */}
-      <GlassSheet
+      {/* WhatsApp-Gated Reveal Bottom Sheet (Zero contact leakage before verified unlock) */}
+      <RevealWhatsAppSheet
         isOpen={sheetOpen}
         onClose={() => setSheetOpen(false)}
-        title={`Order from ${kitchenName}`}
-        description="WhatsApp verify korlei kitchen-er direct number ar unique Demo Code unlock hobe."
-      >
-        <div className="space-y-4">
-          <div className="rounded-[20px] border border-[rgba(17,24,21,0.08)] bg-canvas p-4">
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-secondary">
-                <Lock
-                  className="h-3.5 w-3.5 text-emerald-brand"
-                  strokeWidth={1.9}
-                  aria-hidden="true"
-                />
-                <span>Protected Kitchen Contact</span>
-              </span>
-              <span className="tnum rounded-full bg-apricot-soft px-2.5 py-0.5 text-xs font-bold text-[#9A3412]">
-                ৳{highlightPrice}
-              </span>
-            </div>
-
-            <p className="tnum mt-2 font-display text-lg font-bold tracking-wide text-ink">
-              {MASKED_WHATSAPP_PLACEHOLDER}
-            </p>
-
-            {selectedPackage ? (
-              <p className="mt-1 text-xs font-medium text-emerald-deep">
-                Plan: {selectedPackage.itemName}
-              </p>
-            ) : demoOfferText ? (
-              <p className="mt-1 text-xs font-medium text-[#9A3412]">
-                {demoOfferText}
-              </p>
-            ) : null}
-          </div>
-
-          <div className="rounded-[20px] border border-[rgba(15,118,110,0.2)] bg-mint-soft/70 p-4">
-            <div className="flex items-start gap-2.5">
-              <Sparkles
-                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-brand"
-                strokeWidth={1.9}
-                aria-hidden="true"
-              />
-              <div className="bangla-safe text-xs text-emerald-deep">
-                <p className="font-bold">How WhatsApp Unlock Works</p>
-                <p className="mt-1">
-                  Enter your name &amp; Bangladeshi WhatsApp number once to
-                  unlock direct ordering, a unique Demo Code, and 1-tap Copy
-                  Phone + Copy Demo Message buttons for Facebook in-app
-                  browsers.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <DisclaimerBanner variant="compact" />
-
-          <button
-            type="button"
-            onClick={() => setSheetOpen(false)}
-            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-[rgba(17,24,21,0.12)] bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-          >
-            Back to Kitchen Menu
-          </button>
-        </div>
-      </GlassSheet>
+        targetId={kitchenId}
+        targetType="kitchen"
+        targetName={kitchenName}
+        areaSlug={primaryAreaSlug}
+        packageInterest={
+          selectedPackage
+            ? `${selectedPackage.itemName} (৳${selectedPackage.priceBdt})`
+            : null
+        }
+        demoOfferText={demoOfferText}
+        highlightPriceBdt={highlightPrice}
+      />
     </>
   );
 }
