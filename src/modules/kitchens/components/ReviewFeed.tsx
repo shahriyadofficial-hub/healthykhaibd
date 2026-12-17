@@ -6,10 +6,10 @@
 "use client";
 
 import { BadgeCheck, Camera, Star, Wallet } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 
 import type { PublicReviewDTO } from "@/lib/supabase/types";
+import { ReviewFormModal } from "@/modules/reviews-wallet/components/ReviewFormModal";
 
 const MONTH_NAMES = [
   "Jan",
@@ -108,7 +108,9 @@ function ReviewPhotoThumbnail({
 }
 
 export interface ReviewFeedProps {
-  /** Public kitchen slug used to link directly to `/review/[slug]`. */
+  /** Public kitchen UUID submitted to `POST /api/reviews` via the in-page modal. */
+  kitchenId: string;
+  /** Public kitchen slug used for back links inside the review modal. */
   kitchenSlug: string;
   /** Public kitchen name for accessible alt text and contextual copy. */
   kitchenName: string;
@@ -122,16 +124,18 @@ export interface ReviewFeedProps {
 
 /**
  * Displays approved buyer meal-photo reviews with sub-ratings (taste, hygiene, portion, delivery)
- * and a zero-fabrication empty state inviting the first verified reviewer to earn `+৳10` credit.
+ * and a zero-fabrication empty state inviting the first verified reviewer to earn `+৳10` credit
+ * via the in-page `<ReviewFormModal mode="modal" />` sheet.
  */
 export function ReviewFeed({
+  kitchenId,
   kitchenSlug,
   kitchenName,
   avgRating,
   reviewCount,
   reviews,
 }: ReviewFeedProps) {
-  const reviewHref = `/review/${kitchenSlug}`;
+  const [reviewModalOpen, setReviewModalOpen] = useState(false);
 
   return (
     <section
@@ -167,15 +171,15 @@ export function ReviewFeed({
           </p>
         </div>
 
-        {/* Disable eager prefetch to prevent speculative 404 logs before `/review/[kitchenSlug]` ships in T-12. */}
-        <Link
-          href={reviewHref}
-          prefetch={false}
+        <button
+          type="button"
+          onClick={() => setReviewModalOpen(true)}
+          data-testid="open-review-modal-btn"
           className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.24)] bg-mint-soft px-4 py-2 text-xs font-bold text-emerald-deep transition-colors duration-150 hover:bg-emerald-brand hover:text-surface touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
         >
           <Camera className="h-4 w-4 shrink-0" strokeWidth={1.85} aria-hidden="true" />
-          <span className="tnum">Review &amp; Earn +৳10</span>
-        </Link>
+          <span className="tnum">Write a Verified Review (+৳10)</span>
+        </button>
       </div>
 
       {reviews.length > 0 ? (
@@ -279,17 +283,28 @@ export function ReviewFeed({
               </p>
             </div>
 
-            <Link
-              href={reviewHref}
-              prefetch={false}
+            <button
+              type="button"
+              onClick={() => setReviewModalOpen(true)}
+              data-testid="open-first-review-modal-btn"
               className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-emerald-brand px-5 py-2.5 text-sm font-semibold text-surface transition-colors duration-150 hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
               <Camera className="h-4 w-4 shrink-0" strokeWidth={1.9} aria-hidden="true" />
-              <span className="tnum">Post First Review (+৳10)</span>
-            </Link>
+              <span className="tnum">Write a Verified Review (+৳10)</span>
+            </button>
           </div>
         </div>
       )}
+
+      {/* In-page verified photo review bottom sheet (zero kitchen contact leakage) */}
+      <ReviewFormModal
+        mode="modal"
+        isOpen={reviewModalOpen}
+        onClose={() => setReviewModalOpen(false)}
+        kitchenId={kitchenId}
+        kitchenSlug={kitchenSlug}
+        kitchenName={kitchenName}
+      />
     </section>
   );
 }
