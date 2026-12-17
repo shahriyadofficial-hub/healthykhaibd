@@ -1,0 +1,36 @@
+﻿# HealthyKhai (by Ojon) — Session Progress Log
+
+> Append-only handoff log. Every coding session records completed tasks (T-01..T-25), files touched, gotchas, and the next unchecked task ID.
+
+## [2026-12-17] Repo Bootstrap — Docs, Agent Rules & Workspace Skills Ready
+- **Branch:** main
+- **Status:** Initialized repository layout (docs/, AGENTS.md, CLAUDE.md, TASKS.md, .agents/skills/) excluding prompt files.
+- **Next Unchecked Task:** T-01
+"@ | Set-Content -Encoding UTF8 "c:\Users\Study\Documents\antigravity\Healthy Khai by OJON\PROGRESS.md"
+
+@"
+# Dependencies & Build
+node_modules/
+.next/
+out/
+dist/
+coverage/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Playwright & Logs
+playwright-report/
+test-results/
+*.log
+
+# Local planning drafts & prompt files (kept local, excluded from Git)
+context/
+PROMPT.md
+*prompt*.md
+
+# OS
+.DS_Store
+Thumbs.db
