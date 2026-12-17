@@ -667,7 +667,7 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
           <p
             className={`mt-0.5 text-xs ${
               flaggedKitchensCount > 0 || pendingApplicationsCount > 0
-                ? "font-semibold text-terracotta"
+                ? "font-semibold text-[#9A3412]"
                 : "text-ink-secondary"
             }`}
           >
@@ -1366,7 +1366,7 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
                           onClick={() => handleToggleKitchenActive(kitchen)}
                           className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-colors disabled:opacity-50 ${
                             kitchen.isActive
-                              ? "border border-terracotta/40 bg-apricot-soft text-terracotta hover:bg-terracotta hover:text-surface"
+                              ? "border border-terracotta/40 bg-apricot-soft text-[#9A3412] hover:bg-terracotta hover:text-surface"
                               : "bg-emerald-brand text-surface hover:opacity-95"
                           }`}
                         >

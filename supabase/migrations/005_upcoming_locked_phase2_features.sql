@@ -125,7 +125,7 @@ CREATE POLICY "owner_or_admin_read_kitchen_owners"
   ON public.kitchen_owners FOR SELECT
   TO authenticated
   USING (
-    (select auth.uid()) = user_id
+    (select auth.uid()) = public.kitchen_owners.user_id
     OR EXISTS (
       SELECT 1 FROM public.users u
       WHERE u.id = (select auth.uid()) AND u.role = 'admin'
@@ -139,7 +139,7 @@ CREATE POLICY "kitchen_owner_or_admin_manage_batches"
   USING (
     EXISTS (
       SELECT 1 FROM public.kitchen_owners ko
-      WHERE ko.kitchen_id = kitchen_id
+      WHERE ko.kitchen_id = public.kitchen_inventory_batches.kitchen_id
         AND ko.user_id = (select auth.uid())
         AND ko.approved_at IS NOT NULL
     )
@@ -151,7 +151,7 @@ CREATE POLICY "kitchen_owner_or_admin_manage_batches"
   WITH CHECK (
     EXISTS (
       SELECT 1 FROM public.kitchen_owners ko
-      WHERE ko.kitchen_id = kitchen_id
+      WHERE ko.kitchen_id = public.kitchen_inventory_batches.kitchen_id
         AND ko.user_id = (select auth.uid())
         AND ko.approved_at IS NOT NULL
     )
@@ -168,7 +168,7 @@ CREATE POLICY "kitchen_owner_or_admin_manage_ingredients"
   USING (
     EXISTS (
       SELECT 1 FROM public.kitchen_owners ko
-      WHERE ko.kitchen_id = kitchen_id
+      WHERE ko.kitchen_id = public.kitchen_ingredients.kitchen_id
         AND ko.user_id = (select auth.uid())
         AND ko.approved_at IS NOT NULL
     )
@@ -180,7 +180,7 @@ CREATE POLICY "kitchen_owner_or_admin_manage_ingredients"
   WITH CHECK (
     EXISTS (
       SELECT 1 FROM public.kitchen_owners ko
-      WHERE ko.kitchen_id = kitchen_id
+      WHERE ko.kitchen_id = public.kitchen_ingredients.kitchen_id
         AND ko.user_id = (select auth.uid())
         AND ko.approved_at IS NOT NULL
     )
@@ -199,7 +199,7 @@ CREATE POLICY "kitchen_owner_or_admin_manage_menu_ingredients"
       SELECT 1
       FROM public.menu_items mi
       JOIN public.kitchen_owners ko ON ko.kitchen_id = mi.kitchen_id
-      WHERE mi.id = menu_item_id
+      WHERE mi.id = public.menu_item_ingredients.menu_item_id
         AND ko.user_id = (select auth.uid())
         AND ko.approved_at IS NOT NULL
     )
@@ -213,7 +213,10 @@ CREATE POLICY "kitchen_owner_or_admin_manage_menu_ingredients"
       SELECT 1
       FROM public.menu_items mi
       JOIN public.kitchen_owners ko ON ko.kitchen_id = mi.kitchen_id
-      WHERE mi.id = menu_item_id
+      JOIN public.kitchen_ingredients ki
+        ON ki.id = public.menu_item_ingredients.ingredient_id
+       AND ki.kitchen_id = mi.kitchen_id
+      WHERE mi.id = public.menu_item_ingredients.menu_item_id
         AND ko.user_id = (select auth.uid())
         AND ko.approved_at IS NOT NULL
     )
@@ -229,14 +232,14 @@ CREATE POLICY "user_or_admin_manage_own_subscriptions"
   ON public.meal_subscriptions FOR ALL
   TO authenticated
   USING (
-    (select auth.uid()) = user_id
+    (select auth.uid()) = public.meal_subscriptions.user_id
     OR EXISTS (
       SELECT 1 FROM public.users u
       WHERE u.id = (select auth.uid()) AND u.role = 'admin'
     )
   )
   WITH CHECK (
-    (select auth.uid()) = user_id
+    (select auth.uid()) = public.meal_subscriptions.user_id
     OR EXISTS (
       SELECT 1 FROM public.users u
       WHERE u.id = (select auth.uid()) AND u.role = 'admin'
@@ -249,7 +252,7 @@ CREATE POLICY "kitchen_owner_read_kitchen_subscriptions"
   USING (
     EXISTS (
       SELECT 1 FROM public.kitchen_owners ko
-      WHERE ko.kitchen_id = kitchen_id
+      WHERE ko.kitchen_id = public.meal_subscriptions.kitchen_id
         AND ko.user_id = (select auth.uid())
         AND ko.approved_at IS NOT NULL
     )
