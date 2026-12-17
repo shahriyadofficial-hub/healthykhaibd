@@ -160,3 +160,10 @@
 - **Files Created/Modified:** `src/modules/kitchens/service.ts`, `src/modules/kitchens/components/AdPoolLedger.tsx`, `src/app/partners/ads/page.tsx`, `src/modules/kitchens/__tests__/ad-pool.test.ts`
 - **Key Decisions / Gotchas:** Public ISR (`revalidate = 300`, `ad-pool` tag) ledger via `createSupabaseAnonClient()` with explicit zero-PII columns and strict `https://` proof URL validation; preserves `[COOP_AD_PRICE_TBD]` honestly with qualitative explanation + optional `[SAMPLE]` preview toggle.
 - **Next Unchecked Task:** Brand Logo + Design Guideline v1 Polish -> Locked Phase 2 Flows -> `T-22`
+
+## [2026-12-17] Brand Logo & Design Guideline v1 Polish
+- **Branch:** `feat/brand-logo-wcag-polish` (merged to `main`)
+- **Status:** Completed & Verified (`test` 144/144, `lint`, `typecheck`, `build`, Playwright `390x844` & `1440x900` with 0 404s green)
+- **Files Created/Modified:** `public/brand/*`, `public/favicon.ico`, `src/app/{icon,apple-icon}.png`, `src/lib/brand-og.ts`, `src/app/globals.css`, `src/app/layout.tsx`, `src/components/{TopNav,MacroRing}.tsx`, `src/modules/ojon-profile/components/{OjonHeroDial,ShareableScoreCard}.tsx`, `src/modules/kitchens/components/KitchenCard.tsx`, plus WCAG AA contrast updates across UI components
+- **Key Decisions / Gotchas:** Replaced `[LOGO_SVG_TBD]` with official `HealthyKhai-logo-high-res` assets across TopNav, mobile Ojon header, Story Card PNG export, favicon/app icons, and OG images; enforced Design Guideline v1 WCAG AA tokens (`#9A3412` on `#FFF7ED`, `#065F46` on `#ECFDF5`, `#4B5953` on `#FAF9F6`), fixed `<MacroRing />` legend truncation, and added GPU-composited `KitchenCard` entrance animation.
+- **Next Unchecked Task:** Locked Phase 2 Flows (Seller Inventory, Custom-Date Subscriptions, Seller Portal) -> `T-22`
