@@ -146,3 +146,10 @@
 - **Files Created/Modified:** `src/modules/calories/deshi-foods.json`, `src/modules/calories/insights-data.ts`, `src/modules/calories/components/CalorieTracker.tsx`, `src/app/calories/page.tsx`, `src/app/api/calories/log/route.ts`, `src/modules/calories/__tests__/calories.test.ts`
 - **Key Decisions / Gotchas:** Authored 91 Bangladeshi foods across 8 categories with Bangla/Banglish aliases + 9 Dhaka Health Insights cards; atomic owner-scoped `DELETE /api/calories/log` prevents IDOR; zero-wall guest `localStorage` daily tracker auto-syncs with cloud when signed in. (Minor polish noted for T-22: `<MacroRing />` legend width on 7-col desktop card.)
 - **Next Unchecked Task:** `T-20`
+
+## [2026-12-17] T-20 — Playful Ojon Habit Profile & Shareable `9:16` Dhaka Health Score PNG Card
+- **Branch:** `feat/T-20-ojon-habits-story-card` (merged to `main` — Milestone 4 complete!)
+- **Status:** Completed & Verified (`test` 138/138, `lint`, `typecheck`, `build`, Playwright `390x844` & `1440x900` + `1080x1920` PNG export green)
+- **Files Created/Modified:** `package.json`, `package-lock.json`, `src/modules/ojon-profile/score.ts`, `src/modules/ojon-profile/components/HabitQuiz.tsx`, `src/modules/ojon-profile/components/ShareableScoreCard.tsx`, `src/modules/ojon-profile/components/OjonProfilePageClient.tsx`, `src/app/ojon/page.tsx`, `src/app/api/ojon-profile/route.ts`, `src/modules/ojon-profile/__tests__/score.test.ts`
+- **Key Decisions / Gotchas:** Deterministic 0–100 scoring across 6 non-shaming Dhaka archetypes; `next/dynamic({ ssr: false })` + click-time `html-to-image` dynamic import exports `1080x1920` 9:16 PNG with zero PII; authenticated `/api/ojon-profile` enforces Zod DB ranges and owner-scoped `user_id`.
+- **Next Unchecked Task:** `T-21` (Milestone 5: QA, Security Hardening, CI/CD, Requested Polish/Upcoming Locked Flows & Launch Automation)

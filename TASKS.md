@@ -189,7 +189,7 @@
   * **Verify:** `npm run typecheck && npm run build` + Playwright `390x844` ring animation & search test
   * **Complexity:** Medium
 
-* \[ \] **T-20: Playful Ojon Habit Profile & Shareable `9:16` Dhaka Health Score PNG Card**
+* \[x\] **T-20: Playful Ojon Habit Profile & Shareable `9:16` Dhaka Health Score PNG Card**
 
   * **Branch:** `feat/T-20-ojon-habits-story-card`
   * **Files:** `src/modules/ojon-profile/score.ts`, `src/modules/ojon-profile/components/HabitQuiz.tsx`, `src/modules/ojon-profile/components/ShareableScoreCard.tsx`, `src/app/ojon/page.tsx`, `src/app/api/ojon-profile/route.ts`
