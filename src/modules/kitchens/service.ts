@@ -10,6 +10,7 @@ import { unstable_cache } from "next/cache";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseAnonClient } from "@/lib/supabase/server";
 import type {
+  Json,
   PublicKitchenDTO,
   PublicMenuItemDTO,
   PublicReviewDTO,
@@ -808,4 +809,208 @@ export async function submitAreaVote(
     totalVotes: count ?? 1,
     storage: "supabase",
   };
+}
+
+// ----------------------------------------------------------------------------
+// PUBLIC CO-OP META AD POOL TRANSPARENCY LEDGER (`T-21` / `/partners/ads`)
+// ----------------------------------------------------------------------------
+
+/**
+ * Explicit column allow-list for published Co-Op Meta Ad cycles (`public.ad_pool_cycles`).
+ * Excludes all contact tables and enforces public-only transparency fields
+ * (`docs/04-DATABASE-RLS.md` §3, `docs/01-MARKET-RESEARCH-AND-GROWTH-STRATEGY.md` §3.3).
+ */
+export const PUBLIC_AD_POOL_CYCLE_COLUMNS =
+  "id, cluster_id, week_start, total_spend_bdt, participating_kitchens, leads_generated, proof_screenshot_url, published_at" as const;
+
+/**
+ * Single kitchen's public contribution and WhatsApp reveal attribution within a Co-Op cycle.
+ * Strictly zero phone numbers, emails, or owner PII.
+ */
+export interface PublicAdPoolParticipantDTO {
+  readonly kitchen_id: string;
+  readonly name: string;
+  readonly contribution_bdt: number;
+  readonly reveals: number;
+}
+
+/**
+ * Strictly public Co-Op Meta Ad cycle projection safe for ISR & RSC serialization on `/partners/ads`.
+ */
+export interface PublicAdPoolCycleDTO {
+  readonly id: string;
+  readonly cluster_id: string;
+  readonly week_start: string;
+  readonly total_spend_bdt: number;
+  readonly participating_kitchens: readonly PublicAdPoolParticipantDTO[];
+  readonly leads_generated: number;
+  readonly proof_screenshot_url: string | null;
+  readonly published_at: string;
+}
+
+/**
+ * Validates that a Co-Op Meta Ads Manager proof link uses strict `https://` with a public
+ * hostname and zero embedded credentials, preventing `javascript:`, `data:`, or `http:` XSS/mixed links.
+ *
+ * @param rawUrl - Raw proof URL string from `ad_pool_cycles.proof_screenshot_url`.
+ * @returns Normalized `https://` URL string, or `null` when missing or unsafe.
+ */
+export function sanitizePublicAdPoolProofUrl(
+  rawUrl: string | null | undefined
+): string | null {
+  if (typeof rawUrl !== "string") return null;
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.length > 500) return null;
+
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return null;
+  }
+
+  if (parsed.protocol !== "https:") return null;
+  if (parsed.username || parsed.password || !parsed.hostname.includes(".")) {
+    return null;
+  }
+
+  return parsed.toString();
+}
+
+function parsePublicAdPoolParticipants(raw: Json): PublicAdPoolParticipantDTO[] {
+  if (!Array.isArray(raw)) return [];
+  const participants: PublicAdPoolParticipantDTO[] = [];
+
+  for (const entry of raw) {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) continue;
+    const obj = entry as Record<string, unknown>;
+
+    const kitchenId =
+      typeof obj.kitchen_id === "string"
+        ? obj.kitchen_id.trim()
+        : typeof obj.kitchenId === "string"
+          ? obj.kitchenId.trim()
+          : "";
+    const name =
+      typeof obj.name === "string" && obj.name.trim()
+        ? obj.name.trim()
+        : "Partner Kitchen";
+    const rawContribution = Number(
+      obj.contribution_bdt ?? obj.contributionBdt ?? 0
+    );
+    const rawReveals = Number(obj.reveals ?? 0);
+
+    if (!kitchenId) continue;
+
+    // Project strictly to the 4 public fields so any extra keys (e.g. phone/PII) are stripped.
+    participants.push({
+      kitchen_id: kitchenId,
+      name,
+      contribution_bdt: Number.isFinite(rawContribution)
+        ? Math.max(0, Math.round(rawContribution))
+        : 0,
+      reveals: Number.isFinite(rawReveals)
+        ? Math.max(0, Math.round(rawReveals))
+        : 0,
+    });
+  }
+
+  return participants;
+}
+
+/**
+ * Explicitly projects a raw `ad_pool_cycles` row down to `PublicAdPoolCycleDTO` fields only.
+ * Defense-in-depth guarantee: strips any unexpected columns/PII and sanitizes `proof_screenshot_url`
+ * to strict `https://` URLs before leaving the server data layer.
+ *
+ * @param row - Raw row returned from Supabase `ad_pool_cycles` query.
+ * @returns Strictly narrowed `PublicAdPoolCycleDTO`.
+ */
+export function toPublicAdPoolCycleDTO(
+  row: Tables<"ad_pool_cycles">
+): PublicAdPoolCycleDTO {
+  const totalSpend = Number(row.total_spend_bdt ?? 0);
+  const leadsGenerated = Number(row.leads_generated ?? 0);
+
+  return {
+    id: row.id,
+    cluster_id: String(row.cluster_id ?? "").trim(),
+    week_start: String(row.week_start ?? "").trim(),
+    total_spend_bdt: Number.isFinite(totalSpend)
+      ? Math.max(0, Math.round(totalSpend))
+      : 0,
+    participating_kitchens: parsePublicAdPoolParticipants(
+      row.participating_kitchens
+    ),
+    leads_generated: Number.isFinite(leadsGenerated)
+      ? Math.max(0, Math.round(leadsGenerated))
+      : 0,
+    proof_screenshot_url: sanitizePublicAdPoolProofUrl(
+      row.proof_screenshot_url
+    ),
+    published_at: String(row.published_at ?? "").trim(),
+  };
+}
+
+async function fetchPublishedAdPoolCyclesRaw(): Promise<PublicAdPoolCycleDTO[]> {
+  if (!hasPublicSupabaseEnv()) {
+    return [];
+  }
+
+  try {
+    const supabase = createSupabaseAnonClient();
+    const { data, error } = await supabase
+      .from("ad_pool_cycles")
+      .select(PUBLIC_AD_POOL_CYCLE_COLUMNS)
+      .not("published_at", "is", null)
+      .order("week_start", { ascending: false })
+      .limit(50);
+
+    if (error || !Array.isArray(data)) {
+      if (error) {
+        console.warn(
+          `[kitchens/service] Falling back to empty Co-Op ad ledger due to Supabase error: ${error.message}`
+        );
+      }
+      return [];
+    }
+
+    return (data as Tables<"ad_pool_cycles">[])
+      .filter((row) => Boolean(row.published_at))
+      .map(toPublicAdPoolCycleDTO);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : "unknown error";
+    console.warn(
+      `[kitchens/service] Falling back to empty Co-Op ad ledger: ${reason}`
+    );
+    return [];
+  }
+}
+
+const getCachedPublishedAdPoolCycles = unstable_cache(
+  fetchPublishedAdPoolCyclesRaw,
+  ["hk-public-ad-pool-cycles-v1"],
+  { revalidate: 300, tags: ["ad-pool"] }
+);
+
+/**
+ * Lists published weekly Co-Op Meta Ad pool cycles (`published_at IS NOT NULL`,
+ * newest `week_start` first) via the stateless `anon` Supabase client.
+ * Tagged with `["ad-pool"]` for 5-minute ISR + immediate `/admin` invalidation.
+ * Returns an honest empty array (`[]`) when offline or before the first cluster cycle launches.
+ *
+ * @returns Strictly public list of published Co-Op ad pool cycles (zero PII/contacts).
+ */
+export async function listPublishedAdPoolCycles(): Promise<
+  PublicAdPoolCycleDTO[]
+> {
+  if (process.env.VITEST) {
+    return fetchPublishedAdPoolCyclesRaw();
+  }
+
+  try {
+    return await getCachedPublishedAdPoolCycles();
+  } catch {
+    return fetchPublishedAdPoolCyclesRaw();
+  }
 }
