@@ -6,7 +6,7 @@
 
 ## Milestone 1: Foundation, Design Tokens & Database Security (Days 1–3)
 
-* \[ \] **T-01: Next.js App Router Scaffold, Strict TypeScript & Tailwind v4 Setup**
+* \[x\] **T-01: Next.js App Router Scaffold, Strict TypeScript & Tailwind v4 Setup**
 
   * **Branch:** `feat/T-01-project-scaffold`
   * **Files:** `package.json`, `tsconfig.json`, `next.config.ts`, `src/app/layout.tsx`, `src/app/globals.css`, `.env.example`, `src/modules/_future_stubs/README.md`, `AGENTS.md`, `CLAUDE.md`, `PROGRESS.md`
