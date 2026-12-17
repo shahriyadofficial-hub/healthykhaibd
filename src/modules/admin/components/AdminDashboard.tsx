@@ -128,6 +128,12 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   // Stateful collections hydrated from server-side DB queries and mutated optimistically after API confirmation.
+  // Resynced whenever `router.refresh()` delivers a newer server snapshot (`initialData.generatedAt`),
+  // ensuring refreshed 60-second signed receipt URLs and newly submitted reviews/payouts appear immediately
+  // without resetting `activeTab` or `banner`.
+  const [syncedGeneratedAt, setSyncedGeneratedAt] = useState(
+    initialData.generatedAt
+  );
   const [pendingReviews, setPendingReviews] = useState<AdminPendingReviewItem[]>(
     () => [...initialData.pendingReviews]
   );
@@ -140,6 +146,14 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
   const [adCycles, setAdCycles] = useState<AdminAdPoolCycleItem[]>(() => [
     ...initialData.adPoolCycles,
   ]);
+
+  if (initialData.generatedAt !== syncedGeneratedAt) {
+    setSyncedGeneratedAt(initialData.generatedAt);
+    setPendingReviews([...initialData.pendingReviews]);
+    setKitchens([...initialData.kitchens]);
+    setWithdrawals([...initialData.processingWithdrawals]);
+    setAdCycles([...initialData.adPoolCycles]);
+  }
 
   // Per-item busy & input states
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -689,7 +703,7 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
             type="button"
             onClick={() => setBanner(null)}
             aria-label="Dismiss message"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full hover:bg-ink/5"
+            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full hover:bg-ink/5"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -854,7 +868,7 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
                               href={review.receiptSignedUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex min-h-[36px] items-center gap-1 text-xs font-semibold text-emerald-brand underline"
+                              className="inline-flex min-h-[44px] items-center gap-1 rounded-full px-2 text-xs font-semibold text-emerald-brand underline"
                             >
                               <span>Open in new tab</span>
                               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
