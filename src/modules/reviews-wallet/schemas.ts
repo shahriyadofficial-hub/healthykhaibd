@@ -3,6 +3,7 @@
  * Implements field constraints from docs/02-PRD.md (Story 4.1) and docs/04-DATABASE-RLS.md (§3).
  */
 import { z } from "zod";
+import { parseBdPhone } from "@/lib/bd-phone";
 
 /**
  * Normalizes blank/whitespace-only FormData strings to `undefined` so optional
@@ -163,3 +164,68 @@ export function extractReviewFormData(formData: FormData): ExtractedReviewFormDa
     receipt,
   };
 }
+
+/**
+ * Zod validation schema for instant partner kitchen voucher redemption (`৳20–৳50`).
+ * Implements docs/02-PRD.md (Story 4.3) and docs/04-DATABASE-RLS.md (§4 `request_wallet_redemption`).
+ */
+export const voucherRedeemSchema = z.object({
+  type: z.literal("voucher_redeem"),
+  kitchenId: z
+    .string({ message: "Please select a partner kitchen for your voucher." })
+    .trim()
+    .uuid("Please select a valid partner kitchen."),
+  amountBdt: z
+    .number({ message: "Voucher amount must be a whole number in BDT." })
+    .int("Voucher amount must be a whole number in BDT.")
+    .min(20, "Minimum partner kitchen voucher amount is ৳20.")
+    .max(50, "Maximum partner kitchen voucher amount is ৳50."),
+});
+
+/**
+ * Zod validation schema for bKash / Nagad cashout requests (`>= ৳100`).
+ * Accepts ASCII and Bengali digits (`০-৯`) and normalizes strictly into `+8801[3-9]XXXXXXXX`
+ * so `wallet_ledger.payout_number` stays canonical for multi-account fraud detection (`docs/06` §3.2).
+ */
+export const withdrawalRequestSchema = z.object({
+  type: z.literal("withdrawal_request"),
+  amountBdt: z
+    .number({ message: "Withdrawal amount must be a whole number in BDT." })
+    .int("Withdrawal amount must be a whole number in BDT.")
+    .min(100, "Minimum bKash / Nagad withdrawal amount is ৳100.")
+    .max(10000, "Withdrawal amount exceeds the single-request limit."),
+  payoutMethod: z.enum(["bkash", "nagad"], {
+    message: "Please choose either bKash or Nagad as your payout method.",
+  }),
+  payoutNumber: z
+    .string({ message: "Please enter your personal bKash or Nagad mobile number." })
+    .trim()
+    .transform((raw, ctx) => {
+      const parsed = parseBdPhone(raw);
+      if (!parsed.ok) {
+        ctx.addIssue({
+          code: "custom",
+          message: parsed.message,
+        });
+        return z.NEVER;
+      }
+      return parsed.phone;
+    }),
+});
+
+/**
+ * Discriminated union schema validating `POST /api/wallet/redeem` payloads.
+ */
+export const walletRedeemSchema = z.discriminatedUnion("type", [
+  voucherRedeemSchema,
+  withdrawalRequestSchema,
+]);
+
+/** Validated kitchen voucher redemption payload. */
+export type VoucherRedeemInput = z.infer<typeof voucherRedeemSchema>;
+
+/** Validated bKash / Nagad withdrawal request payload. */
+export type WithdrawalRequestInput = z.infer<typeof withdrawalRequestSchema>;
+
+/** Validated discriminated union payload for `POST /api/wallet/redeem`. */
+export type WalletRedeemInput = z.infer<typeof walletRedeemSchema>;
