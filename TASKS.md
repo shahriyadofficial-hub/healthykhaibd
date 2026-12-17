@@ -91,7 +91,7 @@
   * **Verify:** `npm run build` + Playwright assertion confirming sample WhatsApp number (`+8801700000001` / `01700000001`) is absent from page HTML & network JSON before reveal
   * **Complexity:** Medium
 
-* \[ \] **T-10: WhatsApp-Gated Reveal API, Bottom Sheet & n8n 36h Webhook**
+* \[x\] **T-10: WhatsApp-Gated Reveal API, Bottom Sheet & n8n 36h Webhook**
 
   * **Branch:** `feat/T-10-whatsapp-reveal-gate`
   * **Files:** `src/modules/kitchens/schemas.ts`, `src/modules/kitchens/reveal-service.ts`, `src/app/api/kitchens/[id]/reveal/route.ts`, `src/modules/kitchens/components/RevealWhatsAppSheet.tsx`

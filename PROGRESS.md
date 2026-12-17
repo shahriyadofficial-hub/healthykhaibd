@@ -76,3 +76,10 @@
 - **Files Created/Modified:** `src/app/kitchen/[slug]/page.tsx`, `src/app/kitchen/[slug]/opengraph-image.tsx`, `src/modules/kitchens/components/MenuSection.tsx`, `src/modules/kitchens/components/ReviewFeed.tsx`, `src/modules/kitchens/service.ts`, `src/modules/kitchens/__tests__/service.test.ts`
 - **Key Decisions / Gotchas:** Explicit `PUBLIC_*_COLUMNS` projections + DTO sanitizers guarantee zero `kitchen_contacts`/`receipt_path`/`photo_sha256` leakage; verified `.next/server/app/kitchen/sample-fit-tiffin-mirpur.{html,rsc}` has zero BD phone digits and zero JSON-LD `telephone`; isolated T-10 masked CTA in `MenuSection.tsx`.
 - **Next Unchecked Task:** `T-10`
+
+## [2026-12-17] T-10 — WhatsApp-Gated Reveal API, Bottom Sheet & n8n 36h Webhook
+- **Branch:** `feat/T-10-whatsapp-reveal-gate` (merged to `main` — Milestone 2 complete!)
+- **Status:** Completed & Verified (`test` 56/56, `lint`, `typecheck`, `build`, Playwright `390x844` & `1440x900` E2E, SSR/RSC zero-leak proof green)
+- **Files Created/Modified:** `src/modules/kitchens/schemas.ts`, `src/modules/kitchens/reveal-service.ts`, `src/app/api/kitchens/[id]/reveal/route.ts`, `src/modules/kitchens/components/RevealWhatsAppSheet.tsx`, `src/modules/kitchens/components/MenuSection.tsx`, `src/modules/kitchens/__tests__/reveal-service.test.ts`, `src/modules/auth/service.ts`, `src/modules/auth/session.ts`
+- **Key Decisions / Gotchas:** Authenticated `POST /api/kitchens/[id]/reveal` enforces composite hourly+daily rate limits, invokes `reveal_contact_and_log` RPC (`kitchen` & `coach`), fires non-blocking n8n 36h webhook (`X-HK-Webhook-Secret`), and morphs `<RevealWhatsAppSheet />` into Unlocked state with `Open WhatsApp` + FB/IG WebView 1-tap `Copy Phone` & `Copy Demo Message` fallbacks; offline dev/CI auth fallback strictly gated by `!hasAdminSupabaseEnv() && process.env.VERCEL !== "1"`.
+- **Next Unchecked Task:** `T-11` (Milestone 3: Verified Reviews, Anti-Fraud Wallet & Operations)
