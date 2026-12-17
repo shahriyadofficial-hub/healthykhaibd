@@ -122,7 +122,7 @@
   * **Verify:** `npm run typecheck && npm run build` + Playwright `390x844` upload & form validation check
   * **Complexity:** Small
 
-* \[ \] **T-13: HealthyWallet Ledger Page, Partner Vouchers & Atomic ৳100 Withdrawal**
+* \[x\] **T-13: HealthyWallet Ledger Page, Partner Vouchers & Atomic ৳100 Withdrawal**
 
   * **Branch:** `feat/T-13-healthy-wallet`
   * **Files:** `src/modules/reviews-wallet/wallet-service.ts`, `src/app/api/wallet/route.ts`, `src/app/api/wallet/redeem/route.ts`, `src/app/wallet/page.tsx`, `src/modules/reviews-wallet/components/WalletDashboard.tsx`

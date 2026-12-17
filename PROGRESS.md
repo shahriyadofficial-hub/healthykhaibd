@@ -97,3 +97,10 @@
 - **Files Created/Modified:** `src/modules/reviews-wallet/components/ReviewFormModal.tsx`, `src/app/review/[kitchenSlug]/page.tsx`, `src/modules/kitchens/components/ReviewFeed.tsx`, `src/app/kitchen/[slug]/page.tsx`
 - **Key Decisions / Gotchas:** Built dual-mode `ReviewFormModal` (`inline` on `/review/[kitchenSlug]?code=...` + `modal` inside `<GlassSheet />` on `/kitchen/[slug]`) with inline WhatsApp verification, tactile `>= 44px` star pickers, Canvas `<= 600KB` EXIF-stripped photo compression, private receipt upload slot, and animated `+৳10 Added (Pending)` celebration state.
 - **Next Unchecked Task:** `T-13`
+
+## [2026-12-17] T-13 — HealthyWallet Ledger Page, Partner Vouchers & Atomic ৳100 Withdrawal
+- **Branch:** `feat/T-13-healthy-wallet` (merged to `main`)
+- **Status:** Completed & Verified (`test` 80/80 incl. concurrent ৳100 double-POST race test, `lint`, `typecheck`, `build`, Playwright `390x844` & `1440x900` green)
+- **Files Created/Modified:** `src/modules/reviews-wallet/wallet-service.ts`, `src/modules/reviews-wallet/schemas.ts`, `src/app/api/wallet/route.ts`, `src/app/api/wallet/redeem/route.ts`, `src/app/wallet/page.tsx`, `src/modules/reviews-wallet/components/WalletDashboard.tsx`, `src/modules/reviews-wallet/__tests__/wallet-service.test.ts`
+- **Key Decisions / Gotchas:** Derived all balances exclusively from `wallet_ledger`; wired `request_wallet_redemption` RPC (`pg_advisory_xact_lock` + `FOR UPDATE`) + async FIFO mutex in offline parity mode proving strictly `200` + `409 INSUFFICIENT_BALANCE` on simultaneous double-POST; masked `payout_number` via `maskBdPhone()`.
+- **Next Unchecked Task:** `T-14`
