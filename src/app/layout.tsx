@@ -7,7 +7,9 @@ import type { Metadata, Viewport } from "next";
 import { DM_Sans, Hind_Siliguri, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 
+import { BottomNav } from "@/components/BottomNav";
 import { MotionProvider } from "@/components/MotionProvider";
+import { TopNav } from "@/components/TopNav";
 import "./globals.css";
 
 const fontDisplay = Plus_Jakarta_Sans({
@@ -57,7 +59,20 @@ export default function RootLayout({
       className={`${fontDisplay.variable} ${fontSans.variable} ${fontBangla.variable}`}
     >
       <body className="min-h-dvh bg-canvas font-sans text-ink antialiased">
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-full focus:bg-emerald-brand focus:px-4 focus:text-sm focus:font-semibold focus:text-surface focus:outline-none focus:ring-2 focus:ring-emerald-deep"
+          >
+            Skip to main content
+          </a>
+          <TopNav />
+          {/* Reserve bottom clearance on mobile so content is never hidden beneath the floating BottomNav dock */}
+          <div className="pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-10">
+            {children}
+          </div>
+          <BottomNav />
+        </MotionProvider>
       </body>
     </html>
   );
