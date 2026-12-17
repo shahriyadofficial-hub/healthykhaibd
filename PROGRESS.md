@@ -139,3 +139,10 @@
 - **Files Created/Modified:** `src/modules/diet-engine/coach-service.ts`, `src/modules/diet-engine/components/CoachDirectory.tsx`, `src/app/diet/page.tsx`, `src/modules/diet-engine/__tests__/coach-service.test.ts`
 - **Key Decisions / Gotchas:** Explicit `PUBLIC_COACH_COLUMNS` + `toPublicCoachDTO` sanitizer guarantees zero `coach_contacts` leakage in `/diet.{html,rsc}`; reused `<RevealWhatsAppSheet targetType="coach" />` matching seeded `[SAMPLE] Coach Arafat` UUID cleanly.
 - **Next Unchecked Task:** `T-19`
+
+## [2026-12-17] T-19 — Deshi 80+ Food Calorie Lookup, Apple Macro Rings & Health Insights
+- **Branch:** `feat/T-19-deshi-calories-insights` (merged to `main`)
+- **Status:** Completed & Verified (`test` 131/131, `lint`, `typecheck`, `build`, Playwright `390x844` & `1440x900` green)
+- **Files Created/Modified:** `src/modules/calories/deshi-foods.json`, `src/modules/calories/insights-data.ts`, `src/modules/calories/components/CalorieTracker.tsx`, `src/app/calories/page.tsx`, `src/app/api/calories/log/route.ts`, `src/modules/calories/__tests__/calories.test.ts`
+- **Key Decisions / Gotchas:** Authored 91 Bangladeshi foods across 8 categories with Bangla/Banglish aliases + 9 Dhaka Health Insights cards; atomic owner-scoped `DELETE /api/calories/log` prevents IDOR; zero-wall guest `localStorage` daily tracker auto-syncs with cloud when signed in. (Minor polish noted for T-22: `<MacroRing />` legend width on 7-col desktop card.)
+- **Next Unchecked Task:** `T-20`

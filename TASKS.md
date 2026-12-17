@@ -180,7 +180,7 @@
   * **Verify:** `npm run typecheck && npm run build` + confirm `coach_contacts` is absent from `/diet` HTML before reveal
   * **Complexity:** Small
 
-* \[ \] **T-19: Deshi 80+ Food Calorie Lookup, Apple Macro Rings & Health Insights**
+* \[x\] **T-19: Deshi 80+ Food Calorie Lookup, Apple Macro Rings & Health Insights**
 
   * **Branch:** `feat/T-19-deshi-calories-insights`
   * **Files:** `src/modules/calories/deshi-foods.json`, `src/modules/calories/insights-data.ts`, `src/modules/calories/components/CalorieTracker.tsx`, `src/app/calories/page.tsx`, `src/app/api/calories/log/route.ts`
