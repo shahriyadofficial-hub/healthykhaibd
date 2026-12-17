@@ -131,7 +131,7 @@
   * **Verify:** `npm run typecheck && npm run build` + concurrent double-POST test proving wallet cannot be overdrawn (`200` + `409 INSUFFICIENT_BALANCE`)
   * **Complexity:** Medium
 
-* \[ \] **T-14: Public Kitchen Self-Onboarding Form (`/list-your-kitchen`)**
+* \[x\] **T-14: Public Kitchen Self-Onboarding Form (`/list-your-kitchen`)**
 
   * **Branch:** `feat/T-14-kitchen-onboarding`
   * **Files:** `src/app/list-your-kitchen/page.tsx`, `src/app/api/kitchens/apply/route.ts`, `src/modules/kitchens/components/KitchenApplyForm.tsx`

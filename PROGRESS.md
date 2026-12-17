@@ -104,3 +104,10 @@
 - **Files Created/Modified:** `src/modules/reviews-wallet/wallet-service.ts`, `src/modules/reviews-wallet/schemas.ts`, `src/app/api/wallet/route.ts`, `src/app/api/wallet/redeem/route.ts`, `src/app/wallet/page.tsx`, `src/modules/reviews-wallet/components/WalletDashboard.tsx`, `src/modules/reviews-wallet/__tests__/wallet-service.test.ts`
 - **Key Decisions / Gotchas:** Derived all balances exclusively from `wallet_ledger`; wired `request_wallet_redemption` RPC (`pg_advisory_xact_lock` + `FOR UPDATE`) + async FIFO mutex in offline parity mode proving strictly `200` + `409 INSUFFICIENT_BALANCE` on simultaneous double-POST; masked `payout_number` via `maskBdPhone()`.
 - **Next Unchecked Task:** `T-14`
+
+## [2026-12-17] T-14 — Public Kitchen Self-Onboarding Form (`/list-your-kitchen`)
+- **Branch:** `feat/T-14-kitchen-onboarding` (merged to `main`)
+- **Status:** Completed & Verified (`test` 89/89, `lint`, `typecheck`, `build`, Playwright `390x844` & `1440x900` green)
+- **Files Created/Modified:** `src/modules/kitchens/schemas.ts`, `src/app/api/kitchens/apply/route.ts`, `src/app/list-your-kitchen/page.tsx`, `src/modules/kitchens/components/KitchenApplyForm.tsx`, `src/modules/kitchens/__tests__/apply.test.ts`
+- **Key Decisions / Gotchas:** Built Bangla/English zero-commission onboarding pitch preserving all `[TBD]` boundaries; strict `https://` URL validation + Bengali-numeral BD phone normalization + mandatory 1-Page Kitchen Responsibility Acknowledgment checkbox (`agreement_signed_at`); saves `is_active: false` draft + locked `kitchen_contacts` with partial-failure rollback and zero contact echo in `201` response.
+- **Next Unchecked Task:** `T-15`
