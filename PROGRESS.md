@@ -111,3 +111,10 @@
 - **Files Created/Modified:** `src/modules/kitchens/schemas.ts`, `src/app/api/kitchens/apply/route.ts`, `src/app/list-your-kitchen/page.tsx`, `src/modules/kitchens/components/KitchenApplyForm.tsx`, `src/modules/kitchens/__tests__/apply.test.ts`
 - **Key Decisions / Gotchas:** Built Bangla/English zero-commission onboarding pitch preserving all `[TBD]` boundaries; strict `https://` URL validation + Bengali-numeral BD phone normalization + mandatory 1-Page Kitchen Responsibility Acknowledgment checkbox (`agreement_signed_at`); saves `is_active: false` draft + locked `kitchen_contacts` with partial-failure rollback and zero contact echo in `201` response.
 - **Next Unchecked Task:** `T-15`
+
+## [2026-12-17] T-15 — Protected Admin Operations Dashboard (`/admin`)
+- **Branch:** `feat/T-15-admin-dashboard` (merged to `main` — Milestone 3 complete!)
+- **Status:** Completed & Verified (`test` 98/98 incl. 9 RBAC/ops tests, `lint`, `typecheck`, `build`, Playwright `390x844` & `1440x900` green)
+- **Files Created/Modified:** `src/modules/admin/schemas.ts`, `src/modules/admin/service.ts`, `src/modules/admin/components/AdminDashboard.tsx`, `src/modules/admin/__tests__/admin-auth.test.ts`, `src/app/admin/page.tsx`, `src/app/api/admin/reviews/[id]/moderate/route.ts`, `src/app/api/admin/withdrawals/[id]/pay/route.ts`, `src/app/api/admin/kitchens/route.ts`, `src/app/api/admin/kitchens/[id]/route.ts`, `src/app/api/admin/leads/export/route.ts`, `src/app/api/admin/ad-pool/route.ts`
+- **Key Decisions / Gotchas:** DB-verified `requireAdminSession()` enforces `401` (guest) and `403` (non-admin) across all 8 admin handlers + SSR 403 gate on `/admin`; 60s server-only signed URLs for `private-uploads` receipts; `moderate_review_atomic` + Next.js 16 `revalidateTag("kitchens", "max")`; shared `payout_number` fraud detection; CSV formula-injection neutralization (`=`, `+`, `-`, `@`); `AdminDashboard` resyncs collections on `initialData.generatedAt` refresh.
+- **Next Unchecked Task:** `T-16` (Milestone 4: Diet 3-Mode Engine, Deshi Calories & Viral Ojon Card)

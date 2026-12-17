@@ -140,7 +140,7 @@
   * **Verify:** `npm run typecheck && npm run build` + Playwright form submission test
   * **Complexity:** Small
 
-* \[ \] **T-15: Protected Admin Operations Dashboard (`/admin`)**
+* \[x\] **T-15: Protected Admin Operations Dashboard (`/admin`)**
 
   * **Branch:** `feat/T-15-admin-dashboard`
   * **Files:** `src/modules/admin/service.ts`, `src/app/admin/page.tsx`, `src/app/api/admin/reviews/[id]/moderate/route.ts`, `src/app/api/admin/withdrawals/[id]/pay/route.ts`, `src/app/api/admin/kitchens/route.ts`, `src/app/api/admin/kitchens/[id]/route.ts`, `src/app/api/admin/leads/export/route.ts`, `src/app/api/admin/ad-pool/route.ts`
