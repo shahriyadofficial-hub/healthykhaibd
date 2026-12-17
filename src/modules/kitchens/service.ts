@@ -396,6 +396,17 @@ export async function listActiveAreas(): Promise<PublicAreaDTO[]> {
 }
 
 /**
+ * Escapes PostgreSQL `ILIKE` wildcard metacharacters (`\`, `%`, `_`) so untrusted
+ * neighborhood names from public requests match literally rather than acting as wildcards.
+ *
+ * @param value - Trimmed user-supplied area name.
+ * @returns Pattern string safe to pass to PostgREST `.ilike(...)`.
+ */
+export function escapeLikePattern(value: string): string {
+  return value.replace(/[\\%_]/g, "\\$&");
+}
+
+/**
  * Records a hyper-local neighborhood demand vote into `public.area_requests` via
  * server-only `createSupabaseAdminClient()`, deduplicating repeat votes from the same
  * salted SHA-256 `ip_hash` for the same area.
@@ -410,6 +421,7 @@ export async function submitAreaVote(
 ): Promise<SubmitAreaVoteResult> {
   const cleanAreaName = input.areaName.trim();
   const areaKey = cleanAreaName.toLowerCase();
+  const escapedAreaPattern = escapeLikePattern(cleanAreaName);
 
   if (!hasAdminSupabaseEnv()) {
     const store = getMemoryAreaVoteStore();
@@ -452,10 +464,11 @@ export async function submitAreaVote(
 
   // Dedupe repeat clicks from the same IP hash for the same neighborhood so 1 visitor
   // cannot inflate demand counts toward the 10-vote expansion threshold.
+  // Escape ILIKE wildcards (`%`, `_`, `\`) so untrusted area names cannot match arbitrary rows.
   const { data: existingRows, error: lookupError } = await supabaseAdmin
     .from("area_requests")
     .select("id, area_name")
-    .ilike("area_name", cleanAreaName)
+    .ilike("area_name", escapedAreaPattern)
     .eq("ip_hash", input.ipHash)
     .limit(1);
 
@@ -468,7 +481,7 @@ export async function submitAreaVote(
     const { count } = await supabaseAdmin
       .from("area_requests")
       .select("id", { count: "exact", head: true })
-      .ilike("area_name", cleanAreaName);
+      .ilike("area_name", escapedAreaPattern);
 
     return {
       voteId: existing.id,
@@ -496,7 +509,7 @@ export async function submitAreaVote(
   const { count } = await supabaseAdmin
     .from("area_requests")
     .select("id", { count: "exact", head: true })
-    .ilike("area_name", cleanAreaName);
+    .ilike("area_name", escapedAreaPattern);
 
   return {
     voteId: inserted.id,

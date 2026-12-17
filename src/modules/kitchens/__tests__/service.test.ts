@@ -16,6 +16,7 @@ import { POST as postAreaVote } from "@/app/api/areas/vote/route";
 import {
   FALLBACK_DHAKA_AREAS,
   PUBLIC_KITCHEN_COLUMNS,
+  escapeLikePattern,
   filterAndSortPublicKitchens,
   listActiveAreas,
   listPublicKitchens,
@@ -225,6 +226,12 @@ describe("kitchens public service (T-07)", () => {
     expect(areas.some((a) => a.slug === "mirpur-10" && a.name_bn === "মিরপুর ১০")).toBe(
       true
     );
+  });
+
+  it("escapes PostgreSQL ILIKE wildcards so untrusted area inputs match literally", () => {
+    expect(escapeLikePattern("%%")).toBe("\\%\\%");
+    expect(escapeLikePattern("Uttara_Sector\\7%")).toBe("Uttara\\_Sector\\\\7\\%");
+    expect(escapeLikePattern("Mirpur 10")).toBe("Mirpur 10");
   });
 });
 

@@ -321,6 +321,22 @@ export function KitchenExplorer({
     });
   }, [emitFilterEvent, profile.areaSlug]);
 
+  // Reset every filter including area in one step so analytics emits a single clean event without stale closures.
+  const handleResetAll = useCallback(() => {
+    setPriceTier("all");
+    setDietTag("all");
+    setDeliverySlot("all");
+    setSortBy("recommended");
+    setAreaSlug(DEFAULT_AREA_SLUG);
+    emitFilterEvent({
+      areaSlug: DEFAULT_AREA_SLUG,
+      priceTier: "all",
+      dietTag: "all",
+      deliverySlot: "all",
+      sort: "recommended",
+    });
+  }, [emitFilterEvent, setAreaSlug]);
+
   const handleApplyOjonRecommendation = useCallback(() => {
     const nextDiet = targets.recommendedDietTag as DietFilterValue;
     const nextPrice = targets.budgetTier;
@@ -566,12 +582,7 @@ export function KitchenExplorer({
           {hasSecondaryFilters || profile.areaSlug !== DEFAULT_AREA_SLUG ? (
             <button
               type="button"
-              onClick={() => {
-                handleResetFilters();
-                if (profile.areaSlug !== DEFAULT_AREA_SLUG) {
-                  handleAreaChange(DEFAULT_AREA_SLUG);
-                }
-              }}
+              onClick={handleResetAll}
               className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-3 text-xs font-semibold text-emerald-brand transition-colors duration-150 hover:bg-mint-soft hover:text-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.85} aria-hidden="true" />
