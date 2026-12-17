@@ -90,3 +90,10 @@
 - **Files Created/Modified:** `src/lib/file-security.ts`, `src/modules/reviews-wallet/schemas.ts`, `src/modules/reviews-wallet/review-service.ts`, `src/app/api/reviews/route.ts`, `src/modules/reviews-wallet/__tests__/review-service.test.ts`
 - **Key Decisions / Gotchas:** Strict magic-byte file inspection + JPEG `APP1` EXIF stripping run *before* `computeSha256Hex` so EXIF edits cannot bypass duplicate-photo detection (`409 DUPLICATE_PHOTO`); orphan storage rollback on RPC failure; offline dev/CI store enforces identical `403`/`409`/`1/kitchen/7d`/`3/week` anti-fraud rules.
 - **Next Unchecked Task:** `T-12`
+
+## [2026-12-17] T-12 — Mobile-First Photo Review Submission UI & Direct Knock Landing
+- **Branch:** `feat/T-12-review-submission-ui` (merged to `main`)
+- **Status:** Completed & Verified (`test` 70/70, `lint`, `typecheck`, `build`, Playwright `390x844` & `1440x900` green)
+- **Files Created/Modified:** `src/modules/reviews-wallet/components/ReviewFormModal.tsx`, `src/app/review/[kitchenSlug]/page.tsx`, `src/modules/kitchens/components/ReviewFeed.tsx`, `src/app/kitchen/[slug]/page.tsx`
+- **Key Decisions / Gotchas:** Built dual-mode `ReviewFormModal` (`inline` on `/review/[kitchenSlug]?code=...` + `modal` inside `<GlassSheet />` on `/kitchen/[slug]`) with inline WhatsApp verification, tactile `>= 44px` star pickers, Canvas `<= 600KB` EXIF-stripped photo compression, private receipt upload slot, and animated `+৳10 Added (Pending)` celebration state.
+- **Next Unchecked Task:** `T-13`

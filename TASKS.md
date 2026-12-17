@@ -113,7 +113,7 @@
   * **Verify:** `npm run typecheck && npm run build` + API integration test confirming duplicate photo returns `409` and 2nd review within 7d gets `reward_eligible=false`
   * **Complexity:** Medium
 
-* \[ \] **T-12: Mobile-First Photo Review Submission UI & Direct Knock Landing**
+* \[x\] **T-12: Mobile-First Photo Review Submission UI & Direct Knock Landing**
 
   * **Branch:** `feat/T-12-review-submission-ui`
   * **Files:** `src/modules/reviews-wallet/components/ReviewFormModal.tsx`, `src/app/review/[kitchenSlug]/page.tsx`
