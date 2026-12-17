@@ -42,7 +42,7 @@
   * **Verify:** `npm test && npm run typecheck && npm run build`
   * **Complexity:** Small
 
-* \[ \] **T-05: Dual-Mode Zero-Cost WhatsApp Auth & HttpOnly Session Layer**
+* \[x\] **T-05: Dual-Mode Zero-Cost WhatsApp Auth & HttpOnly Session Layer**
 
   * **Branch:** `feat/T-05-whatsapp-auth`
   * **Files:** `src/modules/auth/schemas.ts`, `src/modules/auth/session.ts`, `src/modules/auth/service.ts`, `src/app/api/auth/whatsapp/init/route.ts`, `src/app/api/auth/whatsapp/status/route.ts`, `src/app/api/webhooks/whatsapp-verify/route.ts`, `src/app/api/auth/me/route.ts`

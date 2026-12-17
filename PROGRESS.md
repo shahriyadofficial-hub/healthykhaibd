@@ -34,3 +34,10 @@
 - **Files Created/Modified:** `supabase/migrations/001_initial_schema.sql`, `supabase/migrations/002_rls_and_atomic_rpcs.sql`, `supabase/migrations/003_seed_dhaka_areas_and_sample_data.sql`, `src/lib/supabase/types.ts`, `src/lib/supabase/server.ts`, `src/lib/supabase/admin.ts`
 - **Key Decisions / Gotchas:** 19 tables, `trg_wallet_ledger_immutable`, `REVOKE ALL` on `kitchen_contacts`/`coach_contacts`/`whatsapp_verifications`/`area_requests`/`admin_audit_logs`, 5 `SECURITY DEFINER` (`SET search_path = ''`) RPCs, and strict zero-`any` `Database` types + `import "server-only"` on `admin.ts`.
 - **Next Unchecked Task:** `T-05` (while awaiting Supabase project creation confirmation to finalize `T-03`)
+
+## [2026-12-17] T-05 — Dual-Mode Zero-Cost WhatsApp Auth & HttpOnly Session Layer
+- **Branch:** `feat/T-05-whatsapp-auth` (merged to `main`)
+- **Status:** Completed & Verified (`test` 23/23, `lint`, `typecheck`, `build` green)
+- **Files Created/Modified:** `src/modules/auth/schemas.ts`, `src/modules/auth/session.ts`, `src/modules/auth/service.ts`, `src/modules/auth/__tests__/auth.test.ts`, `src/app/api/auth/whatsapp/init/route.ts`, `src/app/api/auth/whatsapp/status/route.ts`, `src/app/api/webhooks/whatsapp-verify/route.ts`, `src/app/api/auth/me/route.ts`
+- **Key Decisions / Gotchas:** Implemented HS256 `hk_session` `HttpOnly` JWT cookie (`jose`), DB-verified `getSessionUser`, constant-time `verifyWebhookSecret`, sender-phone ownership check (`403 PHONE_MISMATCH`), honeypot silent rejection, and dual-mode `AUTH_MODE` preserving `[OFFICIAL_WHATSAPP_NUMBER_TBD]`.
+- **Next Unchecked Task:** `T-03` (remote Supabase project creation, migrations `001`–`003` apply & live RLS verification) -> then `T-06`
