@@ -55,3 +55,10 @@
 - **Files Created/Modified:** `src/modules/ojon-profile/calculations.ts`, `src/modules/ojon-profile/store.ts`, `src/modules/ojon-profile/components/OjonHeroDial.tsx`, `src/modules/ojon-profile/__tests__/calculations.test.ts`, `src/app/page.tsx`
 - **Key Decisions / Gotchas:** Built full-bleed daylight mesh hero with `.text-ojon-gradient` + `.tnum` kg readout, `38–130 kg` GPU-spring ruler slider, all 6 Banglish weight zones in fixed-min-height container (`CLS = 0.00048`), `useSyncExternalStore` `localStorage` persistence, Jan 1 urgency strip, and `<MacroRing />`.
 - **Next Unchecked Task:** `T-07`
+
+## [2026-12-17] T-07 — Public Kitchen Directory, Filters & Empty-Area Demand Voting
+- **Branch:** `feat/T-07-kitchen-directory` (merged to `main`)
+- **Status:** Completed & Verified (`test` 42/42, `lint`, `typecheck`, `build`, Playwright `390x844` & `1440x900` green)
+- **Files Created/Modified:** `src/modules/kitchens/service.ts`, `src/modules/kitchens/components/KitchenCard.tsx`, `src/modules/kitchens/components/KitchenExplorer.tsx`, `src/modules/kitchens/components/EmptyAreaVoteCard.tsx`, `src/modules/kitchens/__tests__/service.test.ts`, `src/app/page.tsx`, `src/app/api/areas/vote/route.ts`, `public/images/sample-meal-1.svg`
+- **Key Decisions / Gotchas:** Explicit `PUBLIC_KITCHEN_COLUMNS` + `toPublicKitchenDTO` guarantee zero `kitchen_contacts` exposure; wildcard-escaped `ILIKE` in `submitAreaVote`; deduplicated `handleResetAll` telemetry; ISR `revalidate = 300` on `/`.
+- **Next Unchecked Task:** `T-08`

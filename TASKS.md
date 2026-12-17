@@ -64,7 +64,7 @@
   * **Verify:** `npm run typecheck && npm run build` + Playwright `390x844` slider interaction & zero CLS check
   * **Complexity:** Medium
 
-* \[ \] **T-07: Public Kitchen Directory, Filters & Empty-Area Demand Voting**
+* \[x\] **T-07: Public Kitchen Directory, Filters & Empty-Area Demand Voting**
 
   * **Branch:** `feat/T-07-kitchen-directory`
   * **Files:** `src/modules/kitchens/service.ts`, `src/modules/kitchens/components/KitchenCard.tsx`, `src/modules/kitchens/components/KitchenExplorer.tsx`, `src/modules/kitchens/components/EmptyAreaVoteCard.tsx`, `src/app/page.tsx`, `src/app/api/areas/vote/route.ts`
