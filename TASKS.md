@@ -82,7 +82,7 @@
   * **Verify:** `npm run typecheck && npm run build` (confirm static params + OG route compile cleanly)
   * **Complexity:** Small
 
-* \[ \] **T-09: Editorial Kitchen Detail Page (`/kitchen/[slug]`) & Dynamic OG Card**
+* \[x\] **T-09: Editorial Kitchen Detail Page (`/kitchen/[slug]`) & Dynamic OG Card**
 
   * **Branch:** `feat/T-09-kitchen-detail-page`
   * **Files:** `src/app/kitchen/[slug]/page.tsx`, `src/app/kitchen/[slug]/opengraph-image.tsx`, `src/modules/kitchens/components/MenuSection.tsx`, `src/modules/kitchens/components/ReviewFeed.tsx`

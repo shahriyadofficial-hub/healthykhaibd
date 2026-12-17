@@ -69,3 +69,10 @@
 - **Files Created/Modified:** `src/app/dhaka/[area]/page.tsx`, `src/app/dhaka/[area]/opengraph-image.tsx`, `src/modules/kitchens/components/KitchenExplorer.tsx`
 - **Key Decisions / Gotchas:** Generated 19 static Dhaka area pages (`revalidate = 300`) with Bangla+English metadata, canonical URLs, zero-PII JSON-LD (`CollectionPage` + `BreadcrumbList`), dynamic 1200x630 `ImageResponse` OG cards, and route-scoped `initialAreaSlug` overriding conflicting `localStorage`.
 - **Next Unchecked Task:** `T-09`
+
+## [2026-12-17] T-09 — Editorial Kitchen Detail Page (`/kitchen/[slug]`) & Dynamic OG Card
+- **Branch:** `feat/T-09-kitchen-detail-page` (merged to `main`)
+- **Status:** Completed & Verified (`test` 47/47, `lint`, `typecheck`, `build`, Playwright `390x844` & `1440x900`, SSR/RSC zero-phone-leak proof green)
+- **Files Created/Modified:** `src/app/kitchen/[slug]/page.tsx`, `src/app/kitchen/[slug]/opengraph-image.tsx`, `src/modules/kitchens/components/MenuSection.tsx`, `src/modules/kitchens/components/ReviewFeed.tsx`, `src/modules/kitchens/service.ts`, `src/modules/kitchens/__tests__/service.test.ts`
+- **Key Decisions / Gotchas:** Explicit `PUBLIC_*_COLUMNS` projections + DTO sanitizers guarantee zero `kitchen_contacts`/`receipt_path`/`photo_sha256` leakage; verified `.next/server/app/kitchen/sample-fit-tiffin-mirpur.{html,rsc}` has zero BD phone digits and zero JSON-LD `telephone`; isolated T-10 masked CTA in `MenuSection.tsx`.
+- **Next Unchecked Task:** `T-10`
