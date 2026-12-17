@@ -1741,8 +1741,8 @@ export function ReviewFormModal({
             animate="visible"
             className={`mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full border ${
               submittedResult.rewardEligible
-                ? "border-[rgba(16,185,129,0.34)] bg-mint-soft text-emerald-brand"
-                : "border-[rgba(234,88,12,0.24)] bg-apricot-soft text-terracotta"
+                ? "border-[rgba(16,185,129,0.34)] bg-mint-soft text-[#065F46]"
+                : "border-[rgba(234,88,12,0.24)] bg-apricot-soft text-[#9A3412]"
             }`}
           >
             {submittedResult.rewardEligible ? (

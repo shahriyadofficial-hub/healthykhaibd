@@ -351,7 +351,7 @@ export default async function KitchenDetailPage({
           {/* Semantic Breadcrumb (>= 44px touch targets) */}
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1 text-xs font-medium text-ink-muted"
+            className="flex flex-wrap items-center gap-1 text-xs font-medium text-ink-secondary"
           >
             <Link
               href="/"
@@ -360,7 +360,7 @@ export default async function KitchenDetailPage({
               Home
             </Link>
             <ChevronRight
-              className="h-3.5 w-3.5 shrink-0 text-ink-muted"
+              className="h-3.5 w-3.5 shrink-0 text-ink-secondary"
               strokeWidth={1.75}
               aria-hidden="true"
             />
@@ -374,7 +374,7 @@ export default async function KitchenDetailPage({
                   {primaryArea.name_en}
                 </Link>
                 <ChevronRight
-                  className="h-3.5 w-3.5 shrink-0 text-ink-muted"
+                  className="h-3.5 w-3.5 shrink-0 text-ink-secondary"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
@@ -403,7 +403,7 @@ export default async function KitchenDetailPage({
               {/* Verification & Rating Badges */}
               <div className="flex flex-wrap items-center gap-2">
                 {isVerifiedPartner ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3 py-1 text-xs font-semibold text-emerald-deep">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3 py-1 text-xs font-semibold text-[#065F46]">
                     <ShieldCheck
                       className="h-3.5 w-3.5 text-emerald-brand"
                       strokeWidth={1.9}
@@ -412,7 +412,7 @@ export default async function KitchenDetailPage({
                     <span>Verified Partner</span>
                   </span>
                 ) : isTasted ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3 py-1 text-xs font-semibold text-emerald-deep">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3 py-1 text-xs font-semibold text-[#065F46]">
                     <BadgeCheck
                       className="h-3.5 w-3.5 text-emerald-brand"
                       strokeWidth={1.9}
@@ -433,12 +433,12 @@ export default async function KitchenDetailPage({
                       aria-hidden="true"
                     />
                     <span>{kitchen.avg_rating.toFixed(1)}</span>
-                    <span className="font-medium text-ink-muted">
+                    <span className="font-medium text-ink-secondary">
                       ({kitchen.review_count} reviews)
                     </span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center rounded-full bg-mint-soft px-3 py-1 text-xs font-semibold text-emerald-deep">
+                  <span className="inline-flex items-center rounded-full bg-mint-soft px-3 py-1 text-xs font-semibold text-[#065F46]">
                     New Kitchen
                   </span>
                 )}
@@ -538,7 +538,7 @@ export default async function KitchenDetailPage({
                         {area.name_bn ? (
                           <span
                             lang="bn"
-                            className="bangla-safe text-[11px] font-medium text-ink-muted"
+                            className="bangla-safe text-[11px] font-medium text-ink-secondary"
                           >
                             {area.name_bn}
                           </span>

@@ -4,7 +4,12 @@
  * the application in the LazyMotion + MotionConfig client boundary (docs/01-BRANDING-DESIGN.md §4.2, §5.1).
  */
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Hind_Siliguri, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  DM_Sans,
+  Hind_Siliguri,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import type { ReactNode } from "react";
 
 import { BottomNav } from "@/components/BottomNav";
@@ -16,6 +21,13 @@ const fontDisplay = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
   variable: "--font-jakarta",
+  display: "swap",
+});
+
+const fontCampaign = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["700", "800"],
+  variable: "--font-bricolage",
   display: "swap",
 });
 
@@ -40,6 +52,13 @@ export const metadata: Metadata = {
   },
   description:
     "Zero-commission healthy homemade meal marketplace for Dhaka. Discover taste-checked neighborhood kitchens with zero delivery markups.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon.png", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-icon.png", type: "image/png" }],
+  },
 };
 
 export const viewport: Viewport = {
@@ -56,7 +75,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fontDisplay.variable} ${fontSans.variable} ${fontBangla.variable}`}
+      className={`${fontDisplay.variable} ${fontCampaign.variable} ${fontSans.variable} ${fontBangla.variable}`}
     >
       <body className="min-h-dvh bg-canvas font-sans text-ink antialiased">
         <MotionProvider>

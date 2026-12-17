@@ -896,8 +896,8 @@ export function OjonProfilePageClient() {
                   Bamer 5 ta simple habit card tap korlei ekhane apnar Dhaka Health Score
                   ar 1080×1920 shareable PNG ready hoye jabe!
                 </p>
-                <div className="mx-auto mt-5 flex aspect-[9/16] max-w-[240px] flex-col items-center justify-center rounded-[22px] border border-[rgba(17,24,21,0.08)] bg-canvas px-4 text-xs font-medium text-ink-muted">
-                  <span className="tnum font-display text-3xl font-extrabold text-ink-muted/40">
+                <div className="mx-auto mt-5 flex aspect-[9/16] max-w-[240px] flex-col items-center justify-center rounded-[22px] border border-[rgba(17,24,21,0.08)] bg-canvas px-4 text-xs font-medium text-ink-secondary">
+                  <span className="tnum font-display text-3xl font-extrabold text-ink-secondary/50">
                     -- / 100
                   </span>
                   <span className="mt-2">Complete the 5 habit taps to unlock</span>

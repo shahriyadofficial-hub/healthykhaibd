@@ -413,15 +413,15 @@ function AdPoolCycleCard({
           </dd>
         </div>
         <div className="rounded-2xl bg-canvas px-3.5 py-3">
-          <dt className="text-[11px] font-medium text-ink-muted">
+          <dt className="text-[11px] font-medium text-ink-secondary">
             Cost-Per-Lead
           </dt>
-          <dd className="tnum mt-1 font-display text-lg font-extrabold text-terracotta">
+          <dd className="tnum mt-1 font-display text-lg font-extrabold text-[#9A3412]">
             {cycleCpl !== null ? formatBdt(cycleCpl) : "—"}
           </dd>
         </div>
         <div className="rounded-2xl bg-canvas px-3.5 py-3">
-          <dt className="text-[11px] font-medium text-ink-muted">
+          <dt className="text-[11px] font-medium text-ink-secondary">
             Pool Kitchens
           </dt>
           <dd className="tnum mt-1 font-display text-lg font-extrabold text-ink">
@@ -661,7 +661,7 @@ export function AdPoolLedger({ cycles }: AdPoolLedgerProps) {
           <dt className="text-xs font-semibold text-ink-secondary">
             Avg Cost-Per-Lead
           </dt>
-          <dd className="tnum mt-2 font-display text-3xl font-extrabold tracking-tight text-terracotta">
+          <dd className="tnum mt-2 font-display text-3xl font-extrabold tracking-tight text-[#9A3412]">
             {metrics.avgCostPerLeadBdt !== null
               ? formatBdt(metrics.avgCostPerLeadBdt)
               : "—"}

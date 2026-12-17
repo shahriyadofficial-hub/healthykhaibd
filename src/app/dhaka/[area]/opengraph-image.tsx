@@ -7,6 +7,7 @@
  */
 import { ImageResponse } from "next/og";
 
+import { getBrandSymbolDataUri } from "@/lib/brand-og";
 import { listActiveAreas, listPublicKitchens } from "@/modules/kitchens/service";
 
 export const alt = "HealthyKhai (by Ojon) — Zero Commission Dhaka Homemade Meals";
@@ -46,9 +47,10 @@ function formatClusterBadge(clusterId: string): string {
 export default async function DhakaAreaOpenGraphImage({ params }: AreaOgProps) {
   const { area: areaSlug } = await params;
 
-  const [areas, areaKitchens] = await Promise.all([
+  const [areas, areaKitchens, symbolDataUri] = await Promise.all([
     listActiveAreas(),
     listPublicKitchens({ areaSlug }),
+    getBrandSymbolDataUri(),
   ]);
 
   const currentArea = areas.find((item) => item.slug === areaSlug);
@@ -153,22 +155,19 @@ export default async function DhakaAreaOpenGraphImage({ params }: AreaOgProps) {
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-              <div
+              {/* Official HealthyKhai pin+bowl mark */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={symbolDataUri}
+                width={52}
+                height={52}
+                alt="HealthyKhai"
                 style={{
-                  width: "44px",
-                  height: "44px",
-                  borderRadius: "14px",
-                  backgroundColor: "#0F766E",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "#FFFFFF",
-                  fontSize: "20px",
-                  fontWeight: 700,
+                  width: "52px",
+                  height: "52px",
+                  objectFit: "contain",
                 }}
-              >
-                HK
-              </div>
+              />
               <div style={{ display: "flex", flexDirection: "column" }}>
                 <span
                   style={{
@@ -183,7 +182,7 @@ export default async function DhakaAreaOpenGraphImage({ params }: AreaOgProps) {
                 <span
                   style={{
                     fontSize: "16px",
-                    color: "#0F766E",
+                    color: "#065F46",
                     fontWeight: 600,
                   }}
                 >
@@ -199,7 +198,7 @@ export default async function DhakaAreaOpenGraphImage({ params }: AreaOgProps) {
                 borderRadius: "9999px",
                 backgroundColor: "#ECFDF5",
                 border: "1.5px solid rgba(15, 118, 110, 0.22)",
-                color: "#064E3B",
+                color: "#065F46",
                 padding: "10px 22px",
                 fontSize: "20px",
                 fontWeight: 600,
@@ -287,7 +286,7 @@ export default async function DhakaAreaOpenGraphImage({ params }: AreaOgProps) {
                   borderRadius: "9999px",
                   backgroundColor: "#FFF7ED",
                   border: "1.5px solid rgba(234, 88, 12, 0.28)",
-                  color: "#EA580C",
+                  color: "#9A3412",
                   padding: "14px 26px",
                   fontSize: "22px",
                   fontWeight: 700,

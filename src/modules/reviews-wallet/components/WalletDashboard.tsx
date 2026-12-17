@@ -1213,10 +1213,10 @@ export function WalletDashboard({
                 />
               </div>
 
-              <div className="flex items-center justify-between text-[11px] font-semibold text-ink-muted">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-ink-secondary">
                 <span className="tnum">৳0</span>
-                <span className="tnum text-emerald-brand">৳20 Voucher</span>
-                <span className="tnum text-terracotta">৳100 Cashout</span>
+                <span className="tnum text-[#065F46]">৳20 Voucher</span>
+                <span className="tnum text-[#9A3412]">৳100 Cashout</span>
               </div>
 
               <p className="bangla-safe pt-1 text-xs leading-relaxed text-ink-secondary">
@@ -1780,8 +1780,8 @@ export function WalletDashboard({
                           aria-hidden="true"
                           className={`mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
                             debit
-                              ? "bg-apricot-soft text-terracotta"
-                              : "bg-mint-soft text-emerald-brand"
+                              ? "bg-apricot-soft text-[#9A3412]"
+                              : "bg-mint-soft text-[#065F46]"
                           }`}
                         >
                           {debit ? (
@@ -1844,7 +1844,7 @@ export function WalletDashboard({
 
                       <span
                         className={`tnum shrink-0 font-display text-sm font-extrabold ${
-                          debit ? "text-terracotta" : "text-emerald-brand"
+                          debit ? "text-[#9A3412]" : "text-[#065F46]"
                         }`}
                       >
                         {signedAmount}
@@ -1856,7 +1856,7 @@ export function WalletDashboard({
             </ul>
           )}
 
-          <div className="mt-5 flex items-start gap-2 rounded-[16px] bg-canvas p-3 text-[11px] leading-relaxed text-ink-muted">
+          <div className="mt-5 flex items-start gap-2 rounded-[16px] bg-canvas p-3 text-[11px] leading-relaxed text-ink-secondary">
             <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-brand" aria-hidden="true" />
             <span>
               Pending +৳10 meal review credits move to Available right after

@@ -338,7 +338,7 @@ export function MenuSection({
                 className={`tnum rounded-full px-1.5 py-0.5 text-xs font-bold ${
                   isActive
                     ? "bg-surface/20 text-surface"
-                    : "bg-subtle text-ink-muted"
+                    : "bg-subtle text-ink-secondary"
                 }`}
               >
                 {count}
@@ -375,7 +375,7 @@ export function MenuSection({
                         className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold ${
                           isDemo
                             ? "border border-[rgba(234,88,12,0.24)] bg-apricot-soft text-[#9A3412]"
-                            : "border border-[rgba(15,118,110,0.18)] bg-mint-soft text-emerald-deep"
+                            : "border border-[rgba(15,118,110,0.18)] bg-mint-soft text-[#065F46]"
                         }`}
                       >
                         {CATEGORY_LABELS[item.category]}
@@ -393,7 +393,7 @@ export function MenuSection({
                       ) : null}
 
                       {item.protein_g_est !== null ? (
-                        <span className="tnum inline-flex items-center gap-1 rounded-full border border-[rgba(15,118,110,0.18)] bg-surface px-2.5 py-0.5 text-xs font-semibold text-emerald-deep">
+                        <span className="tnum inline-flex items-center gap-1 rounded-full border border-[rgba(15,118,110,0.18)] bg-surface px-2.5 py-0.5 text-xs font-semibold text-[#065F46]">
                           <Utensils
                             className="h-3.5 w-3.5 text-emerald-brand"
                             strokeWidth={1.8}
@@ -596,7 +596,7 @@ export function MaskedWhatsAppCta({
             </p>
           </div>
 
-          <span className="inline-flex items-center rounded-full bg-mint-soft px-3 py-1 text-xs font-semibold text-emerald-deep">
+          <span className="inline-flex items-center rounded-full bg-mint-soft px-3 py-1 text-xs font-semibold text-[#065F46]">
             {slotSummary}
           </span>
         </div>
@@ -615,12 +615,12 @@ export function MaskedWhatsAppCta({
         {selectedPackage ? (
           <div className="mt-3 flex items-center justify-between gap-2 rounded-[16px] border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3.5 py-2.5 text-xs">
             <div className="min-w-0 flex-1">
-              <p className="font-bold text-emerald-deep">Selected plan</p>
+              <p className="font-bold text-[#065F46]">Selected plan</p>
               <p className="truncate text-ink-secondary">
                 {selectedPackage.itemName}
               </p>
             </div>
-            <span className="tnum shrink-0 font-bold text-emerald-deep">
+            <span className="tnum shrink-0 font-bold text-[#065F46]">
               ৳{selectedPackage.priceBdt}
             </span>
           </div>
@@ -629,7 +629,7 @@ export function MaskedWhatsAppCta({
         {/* Masked WhatsApp Number Preview (ZERO real or seeded phone digits) */}
         <div className="mt-4 rounded-[18px] border border-[rgba(17,24,21,0.08)] bg-canvas px-4 py-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-secondary">
               <Lock
                 className="h-3.5 w-3.5 text-emerald-brand"
                 strokeWidth={1.9}
