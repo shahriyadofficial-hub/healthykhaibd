@@ -211,7 +211,7 @@
   * **Verify:** `npm run typecheck && npm run build`
   * **Complexity:** Small
 
-* \[ \] **T-22: Playwright Mobile & Security E2E Test Suite + Anti-Slop Visual Polish**
+* \[x\] **T-22: Playwright Mobile & Security E2E Test Suite + Anti-Slop Visual Polish**
 
   * **Branch:** `feat/T-22-playwright-e2e-qa`
   * **Files:** `playwright.config.ts`, `tests/e2e/discovery-and-reveal.spec.ts`, `tests/e2e/review-wallet-antifraud.spec.ts`, `tests/e2e/diet-and-calories.spec.ts`

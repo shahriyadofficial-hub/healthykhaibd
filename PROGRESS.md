@@ -174,3 +174,10 @@
 - **Files Created/Modified:** `src/lib/feature-flags.ts`, `supabase/migrations/005_upcoming_locked_phase2_features.sql`, `src/lib/supabase/types.ts`, `src/modules/_future_stubs/{seller-inventory,subscriptions,__tests__}/*`, `src/app/{seller,subscriptions}/page.tsx`, `src/app/api/{seller/inventory,seller/profile,subscriptions}/route.ts`, `src/modules/kitchens/components/MenuSection.tsx`, `src/modules/admin/components/AdminDashboard.tsx`
 - **Key Decisions / Gotchas:** Implemented Seller Inventory ("how many orders, when to deliver, what to buy"), Consumer Weekly/Monthly Custom-Date Subscriptions, and Seller Self-Serve Profile/Approval portal behind `UPCOMING_FEATURE_FLAGS` (`false` by default, HTTP `423`); fixed table-qualified RLS checks in migration `005` and verified `anon` receives `401` on all 5 new tables; added `Pending Applications` filter & `Approve & Go Live` button in `/admin`.
 - **Next Unchecked Task:** `T-22`
+
+## [2026-12-18] T-22 — Playwright Mobile & Security E2E Test Suite + Anti-Slop Visual Polish
+- **Branch:** `feat/T-22-playwright-e2e-qa` (merged to `main`)
+- **Status:** Completed & Verified (`test` 149/149, `npx playwright test` 26/26 across `mobile-390` + `desktop-1440`, `lint`, `typecheck`, `build` green)
+- **Files Created/Modified:** `package.json`, `package-lock.json`, `playwright.config.ts`, `tests/e2e/discovery-and-reveal.spec.ts`, `tests/e2e/review-wallet-antifraud.spec.ts`, `tests/e2e/diet-and-calories.spec.ts`, `tests/e2e/upcoming-locks-and-ojon.spec.ts`
+- **Key Decisions / Gotchas:** Verified all MVP + security + locked-feature flows end-to-end across `390x844` and `1440x900` against `next start -p 3130`, proving zero contact leaks, `409` duplicate review rejection, concurrent wallet safety, `1080x1920` PNG export, `423` locked upcoming APIs, and `>= 44x44px` mobile touch targets.
+- **Next Unchecked Task:** `T-23`
