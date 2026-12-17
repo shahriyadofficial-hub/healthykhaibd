@@ -73,7 +73,7 @@
   * **Verify:** `npm run typecheck && npm run build` + Playwright filter & empty-area vote verification
   * **Complexity:** Medium
 
-* \[ \] **T-08: Hyper-Local Dhaka Area Landing Pages (`/dhaka/[area]`)**
+* \[x\] **T-08: Hyper-Local Dhaka Area Landing Pages (`/dhaka/[area]`)**
 
   * **Branch:** `feat/T-08-dhaka-area-pages`
   * **Files:** `src/app/dhaka/[area]/page.tsx`, `src/app/dhaka/[area]/opengraph-image.tsx`

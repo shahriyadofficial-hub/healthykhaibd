@@ -62,3 +62,10 @@
 - **Files Created/Modified:** `src/modules/kitchens/service.ts`, `src/modules/kitchens/components/KitchenCard.tsx`, `src/modules/kitchens/components/KitchenExplorer.tsx`, `src/modules/kitchens/components/EmptyAreaVoteCard.tsx`, `src/modules/kitchens/__tests__/service.test.ts`, `src/app/page.tsx`, `src/app/api/areas/vote/route.ts`, `public/images/sample-meal-1.svg`
 - **Key Decisions / Gotchas:** Explicit `PUBLIC_KITCHEN_COLUMNS` + `toPublicKitchenDTO` guarantee zero `kitchen_contacts` exposure; wildcard-escaped `ILIKE` in `submitAreaVote`; deduplicated `handleResetAll` telemetry; ISR `revalidate = 300` on `/`.
 - **Next Unchecked Task:** `T-08`
+
+## [2026-12-17] T-08 — Hyper-Local Dhaka Area Landing Pages (`/dhaka/[area]`)
+- **Branch:** `feat/T-08-dhaka-area-pages` (merged to `main`)
+- **Status:** Completed & Verified (`test` 42/42, `lint`, `typecheck`, `build`, Playwright `390x844` & `1440x900`, OG `image/png` green)
+- **Files Created/Modified:** `src/app/dhaka/[area]/page.tsx`, `src/app/dhaka/[area]/opengraph-image.tsx`, `src/modules/kitchens/components/KitchenExplorer.tsx`
+- **Key Decisions / Gotchas:** Generated 19 static Dhaka area pages (`revalidate = 300`) with Bangla+English metadata, canonical URLs, zero-PII JSON-LD (`CollectionPage` + `BreadcrumbList`), dynamic 1200x630 `ImageResponse` OG cards, and route-scoped `initialAreaSlug` overriding conflicting `localStorage`.
+- **Next Unchecked Task:** `T-09`
