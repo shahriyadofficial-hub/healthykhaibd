@@ -559,6 +559,7 @@ export default async function KitchenDetailPage({
 
             {/* Approved Buyer Photo Reviews (or Honest +৳10 First-Reviewer Empty State) */}
             <ReviewFeed
+              kitchenId={kitchen.id}
               kitchenSlug={kitchen.slug}
               kitchenName={kitchen.name}
               avgRating={kitchen.avg_rating}
