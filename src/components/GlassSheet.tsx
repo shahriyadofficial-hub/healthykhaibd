@@ -78,7 +78,13 @@ export function GlassSheet({
   const descriptionId = useId();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
   const dragControls = useDragControls();
+
+  // Keep latest onClose callback in a ref so inline parent handlers never re-trigger focus steal on re-render.
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   // Handle Escape dismissal, body scroll lock, and accessible focus return.
   useEffect(() => {
@@ -99,7 +105,7 @@ export function GlassSheet({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
       }
     };
 
@@ -111,7 +117,7 @@ export function GlassSheet({
       document.body.style.overflow = previousOverflow;
       previousFocusRef.current?.focus();
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   const handleDragEnd = (
     _event: MouseEvent | TouchEvent | PointerEvent,
