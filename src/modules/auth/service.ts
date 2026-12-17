@@ -4,7 +4,7 @@ import "server-only";
  * and `instant_soft_verify` Day-1 fallback) plus constant-time webhook secret verification.
  * Implements docs/03-TRD.md (§3–§4), docs/04-DATABASE-RLS.md (§3), and docs/06-SECURITY-ANTIFRAUD.md (§4.2).
  */
-import { randomBytes, timingSafeEqual } from "node:crypto";
+import { randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import { buildWhatsAppUrl, parseBdPhone, type CanonicalBdPhone } from "@/lib/bd-phone";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { PublicUserDTO, WhatsAppVerificationStatus } from "@/lib/supabase/types";
@@ -15,7 +15,11 @@ import {
   type WhatsappStatusQuery,
   type WhatsappWebhookInput,
 } from "./schemas";
-import { signSessionToken } from "./session";
+import {
+  getOfflineAuthUserStore,
+  isOfflineAuthFallbackEnabled,
+  signSessionToken,
+} from "./session";
 
 /** Preserved founder placeholder token per AGENTS.md §1.4 until confirmed. */
 export const OFFICIAL_WHATSAPP_PLACEHOLDER = "[OFFICIAL_WHATSAPP_NUMBER_TBD]";
@@ -188,6 +192,44 @@ async function upsertUserByWhatsapp(params: {
   isExplicitName: boolean;
   areaSlug?: string;
 }): Promise<PublicUserDTO> {
+  // Offline dev/CI fallback when Supabase env vars are unset outside Vercel production.
+  if (isOfflineAuthFallbackEnabled()) {
+    const { usersById, userIdByPhone } = getOfflineAuthUserStore();
+    const existingId = userIdByPhone.get(params.whatsappNumber);
+    const existing = existingId ? usersById.get(existingId) : undefined;
+
+    if (existing) {
+      const updated = {
+        ...existing,
+        display_name: params.isExplicitName ? params.displayName : existing.display_name,
+        area_slug: params.areaSlug ?? existing.area_slug,
+      };
+      usersById.set(existing.id, updated);
+      return {
+        id: updated.id,
+        display_name: updated.display_name,
+        area_slug: updated.area_slug,
+        role: updated.role,
+      };
+    }
+
+    const created = {
+      id: randomUUID(),
+      whatsapp_number: params.whatsappNumber,
+      display_name: params.displayName,
+      area_slug: params.areaSlug ?? null,
+      role: "user" as const,
+    };
+    usersById.set(created.id, created);
+    userIdByPhone.set(params.whatsappNumber, created.id);
+    return {
+      id: created.id,
+      display_name: created.display_name,
+      area_slug: created.area_slug,
+      role: created.role,
+    };
+  }
+
   const supabase = createSupabaseAdminClient();
 
   const { data: existing, error: selectError } = await supabase

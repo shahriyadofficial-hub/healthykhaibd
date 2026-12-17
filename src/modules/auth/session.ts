@@ -20,6 +20,53 @@ const SESSION_ISSUER = "healthykhaibd";
 const SESSION_AUDIENCE = "healthykhaibd:web";
 const MIN_SECRET_LENGTH = 32;
 
+/**
+ * Process-local dev/CI fallback user record used ONLY when Supabase admin credentials
+ * are unset outside Vercel production (e.g., offline Playwright runs against `next start`).
+ */
+export interface OfflineDevUserRecord extends PublicUserDTO {
+  readonly whatsapp_number: string;
+}
+
+const globalForOfflineAuth = globalThis as typeof globalThis & {
+  __hkOfflineUsersById?: Map<string, OfflineDevUserRecord>;
+  __hkOfflineUserIdByPhone?: Map<string, string>;
+};
+
+/**
+ * Returns `true` ONLY when Supabase admin env vars are unset outside Vercel production
+ * and outside Vitest (where Supabase admin clients are explicitly mocked).
+ */
+export function isOfflineAuthFallbackEnabled(): boolean {
+  if (process.env.VERCEL === "1" || process.env.VITEST) {
+    return false;
+  }
+  return !(
+    process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() &&
+    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
+  );
+}
+
+/**
+ * Returns the shared process-local user maps for offline dev/CI verification.
+ * Never active on Vercel production or when Supabase credentials are configured.
+ */
+export function getOfflineAuthUserStore(): {
+  usersById: Map<string, OfflineDevUserRecord>;
+  userIdByPhone: Map<string, string>;
+} {
+  if (!globalForOfflineAuth.__hkOfflineUsersById) {
+    globalForOfflineAuth.__hkOfflineUsersById = new Map<string, OfflineDevUserRecord>();
+  }
+  if (!globalForOfflineAuth.__hkOfflineUserIdByPhone) {
+    globalForOfflineAuth.__hkOfflineUserIdByPhone = new Map<string, string>();
+  }
+  return {
+    usersById: globalForOfflineAuth.__hkOfflineUsersById,
+    userIdByPhone: globalForOfflineAuth.__hkOfflineUserIdByPhone,
+  };
+}
+
 const sessionClaimsSchema = z.object({
   sub: z.string().uuid(),
   role: z.enum(["user", "kitchen", "coach", "admin"]).default("user"),
@@ -211,6 +258,21 @@ export async function getSessionUser(
   const claims = await verifySessionToken(token);
   if (!claims) {
     return null;
+  }
+
+  // Offline dev/CI fallback when Supabase env vars are unset outside Vercel production.
+  // Still requires a cryptographically valid HS256 `hk_session` JWT verified above.
+  if (isOfflineAuthFallbackEnabled()) {
+    const offlineUser = getOfflineAuthUserStore().usersById.get(claims.userId);
+    if (!offlineUser) {
+      return null;
+    }
+    return {
+      id: offlineUser.id,
+      display_name: offlineUser.display_name,
+      area_slug: offlineUser.area_slug,
+      role: offlineUser.role,
+    };
   }
 
   try {
