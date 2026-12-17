@@ -162,7 +162,7 @@
   * **Verify:** `npm run typecheck && npm run build` + Playwright upload & tag matching test
   * **Complexity:** Small
 
-* \[ \] **T-17: Diet Plan Tab — Option 2 (Zero-Cost Local Blueprint + Copyable Prompt + Optional Gemini Flash)**
+* \[x\] **T-17: Diet Plan Tab — Option 2 (Zero-Cost Local Blueprint + Copyable Prompt + Optional Gemini Flash)**
 
   * **Branch:** `feat/T-17-diet-smart-builder`
   * **Files:** `src/modules/diet-engine/deshi-blueprint.ts`, `src/app/api/diet/generate/route.ts`, `src/modules/diet-engine/components/SmartDietBuilder.tsx`

@@ -125,3 +125,10 @@
 - **Files Created/Modified:** `src/modules/diet-engine/matcher.ts`, `src/app/api/diet/upload/route.ts`, `src/modules/diet-engine/components/DietPageClient.tsx`, `src/modules/diet-engine/components/UploadDietTab.tsx`, `src/app/diet/page.tsx`, `src/modules/diet-engine/__tests__/matcher.test.ts`
 - **Key Decisions / Gotchas:** Built zero-wall `/diet` ISR page (`revalidate = 300`) with 3-tab Apple segmented control (`builderSlot`/`coachesSlot` ready for T-17/T-18); instant guest tag/area/budget kitchen matching synced with `useOjonProfile()`; private PDF/image cloud save enforces magic-byte check + JPEG EXIF strip + `private-uploads` + 60s signed URL (`no-store`).
 - **Next Unchecked Task:** `T-17`
+
+## [2026-12-17] T-17 — Diet Plan Tab — Option 2 (Zero-Cost Local Blueprint + Copyable Prompt + Optional Gemini Flash)
+- **Branch:** `feat/T-17-diet-smart-builder` (merged to `main`)
+- **Status:** Completed & Verified (`test` 118/118, `lint`, `typecheck`, `build`, Playwright `390x844` & `1440x900` green)
+- **Files Created/Modified:** `src/modules/diet-engine/deshi-blueprint.ts`, `src/app/api/diet/generate/route.ts`, `src/modules/diet-engine/components/SmartDietBuilder.tsx`, `src/app/diet/page.tsx`, `src/modules/diet-engine/__tests__/deshi-blueprint.test.ts`
+- **Key Decisions / Gotchas:** Deterministic Deshi blueprint respects `dailyBudgetBdt` & dietary preferences with zero-PII Master AI Prompt; optional Gemini Flash passes `GEMINI_API_KEY` solely via `x-goog-api-key` header (`8s` timeout, `1/7d/user` quota) with guaranteed silent HTTP `200` fallback to `local_blueprint`; wired into `/diet` `builderSlot`.
+- **Next Unchecked Task:** `T-18`
