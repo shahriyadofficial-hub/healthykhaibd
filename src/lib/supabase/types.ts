@@ -1,6 +1,7 @@
 /**
  * Strict TypeScript database schema, RPC contracts, and public DTO projections
- * matching supabase/migrations/001_initial_schema.sql and 002_rls_and_atomic_rpcs.sql.
+ * matching supabase/migrations/001_initial_schema.sql, 002_rls_and_atomic_rpcs.sql,
+ * and 005_upcoming_locked_phase2_features.sql.
  * Implements the zero-contact-leakage boundary from docs/03-TRD.md (§2) & docs/04-DATABASE-RLS.md (§3–§4).
  */
 
@@ -40,6 +41,12 @@ export type DietPlanSourceType =
   | "local_blueprint"
   | "ai_generated"
   | "coach_assigned";
+export type KitchenOwnerRole = "owner" | "manager";
+export type BatchDeliverySlot = "breakfast" | "lunch" | "dinner";
+export type BatchPrepStatus = "scheduled" | "prepping" | "dispatched" | "completed";
+export type SubscriptionPlanType = "weekly" | "monthly";
+export type SubscriptionMealSlot = "lunch" | "dinner" | "both";
+export type SubscriptionStatus = "upcoming_preview" | "paused" | "active" | "cancelled";
 
 /**
  * Structured response from `public.reveal_contact_and_log` SECURITY DEFINER RPC.
@@ -930,6 +937,239 @@ export type Database = {
           created_at?: string;
         };
         Relationships: [];
+      };
+      kitchen_owners: {
+        Row: {
+          user_id: string;
+          kitchen_id: string;
+          role: KitchenOwnerRole;
+          approved_by_admin_id: string | null;
+          approved_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          user_id: string;
+          kitchen_id: string;
+          role?: KitchenOwnerRole;
+          approved_by_admin_id?: string | null;
+          approved_at?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          user_id?: string;
+          kitchen_id?: string;
+          role?: KitchenOwnerRole;
+          approved_by_admin_id?: string | null;
+          approved_at?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "kitchen_owners_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "kitchen_owners_kitchen_id_fkey";
+            columns: ["kitchen_id"];
+            isOneToOne: false;
+            referencedRelation: "kitchens";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "kitchen_owners_approved_by_admin_id_fkey";
+            columns: ["approved_by_admin_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      kitchen_inventory_batches: {
+        Row: {
+          id: string;
+          kitchen_id: string;
+          batch_date: string;
+          delivery_slot: BatchDeliverySlot;
+          delivery_window_label: string;
+          max_boxes: number;
+          orders_count: number;
+          prep_status: BatchPrepStatus;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          kitchen_id: string;
+          batch_date: string;
+          delivery_slot: BatchDeliverySlot;
+          delivery_window_label: string;
+          max_boxes: number;
+          orders_count?: number;
+          prep_status?: BatchPrepStatus;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          kitchen_id?: string;
+          batch_date?: string;
+          delivery_slot?: BatchDeliverySlot;
+          delivery_window_label?: string;
+          max_boxes?: number;
+          orders_count?: number;
+          prep_status?: BatchPrepStatus;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "kitchen_inventory_batches_kitchen_id_fkey";
+            columns: ["kitchen_id"];
+            isOneToOne: false;
+            referencedRelation: "kitchens";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      kitchen_ingredients: {
+        Row: {
+          id: string;
+          kitchen_id: string;
+          name: string;
+          unit: string;
+          stock_qty: number;
+          reorder_threshold: number;
+          unit_cost_bdt: number;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          kitchen_id: string;
+          name: string;
+          unit: string;
+          stock_qty?: number;
+          reorder_threshold?: number;
+          unit_cost_bdt?: number;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          kitchen_id?: string;
+          name?: string;
+          unit?: string;
+          stock_qty?: number;
+          reorder_threshold?: number;
+          unit_cost_bdt?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "kitchen_ingredients_kitchen_id_fkey";
+            columns: ["kitchen_id"];
+            isOneToOne: false;
+            referencedRelation: "kitchens";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      menu_item_ingredients: {
+        Row: {
+          menu_item_id: string;
+          ingredient_id: string;
+          qty_per_serving: number;
+        };
+        Insert: {
+          menu_item_id: string;
+          ingredient_id: string;
+          qty_per_serving: number;
+        };
+        Update: {
+          menu_item_id?: string;
+          ingredient_id?: string;
+          qty_per_serving?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "menu_item_ingredients_menu_item_id_fkey";
+            columns: ["menu_item_id"];
+            isOneToOne: false;
+            referencedRelation: "menu_items";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "menu_item_ingredients_ingredient_id_fkey";
+            columns: ["ingredient_id"];
+            isOneToOne: false;
+            referencedRelation: "kitchen_ingredients";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      meal_subscriptions: {
+        Row: {
+          id: string;
+          user_id: string;
+          kitchen_id: string;
+          plan_type: SubscriptionPlanType;
+          meal_slot: SubscriptionMealSlot;
+          start_date: string;
+          end_date: string;
+          custom_dates: string[];
+          skipped_dates: string[];
+          status: SubscriptionStatus;
+          estimated_total_bdt: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          kitchen_id: string;
+          plan_type: SubscriptionPlanType;
+          meal_slot: SubscriptionMealSlot;
+          start_date: string;
+          end_date: string;
+          custom_dates?: string[];
+          skipped_dates?: string[];
+          status?: SubscriptionStatus;
+          estimated_total_bdt: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          kitchen_id?: string;
+          plan_type?: SubscriptionPlanType;
+          meal_slot?: SubscriptionMealSlot;
+          start_date?: string;
+          end_date?: string;
+          custom_dates?: string[];
+          skipped_dates?: string[];
+          status?: SubscriptionStatus;
+          estimated_total_bdt?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "meal_subscriptions_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "meal_subscriptions_kitchen_id_fkey";
+            columns: ["kitchen_id"];
+            isOneToOne: false;
+            referencedRelation: "kitchens";
+            referencedColumns: ["id"];
+          },
+        ];
       };
     };
     Views: {
