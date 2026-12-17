@@ -1,0 +1,1191 @@
+/**
+ * Interactive Zero-Wall Deshi Calorie Lookup, Apple Health Macro Rings, and
+ * Swipeable Dhaka Health Insights client workspace for `/calories`.
+ * Persists daily logs in `localStorage` for guests and automatically syncs with
+ * `GET`/`POST`/`DELETE /api/calories/log` when a verified WhatsApp session is active.
+ * Implements docs/02-PRD.md (Story 5.4), docs/01-BRANDING-DESIGN.md (§3, §5.1–§5.2, §6),
+ * and AGENTS.md (§1.2, §3).
+ */
+"use client";
+
+import { AnimatePresence, m } from "framer-motion";
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Cloud,
+  Coffee,
+  Droplets,
+  Dumbbell,
+  Egg,
+  Flame,
+  HardDrive,
+  Moon,
+  Plus,
+  Search,
+  SlidersHorizontal,
+  Sun,
+  Sunrise,
+  Trash2,
+  Utensils,
+  X,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import Link from "next/link";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+
+import { MacroRing } from "@/components/MacroRing";
+import { trackEvent } from "@/lib/analytics";
+import { EASE_OUT_APPLE, SPRING_SNAPPY, TAP_SCALE } from "@/lib/motion";
+import type { PublicUserDTO } from "@/lib/supabase/types";
+import deshiFoodsRaw from "@/modules/calories/deshi-foods.json";
+import {
+  DESHI_FOOD_CATEGORIES,
+  HEALTH_INSIGHTS,
+  filterDeshiFoods,
+  scaleFoodMacros,
+  type CalorieHealthInsight,
+  type DeshiFoodCategory,
+  type DeshiFoodItem,
+  type InsightIconKey,
+  type InsightTone,
+} from "@/modules/calories/insights-data";
+import { useOjonProfile } from "@/modules/ojon-profile/store";
+
+const DESHI_FOODS = deshiFoodsRaw as readonly DeshiFoodItem[];
+
+const STORAGE_PREFIX = "hk_calorie_logs_v1:";
+const SERVING_OPTIONS = [0.5, 1, 2] as const;
+type ServingMultiplier = (typeof SERVING_OPTIONS)[number];
+
+/** Quick-start popular Dhaka foods shown inside the empty plate card for 1-tap onboarding. */
+const QUICK_STARTER_IDS = ["bhat-sada", "dim-shiddho-pair", "dudh-cha"] as const;
+
+const INITIAL_VISIBLE_FOODS = 18;
+
+export interface LoggedCalorieEntry {
+  /** Client-stable unique identifier for React keys & local removal. */
+  readonly localId: string;
+  /** Server UUID returned by `POST /api/calories/log` when synced for signed-in users. */
+  readonly serverId: string | null;
+  readonly foodId: string;
+  readonly foodName: string;
+  readonly foodNameBn: string;
+  readonly servingLabel: string;
+  readonly servings: number;
+  readonly caloriesKcal: number;
+  readonly proteinG: number;
+  readonly carbsG: number;
+  readonly fatG: number;
+  readonly createdAt: string;
+}
+
+export interface CalorieTrackerProps {
+  /** Dhaka calendar date (`YYYY-MM-DD`) computed on the server for hydration parity. */
+  readonly initialDate: string;
+}
+
+const INSIGHT_ICONS: Record<InsightIconKey, LucideIcon> = {
+  droplets: Droplets,
+  coffee: Coffee,
+  egg: Egg,
+  moon: Moon,
+  utensils: Utensils,
+  sun: Sun,
+  flame: Flame,
+  sunrise: Sunrise,
+  dumbbell: Dumbbell,
+};
+
+const INSIGHT_TONE_STYLES: Record<
+  InsightTone,
+  { badge: string; iconWrap: string; swap: string }
+> = {
+  emerald: {
+    badge: "bg-mint-soft text-emerald-deep",
+    iconWrap: "bg-mint-soft text-emerald-brand",
+    swap: "border-[rgba(15,118,110,0.16)] bg-mint-soft/70 text-emerald-deep",
+  },
+  terracotta: {
+    badge: "bg-apricot-soft text-[#9A3412]",
+    iconWrap: "bg-apricot-soft text-terracotta",
+    swap: "border-[rgba(234,88,12,0.18)] bg-apricot-soft/80 text-[#9A3412]",
+  },
+  mint: {
+    badge: "bg-mint-soft text-emerald-deep",
+    iconWrap: "bg-mint-soft text-mint-brand",
+    swap: "border-[rgba(16,185,129,0.2)] bg-mint-soft/70 text-emerald-deep",
+  },
+  turmeric: {
+    badge: "bg-[#FEF3C7] text-[#92400E]",
+    iconWrap: "bg-[#FEF3C7] text-turmeric",
+    swap: "border-[rgba(217,119,6,0.2)] bg-[#FEF3C7]/60 text-[#92400E]",
+  },
+};
+
+function getStorageKey(dateStr: string): string {
+  return `${STORAGE_PREFIX}${dateStr}`;
+}
+
+function generateLocalId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `loc_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 9)}`;
+}
+
+/**
+ * Reads and sanitizes today's persisted calorie entries from `localStorage`.
+ * Fails safely to `[]` in strict Facebook/Instagram Android in-app WebViews.
+ */
+function readLocalLogs(dateStr: string): LoggedCalorieEntry[] {
+  if (typeof window === "undefined") {
+    return [];
+  }
+
+  try {
+    const raw = window.localStorage.getItem(getStorageKey(dateStr));
+    if (!raw) {
+      return [];
+    }
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) {
+      return [];
+    }
+
+    const valid: LoggedCalorieEntry[] = [];
+    for (const item of parsed) {
+      if (!item || typeof item !== "object") continue;
+      const rec = item as Record<string, unknown>;
+      if (
+        typeof rec.localId === "string" &&
+        typeof rec.foodId === "string" &&
+        typeof rec.foodName === "string" &&
+        typeof rec.servings === "number" &&
+        typeof rec.caloriesKcal === "number" &&
+        typeof rec.proteinG === "number" &&
+        typeof rec.carbsG === "number" &&
+        typeof rec.fatG === "number"
+      ) {
+        valid.push({
+          localId: rec.localId,
+          serverId: typeof rec.serverId === "string" ? rec.serverId : null,
+          foodId: rec.foodId,
+          foodName: rec.foodName,
+          foodNameBn: typeof rec.foodNameBn === "string" ? rec.foodNameBn : "",
+          servingLabel: typeof rec.servingLabel === "string" ? rec.servingLabel : "1 serving",
+          servings: rec.servings,
+          caloriesKcal: rec.caloriesKcal,
+          proteinG: rec.proteinG,
+          carbsG: rec.carbsG,
+          fatG: rec.fatG,
+          createdAt:
+            typeof rec.createdAt === "string" ? rec.createdAt : new Date().toISOString(),
+        });
+      }
+    }
+    return valid;
+  } catch {
+    return [];
+  }
+}
+
+function writeLocalLogs(dateStr: string, entries: readonly LoggedCalorieEntry[]): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+  try {
+    window.localStorage.setItem(getStorageKey(dateStr), JSON.stringify(entries));
+  } catch {
+    // Storage quota or restricted privacy mode must never break interactive logging.
+  }
+}
+
+function formatReadableDate(dateStr: string): string {
+  const parts = dateStr.split("-").map(Number);
+  if (parts.length !== 3 || parts.some((n) => !Number.isFinite(n))) {
+    return dateStr;
+  }
+  const utcDate = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  }).format(utcDate);
+}
+
+/**
+ * Formats serving multiplier labels cleanly (`0.5x`, `1x`, `2x`).
+ */
+function formatServingBadge(servings: number): string {
+  return Number.isInteger(servings) ? `${servings}x` : `${servings}x`;
+}
+
+const EMPTY_LOGS: readonly LoggedCalorieEntry[] = Object.freeze([]);
+const logCacheByDate = new Map<string, readonly LoggedCalorieEntry[]>();
+const logListeners = new Set<() => void>();
+
+function emitLogStoreChange(): void {
+  for (const listener of logListeners) {
+    listener();
+  }
+}
+
+function getClientLogsSnapshot(dateStr: string): readonly LoggedCalorieEntry[] {
+  if (typeof window === "undefined") {
+    return EMPTY_LOGS;
+  }
+  const cached = logCacheByDate.get(dateStr);
+  if (cached !== undefined) {
+    return cached;
+  }
+  const loaded = readLocalLogs(dateStr);
+  const stable = loaded.length > 0 ? loaded : EMPTY_LOGS;
+  logCacheByDate.set(dateStr, stable);
+  return stable;
+}
+
+function getServerLogsSnapshot(): readonly LoggedCalorieEntry[] {
+  return EMPTY_LOGS;
+}
+
+function updateStoredLogs(
+  dateStr: string,
+  updater: (prev: readonly LoggedCalorieEntry[]) => readonly LoggedCalorieEntry[]
+): void {
+  const current = getClientLogsSnapshot(dateStr);
+  const next = updater(current);
+  const stable = next.length > 0 ? [...next] : EMPTY_LOGS;
+  logCacheByDate.set(dateStr, stable);
+  writeLocalLogs(dateStr, stable);
+  emitLogStoreChange();
+}
+
+function subscribeToStoredLogs(dateStr: string, onChange: () => void): () => void {
+  logListeners.add(onChange);
+  if (typeof window === "undefined") {
+    return () => {
+      logListeners.delete(onChange);
+    };
+  }
+
+  const key = getStorageKey(dateStr);
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === null || event.key === key) {
+      logCacheByDate.delete(dateStr);
+      emitLogStoreChange();
+    }
+  };
+
+  window.addEventListener("storage", handleStorage);
+  return () => {
+    logListeners.delete(onChange);
+    window.removeEventListener("storage", handleStorage);
+  };
+}
+
+/**
+ * Zero-wall Deshi calorie lookup and daily macro ring workspace.
+ */
+export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
+  const { profile, targets } = useOjonProfile();
+
+  const [dateKey] = useState<string>(initialDate);
+  const subscribeLogs = useCallback(
+    (onStoreChange: () => void) => subscribeToStoredLogs(dateKey, onStoreChange),
+    [dateKey]
+  );
+  const getSnapshot = useCallback(() => getClientLogsSnapshot(dateKey), [dateKey]);
+  const loggedItems = useSyncExternalStore(
+    subscribeLogs,
+    getSnapshot,
+    getServerLogsSnapshot
+  );
+
+  const [authUser, setAuthUser] = useState<PublicUserDTO | null>(null);
+  const [syncNotice, setSyncNotice] = useState<string | null>(null);
+
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<DeshiFoodCategory | "all">("all");
+  const [selectedServing, setSelectedServing] = useState<ServingMultiplier>(1);
+  const [showAllFoods, setShowAllFoods] = useState(false);
+  const [expandedTipId, setExpandedTipId] = useState<string | null>(null);
+  const [recentlyAddedId, setRecentlyAddedId] = useState<string | null>(null);
+  const [statusFeedback, setStatusFeedback] = useState<string | null>(null);
+
+  const insightsScrollRef = useRef<HTMLDivElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const feedbackTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const foodById = useMemo(() => {
+    const map = new Map<string, DeshiFoodItem>();
+    for (const food of DESHI_FOODS) {
+      map.set(food.id, food);
+    }
+    return map;
+  }, []);
+
+  const quickStarterFoods = useMemo(
+    () =>
+      QUICK_STARTER_IDS.map((id) => foodById.get(id)).filter(
+        (item): item is DeshiFoodItem => Boolean(item)
+      ),
+    [foodById]
+  );
+
+  // Check `/api/auth/me` on mount so authenticated users automatically sync their
+  // cloud `calorie_logs` for today while guests continue seamlessly via `localStorage`.
+  useEffect(() => {
+    let cancelled = false;
+
+    async function hydrateAuthAndCloudLogs() {
+      try {
+        const meRes = await fetch("/api/auth/me", { cache: "no-store" });
+        if (!meRes.ok || cancelled) return;
+
+        const meJson = (await meRes.json()) as {
+          ok?: boolean;
+          data?: { user?: PublicUserDTO | null };
+        };
+        const user = meJson.data?.user ?? null;
+        if (!user || cancelled) return;
+
+        setAuthUser(user);
+
+        const logsRes = await fetch(
+          `/api/calories/log?date=${encodeURIComponent(dateKey)}`,
+          { cache: "no-store" }
+        );
+        if (!logsRes.ok || cancelled) return;
+
+        const logsJson = (await logsRes.json()) as {
+          ok?: boolean;
+          data?: {
+            logs?: Array<{
+              id: string;
+              foodId: string;
+              foodName: string;
+              servings: number;
+              caloriesKcal: number;
+              proteinG: number;
+              carbsG: number;
+              fatG: number;
+              createdAt: string;
+            }>;
+          };
+        };
+
+        const serverRows = logsJson.data?.logs ?? [];
+        if (cancelled) return;
+
+        const mappedServer: LoggedCalorieEntry[] = serverRows.map((row) => {
+          const catalogItem = foodById.get(row.foodId);
+          return {
+            localId: row.id,
+            serverId: row.id,
+            foodId: row.foodId,
+            foodName: row.foodName,
+            foodNameBn: catalogItem?.nameBn ?? "",
+            servingLabel: catalogItem?.servingLabel ?? "1 serving",
+            servings: row.servings,
+            caloriesKcal: row.caloriesKcal,
+            proteinG: row.proteinG,
+            carbsG: row.carbsG,
+            fatG: row.fatG,
+            createdAt: row.createdAt,
+          };
+        });
+
+        updateStoredLogs(dateKey, (prev) => {
+          // Keep any local unsynced items alongside canonical server rows without duplicates.
+          const serverIdSet = new Set(mappedServer.map((item) => item.serverId));
+          const localUnsynced = prev.filter(
+            (item) => item.serverId === null || !serverIdSet.has(item.serverId)
+          );
+          return mappedServer.length > 0
+            ? [...mappedServer, ...localUnsynced.filter((item) => item.serverId === null)]
+            : prev;
+        });
+      } catch {
+        // Offline or slow Dhaka 4G gracefully continues using localStorage state.
+      }
+    }
+
+    void hydrateAuthAndCloudLogs();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [dateKey, foodById]);
+
+  useEffect(() => {
+    return () => {
+      if (feedbackTimeoutRef.current) {
+        clearTimeout(feedbackTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  const showTransientFeedback = useCallback((message: string, addedFoodId?: string) => {
+    setStatusFeedback(message);
+    if (addedFoodId) {
+      setRecentlyAddedId(addedFoodId);
+    }
+    if (feedbackTimeoutRef.current) {
+      clearTimeout(feedbackTimeoutRef.current);
+    }
+    feedbackTimeoutRef.current = setTimeout(() => {
+      setStatusFeedback(null);
+      setRecentlyAddedId(null);
+    }, 1800);
+  }, []);
+
+  const handleLogFood = useCallback(
+    (food: DeshiFoodItem, servingOverride?: ServingMultiplier) => {
+      const servings = servingOverride ?? selectedServing;
+      const scaled = scaleFoodMacros(food, servings);
+      const localId = generateLocalId();
+
+      const nextEntry: LoggedCalorieEntry = {
+        localId,
+        serverId: null,
+        foodId: food.id,
+        foodName: food.nameEn,
+        foodNameBn: food.nameBn,
+        servingLabel: food.servingLabel,
+        servings,
+        caloriesKcal: scaled.caloriesKcal,
+        proteinG: scaled.proteinG,
+        carbsG: scaled.carbsG,
+        fatG: scaled.fatG,
+        createdAt: new Date().toISOString(),
+      };
+
+      updateStoredLogs(dateKey, (prev) => [...prev, nextEntry]);
+
+      // Subtle tactile feedback on supported Android devices (docs/01-BRANDING-DESIGN.md §5.2).
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        navigator.vibrate(6);
+      }
+
+      trackEvent("calorie_food_logged", {
+        food_slug: food.id,
+        calories_est: scaled.caloriesKcal,
+        protein_g_est: scaled.proteinG,
+      });
+
+      showTransientFeedback(
+        `Added ${food.nameEn} (${formatServingBadge(servings)}) · +${scaled.caloriesKcal} kcal`,
+        food.id
+      );
+
+      // Sync asynchronously to `calorie_logs` when signed in without blocking UI responsiveness.
+      if (authUser) {
+        void (async () => {
+          try {
+            const response = await fetch("/api/calories/log", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                foodId: food.id,
+                foodName: food.nameEn,
+                servings,
+                caloriesKcal: scaled.caloriesKcal,
+                proteinG: scaled.proteinG,
+                carbsG: scaled.carbsG,
+                fatG: scaled.fatG,
+                loggedDate: dateKey,
+              }),
+            });
+
+            if (!response.ok) {
+              setSyncNotice("Saved on device — cloud sync will retry next visit.");
+              return;
+            }
+
+            const payload = (await response.json()) as {
+              ok?: boolean;
+              data?: { log?: { id: string } };
+            };
+            const serverId = payload.data?.log?.id ?? null;
+            if (!serverId) return;
+
+            setSyncNotice(null);
+            updateStoredLogs(dateKey, (prev) =>
+              prev.map((entry) =>
+                entry.localId === localId ? { ...entry, serverId } : entry
+              )
+            );
+          } catch {
+            setSyncNotice("Saved on device — network ektu slow lagche.");
+          }
+        })();
+      }
+    },
+    [authUser, dateKey, selectedServing, showTransientFeedback]
+  );
+
+  const handleRemoveEntry = useCallback(
+    (entry: LoggedCalorieEntry) => {
+      updateStoredLogs(dateKey, (prev) =>
+        prev.filter((item) => item.localId !== entry.localId)
+      );
+
+      showTransientFeedback(`Removed ${entry.foodName}`);
+
+      if (authUser && entry.serverId) {
+        void fetch(`/api/calories/log?id=${encodeURIComponent(entry.serverId)}`, {
+          method: "DELETE",
+        }).catch(() => {
+          // Local deletion already persisted; transient network errors never block UX.
+        });
+      }
+    },
+    [authUser, dateKey, showTransientFeedback]
+  );
+
+  const totals = useMemo(() => {
+    let kcal = 0;
+    let protein = 0;
+    let carbs = 0;
+    let fat = 0;
+
+    for (const item of loggedItems) {
+      kcal += item.caloriesKcal;
+      protein += item.proteinG;
+      carbs += item.carbsG;
+      fat += item.fatG;
+    }
+
+    return {
+      kcal: Math.round(kcal),
+      protein: Math.round(protein * 10) / 10,
+      carbs: Math.round(carbs * 10) / 10,
+      fat: Math.round(fat * 10) / 10,
+    };
+  }, [loggedItems]);
+
+  const filteredFoods = useMemo(
+    () => filterDeshiFoods(DESHI_FOODS, searchQuery, selectedCategory),
+    [searchQuery, selectedCategory]
+  );
+
+  const isFiltering = searchQuery.trim().length > 0 || selectedCategory !== "all";
+  const visibleFoods = useMemo(() => {
+    if (isFiltering || showAllFoods) {
+      return filteredFoods;
+    }
+    return filteredFoods.slice(0, INITIAL_VISIBLE_FOODS);
+  }, [filteredFoods, isFiltering, showAllFoods]);
+
+  const scrollInsightsBy = useCallback((direction: "prev" | "next") => {
+    const container = insightsScrollRef.current;
+    if (!container) return;
+    const step = Math.min(340, Math.max(260, Math.round(container.clientWidth * 0.85)));
+    container.scrollBy({
+      left: direction === "next" ? step : -step,
+      behavior: "smooth",
+    });
+  }, []);
+
+  const readableDate = useMemo(() => formatReadableDate(dateKey), [dateKey]);
+
+  return (
+    <div className="w-full overflow-x-clip">
+      {/* Editorial Daylight Header */}
+      <section
+        style={{ backgroundImage: "var(--grad-hero-mesh)" }}
+        className="border-b border-[rgba(17,24,21,0.08)] pb-6 pt-6 sm:pb-8 sm:pt-10"
+      >
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <h1 className="font-display text-3xl font-extrabold leading-[1.1] tracking-[-0.03em] text-ink sm:text-4xl">
+                <span className="text-ojon-gradient">Deshi Calorie</span> Lookup
+              </h1>
+              <p className="mt-2.5 bangla-safe text-sm text-ink-secondary sm:text-base">
+                Bhat, dal, dim, singara ba dudh cha — 1-tap-e log korun ar live Apple Health
+                macro ring-e dekhun ajk koto calorie baki ache.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href="/"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[rgba(17,24,21,0.08)] bg-surface px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:border-emerald-brand/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+              >
+                <SlidersHorizontal
+                  className="h-3.5 w-3.5 text-emerald-brand"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="tnum">
+                  {profile.weightKg} kg · {targets.goalMeta.shortLabel}
+                </span>
+              </Link>
+
+              <span
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold ${
+                  authUser
+                    ? "border-[rgba(15,118,110,0.2)] bg-mint-soft text-emerald-deep"
+                    : "border-[rgba(17,24,21,0.08)] bg-subtle text-ink-secondary"
+                }`}
+              >
+                {authUser ? (
+                  <>
+                    <Cloud className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    <span>Cloud synced · {authUser.display_name}</span>
+                  </>
+                ) : (
+                  <>
+                    <HardDrive className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    <span>Saved on device · Zero login</span>
+                  </>
+                )}
+              </span>
+            </div>
+          </div>
+
+          {syncNotice && (
+            <p
+              role="status"
+              className="mt-3 bangla-safe text-xs font-medium text-ink-secondary"
+            >
+              {syncNotice}
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* Main Content Container */}
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pt-6 sm:px-6 sm:pt-8">
+        {/* Live Macro Rings + Today's Plate */}
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-7">
+            <MacroRing
+              kcal={totals.kcal}
+              kcalTarget={targets.kcalTarget}
+              protein={totals.protein}
+              proteinTarget={targets.proteinTargetG}
+              carbs={totals.carbs}
+              carbsTarget={targets.carbsTargetG}
+              fat={totals.fat}
+              fatTarget={targets.fatTargetG}
+              title={`Today's Rings (${readableDate})`}
+              subtitle={`${targets.goalMeta.label} · Target ${targets.kcalTarget} kcal & ${targets.proteinTargetG}g protein`}
+              className="h-full"
+            />
+          </div>
+
+          {/* Today's Logged Plate */}
+          <section
+            aria-label="Today's Logged Meals"
+            className="flex min-w-0 flex-col rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6 lg:col-span-5"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h2 className="font-display text-lg font-bold tracking-tight text-ink">
+                  Ajker Plate
+                </h2>
+                <p className="tnum text-xs font-medium text-ink-muted">
+                  {loggedItems.length}{" "}
+                  {loggedItems.length === 1 ? "item logged" : "items logged"} · {totals.kcal}{" "}
+                  kcal
+                </p>
+              </div>
+
+              <span className="tnum rounded-full bg-subtle px-3 py-1 text-xs font-semibold text-ink-secondary">
+                P {totals.protein}g · C {totals.carbs}g · F {totals.fat}g
+              </span>
+            </div>
+
+            {loggedItems.length === 0 ? (
+              <div className="mt-4 flex flex-1 flex-col justify-between rounded-2xl border border-dashed border-[rgba(17,24,21,0.12)] bg-canvas p-4">
+                <div>
+                  <p className="bangla-safe text-sm font-medium text-ink">
+                    Ajk ekhono kono khabar log koren ni.
+                  </p>
+                  <p className="mt-1 bangla-safe text-xs text-ink-secondary">
+                    Niche theke search kore 1-tap-e add korun, ba ekhan theke shuru korun:
+                  </p>
+                </div>
+
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {quickStarterFoods.map((food) => (
+                    <button
+                      key={food.id}
+                      type="button"
+                      onClick={() => handleLogFood(food, 1)}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[rgba(17,24,21,0.08)] bg-surface px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:border-emerald-brand hover:bg-mint-soft hover:text-emerald-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                    >
+                      <Plus
+                        className="h-3.5 w-3.5 text-emerald-brand"
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      />
+                      <span>{food.nameBn}</span>
+                      <span className="tnum text-ink-muted">({food.kcal})</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <ul className="mt-4 flex max-h-[260px] flex-1 flex-col gap-2 overflow-y-auto pr-0.5">
+                <AnimatePresence initial={false}>
+                  {loggedItems.map((entry) => (
+                    <m.li
+                      key={entry.localId}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.2, ease: EASE_OUT_APPLE }}
+                      className="flex items-center justify-between gap-2 rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas px-3.5 py-2.5"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="truncate text-sm font-semibold text-ink">
+                            {entry.foodName}
+                          </span>
+                          <span className="tnum rounded-full bg-mint-soft px-2 py-0.5 text-[11px] font-bold text-emerald-deep">
+                            {formatServingBadge(entry.servings)}
+                          </span>
+                        </div>
+                        <p className="tnum mt-0.5 text-xs text-ink-secondary">
+                          <span className="font-bold text-ink">{entry.caloriesKcal} kcal</span> ·
+                          P {entry.proteinG}g · C {entry.carbsG}g · F {entry.fatG}g
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveEntry(entry)}
+                        aria-label={`Remove ${entry.foodName}`}
+                        className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                      >
+                        <Trash2 className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                      </button>
+                    </m.li>
+                  ))}
+                </AnimatePresence>
+              </ul>
+            )}
+
+            {/* Live screen-reader & visual feedback strip */}
+            <div aria-live="polite" className="mt-3 min-h-[24px]">
+              {statusFeedback && (
+                <p className="inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-3 py-1 text-xs font-semibold text-emerald-deep">
+                  <Check className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
+                  <span className="tnum">{statusFeedback}</span>
+                </p>
+              )}
+            </div>
+          </section>
+        </div>
+
+        {/* Deshi 85+ Food Lookup & 1-Tap Logger */}
+        <section
+          aria-label="Deshi Food Calorie Lookup"
+          className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-4 sm:p-6"
+        >
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="font-display text-xl font-bold tracking-tight text-ink">
+                Deshi Food Directory{" "}
+                <span className="tnum font-semibold text-ink-muted">
+                  ({DESHI_FOODS.length} items)
+                </span>
+              </h2>
+              <p className="mt-1 bangla-safe text-sm text-ink-secondary">
+                English, Bangla (ভাত, ডিম, চা) ba Banglish-e khujun — portion select kore + Add
+                tap korun.
+              </p>
+            </div>
+
+            {/* Serving Multiplier Segmented Toggle (`0.5x` / `1x` / `2x`) */}
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-semibold text-ink-secondary">Portion:</span>
+              <div
+                role="group"
+                aria-label="Serving size multiplier"
+                className="inline-flex items-center gap-1 rounded-full border border-[rgba(17,24,21,0.08)] bg-subtle p-1"
+              >
+                {SERVING_OPTIONS.map((multiplier) => {
+                  const isActive = selectedServing === multiplier;
+                  return (
+                    <button
+                      key={multiplier}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => setSelectedServing(multiplier)}
+                      className={`tnum relative inline-flex min-h-[44px] min-w-[48px] items-center justify-center rounded-full px-3 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
+                        isActive ? "text-surface" : "text-ink-secondary hover:text-ink"
+                      }`}
+                    >
+                      {isActive && (
+                        <m.span
+                          layoutId="calorie-serving-pill"
+                          transition={SPRING_SNAPPY}
+                          className="absolute inset-0 rounded-full bg-emerald-brand"
+                        />
+                      )}
+                      <span className="relative z-10">{formatServingBadge(multiplier)}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Search Input */}
+          <div className="mt-4">
+            <label htmlFor="deshi-food-search" className="sr-only">
+              Search Deshi foods in English, Bangla, or Banglish
+            </label>
+            <div className="relative flex items-center">
+              <Search
+                className="pointer-events-none absolute left-4 h-5 w-5 text-ink-muted"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <input
+                ref={searchInputRef}
+                id="deshi-food-search"
+                type="search"
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                placeholder="Search bhat, singara, dim, cha, oats, ভাত, ডিম..."
+                autoComplete="off"
+                className="min-h-[48px] w-full rounded-2xl border border-[rgba(17,24,21,0.1)] bg-canvas py-3 pl-11 pr-12 text-base text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
+              />
+              {searchQuery.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    searchInputRef.current?.focus();
+                  }}
+                  aria-label="Clear food search"
+                  className="absolute right-1.5 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                >
+                  <X className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Contained Horizontal Category Filter Bar */}
+          <div className="mt-3.5 w-full overflow-hidden">
+            <div
+              role="tablist"
+              aria-label="Food categories"
+              className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={selectedCategory === "all"}
+                onClick={() => setSelectedCategory("all")}
+                className={`tnum inline-flex min-h-[44px] shrink-0 items-center rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
+                  selectedCategory === "all"
+                    ? "border-emerald-brand bg-emerald-brand text-surface"
+                    : "border-[rgba(17,24,21,0.08)] bg-canvas text-ink-secondary hover:border-emerald-brand/40 hover:text-ink"
+                }`}
+              >
+                All ({DESHI_FOODS.length})
+              </button>
+
+              {DESHI_FOOD_CATEGORIES.map((category) => {
+                const isSelected = selectedCategory === category.id;
+                return (
+                  <button
+                    key={category.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setSelectedCategory(category.id)}
+                    className={`inline-flex min-h-[44px] shrink-0 items-center rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
+                      isSelected
+                        ? "border-emerald-brand bg-emerald-brand text-surface"
+                        : "border-[rgba(17,24,21,0.08)] bg-canvas text-ink-secondary hover:border-emerald-brand/40 hover:text-ink"
+                    }`}
+                  >
+                    {category.shortLabel}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Result Count & Food Cards Grid */}
+          <div className="mt-4 flex items-center justify-between gap-2 text-xs font-medium text-ink-muted">
+            <span className="tnum">
+              Showing {visibleFoods.length} of {filteredFoods.length} matching foods (
+              {formatServingBadge(selectedServing)} serving)
+            </span>
+            {isFiltering && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  setSelectedCategory("all");
+                }}
+                className="inline-flex min-h-[44px] items-center rounded-full px-3 text-xs font-semibold text-emerald-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+              >
+                Reset filters
+              </button>
+            )}
+          </div>
+
+          {visibleFoods.length === 0 ? (
+            <div className="mt-4 rounded-2xl border border-dashed border-[rgba(17,24,21,0.12)] bg-canvas p-6 text-center">
+              <p className="bangla-safe text-sm font-semibold text-ink">
+                &ldquo;{searchQuery}&rdquo; diye kono deshi food khuje pawa jayni.
+              </p>
+              <p className="mt-1 bangla-safe text-xs text-ink-secondary">
+                Try korun: <span className="font-semibold text-ink">bhat</span>,{" "}
+                <span className="font-semibold text-ink">dim</span>,{" "}
+                <span className="font-semibold text-ink">singara</span>,{" "}
+                <span className="font-semibold text-ink">cha</span>,{" "}
+                <span className="font-semibold text-ink">khichuri</span>, ba{" "}
+                <span className="font-semibold text-ink">oats</span>.
+              </p>
+            </div>
+          ) : (
+            <>
+              <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
+                {visibleFoods.map((food) => {
+                  const scaled = scaleFoodMacros(food, selectedServing);
+                  const isTipOpen = expandedTipId === food.id;
+                  const isJustAdded = recentlyAddedId === food.id;
+
+                  return (
+                    <article
+                      key={food.id}
+                      className="flex flex-col justify-between gap-3 rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas p-4 transition-colors hover:border-[rgba(15,118,110,0.22)]"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                            <h3 className="font-display text-base font-bold leading-snug text-ink">
+                              {food.nameEn}
+                            </h3>
+                            <span
+                              lang="bn"
+                              className="bangla-safe text-sm font-medium text-ink-secondary"
+                            >
+                              {food.nameBn}
+                            </span>
+                          </div>
+                          <p className="mt-0.5 text-xs text-ink-muted">
+                            {food.servingLabel}
+                            {selectedServing !== 1 && (
+                              <span className="tnum ml-1.5 font-semibold text-emerald-brand">
+                                × {selectedServing}
+                              </span>
+                            )}
+                          </p>
+                        </div>
+
+                        <m.button
+                          type="button"
+                          whileTap={TAP_SCALE}
+                          onClick={() => handleLogFood(food)}
+                          aria-label={`Add ${food.nameEn} (${formatServingBadge(selectedServing)})`}
+                          className={`inline-flex min-h-[44px] min-w-[84px] shrink-0 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
+                            isJustAdded
+                              ? "bg-emerald-deep text-surface"
+                              : "bg-emerald-brand text-surface hover:bg-emerald-deep"
+                          }`}
+                        >
+                          {isJustAdded ? (
+                            <>
+                              <Check className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+                              <span>Added</span>
+                            </>
+                          ) : (
+                            <>
+                              <Plus className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+                              <span>Add</span>
+                            </>
+                          )}
+                        </m.button>
+                      </div>
+
+                      {/* Macro Strip */}
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="tnum flex flex-wrap items-center gap-1.5 text-xs">
+                          <span className="rounded-full bg-apricot-soft px-2.5 py-1 font-bold text-[#9A3412]">
+                            {scaled.caloriesKcal} kcal
+                          </span>
+                          <span className="rounded-full bg-mint-soft px-2.5 py-1 font-semibold text-emerald-deep">
+                            P {scaled.proteinG}g
+                          </span>
+                          <span className="rounded-full bg-surface px-2.5 py-1 font-medium text-ink-secondary">
+                            C {scaled.carbsG}g
+                          </span>
+                          <span className="rounded-full bg-surface px-2.5 py-1 font-medium text-ink-secondary">
+                            F {scaled.fatG}g
+                          </span>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedTipId((current) =>
+                              current === food.id ? null : food.id
+                            )
+                          }
+                          aria-expanded={isTipOpen}
+                          className="inline-flex min-h-[44px] items-center rounded-full px-2.5 text-xs font-semibold text-emerald-brand hover:bg-mint-soft/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                        >
+                          {isTipOpen ? "Hide tip" : "Dhaka tip"}
+                        </button>
+                      </div>
+
+                      {isTipOpen && (
+                        <p className="bangla-safe rounded-xl border border-[rgba(15,118,110,0.14)] bg-surface px-3 py-2 text-xs text-ink-secondary">
+                          {food.healthTipBn}
+                        </p>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+
+              {!isFiltering && filteredFoods.length > INITIAL_VISIBLE_FOODS && (
+                <div className="mt-5 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllFoods((prev) => !prev)}
+                    className="tnum inline-flex min-h-[44px] items-center justify-center rounded-full border border-[rgba(17,24,21,0.12)] bg-canvas px-6 text-sm font-semibold text-ink transition-colors hover:border-emerald-brand hover:bg-mint-soft hover:text-emerald-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                  >
+                    {showAllFoods
+                      ? "Show fewer foods"
+                      : `Show all ${filteredFoods.length} Deshi foods`}
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+        </section>
+
+        {/* Swipeable Bangla/Banglish Health Insights Carousel */}
+        <section aria-label="Dhaka Health Insights" className="min-w-0">
+          <div className="flex items-end justify-between gap-3">
+            <div>
+              <h2 className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
+                Dhaka Health Insights
+              </h2>
+              <p className="mt-1 bangla-safe text-sm text-ink-secondary">
+                No guilt, no body-shaming — practical Dhaka swap math je-ta protidin kaje lage.
+              </p>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={() => scrollInsightsBy("prev")}
+                aria-label="Previous health insight"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[rgba(17,24,21,0.1)] bg-surface text-ink transition-colors hover:border-emerald-brand hover:text-emerald-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+              >
+                <ChevronLeft className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollInsightsBy("next")}
+                aria-label="Next health insight"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[rgba(17,24,21,0.1)] bg-surface text-ink transition-colors hover:border-emerald-brand hover:text-emerald-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+              >
+                <ChevronRight className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          {/* Contained horizontal snap-scroll carousel — guarantees zero page-level overflow */}
+          <div className="mt-4 w-full overflow-hidden">
+            <div
+              ref={insightsScrollRef}
+              className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {HEALTH_INSIGHTS.map((insight: CalorieHealthInsight) => {
+                const Icon = INSIGHT_ICONS[insight.iconKey];
+                const styles = INSIGHT_TONE_STYLES[insight.tone];
+
+                return (
+                  <article
+                    key={insight.id}
+                    className="flex w-[82vw] max-w-[330px] shrink-0 snap-start flex-col justify-between rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:w-[330px]"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${styles.badge}`}
+                        >
+                          <Icon className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                          <span>{insight.tag}</span>
+                        </span>
+                        <span className="tnum text-xs font-bold text-ink-muted">
+                          {insight.kcalImpactLabel}
+                        </span>
+                      </div>
+
+                      <h3
+                        lang="bn"
+                        className="mt-3.5 bangla-safe font-display text-base font-bold text-ink"
+                      >
+                        {insight.titleBn}
+                      </h3>
+                      <p className="mt-2 bangla-safe text-sm text-ink-secondary">
+                        {insight.bodyBn}
+                      </p>
+                    </div>
+
+                    <div
+                      className={`mt-4 rounded-2xl border px-3.5 py-2.5 text-xs font-semibold ${styles.swap}`}
+                    >
+                      {insight.swapHighlight}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Contextual CTA bridging daily tracking to Dhaka homemade kitchens */}
+        <section className="flex flex-col items-start justify-between gap-4 rounded-[24px] border border-[rgba(15,118,110,0.16)] bg-mint-soft/60 p-5 sm:flex-row sm:items-center sm:p-6">
+          <div>
+            <h2 className="font-display text-lg font-bold tracking-tight text-emerald-deep">
+              Hotel-er tel komiye everyday clean meal box khujchen?
+            </h2>
+            <p className="mt-1 bangla-safe text-sm text-ink-secondary">
+              Apnar {targets.kcalTarget} kcal &amp; {targets.proteinTargetG}g protein target-er
+              shathe matched taste-checked Dhaka home kitchens dekhun.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2.5">
+            <Link
+              href="/"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-5 text-sm font-bold text-surface transition-colors hover:bg-emerald-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-deep"
+            >
+              Explore Kitchens
+            </Link>
+            <Link
+              href="/diet"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[rgba(17,24,21,0.12)] bg-surface px-5 text-sm font-semibold text-ink transition-colors hover:border-emerald-brand hover:text-emerald-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+            >
+              Build Free Diet Plan
+            </Link>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
