@@ -104,7 +104,7 @@
 
 ## Milestone 3: Verified Reviews, Anti-Fraud Wallet & Operations (Days 7–9)
 
-* \[ \] **T-11: Verified Photo Review API with SHA-256 Dedupe & Velocity Caps**
+* \[x\] **T-11: Verified Photo Review API with SHA-256 Dedupe & Velocity Caps**
 
   * **Branch:** `feat/T-11-verified-reviews-api`
   * **Files:** `src/modules/reviews-wallet/schemas.ts`, `src/modules/reviews-wallet/review-service.ts`, `src/app/api/reviews/route.ts`

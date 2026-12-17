@@ -83,3 +83,10 @@
 - **Files Created/Modified:** `src/modules/kitchens/schemas.ts`, `src/modules/kitchens/reveal-service.ts`, `src/app/api/kitchens/[id]/reveal/route.ts`, `src/modules/kitchens/components/RevealWhatsAppSheet.tsx`, `src/modules/kitchens/components/MenuSection.tsx`, `src/modules/kitchens/__tests__/reveal-service.test.ts`, `src/modules/auth/service.ts`, `src/modules/auth/session.ts`
 - **Key Decisions / Gotchas:** Authenticated `POST /api/kitchens/[id]/reveal` enforces composite hourly+daily rate limits, invokes `reveal_contact_and_log` RPC (`kitchen` & `coach`), fires non-blocking n8n 36h webhook (`X-HK-Webhook-Secret`), and morphs `<RevealWhatsAppSheet />` into Unlocked state with `Open WhatsApp` + FB/IG WebView 1-tap `Copy Phone` & `Copy Demo Message` fallbacks; offline dev/CI auth fallback strictly gated by `!hasAdminSupabaseEnv() && process.env.VERCEL !== "1"`.
 - **Next Unchecked Task:** `T-11` (Milestone 3: Verified Reviews, Anti-Fraud Wallet & Operations)
+
+## [2026-12-17] T-11 — Verified Photo Review API with SHA-256 Dedupe & Velocity Caps
+- **Branch:** `feat/T-11-verified-reviews-api` (merged to `main`)
+- **Status:** Completed & Verified (`test` 70/70, `lint`, `typecheck`, `build` green)
+- **Files Created/Modified:** `src/lib/file-security.ts`, `src/modules/reviews-wallet/schemas.ts`, `src/modules/reviews-wallet/review-service.ts`, `src/app/api/reviews/route.ts`, `src/modules/reviews-wallet/__tests__/review-service.test.ts`
+- **Key Decisions / Gotchas:** Strict magic-byte file inspection + JPEG `APP1` EXIF stripping run *before* `computeSha256Hex` so EXIF edits cannot bypass duplicate-photo detection (`409 DUPLICATE_PHOTO`); orphan storage rollback on RPC failure; offline dev/CI store enforces identical `403`/`409`/`1/kitchen/7d`/`3/week` anti-fraud rules.
+- **Next Unchecked Task:** `T-12`
