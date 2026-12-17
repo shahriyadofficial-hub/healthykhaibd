@@ -202,7 +202,7 @@
 
 ## Milestone 5: QA, Security Hardening, CI/CD & Launch Automation (Days 13–15)
 
-* \[ \] **T-21: Transparent Co-Op Meta Ad Pool Public Page (`/partners/ads`)**
+* \[x\] **T-21: Transparent Co-Op Meta Ad Pool Public Page (`/partners/ads`)**
 
   * **Branch:** `feat/T-21-coop-ad-transparency`
   * **Files:** `src/app/partners/ads/page.tsx`, `src/modules/kitchens/components/AdPoolLedger.tsx`

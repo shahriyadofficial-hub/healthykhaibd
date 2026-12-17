@@ -153,3 +153,10 @@
 - **Files Created/Modified:** `package.json`, `package-lock.json`, `src/modules/ojon-profile/score.ts`, `src/modules/ojon-profile/components/HabitQuiz.tsx`, `src/modules/ojon-profile/components/ShareableScoreCard.tsx`, `src/modules/ojon-profile/components/OjonProfilePageClient.tsx`, `src/app/ojon/page.tsx`, `src/app/api/ojon-profile/route.ts`, `src/modules/ojon-profile/__tests__/score.test.ts`
 - **Key Decisions / Gotchas:** Deterministic 0–100 scoring across 6 non-shaming Dhaka archetypes; `next/dynamic({ ssr: false })` + click-time `html-to-image` dynamic import exports `1080x1920` 9:16 PNG with zero PII; authenticated `/api/ojon-profile` enforces Zod DB ranges and owner-scoped `user_id`.
 - **Next Unchecked Task:** `T-21` (Milestone 5: QA, Security Hardening, CI/CD, Requested Polish/Upcoming Locked Flows & Launch Automation)
+
+## [2026-12-17] T-21 — Transparent Co-Op Meta Ad Pool Public Page (`/partners/ads`)
+- **Branch:** `feat/T-21-coop-ad-transparency` (merged to `main`)
+- **Status:** Completed & Verified (`test` 144/144, `lint`, `typecheck`, `build`, Playwright `390x844` & `1440x900` green)
+- **Files Created/Modified:** `src/modules/kitchens/service.ts`, `src/modules/kitchens/components/AdPoolLedger.tsx`, `src/app/partners/ads/page.tsx`, `src/modules/kitchens/__tests__/ad-pool.test.ts`
+- **Key Decisions / Gotchas:** Public ISR (`revalidate = 300`, `ad-pool` tag) ledger via `createSupabaseAnonClient()` with explicit zero-PII columns and strict `https://` proof URL validation; preserves `[COOP_AD_PRICE_TBD]` honestly with qualitative explanation + optional `[SAMPLE]` preview toggle.
+- **Next Unchecked Task:** Brand Logo + Design Guideline v1 Polish -> Locked Phase 2 Flows -> `T-22`
