@@ -132,3 +132,10 @@
 - **Files Created/Modified:** `src/modules/diet-engine/deshi-blueprint.ts`, `src/app/api/diet/generate/route.ts`, `src/modules/diet-engine/components/SmartDietBuilder.tsx`, `src/app/diet/page.tsx`, `src/modules/diet-engine/__tests__/deshi-blueprint.test.ts`
 - **Key Decisions / Gotchas:** Deterministic Deshi blueprint respects `dailyBudgetBdt` & dietary preferences with zero-PII Master AI Prompt; optional Gemini Flash passes `GEMINI_API_KEY` solely via `x-goog-api-key` header (`8s` timeout, `1/7d/user` quota) with guaranteed silent HTTP `200` fallback to `local_blueprint`; wired into `/diet` `builderSlot`.
 - **Next Unchecked Task:** `T-18`
+
+## [2026-12-17] T-18 — Diet Plan Tab — Option 3 (Expert Online Coach Directory)
+- **Branch:** `feat/T-18-expert-coaches` (merged to `main`)
+- **Status:** Completed & Verified (`test` 124/124, `lint`, `typecheck`, `build`, Playwright `390x844` & `1440x900`, SSR/RSC zero-coach-leak proof green)
+- **Files Created/Modified:** `src/modules/diet-engine/coach-service.ts`, `src/modules/diet-engine/components/CoachDirectory.tsx`, `src/app/diet/page.tsx`, `src/modules/diet-engine/__tests__/coach-service.test.ts`
+- **Key Decisions / Gotchas:** Explicit `PUBLIC_COACH_COLUMNS` + `toPublicCoachDTO` sanitizer guarantees zero `coach_contacts` leakage in `/diet.{html,rsc}`; reused `<RevealWhatsAppSheet targetType="coach" />` matching seeded `[SAMPLE] Coach Arafat` UUID cleanly.
+- **Next Unchecked Task:** `T-19`

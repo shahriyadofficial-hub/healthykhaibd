@@ -171,7 +171,7 @@
   * **Verify:** `npm run typecheck && npm run build` + test both `local` and graceful fallback modes
   * **Complexity:** Medium
 
-* \[ \] **T-18: Diet Plan Tab — Option 3 (Expert Online Coach Directory)**
+* \[x\] **T-18: Diet Plan Tab — Option 3 (Expert Online Coach Directory)**
 
   * **Branch:** `feat/T-18-expert-coaches`
   * **Files:** `src/modules/diet-engine/components/CoachDirectory.tsx`
