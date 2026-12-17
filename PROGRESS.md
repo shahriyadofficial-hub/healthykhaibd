@@ -41,3 +41,17 @@
 - **Files Created/Modified:** `src/modules/auth/schemas.ts`, `src/modules/auth/session.ts`, `src/modules/auth/service.ts`, `src/modules/auth/__tests__/auth.test.ts`, `src/app/api/auth/whatsapp/init/route.ts`, `src/app/api/auth/whatsapp/status/route.ts`, `src/app/api/webhooks/whatsapp-verify/route.ts`, `src/app/api/auth/me/route.ts`
 - **Key Decisions / Gotchas:** Implemented HS256 `hk_session` `HttpOnly` JWT cookie (`jose`), DB-verified `getSessionUser`, constant-time `verifyWebhookSecret`, sender-phone ownership check (`403 PHONE_MISMATCH`), honeypot silent rejection, and dual-mode `AUTH_MODE` preserving `[OFFICIAL_WHATSAPP_NUMBER_TBD]`.
 - **Next Unchecked Task:** `T-03` (remote Supabase project creation, migrations `001`–`003` apply & live RLS verification) -> then `T-06`
+
+## [2026-12-17] T-03 (Part 2: Live Supabase Provisioning & RLS Proof) — Supabase Clients, Migrations & Strict RLS Verification
+- **Branch:** `main` (Supabase project `healthykhaibd` ref `pkwkqieexzjosrkmktrm` in `ap-southeast-1`)
+- **Status:** Completed & Verified (Migrations `001`–`004` applied remotely; live REST RLS + Security Advisor green)
+- **Files Created/Modified:** `supabase/migrations/004_harden_recalc_trigger_execute.sql`, `TASKS.md`
+- **Key Decisions / Gotchas:** Verified all 19 tables have `rls_enabled = true`; live PostgREST `anon` requests returned `401` for `kitchen_contacts`, `coach_contacts`, and `POST wallet_ledger`, while `kitchens` (1 `[SAMPLE]` row) & `areas` (19 Dhaka areas) returned `200`. Added migration `004` to revoke `EXECUTE` on `recalc_kitchen_stats()` from `anon`/`authenticated`, clearing all Supabase Security Advisor warnings.
+- **Next Unchecked Task:** `T-07`
+
+## [2026-12-17] T-06 — Interactive "Apnar Ojon Koto?" Weight Dial & Instant Macro Matcher
+- **Branch:** `feat/T-06-ojon-hero-dial` (merged to `main`)
+- **Status:** Completed & Verified (`test` 31/31, `lint`, `typecheck`, `build`, Playwright `390x844` & `1440x900` green)
+- **Files Created/Modified:** `src/modules/ojon-profile/calculations.ts`, `src/modules/ojon-profile/store.ts`, `src/modules/ojon-profile/components/OjonHeroDial.tsx`, `src/modules/ojon-profile/__tests__/calculations.test.ts`, `src/app/page.tsx`
+- **Key Decisions / Gotchas:** Built full-bleed daylight mesh hero with `.text-ojon-gradient` + `.tnum` kg readout, `38–130 kg` GPU-spring ruler slider, all 6 Banglish weight zones in fixed-min-height container (`CLS = 0.00048`), `useSyncExternalStore` `localStorage` persistence, Jan 1 urgency strip, and `<MacroRing />`.
+- **Next Unchecked Task:** `T-07`

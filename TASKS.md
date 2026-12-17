@@ -24,7 +24,7 @@
   * **Verify:** `npm run typecheck && npm run build` + Playwright mobile `390x844` check (`>= 44px` touch targets, zero overflow)
   * **Complexity:** Medium
 
-* \[ \] **T-03: Supabase Clients, Migrations & Strict RLS Verification**
+* \[x\] **T-03: Supabase Clients, Migrations & Strict RLS Verification**
 
   * **Branch:** `feat/T-03-supabase-schema-rls`
   * **Files:** `supabase/migrations/001_initial_schema.sql`, `supabase/migrations/002_rls_and_atomic_rpcs.sql`, `supabase/migrations/003_seed_dhaka_areas_and_sample_data.sql`, `src/lib/supabase/server.ts`, `src/lib/supabase/admin.ts`, `src/lib/supabase/types.ts`
@@ -55,7 +55,7 @@
 
 ## Milestone 2: Discovery, "Apnar Ojon Koto?" Hero & WhatsApp Reveal Gate (Days 4–6)
 
-* \[ \] **T-06: Interactive "Apnar Ojon Koto?" Weight Dial & Instant Macro Matcher**
+* \[x\] **T-06: Interactive "Apnar Ojon Koto?" Weight Dial & Instant Macro Matcher**
 
   * **Branch:** `feat/T-06-ojon-hero-dial`
   * **Files:** `src/modules/ojon-profile/calculations.ts`, `src/modules/ojon-profile/components/OjonHeroDial.tsx`, `src/modules/ojon-profile/store.ts`
