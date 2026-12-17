@@ -155,17 +155,29 @@ export interface KitchenExplorerProps {
   initialKitchens: readonly PublicKitchenDTO[];
   /** Active Dhaka neighborhoods for area filtering and empty-area voting labels. */
   areas: readonly PublicAreaDTO[];
+  /**
+   * Optional route-scoped Dhaka area slug (used by `/dhaka/[area]` landing pages).
+   * Keeps SSR and initial hydration pre-filtered to the URL neighborhood without
+   * flashing "All Dhaka" or clashing with a stale `localStorage` selection.
+   */
+  initialAreaSlug?: string;
 }
 
 /**
- * Interactive Dhaka kitchen directory below the Ojon hero dial.
+ * Interactive Dhaka kitchen directory below the Ojon hero dial or neighborhood header.
  * Syncs neighborhood selection and recommended ranking live with `useOjonProfile()`.
  */
 export function KitchenExplorer({
   initialKitchens,
   areas,
+  initialAreaSlug,
 }: KitchenExplorerProps) {
   const { profile, targets, setAreaSlug } = useOjonProfile();
+
+  const isRouteScoped = initialAreaSlug !== undefined;
+  const resetTargetArea = initialAreaSlug ?? DEFAULT_AREA_SLUG;
+  const [scopedAreaSlug, setScopedAreaSlug] = useState<string>(resetTargetArea);
+  const activeAreaSlug = isRouteScoped ? scopedAreaSlug : profile.areaSlug;
 
   const [priceTier, setPriceTier] = useState<PriceTierFilter>("all");
   const [dietTag, setDietTag] = useState<DietFilterValue>("all");
@@ -173,23 +185,23 @@ export function KitchenExplorer({
   const [sortBy, setSortBy] = useState<KitchenSortOption>("recommended");
 
   const selectedArea = useMemo(
-    () => areas.find((area) => area.slug === profile.areaSlug) ?? null,
-    [areas, profile.areaSlug]
+    () => areas.find((area) => area.slug === activeAreaSlug) ?? null,
+    [areas, activeAreaSlug]
   );
 
   // Track kitchens in the chosen Dhaka neighborhood BEFORE secondary filters so we can
   // distinguish an uncovered area (EmptyAreaVoteCard) from overly narrow budget/diet filters.
   const areaKitchens = useMemo(() => {
-    if (profile.areaSlug === DEFAULT_AREA_SLUG) return initialKitchens;
+    if (activeAreaSlug === DEFAULT_AREA_SLUG) return initialKitchens;
     return initialKitchens.filter((kitchen) =>
-      kitchen.area_slugs.includes(profile.areaSlug)
+      kitchen.area_slugs.includes(activeAreaSlug)
     );
-  }, [initialKitchens, profile.areaSlug]);
+  }, [initialKitchens, activeAreaSlug]);
 
   const visibleKitchens = useMemo(
     () =>
       applyExplorerFilters(initialKitchens, {
-        areaSlug: profile.areaSlug,
+        areaSlug: activeAreaSlug,
         priceTier,
         dietTag,
         deliverySlot,
@@ -198,7 +210,7 @@ export function KitchenExplorer({
       }),
     [
       initialKitchens,
-      profile.areaSlug,
+      activeAreaSlug,
       priceTier,
       dietTag,
       deliverySlot,
@@ -208,7 +220,7 @@ export function KitchenExplorer({
   );
 
   const isEmptyArea =
-    profile.areaSlug !== DEFAULT_AREA_SLUG && areaKitchens.length === 0;
+    activeAreaSlug !== DEFAULT_AREA_SLUG && areaKitchens.length === 0;
 
   const hasSecondaryFilters =
     priceTier !== "all" || dietTag !== "all" || deliverySlot !== "all";
@@ -239,6 +251,9 @@ export function KitchenExplorer({
 
   const handleAreaChange = useCallback(
     (nextAreaSlug: string) => {
+      if (isRouteScoped) {
+        setScopedAreaSlug(nextAreaSlug);
+      }
       setAreaSlug(nextAreaSlug);
       emitFilterEvent({
         areaSlug: nextAreaSlug,
@@ -248,63 +263,71 @@ export function KitchenExplorer({
         sort: sortBy,
       });
     },
-    [setAreaSlug, emitFilterEvent, priceTier, dietTag, deliverySlot, sortBy]
+    [
+      isRouteScoped,
+      setAreaSlug,
+      emitFilterEvent,
+      priceTier,
+      dietTag,
+      deliverySlot,
+      sortBy,
+    ]
   );
 
   const handlePriceTierChange = useCallback(
     (nextPriceTier: PriceTierFilter) => {
       setPriceTier(nextPriceTier);
       emitFilterEvent({
-        areaSlug: profile.areaSlug,
+        areaSlug: activeAreaSlug,
         priceTier: nextPriceTier,
         dietTag,
         deliverySlot,
         sort: sortBy,
       });
     },
-    [emitFilterEvent, profile.areaSlug, dietTag, deliverySlot, sortBy]
+    [emitFilterEvent, activeAreaSlug, dietTag, deliverySlot, sortBy]
   );
 
   const handleDietTagChange = useCallback(
     (nextDietTag: DietFilterValue) => {
       setDietTag(nextDietTag);
       emitFilterEvent({
-        areaSlug: profile.areaSlug,
+        areaSlug: activeAreaSlug,
         priceTier,
         dietTag: nextDietTag,
         deliverySlot,
         sort: sortBy,
       });
     },
-    [emitFilterEvent, profile.areaSlug, priceTier, deliverySlot, sortBy]
+    [emitFilterEvent, activeAreaSlug, priceTier, deliverySlot, sortBy]
   );
 
   const handleDeliverySlotChange = useCallback(
     (nextSlot: DeliverySlotFilter) => {
       setDeliverySlot(nextSlot);
       emitFilterEvent({
-        areaSlug: profile.areaSlug,
+        areaSlug: activeAreaSlug,
         priceTier,
         dietTag,
         deliverySlot: nextSlot,
         sort: sortBy,
       });
     },
-    [emitFilterEvent, profile.areaSlug, priceTier, dietTag, sortBy]
+    [emitFilterEvent, activeAreaSlug, priceTier, dietTag, sortBy]
   );
 
   const handleSortChange = useCallback(
     (nextSort: KitchenSortOption) => {
       setSortBy(nextSort);
       emitFilterEvent({
-        areaSlug: profile.areaSlug,
+        areaSlug: activeAreaSlug,
         priceTier,
         dietTag,
         deliverySlot,
         sort: nextSort,
       });
     },
-    [emitFilterEvent, profile.areaSlug, priceTier, dietTag, deliverySlot]
+    [emitFilterEvent, activeAreaSlug, priceTier, dietTag, deliverySlot]
   );
 
   const handleResetFilters = useCallback(() => {
@@ -313,13 +336,13 @@ export function KitchenExplorer({
     setDeliverySlot("all");
     setSortBy("recommended");
     emitFilterEvent({
-      areaSlug: profile.areaSlug,
+      areaSlug: activeAreaSlug,
       priceTier: "all",
       dietTag: "all",
       deliverySlot: "all",
       sort: "recommended",
     });
-  }, [emitFilterEvent, profile.areaSlug]);
+  }, [emitFilterEvent, activeAreaSlug]);
 
   // Reset every filter including area in one step so analytics emits a single clean event without stale closures.
   const handleResetAll = useCallback(() => {
@@ -327,15 +350,19 @@ export function KitchenExplorer({
     setDietTag("all");
     setDeliverySlot("all");
     setSortBy("recommended");
-    setAreaSlug(DEFAULT_AREA_SLUG);
+    if (isRouteScoped) {
+      setScopedAreaSlug(resetTargetArea);
+    } else {
+      setAreaSlug(DEFAULT_AREA_SLUG);
+    }
     emitFilterEvent({
-      areaSlug: DEFAULT_AREA_SLUG,
+      areaSlug: resetTargetArea,
       priceTier: "all",
       dietTag: "all",
       deliverySlot: "all",
       sort: "recommended",
     });
-  }, [emitFilterEvent, setAreaSlug]);
+  }, [emitFilterEvent, isRouteScoped, resetTargetArea, setAreaSlug]);
 
   const handleApplyOjonRecommendation = useCallback(() => {
     const nextDiet = targets.recommendedDietTag as DietFilterValue;
@@ -343,7 +370,7 @@ export function KitchenExplorer({
     setDietTag(nextDiet);
     setPriceTier(nextPrice);
     emitFilterEvent({
-      areaSlug: profile.areaSlug,
+      areaSlug: activeAreaSlug,
       priceTier: nextPrice,
       dietTag: nextDiet,
       deliverySlot,
@@ -353,7 +380,7 @@ export function KitchenExplorer({
     targets.recommendedDietTag,
     targets.budgetTier,
     emitFilterEvent,
-    profile.areaSlug,
+    activeAreaSlug,
     deliverySlot,
   ]);
 
@@ -421,7 +448,7 @@ export function KitchenExplorer({
               <select
                 id="directory-area-select"
                 data-testid="directory-area-select"
-                value={profile.areaSlug}
+                value={activeAreaSlug}
                 onChange={(event) => handleAreaChange(event.currentTarget.value)}
                 className="min-h-[44px] w-full appearance-none rounded-2xl border border-[rgba(17,24,21,0.12)] bg-canvas pl-4 pr-10 text-sm font-semibold text-ink transition-colors duration-150 hover:border-[rgba(17,24,21,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               >
@@ -579,7 +606,7 @@ export function KitchenExplorer({
               : `${visibleKitchens.length} kitchens available in ${activeAreaLabel}`}
           </p>
 
-          {hasSecondaryFilters || profile.areaSlug !== DEFAULT_AREA_SLUG ? (
+          {hasSecondaryFilters || activeAreaSlug !== resetTargetArea ? (
             <button
               type="button"
               onClick={handleResetAll}
