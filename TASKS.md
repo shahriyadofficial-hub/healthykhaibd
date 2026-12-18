@@ -229,7 +229,7 @@
   * **Verify:** `npm run lint && npm run typecheck && npm run build` + GitHub Actions green check
   * **Complexity:** Small
 
-* \[ \] **T-24: n8n 36-Hour WhatsApp Knock, Weekly Kitchen Report & Daily Reels Workflows**
+* \[x\] **T-24: n8n 36-Hour WhatsApp Knock, Weekly Kitchen Report & Daily Reels Workflows**
 
   * **Branch:** `feat/T-24-n8n-workflows`
   * **Files:** `automation/n8n-36h-review-knock.json`, `automation/n8n-weekly-kitchen-report.json`, `automation/n8n-daily-reels-assistant.json`, `src/app/api/webhooks/n8n/followup/route.ts`

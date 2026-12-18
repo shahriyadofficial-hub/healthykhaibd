@@ -188,3 +188,10 @@
 - **Files Created/Modified:** `next.config.ts`, `.github/workflows/ci.yml`, `src/lib/__tests__/security-config.test.ts`
 - **Key Decisions / Gotchas:** Added strict OWASP security headers (`CSP`, `HSTS`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`), scoped Supabase Storage `images.remotePatterns`, and Node 22 GitHub Actions PR/push gate; secret scan clean; `npm audit --omit=dev` shows 0 critical (1 high `zod <4.6.6` advisory noted).
 - **Next Unchecked Task:** `T-24`
+
+## [2026-12-18] T-24, Migration 006 & `MVP-UPDATE-1.md` — n8n Automation, Storage Buckets & Spec Delta
+- **Branch:** `feat/T-24-n8n-workflows` (merged to `main`) + `main` pre-launch prep
+- **Status:** `T-24` Completed & Verified (`test` 164/164, `lint`, `typecheck`, `build`, live `curl` signature tests green); `public-media` & `private-uploads` storage buckets provisioned in Supabase (`pkwkqieexzjosrkmktrm`); `docs/MVP-UPDATE-1.md` authored
+- **Files Created/Modified:** `src/app/api/webhooks/n8n/followup/route.ts`, `src/app/api/webhooks/n8n/followup/__tests__/followup.test.ts`, `automation/n8n-36h-review-knock.json`, `automation/n8n-weekly-kitchen-report.json`, `automation/n8n-daily-reels-assistant.json`, `supabase/migrations/006_storage_buckets_and_policies.sql`, `docs/MVP-UPDATE-1.md`, `TASKS.md`
+- **Key Decisions / Gotchas:** `POST /api/webhooks/n8n/followup` uses `verifyWebhookSecret()` (`crypto.timingSafeEqual`) + idempotent `lead_reveals.followup_sent_at` update; provisioned `public-media` (`3MB`, public) & `private-uploads` (`5MB`, private) in Supabase Storage; documented all post-spec updates & locked Phase 2 flows in `docs/MVP-UPDATE-1.md`.
+- **Next Unchecked Task:** `T-25` (manual founder `[TBD]` credentials, real kitchen seed replacement, Vercel/DNS launch smoke)
