@@ -959,7 +959,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
           </div>
         </section>
 
-        {/* 2. 1-Tap Copy Master AI Prompt Card */}
+        {/* 2. Copy prompt Card */}
         <section
           aria-labelledby="master-prompt-heading"
           className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6"
@@ -970,7 +970,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
                 id="master-prompt-heading"
                 className="font-display text-lg font-bold tracking-tight text-ink"
               >
-                Master AI Prompt (Free 7-Day Rotation)
+                Copyable meal-plan prompt
               </h3>
               <p className="mt-1 bangla-safe text-sm text-ink-secondary">
                 Apnar favorite AI assistant-e 1-tap paste korun, apnar weight, macros ar{" "}
@@ -1000,7 +1000,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
               ) : (
                 <>
                   <Copy className="h-4 w-4" aria-hidden="true" />
-                  <span>1-Tap Copy Master AI Prompt</span>
+                  <span>Copy prompt</span>
                 </>
               )}
             </button>
@@ -1035,7 +1035,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
                 className="mt-3 inline-flex items-center gap-2 rounded-full border border-[rgba(15,118,110,0.22)] bg-mint-soft px-3.5 py-1.5 text-xs font-semibold text-emerald-deep"
               >
                 <Check className="h-3.5 w-3.5 text-emerald-brand" aria-hidden="true" />
-                <span>Master AI Prompt copied, ready to paste into any AI assistant.</span>
+                <span>Prompt copied, ready to paste into any AI assistant.</span>
               </m.div>
             ) : null}
           </AnimatePresence>

@@ -107,7 +107,7 @@ const TIER_LABELS: Readonly<Record<KitchenVerificationTier, string>> = {
  * Formats ISO timestamps deterministically in UTC so SSR and client hydration never diverge.
  */
 function formatUtcDate(iso: string | null): string {
-  if (!iso) return "—";
+  if (!iso) return "N/A";
   const parsed = new Date(iso);
   if (Number.isNaN(parsed.getTime())) return iso;
   const month = MONTH_NAMES[parsed.getUTCMonth()] ?? "Jan";
@@ -1558,7 +1558,7 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
                         {row.uniqueBuyers}
                       </td>
                       <td className="px-5 py-3.5 text-xs text-ink-secondary">
-                        {row.topAreas.length > 0 ? row.topAreas.join(", ") : "—"}
+                        {row.topAreas.length > 0 ? row.topAreas.join(", ") : "N/A"}
                       </td>
                     </tr>
                   ))}

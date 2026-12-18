@@ -408,7 +408,7 @@ function AdPoolCycleCard({
           </dt>
           <dd className="tnum mt-1 font-display text-lg font-extrabold text-emerald-brand">
             {isSamplePreview
-              ? "—"
+              ? "N/A"
               : cycle.leads_generated.toLocaleString("en-US")}
           </dd>
         </div>
@@ -417,7 +417,7 @@ function AdPoolCycleCard({
             Cost-Per-Lead
           </dt>
           <dd className="tnum mt-1 font-display text-lg font-extrabold text-[#9A3412]">
-            {cycleCpl !== null ? formatBdt(cycleCpl) : "—"}
+            {cycleCpl !== null ? formatBdt(cycleCpl) : "N/A"}
           </dd>
         </div>
         <div className="rounded-2xl bg-canvas px-3.5 py-3">
@@ -519,7 +519,7 @@ function AdPoolCycleCard({
                         </span>
                         <span className="tnum font-semibold text-emerald-brand">
                           {isSamplePreview
-                            ? "—"
+                            ? "N/A"
                             : participant.reveals.toLocaleString("en-US")}
                         </span>
                       </div>
@@ -529,7 +529,7 @@ function AdPoolCycleCard({
                           Est. CPL
                         </span>
                         <span className="tnum font-semibold text-terracotta">
-                          {kitchenCpl !== null ? formatBdt(kitchenCpl) : "—"}
+                          {kitchenCpl !== null ? formatBdt(kitchenCpl) : "N/A"}
                         </span>
                       </div>
                     </div>
@@ -664,7 +664,7 @@ export function AdPoolLedger({ cycles }: AdPoolLedgerProps) {
           <dd className="tnum mt-2 font-display text-3xl font-extrabold tracking-tight text-[#9A3412]">
             {metrics.avgCostPerLeadBdt !== null
               ? formatBdt(metrics.avgCostPerLeadBdt)
-              : "—"}
+              : "N/A"}
           </dd>
           <p className="tnum mt-1 text-xs text-ink-muted">
             {metrics.uniqueKitchenCount > 0

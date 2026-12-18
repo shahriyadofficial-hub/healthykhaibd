@@ -43,7 +43,7 @@ async function tryRewriteBanglishSummary(
     .join("; ");
 
   const promptText = [
-    "Rewrite this HealthyKhai meal/calorie answer in 1-2 short, friendly Dhaka Banglish sentences with light Gen-Z energy (e.g. lock in, W, no cap).",
+    "Rewrite this HealthyKhai meal/calorie answer in 1-2 short, friendly Dhaka Banglish sentences in a calm, plain tone with no slang.",
     "Rules: ZERO body-shaming, ZERO third-party app or AI brand names, ZERO markdown bullets, max 210 characters.",
     `User query: ${userPrompt}`,
     dishSummary ? `Matched dishes: ${dishSummary}` : "",

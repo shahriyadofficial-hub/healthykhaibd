@@ -819,7 +819,7 @@ function selectMealTemplates(
         baseCarbsG: 26,
         baseFatG: 7,
         baseCostBdt: 30,
-        swapTip: "Tea-stall-er 15-taka singara skip korle budget-o bache, belly fat-o kome.",
+        swapTip: "Tea-stall-er 15-taka singara skip korle budget-o bache, tel-o kom khaben.",
       },
       {
         id: "dinner",

@@ -619,8 +619,7 @@ export function OjonProfilePageClient() {
         </div>
 
         <p className="mt-3 text-xs font-semibold text-ink-secondary">
-          <span className="tnum font-bold text-[#065F46]">{completenessPct}% done</span> —
-          finish optional cards below for sharper macro &amp; dish picks.
+          <span className="tnum font-bold text-[#065F46]">{completenessPct}% done</span>. Finish optional cards below for sharper macro &amp; dish picks.
         </p>
 
         {/* Aura & Streak pills */}

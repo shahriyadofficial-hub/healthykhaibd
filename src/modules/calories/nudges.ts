@@ -1,5 +1,5 @@
 /**
- * Pure Gen-Z / Gen-Alpha Dhaka Banglish habit nudge generator (`T-30`).
+ * Plain Dhaka Banglish habit nudge generator (`T-30`).
  * Produces `brutal` (strictly about habits, NEVER body appearance), `helpful`, and
  * `hype` nudges capped at 6 items.
  */
@@ -67,19 +67,20 @@ export function buildNudges(input: BuildNudgesInput): HabitNudge[] {
       id: "protein-w",
       tone: "hype",
       title: "Protein Target Locked In",
-      body: `Protein W (${todayTotals.proteinG}g hit)! Main character discipline era, Aura +10 secured, no cap.`,
+      body: `Apni aj ${todayTotals.proteinG}g protein peyechen. Darun, target-er kache pouchhe gechen.`,
       href: "/calories",
     });
   } else {
     // Check if protein_era has been missed 3+ days
+    // Only for people who have logged protein before; new users never see a "missed" message.
     const lastProtein = streaks.items.protein_era.lastDate;
-    const proteinGap = lastProtein ? diffCalendarDays(lastProtein, dateDhaka) : 4;
-    if (proteinGap >= 3) {
+    const proteinGap = lastProtein ? diffCalendarDays(lastProtein, dateDhaka) : 0;
+    if (lastProtein && proteinGap >= 3) {
       nudges.push({
         id: "protein-miss-brutal",
         tone: "brutal",
-        title: "Protein Streak Slipping",
-        body: "Protein target miss 3 din in a row. Only bhat-alu won't lock in those gains, add 2 dim ba grilled chicken box today.",
+        title: "Protein Check",
+        body: "Koyekdin protein log kora hoyni. Aj 2ta dim ba ekta chicken box add korle target-er kache jete parben.",
         href: "/calories",
       });
     }
@@ -96,8 +97,8 @@ export function buildNudges(input: BuildNudgesInput): HabitNudge[] {
     nudges.push({
       id: "plate-drop-midnight",
       tone: "brutal",
-      title: "Plate Drop Dies at Midnight",
-      body: `Your ${plateStreak}-day Plate Drop streak resets at 12:00 AM. Dinner-er photo drop kore save it, don't fumble the aura.`,
+      title: "Keep Your Plate Streak",
+      body: `Apnar ${plateStreak} din-er Plate streak ache. Dinner-er photo diye aj-o continue korte paren, na korleo kono somossa nei.`,
       href: "/ojon",
     });
   }
@@ -108,7 +109,7 @@ export function buildNudges(input: BuildNudgesInput): HabitNudge[] {
       id: "ghosting-calorie-log",
       tone: "brutal",
       title: "Zero Meals Logged Today",
-      body: "Dupur par hoye gelo ar Calorie log 0? Delulu guessing bondho kore 10 second-e lunch-ta log koro.",
+      body: "Ajker lunch ekhono log hoyni. 10 second-e Calorie-te ta add kore nin.",
       href: "/calories",
     });
   } else if (todayTotals.kcal > 0 && proteinRatio < 0.5) {
@@ -117,7 +118,7 @@ export function buildNudges(input: BuildNudgesInput): HabitNudge[] {
       id: "protein-gap-helpful",
       tone: "helpful",
       title: "Easy Protein Catch-Up",
-      body: `Ajk aro ~${remainingP}g protein baki. Bikel-e chola-tok doi ba dinner-e homemade fish/chicken box nilei clean W.`,
+      body: `Ajk aro ~${remainingP}g protein baki. Bikel-e tok doi ba dinner-e homemade fish ba chicken box nile target-er kache jaben.`,
       href: "/",
     });
   }
@@ -129,8 +130,8 @@ export function buildNudges(input: BuildNudgesInput): HabitNudge[] {
     nudges.push({
       id: "weekly-scale-check",
       tone: "helpful",
-      title: "Weekly Scale Check Ready",
-      body: "7 din hoye geche, Ojon Profile-e quick weight update dile daily macro target sharp thakbe (+10 aura).",
+      title: "Weekly Weight Check",
+      body: "7 din hoye geche. Ojon Profile-e weight update korle daily target thik thakbe.",
       href: "/ojon",
     });
   }
@@ -146,7 +147,7 @@ export function buildNudges(input: BuildNudgesInput): HabitNudge[] {
       id: "log-streak-hype",
       tone: "hype",
       title: `${logStreak}-Day Log Lock-In`,
-      body: `It's giving pure consistency! ${logStreak} din dhore daily tracking cholche, keep cooking.`,
+      body: `${logStreak} din dhore daily log korchhen. Chaliye jan.`,
       href: "/ojon",
     });
   }
@@ -156,8 +157,8 @@ export function buildNudges(input: BuildNudgesInput): HabitNudge[] {
     nudges.push({
       id: "khao-demo-box-nudge",
       tone: "helpful",
-      title: "Skip Hotel Oil Tonight",
-      body: "Baire heavy teler bhuna skip kore Khao feed theke pasher home kitchen-er low-oil plate check korun.",
+      title: "Try a Home Kitchen Tonight",
+      body: "Khao-te apnar area-r home kitchen-er menu dekhun. Kom teler plate pabe.",
       href: "/",
     });
   }

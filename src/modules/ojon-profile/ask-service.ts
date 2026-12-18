@@ -236,7 +236,7 @@ export function answerAsk(
     const multLabel = mult !== 1 ? `${mult}x ` : "";
     return {
       kind: "food_facts",
-      answer: `${multLabel}${first.nameEn}-e ache ~${first.kcal} kcal ar ${first.proteinG}g protein, no cap. Niche full macro breakdown dekhun, 1 tap-e Calorie-te log korte parben.`,
+      answer: `${multLabel}${first.nameEn}-e ache ~${first.kcal} kcal ar ${first.proteinG}g protein. Niche full macro breakdown dekhun, 1 tap-e Calorie-te log korte parben.`,
       dishes: [],
       foods: facts,
     };

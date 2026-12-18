@@ -214,7 +214,7 @@ export function LockedSellerPortalClient() {
 
           <span className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.28)] bg-apricot-soft px-3.5 py-1 text-xs font-bold text-[#9A3412]">
             <Lock className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-            <span>Upcoming · Phase 2 (Locked in MVP)</span>
+            <span>Coming soon</span>
           </span>
         </div>
 

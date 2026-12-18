@@ -63,7 +63,7 @@ export function NotificationSheet({ isOpen, onClose }: NotificationSheetProps) {
       isOpen={isOpen}
       onClose={onClose}
       title="Daily Insight & Nudges"
-      description="No cap Dhaka nutrition truths, brutal on habits, kind to people."
+      description="Small, honest tips for your daily habits."
     >
       <div className="space-y-4">
         {/* Top Aura + Streak summary bar */}

@@ -75,7 +75,7 @@ export const STREAK_METADATA: readonly StreakMeta[] = [
     id: "scale_check",
     title: "Scale Check",
     cadenceLabel: "Weekly",
-    descriptionBn: "Weekly ojon update, steady progress beats delulu crash diets.",
+    descriptionBn: "Weekly ojon update, steady progress beats crash diets.",
     mode: "weight",
   },
 ] as const;

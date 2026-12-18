@@ -1658,8 +1658,7 @@ export function ReviewFormModal({
                 aria-hidden="true"
               />
               <span className="bangla-safe">
-                Only HealthyKhai admins view receipts via 60s private links —
-                never shown publicly.
+                Only HealthyKhai admins view receipts via 60s private links, never shown publicly.
               </span>
             </div>
 

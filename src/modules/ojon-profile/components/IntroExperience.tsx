@@ -223,7 +223,7 @@ export function IntroExperience() {
               </h1>
               <p className="mt-3 bangla-safe text-sm leading-relaxed text-ink-secondary sm:text-base">
                 Dhakar real home kitchens theke balanced, high protein khabar khujo.
-                Zero delivery markup, zero gatekeeping, pure everyday discipline.
+                No delivery markup. You message the kitchen directly and pay them yourself.
               </p>
 
               <button
