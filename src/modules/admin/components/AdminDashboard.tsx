@@ -32,6 +32,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
 import type { KitchenVerificationTier } from "@/lib/supabase/types";
+import { KitchenStudio } from "@/modules/admin/components/KitchenStudio";
 import type {
   AdminAdPoolCycleItem,
   AdminDashboardData,
@@ -47,7 +48,13 @@ import {
 } from "@/modules/kitchens/schemas";
 import { DHAKA_AREAS } from "@/modules/ojon-profile/calculations";
 
-type AdminTabId = "reviews" | "kitchens" | "payouts" | "leads" | "ad-pool";
+type AdminTabId =
+  | "reviews"
+  | "kitchens"
+  | "studio"
+  | "payouts"
+  | "leads"
+  | "ad-pool";
 type KitchenFilterId = "all" | "pending" | "alerts";
 
 interface AdminDashboardProps {
@@ -558,6 +565,11 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
             ? pendingApplicationsCount
             : kitchens.length,
       alert: flaggedKitchensCount > 0 || pendingApplicationsCount > 0,
+    },
+    {
+      id: "studio",
+      label: "Kitchen Studio",
+      badge: kitchens.length,
     },
     {
       id: "payouts",
@@ -1770,6 +1782,22 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
             )}
           </div>
         </section>
+      ) : null}
+
+      {/* TAB: KITCHEN STUDIO */}
+      {activeTab === "studio" ? (
+        <KitchenStudio
+          kitchens={kitchens}
+          onHeroUpdated={(kitchenId, heroImageUrl) => {
+            setKitchens((prev) =>
+              prev.map((k) =>
+                k.id === kitchenId ? { ...k, heroImageUrl } : k
+              )
+            );
+          }}
+          onSuccess={showSuccess}
+          onError={showError}
+        />
       ) : null}
     </main>
   );

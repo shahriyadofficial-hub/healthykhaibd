@@ -307,7 +307,7 @@
   * **Verify:** `npm run lint && npm run typecheck && npm test && npm run build` + Playwright
   * **Complexity:** Medium
 
-* \[ \] **T-33: Admin Kitchen Studio (`/admin`) — Media Upload & Inline Menu Editor**
+* \[x\] **T-33: Admin Kitchen Studio (`/admin`) — Media Upload & Inline Menu Editor**
 
   * **Branch:** `feat/T-33-admin-kitchen-studio`
   * **Files:** `src/app/api/admin/media/route.ts`, `src/app/api/admin/kitchens/[id]/menu/route.ts`, `src/app/api/admin/kitchens/[id]/menu/[itemId]/route.ts`, `src/modules/admin/components/KitchenStudio.tsx`, `src/modules/admin/components/AdminDashboard.tsx`
