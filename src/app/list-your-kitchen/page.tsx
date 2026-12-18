@@ -170,7 +170,7 @@ export default function ListYourKitchenPage() {
               <ol className="mt-5 space-y-4">
                 {ONBOARDING_STEPS.map((item) => (
                   <li key={item.step} className="flex items-start gap-3.5">
-                    <span className="tnum mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft font-display text-xs font-bold text-emerald-brand">
+                    <span className="tnum mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft font-display text-xs font-bold text-emerald-badge">
                       {item.step}
                     </span>
                     <div className="min-w-0">

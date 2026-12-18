@@ -742,7 +742,7 @@ export function WalletDashboard({
                   <div className="flex items-start gap-3">
                     <span
                       aria-hidden="true"
-                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mint-soft text-emerald-brand"
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mint-soft text-emerald-badge"
                     >
                       <MessageCircle className="h-5 w-5" strokeWidth={2} />
                     </span>
@@ -831,7 +831,7 @@ export function WalletDashboard({
                           pollSeqRef.current
                         )
                       }
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-3 text-xs font-bold text-emerald-brand hover:bg-mint-soft/70 disabled:opacity-60 touch-manipulation"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-3 text-xs font-bold text-emerald-badge hover:bg-mint-soft/70 disabled:opacity-60 touch-manipulation"
                     >
                       {checkingInbound ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -1650,7 +1650,7 @@ export function WalletDashboard({
                         <button
                           type="button"
                           onClick={() => setCashoutAmountInput(String(availableBdt))}
-                          className="tnum inline-flex min-h-[44px] items-center rounded-full px-3 text-xs font-bold text-emerald-brand hover:bg-mint-soft/70 touch-manipulation"
+                          className="tnum inline-flex min-h-[44px] items-center rounded-full px-3 text-xs font-bold text-emerald-badge hover:bg-mint-soft/70 touch-manipulation"
                         >
                           Use full ৳{availableBdt}
                         </button>

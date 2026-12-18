@@ -42,7 +42,7 @@ export function AskOjonBar({ compact = false }: AskOjonBarProps) {
         }`}
       >
         <span className="flex min-w-0 flex-1 items-center gap-2.5">
-          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint-soft text-emerald-brand">
+          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint-soft text-emerald-badge">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
           <span className="truncate text-xs font-medium text-ink-secondary sm:text-sm">

@@ -299,7 +299,7 @@ export function HabitQuiz({
       {/* Progress & Step Header */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-mint-soft text-emerald-brand">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-mint-soft text-emerald-badge">
             <CurrentIcon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           </span>
           <div>

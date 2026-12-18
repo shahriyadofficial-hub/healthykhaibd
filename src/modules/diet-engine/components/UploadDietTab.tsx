@@ -989,7 +989,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                       data-testid="diet-selected-file"
                       className="flex items-center gap-3 rounded-[18px] border border-[rgba(15,118,110,0.2)] bg-canvas p-3.5"
                     >
-                      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-mint-soft text-emerald-brand">
+                      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-mint-soft text-emerald-badge">
                         {preparedFile.isPdf ? (
                           <FileText className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
                         ) : (
@@ -1047,7 +1047,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                       className="rounded-[20px] border border-[rgba(15,118,110,0.22)] bg-canvas p-4"
                     >
                       <div className="flex items-start gap-2.5">
-                        <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-mint-soft text-emerald-brand">
+                        <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-mint-soft text-emerald-badge">
                           <ShieldCheck className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
                         </span>
                         <div className="min-w-0 flex-1">

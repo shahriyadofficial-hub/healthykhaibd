@@ -610,7 +610,7 @@ export function KitchenExplorer({
             <button
               type="button"
               onClick={handleResetAll}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-3 text-xs font-semibold text-emerald-brand transition-colors duration-150 hover:bg-mint-soft hover:text-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-3 text-xs font-semibold text-emerald-badge transition-colors duration-150 hover:bg-mint-soft hover:text-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.85} aria-hidden="true" />
               <span>Reset All</span>

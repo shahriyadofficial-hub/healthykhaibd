@@ -410,7 +410,7 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
 
                   <span
                     aria-hidden="true"
-                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-mint-soft text-emerald-brand"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-mint-soft text-emerald-badge"
                   >
                     <Utensils className="h-5 w-5" strokeWidth={1.8} />
                   </span>
@@ -468,7 +468,7 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
               </p>
               <Link
                 href="/#kitchen-directory"
-                className="inline-flex min-h-[44px] items-center rounded-full px-3 text-xs font-semibold text-emerald-brand transition-colors duration-150 hover:bg-mint-soft hover:text-emerald-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                className="inline-flex min-h-[44px] items-center rounded-full px-3 text-xs font-semibold text-emerald-badge transition-colors duration-150 hover:bg-mint-soft hover:text-emerald-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
               >
                 Explore all 19 Dhaka areas
               </Link>

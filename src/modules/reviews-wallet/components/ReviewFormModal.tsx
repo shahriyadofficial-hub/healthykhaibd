@@ -1614,7 +1614,7 @@ export function ReviewFormModal({
                       className="h-12 w-12 shrink-0 rounded-[10px] border border-hairline object-cover"
                     />
                   ) : (
-                    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] bg-mint-soft text-emerald-brand">
+                    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] bg-mint-soft text-emerald-badge">
                       <FileText className="h-5 w-5" aria-hidden="true" />
                     </span>
                   )}

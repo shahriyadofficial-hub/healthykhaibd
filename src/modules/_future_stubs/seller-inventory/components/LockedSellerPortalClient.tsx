@@ -331,7 +331,7 @@ export function LockedSellerPortalClient() {
                     key={stage.step}
                     className="flex items-start gap-3.5 rounded-[18px] border border-hairline bg-canvas p-4"
                   >
-                    <span className="tnum inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-mint-soft font-display text-xs font-bold text-emerald-brand">
+                    <span className="tnum inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-mint-soft font-display text-xs font-bold text-emerald-badge">
                       {stage.step}
                     </span>
                     <div className="min-w-0 flex-1">

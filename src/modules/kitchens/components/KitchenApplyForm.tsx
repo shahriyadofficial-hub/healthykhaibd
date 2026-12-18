@@ -455,7 +455,7 @@ export function KitchenApplyForm() {
           transition={SPRING_APPLE}
           className="rounded-[24px] border border-[rgba(15,118,110,0.2)] bg-surface p-6 shadow-[0_8px_30px_rgba(17,24,21,0.05)] sm:p-8"
         >
-          <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-mint-soft text-emerald-brand">
+          <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-mint-soft text-emerald-badge">
             <CheckCircle2 className="h-6 w-6" strokeWidth={2} />
           </div>
 
@@ -574,7 +574,7 @@ export function KitchenApplyForm() {
           {/* SECTION 1: Kitchen Identity */}
           <section className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6">
             <div className="flex items-baseline gap-3">
-              <span className="tnum inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint-soft font-display text-xs font-bold text-emerald-brand">
+              <span className="tnum inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint-soft font-display text-xs font-bold text-emerald-badge">
                 1
               </span>
               <div>
@@ -683,7 +683,7 @@ export function KitchenApplyForm() {
           <section className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6">
             <div className="flex items-baseline justify-between gap-3">
               <div className="flex items-baseline gap-3">
-                <span className="tnum inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint-soft font-display text-xs font-bold text-emerald-brand">
+                <span className="tnum inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint-soft font-display text-xs font-bold text-emerald-badge">
                   2
                 </span>
                 <div>
@@ -946,7 +946,7 @@ export function KitchenApplyForm() {
           <section className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-baseline gap-3">
-                <span className="tnum inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint-soft font-display text-xs font-bold text-emerald-brand">
+                <span className="tnum inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint-soft font-display text-xs font-bold text-emerald-badge">
                   3
                 </span>
                 <div>
@@ -964,7 +964,7 @@ export function KitchenApplyForm() {
                 <button
                   type="button"
                   onClick={addDish}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.25)] bg-mint-soft px-4 text-sm font-semibold text-emerald-brand transition-colors hover:bg-emerald-brand hover:text-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.25)] bg-mint-soft px-4 text-sm font-semibold text-emerald-badge transition-colors hover:bg-emerald-brand hover:text-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2"
                 >
                   <Plus className="h-4 w-4" />
                   Add dish
@@ -1160,7 +1160,7 @@ export function KitchenApplyForm() {
           {/* SECTION 4: Locked Owner Contact & 1-Page Kitchen Responsibility Acknowledgment */}
           <section className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6">
             <div className="flex items-baseline gap-3">
-              <span className="tnum inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint-soft font-display text-xs font-bold text-emerald-brand">
+              <span className="tnum inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint-soft font-display text-xs font-bold text-emerald-badge">
                 4
               </span>
               <div>

@@ -323,7 +323,7 @@ export function CoachDirectory({ coaches }: CoachDirectoryProps) {
           data-testid="coach-empty-state"
           className="mx-auto max-w-xl rounded-[24px] border border-hairline bg-surface p-6 text-center sm:p-8"
         >
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-mint-soft text-emerald-brand">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-mint-soft text-emerald-badge">
             <UserCheck className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
           </div>
           <h3 className="mt-3 font-display text-lg font-bold text-ink">

@@ -111,7 +111,7 @@ const INSIGHT_TONE_STYLES: Record<
 > = {
   emerald: {
     badge: "bg-mint-soft text-emerald-badge",
-    iconWrap: "bg-mint-soft text-emerald-brand",
+    iconWrap: "bg-mint-soft text-emerald-badge",
     swap: "border-[rgba(15,118,110,0.16)] bg-mint-soft/70 text-emerald-badge",
   },
   terracotta: {
@@ -927,7 +927,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
             className="flex items-center justify-between gap-3 rounded-[20px] border border-hairline bg-surface px-4 py-3 lg:col-span-4"
           >
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-mint-soft text-emerald-brand">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-mint-soft text-emerald-badge">
                 <Droplets className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
@@ -1290,7 +1290,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                             )
                           }
                           aria-expanded={isTipOpen}
-                          className="inline-flex min-h-[44px] items-center rounded-full px-2.5 text-xs font-semibold text-emerald-brand hover:bg-mint-soft/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                          className="inline-flex min-h-[44px] items-center rounded-full px-2.5 text-xs font-semibold text-emerald-badge hover:bg-mint-soft/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
                         >
                           {isTipOpen ? "Hide tip" : "Dhaka tip"}
                         </button>
