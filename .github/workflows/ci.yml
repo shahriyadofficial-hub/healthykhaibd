@@ -1,0 +1,76 @@
+name: HealthyKhai CI Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Lint, Typecheck, Audit, Build & Mobile E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      # Non-secret CI placeholders so Next.js builds cleanly on PRs without exposing prod keys.
+      NEXT_PUBLIC_APP_URL: "http://127.0.0.1:3130"
+      NEXT_PUBLIC_SITE_URL: "http://127.0.0.1:3130"
+      NEXT_PUBLIC_SUPABASE_URL: "https://placeholder.supabase.co"
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "placeholder-anon-key"
+      NEXT_PUBLIC_OFFICIAL_WHATSAPP_NUMBER: "[OFFICIAL_WHATSAPP_NUMBER_TBD]"
+      AUTH_MODE: "instant_soft_verify"
+      SESSION_SECRET: "ci-only-dummy-secret-at-least-32-characters-long"
+      WEBHOOK_SHARED_SECRET: "ci-only-webhook-secret-at-least-32-chars"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+
+      - name: Install dependencies cleanly
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run TypeScript strict check
+        run: npm run typecheck
+
+      - name: Run unit & security config tests
+        run: npm test
+
+      - name: OWASP secret & dependency audit
+        run: |
+          if grep -rnE "NEXT_PUBLIC_(SUPABASE_SERVICE_ROLE_KEY|SESSION_SECRET|WEBHOOK_SHARED_SECRET)" src/ next.config.ts; then
+            echo "::error::Server-only secret prefixed with NEXT_PUBLIC_!"
+            exit 1
+          fi
+          npm audit --omit=dev --audit-level=critical
+          npm audit --omit=dev --audit-level=high || echo "::warning::Runtime dependency audit reported high-severity advisories (review output above)."
+
+      - name: Build production Next.js bundle
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright mobile-390 E2E & security smoke suite
+        run: npx playwright test --project=mobile-390
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-mobile-390-report
+          path: playwright-report/
+          retention-days: 7
