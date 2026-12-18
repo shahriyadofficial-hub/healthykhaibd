@@ -17,6 +17,7 @@ import {
   type WeightZoneTone,
 } from "@/modules/ojon-profile/calculations";
 import { useOjonProfile } from "@/modules/ojon-profile/store";
+import { recordWeightLog } from "@/modules/ojon-profile/streak-store";
 
 const REACTION_VARIANTS = {
   initial: { opacity: 0, y: 6 },
@@ -125,6 +126,7 @@ export function WeightRuler({
           goal_type: profile.goal,
           area_slug: profile.areaSlug,
         });
+        recordWeightLog(nextWeight);
         onWeightCommitted?.(nextWeight);
       } else {
         if (dialAnalyticsTimerRef.current) {

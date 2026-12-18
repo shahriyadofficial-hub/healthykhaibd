@@ -223,3 +223,10 @@
 - **Files Created/Modified:** `src/modules/ojon-profile/ask-service.ts`, `src/app/api/ojon/ask/route.ts`, `src/modules/ojon-profile/components/AskOjonBar.tsx`, `src/modules/ojon-profile/components/AskOjonSheet.tsx`, `src/lib/rate-limit.ts`, `src/app/page.tsx`, `src/modules/ojon-profile/__tests__/ask-service.test.ts`, `TASKS.md`
 - **Key Decisions / Gotchas:** Built deterministic Banglish/English parser normalizing Bengali numerals for budget (`under ৳200`), Dhaka neighborhood, meal slots, diet tags, and Deshi calorie/protein math, backed by `30/day/IP` rate limiting and optional zero-PII 8s AI summary polish.
 - **Next Unchecked Task:** `T-30`
+
+## [2026-12-18] T-30 — Daily/Weekly Streaks, Aura Points & Brutal Habit Nudges
+- **Branch:** `feat/T-30-streaks-nudges` (merged to `main`)
+- **Status:** Completed & Verified (`streaks-and-nudges.test.ts` 3/3 green)
+- **Files Created/Modified:** `src/modules/ojon-profile/streaks.ts`, `src/modules/ojon-profile/streak-store.ts`, `src/modules/calories/nudges.ts`, `src/components/NotificationSheet.tsx`, `src/components/AppShellChrome.tsx`, `src/modules/ojon-profile/components/WeightRuler.tsx`, `src/modules/ojon-profile/__tests__/streaks-and-nudges.test.ts`, `TASKS.md`
+- **Key Decisions / Gotchas:** Added 5 habit streaks (`plate_drop`, `gym_receipt` with 1 weekly freeze, `protein_era`, `log_lock_in`, `scale_check`) with `+10` daily & `+50` 7-day Aura bonuses and compressed `<=160px` local-only thumbnails; wired live top streak, aura, and unread dot into root chrome and verified zero body-shaming vocabulary in unit tests.
+- **Next Unchecked Task:** `T-31`
