@@ -282,7 +282,7 @@ const GOAL_KCAL_DELTA: Readonly<Record<OjonGoalType, number>> = {
 };
 
 const GOAL_LABELS: Readonly<Record<OjonGoalType, string>> = {
-  fat_loss: "Fat Loss (Tel Kom)",
+  fat_loss: "Fat Loss (Light & Clean)",
   muscle_gain: "Gym & Muscle Gain (High Protein)",
   budget_clean: "Hostel / Budget Clean",
   everyday_fit: "Office Everyday Fit",
@@ -304,25 +304,25 @@ const SLOT_META: Readonly<
   breakfast: {
     slotLabel: "Breakfast",
     slotLabelBn: "সকালের নাস্তা",
-    timeWindow: "7:30 – 9:00 AM",
+    timeWindow: "7:30, 9:00 AM",
     kcalShare: 0.24,
   },
   lunch: {
     slotLabel: "Lunch",
     slotLabelBn: "দুপুরের খাবার",
-    timeWindow: "1:00 – 2:30 PM",
+    timeWindow: "1:00, 2:30 PM",
     kcalShare: 0.36,
   },
   snack: {
     slotLabel: "Afternoon Snack",
     slotLabelBn: "বিকালের নাস্তা",
-    timeWindow: "5:00 – 6:00 PM",
+    timeWindow: "5:00, 6:00 PM",
     kcalShare: 0.14,
   },
   dinner: {
     slotLabel: "Dinner",
     slotLabelBn: "রাতের খাবার",
-    timeWindow: "8:00 – 9:30 PM",
+    timeWindow: "8:00, 9:30 PM",
     kcalShare: 0.26,
   },
 };
@@ -1185,16 +1185,16 @@ export function generateDeshiDietBlueprint(
   // Realistic single lunch/dinner homemade box budget (~42% of daily spend, minimum ৳130).
   const perMealKitchenBudgetBdt = clampInt(dailyBudgetBdt * 0.42, 130, 500);
 
-  const headlineSummary = `${GOAL_LABELS[goal]} blueprint for ${weightKg} kg in ${areaNameEn} — ~${totals.kcal} kcal, ${totals.proteinG}g protein inside ৳${dailyBudgetBdt}/day.`;
+  const headlineSummary = `${GOAL_LABELS[goal]} blueprint for ${weightKg} kg in ${areaNameEn}: ~${totals.kcal} kcal, ${totals.proteinG}g protein inside ৳${dailyBudgetBdt}/day.`;
 
   const dhakaTips: string[] = [
-    `Water target: ${Math.max(2.5, Math.round((weightKg * 0.038) * 10) / 10)}L/day — Dhaka heat-e cha komiye pani barale craving half hoye jay.`,
+    `Water target: ${Math.max(2.5, Math.round((weightKg * 0.038) * 10) / 10)}L/day. Dhaka heat e cha komiye pani barale craving half hoye jay.`,
     dietaryPreference === "diabetic_low_gi"
-      ? "Plate order: Prothome shosha/shak, tarpor protein (dim/mach/chicken), shesh-e brown bhat ba lal atta ruti."
-      : "Tel kom trick: Kitchen ba mess-e order korar somoy 'extra tel/jhol kom' bollei daily 150+ hidden calories bache.",
+      ? "Plate order: Prothome shosha/shak, tarpor protein (dim/mach/chicken), shesh e brown bhat ba lal atta ruti."
+      : "Portion balance: Kitchen ba mess e order korar somoy measured oil o clean gravy bollei daily 150+ hidden calories bache.",
     tier === "hostel_budget"
-      ? "Budget hack: Boiled dim, moshur dal ar chola Dhaka-te shobcheye sosta clean protein trio."
-      : `Area match: ${areaNameEn} nearby tasted kitchens theke lunch box nile weekday consistency 3x bare.`,
+      ? "Budget hack: Boiled dim, moshur dal ar chola Dhaka te shobcheye sosta clean protein trio."
+      : `Area match: ${areaNameEn} nearby home kitchens theke lunch box nile weekday consistency 3x bare.`,
   ];
 
   return {
@@ -1290,13 +1290,13 @@ export function buildMasterAiPrompt(
   const mealLines = blueprint.meals
     .map(
       (meal) =>
-        `- ${meal.slotLabel} (${meal.timeWindow}): ${meal.title} — ${meal.kcal} kcal, ${meal.proteinG}g protein, ~৳${meal.estimatedCostBdt}`
+        `- ${meal.slotLabel} (${meal.timeWindow}): ${meal.title}, ${meal.kcal} kcal, ${meal.proteinG}g protein, ~৳${meal.estimatedCostBdt}`
     )
     .join("\n");
 
   const dietaryConstraint =
     normalized.dietaryPreference === "vegetarian"
-      ? "Strictly Vegetarian (no meat, fish, or eggs — use dal, paneer, soya chunks, chola, tok doi, shak-shobji)."
+      ? "Strictly Vegetarian (no meat, fish, or eggs, use dal, paneer, soya chunks, chola, tok doi, shak-shobji)."
       : normalized.dietaryPreference === "no_beef"
         ? "No beef or red meat (use chicken, local fish like rui/pangash/tilapia, eggs, dal, veggies)."
         : normalized.dietaryPreference === "diabetic_low_gi"
@@ -1306,13 +1306,13 @@ export function buildMasterAiPrompt(
   return [
     "You are a certified Bangladeshi clinical nutritionist & fitness meal planner who understands Dhaka daily life, hostel/office routines, and local kacha-bazar prices in BDT (৳).",
     "",
-    "### My Profile (Anonymous — Zero PII)",
+    "### My Profile (Anonymous, Zero PII)",
     `- Current Weight: ${clampWeightKg(input.weightKg)} kg`,
     `- Goal: ${GOAL_LABELS[normalized.goal]}`,
     `- Activity Level: ${activityMeta.label} (${activityMeta.shortHint})`,
     `- Location Context: ${normalized.areaNameEn}, Dhaka, Bangladesh`,
     `- Daily Food Budget Ceiling: ৳${normalized.dailyBudgetBdt}/day (strictly stay within budget)`,
-    `- Dietary Rule: ${DIETARY_LABELS[normalized.dietaryPreference]} — ${dietaryConstraint}`,
+    `- Dietary Rule: ${DIETARY_LABELS[normalized.dietaryPreference]}, ${dietaryConstraint}`,
     "",
     "### Daily Nutrition Targets",
     `- Calories: ~${blueprint.targetMacros.kcalTarget} kcal/day`,

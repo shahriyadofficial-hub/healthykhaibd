@@ -10,7 +10,7 @@ import { ImageResponse } from "next/og";
 import { getBrandSymbolDataUri } from "@/lib/brand-og";
 import { listActiveAreas, listPublicKitchens } from "@/modules/kitchens/service";
 
-export const alt = "HealthyKhai (by Ojon) — Zero Commission Dhaka Homemade Meals";
+export const alt = "HealthyKhai (by Ojon), Zero Commission Dhaka Homemade Meals";
 export const size = {
   width: 1200,
   height: 630,

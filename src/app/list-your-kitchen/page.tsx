@@ -14,13 +14,13 @@ import { DisclaimerBanner } from "@/components/DisclaimerBanner";
 import { KitchenApplyForm } from "@/modules/kitchens/components/KitchenApplyForm";
 
 export const metadata: Metadata = {
-  title: "List Your Kitchen — ৳0 Commission Dhaka Partner Onboarding",
+  title: "List Your Kitchen · ৳0 Commission Dhaka Partner Onboarding",
   description:
-    "List your Dhaka healthy homemade kitchen on HealthyKhai for ৳0 commission. Keep 100% of direct bKash, Nagad, or COD orders and earn the HealthyKhai Tasted badge.",
+    "List your Dhaka healthy homemade kitchen on HealthyKhai for ৳0 commission. Keep 100% of direct bKash, Nagad, or COD orders and earn the Kitchen Checked badge.",
   openGraph: {
-    title: "List Your Dhaka Kitchen on HealthyKhai — ৳0 Commission",
+    title: "List Your Dhaka Kitchen on HealthyKhai · ৳0 Commission",
     description:
-      "Free listing, direct WhatsApp orders, zero delivery markup, and pre-listing sample taste-check for Dhaka homemade healthy kitchens.",
+      "Free listing, direct WhatsApp orders, zero delivery markup, and pre-listing sample quality check for Dhaka homemade healthy kitchens.",
   },
 };
 
@@ -51,7 +51,7 @@ const PARTNER_PROMISES: ReadonlyArray<{
     stat: "Optional",
     title: "Shared Co-Op Meta Ad pool",
     detail:
-      "Join neighborhood cluster ads with free HealthyKhai creatives — exact weekly split announced before launch.",
+      "Join neighborhood cluster ads with free HealthyKhai creatives. Exact weekly split is announced before launch.",
   },
 ];
 
@@ -102,7 +102,7 @@ export default function ListYourKitchenPage() {
             <p className="bangla-safe inline-flex flex-wrap items-center gap-2 rounded-full border border-[rgba(15,118,110,0.18)] bg-mint-soft px-3.5 py-1.5 text-xs font-semibold text-emerald-deep sm:text-sm">
               <UtensilsCrossed className="h-4 w-4 shrink-0 text-emerald-brand" />
               <span>
-                ৳0 Commission · Direct WhatsApp Orders · HealthyKhai Tasted Badge
+                ৳0 Commission · Direct WhatsApp Orders · Kitchen Checked Badge
               </span>
             </p>
 
@@ -113,7 +113,7 @@ export default function ListYourKitchenPage() {
 
             <p className="mt-3 bangla-safe text-base leading-relaxed text-ink-secondary sm:text-lg">
               আপনার ঘরের তৈরি স্বাস্থ্যকর, তেল-কম খাবার পৌঁছে দিন ঢাকার অফিসগামী,
-              জিম-মেম্বার ও শিক্ষার্থীদের কাছে। কোনো কমিশন নেই — bKash, Nagad বা
+              জিম-মেম্বার ও শিক্ষার্থীদের কাছে। কোনো কমিশন নেই, bKash, Nagad বা
               ক্যাশ অন ডেলিভারিতে সরাসরি পেমেন্ট নিন, আর নিজের মতো First-Time
               Demo Offer সেট করুন।
             </p>
@@ -163,8 +163,8 @@ export default function ListYourKitchenPage() {
                 How onboarding works
               </h2>
               <p className="mt-1 bangla-safe text-sm text-ink-secondary">
-                Listing-er age amra 1-ta sample meal kine taste check kori jeno
-                Dhaka buyer-ra apnar kitchen-e first order-ei bishwash pay.
+                Listing er age amra 1 ta sample meal check kori jeno Dhaka buyer
+                ra apnar kitchen e first order ei bishwash pay.
               </p>
 
               <ol className="mt-5 space-y-4">
@@ -215,7 +215,7 @@ export default function ListYourKitchenPage() {
                   <strong className="font-semibold text-ink">
                     Optional Co-Op Meta Ads:
                   </strong>{" "}
-                  Joining neighborhood ad pools is always optional — exact
+                  Joining neighborhood ad pools is always optional, exact
                   weekly pool split is announced transparently before launch.
                 </p>
               </div>

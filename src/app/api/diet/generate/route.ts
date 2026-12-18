@@ -392,7 +392,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     if (!user) {
       fallbackUsed = true;
       aiFallbackReason =
-        "AI boost is available once a week for WhatsApp-verified users. Here is your instant zero-cost Deshi Blueprint — you can also copy the Master Prompt for any AI assistant.";
+        "AI boost is available once a week for WhatsApp-verified users. Here is your instant zero-cost Deshi Blueprint, you can also copy the Master Prompt for any AI assistant.";
     } else if (!geminiApiKey) {
       fallbackUsed = true;
       aiFallbackReason =
@@ -406,7 +406,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       if (!aiRateLimit.allowed) {
         fallbackUsed = true;
         aiFallbackReason =
-          "You already used your 1 free weekly AI boost. Showing your instant Deshi Blueprint — paste the Master Prompt into any AI assistant anytime for free.";
+          "You already used your 1 free weekly AI boost. Showing your instant Deshi Blueprint, paste the Master Prompt into any AI assistant anytime for free.";
       } else {
         const aiBlueprint = await requestGeminiEnhancedBlueprint(
           geminiApiKey,
@@ -419,7 +419,7 @@ export async function POST(request: Request): Promise<NextResponse> {
         } else {
           fallbackUsed = true;
           aiFallbackReason =
-            "AI service was busy or timed out — seamlessly switched to your instant Dhaka Deshi Blueprint.";
+            "AI service was busy or timed out, seamlessly switched to your instant Dhaka Deshi Blueprint.";
         }
       }
     }

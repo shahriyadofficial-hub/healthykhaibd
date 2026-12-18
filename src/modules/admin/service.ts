@@ -2167,7 +2167,7 @@ export async function exportWeeklyLeadsReport(
       "",
       ...rows.map(
         (row, idx) =>
-          `${idx + 1}. ${row.kitchenName} — ${row.totalReveals} reveals (${row.uniqueBuyers} unique buyers${row.topAreas.length > 0 ? `, top areas: ${row.topAreas.join(", ")}` : ""})`
+          `${idx + 1}. ${row.kitchenName}, ${row.totalReveals} reveals (${row.uniqueBuyers} unique buyers${row.topAreas.length > 0 ? `, top areas: ${row.topAreas.join(", ")}` : ""})`
       ),
     ];
     return {

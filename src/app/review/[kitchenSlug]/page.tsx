@@ -165,7 +165,7 @@ export default async function ReviewKitchenPage({
           </h1>
 
           <p className="mt-1.5 bangla-safe text-sm text-ink-secondary sm:text-base">
-            Khabar-er 1ta chobi ar honest review share korun — Dhaka-r onno
+            Khabar-er 1ta chobi ar honest review share korun, Dhaka-r onno
             buyers-der help hobe, ar apnar HealthyWallet-e{" "}
             <span className="tnum font-bold text-emerald-deep">+৳10</span> jog
             hobe.

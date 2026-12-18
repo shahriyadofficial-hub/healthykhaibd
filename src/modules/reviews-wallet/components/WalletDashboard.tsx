@@ -838,7 +838,7 @@ export function WalletDashboard({
                       ) : (
                         <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                       )}
-                      <span>I&apos;ve sent it — check status</span>
+                      <span>I&apos;ve sent it, check status</span>
                     </button>
 
                     <button
@@ -866,7 +866,7 @@ export function WalletDashboard({
                       Open Your HealthyWallet
                     </h2>
                     <p className="mt-1 bangla-safe text-sm text-ink-secondary">
-                      Password lagbe na — shudhu apnar naam ar WhatsApp number
+                      Password lagbe na, shudhu apnar naam ar WhatsApp number
                       diye 1-tap-e balance o ledger dekhun.
                     </p>
                   </div>
@@ -1223,7 +1223,7 @@ export function WalletDashboard({
                 {availableBdt >= MIN_CASHOUT_BDT
                   ? "৳100 ready! Ekhoni bKash ba Nagad-e withdraw request pathate parben, othoba partner kitchen voucher nite parben."
                   : availableBdt >= MIN_VOUCHER_BDT
-                    ? `Aro ৳${remainingForCashout} holei bKash/Nagad withdraw — ba ajkei ৳20–৳${Math.min(MAX_VOUCHER_BDT, availableBdt)} kitchen voucher redeem korun!`
+                    ? `Aro ৳${remainingForCashout} holei bKash/Nagad withdraw, ba ajkei ৳20–৳${Math.min(MAX_VOUCHER_BDT, availableBdt)} kitchen voucher redeem korun!`
                     : `Aro ৳${remainingForVoucher} available holei prothom ৳20 kitchen voucher unlock hobe. Approved meal review-e +৳10 paben.`}
               </p>
             </div>
@@ -1421,7 +1421,7 @@ export function WalletDashboard({
                     </h2>
                     <p className="mt-1 bangla-safe text-xs leading-relaxed text-ink-secondary">
                       Instant single-use <strong className="tnum text-ink">HKV-XXXXXX</strong>{" "}
-                      voucher code paben — next meal order-e directly discount
+                      voucher code paben, next meal order-e directly discount
                       hishebe use korun.
                     </p>
                   </div>

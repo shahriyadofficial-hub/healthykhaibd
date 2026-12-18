@@ -9,6 +9,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { GlassSheet } from "@/components/GlassSheet";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { getDailyInsight } from "@/modules/calories/insights-data";
 import { DHAKA_AREAS } from "@/modules/ojon-profile/calculations";
 import { useOjonProfile } from "@/modules/ojon-profile/store";
@@ -43,7 +44,7 @@ export function MobileAppBar({
                 href="/"
                 translate="no"
                 aria-label="HealthyKhai Home"
-                className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-2xl bg-surface/90 border border-[rgba(17,24,21,0.08)] touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-2xl bg-surface/90 border border-hairline touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -60,7 +61,7 @@ export function MobileAppBar({
                 onClick={() => setAreaSheetOpen(true)}
                 aria-label={`Selected area: ${areaLabel}. Change neighborhood`}
                 data-testid="mobile-area-chip"
-                className="inline-flex min-h-[44px] min-w-0 items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3 py-1.5 text-xs font-bold text-[#065F46] transition-colors hover:bg-emerald-brand hover:text-surface touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="inline-flex min-h-[44px] min-w-0 items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3 py-1.5 text-xs font-bold text-emerald-badge transition-colors hover:bg-emerald-brand hover:text-white touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
                 <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span className="max-w-[116px] truncate">{areaLabel}</span>
@@ -72,7 +73,7 @@ export function MobileAppBar({
               <Link
                 href="/ojon"
                 aria-label={`Streak ${streakCount} days and ${auraPoints} aura points`}
-                className="tnum inline-flex min-h-[44px] items-center gap-1 rounded-full border border-[rgba(234,88,12,0.2)] bg-apricot-soft px-2.5 py-1 text-xs font-bold text-[#9A3412] touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="tnum inline-flex min-h-[44px] items-center gap-1 rounded-full border border-[rgba(234,88,12,0.2)] bg-apricot-soft px-2.5 py-1 text-xs font-bold text-terracotta-ink touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
                 <Flame className="h-3.5 w-3.5 shrink-0 text-terracotta" aria-hidden="true" />
                 <span>{streakCount}d</span>
@@ -80,12 +81,14 @@ export function MobileAppBar({
                 <span>{auraPoints}</span>
               </Link>
 
+              <ThemeToggle />
+
               <button
                 type="button"
                 onClick={onOpenNotifications}
                 aria-label="Open insights and nudges"
                 data-testid="mobile-bell-btn"
-                className="relative inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[rgba(17,24,21,0.08)] bg-surface text-ink transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="relative inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-surface text-ink transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
                 <Bell className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
                 {hasUnreadNudges ? (
@@ -98,22 +101,22 @@ export function MobileAppBar({
             </div>
           </div>
 
-          {/* InsightTicker — 1-tap open NotificationSheet */}
+          {/* InsightTicker: 1-tap open NotificationSheet */}
           <button
             type="button"
             onClick={onOpenNotifications}
             data-testid="insight-ticker-btn"
-            className="flex min-h-[44px] w-full items-center gap-2 rounded-2xl border border-[rgba(17,24,21,0.06)] bg-surface/85 px-3 py-1.5 text-left transition-colors hover:bg-surface touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+            className="flex min-h-[44px] w-full items-center gap-2 rounded-2xl border border-hairline bg-surface/85 px-3 py-1.5 text-left transition-colors hover:bg-surface touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
           >
             <Sparkles
               className="h-3.5 w-3.5 shrink-0 text-emerald-brand"
               aria-hidden="true"
             />
             <span className="min-w-0 flex-1 truncate text-xs font-medium text-ink-secondary">
-              <strong className="font-bold text-[#065F46]">{insight.tag}:</strong>{" "}
+              <strong className="font-bold text-emerald-badge">{insight.tag}:</strong>{" "}
               {insight.swapHighlight}
             </span>
-            <span className="tnum shrink-0 text-[11px] font-bold text-[#9A3412]">
+            <span className="tnum shrink-0 text-[11px] font-bold text-terracotta-ink">
               {insight.kcalImpactLabel}
             </span>
           </button>

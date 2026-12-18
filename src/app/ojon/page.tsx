@@ -11,7 +11,7 @@ import { OjonProfilePageClient } from "@/modules/ojon-profile/components/OjonPro
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Ojon Profile — Personal Targets, Streaks & Dhaka Health Score",
+  title: "Ojon Profile, Personal Targets, Streaks & Dhaka Health Score",
   description:
     "Manage your Ojon Profile, answer optional lifestyle questions, track daily meal and protein streaks, view your weight journey, and export your zero-PII 9:16 Dhaka Story PNG.",
 };

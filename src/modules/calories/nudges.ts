@@ -67,7 +67,7 @@ export function buildNudges(input: BuildNudgesInput): HabitNudge[] {
       id: "protein-w",
       tone: "hype",
       title: "Protein Target Locked In",
-      body: `Protein W (${todayTotals.proteinG}g hit)! Main character discipline era — Aura +10 secured, no cap.`,
+      body: `Protein W (${todayTotals.proteinG}g hit)! Main character discipline era, Aura +10 secured, no cap.`,
       href: "/calories",
     });
   } else {
@@ -79,7 +79,7 @@ export function buildNudges(input: BuildNudgesInput): HabitNudge[] {
         id: "protein-miss-brutal",
         tone: "brutal",
         title: "Protein Streak Slipping",
-        body: "Protein target miss 3 din in a row. Only bhat-alu won't lock in those gains — add 2 dim ba grilled chicken box today.",
+        body: "Protein target miss 3 din in a row. Only bhat-alu won't lock in those gains, add 2 dim ba grilled chicken box today.",
         href: "/calories",
       });
     }
@@ -97,7 +97,7 @@ export function buildNudges(input: BuildNudgesInput): HabitNudge[] {
       id: "plate-drop-midnight",
       tone: "brutal",
       title: "Plate Drop Dies at Midnight",
-      body: `Your ${plateStreak}-day Plate Drop streak resets at 12:00 AM. Dinner-er photo drop kore save it — don't fumble the aura.`,
+      body: `Your ${plateStreak}-day Plate Drop streak resets at 12:00 AM. Dinner-er photo drop kore save it, don't fumble the aura.`,
       href: "/ojon",
     });
   }
@@ -130,7 +130,7 @@ export function buildNudges(input: BuildNudgesInput): HabitNudge[] {
       id: "weekly-scale-check",
       tone: "helpful",
       title: "Weekly Scale Check Ready",
-      body: "7 din hoye geche — Ojon Profile-e quick weight update dile daily macro target sharp thakbe (+10 aura).",
+      body: "7 din hoye geche, Ojon Profile-e quick weight update dile daily macro target sharp thakbe (+10 aura).",
       href: "/ojon",
     });
   }
@@ -146,7 +146,7 @@ export function buildNudges(input: BuildNudgesInput): HabitNudge[] {
       id: "log-streak-hype",
       tone: "hype",
       title: `${logStreak}-Day Log Lock-In`,
-      body: `It's giving pure consistency! ${logStreak} din dhore daily tracking cholche — keep cooking.`,
+      body: `It's giving pure consistency! ${logStreak} din dhore daily tracking cholche, keep cooking.`,
       href: "/ojon",
     });
   }

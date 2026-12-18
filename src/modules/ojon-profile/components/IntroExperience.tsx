@@ -213,7 +213,7 @@ export function IntroExperience() {
                 />
               </m.div>
 
-              <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-3 py-1 text-xs font-bold text-[#065F46]">
+              <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-3 py-1 text-xs font-bold text-emerald-badge">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>HealthyKhai · Powered by Ojon</span>
               </p>
@@ -222,15 +222,15 @@ export function IntroExperience() {
                 Healthy food, made at home.
               </h1>
               <p className="mt-3 bangla-safe text-sm leading-relaxed text-ink-secondary sm:text-base">
-                Dhaka-r real home kitchens theke tel-kom, high-protein খাবার khujo —
-                zero delivery markup, zero gatekeeping, main character discipline era.
+                Dhakar real home kitchens theke balanced, high protein khabar khujo.
+                Zero delivery markup, zero gatekeeping, pure everyday discipline.
               </p>
 
               <button
                 type="button"
                 onClick={handleStartClick}
                 data-testid="intro-start-btn"
-                className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-emerald-brand px-6 py-3 text-base font-bold text-surface transition-colors hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-emerald-brand px-6 py-3 text-base font-bold text-white transition-colors hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               >
                 <span>Let&rsquo;s start</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -251,7 +251,7 @@ export function IntroExperience() {
                 What is your current weight?
               </h2>
               <p className="mt-1.5 bangla-safe text-sm text-ink-secondary">
-                Apnar ojon onujayi daily kcal ar protein target lock in korbo — device-ei private thakbe.
+                Apnar ojon onujayi daily kcal ar protein target set korbo. Shob kichu apnar device ei private thakbe.
               </p>
 
               <div className="mt-5">
@@ -262,7 +262,7 @@ export function IntroExperience() {
                 type="button"
                 onClick={() => setStep(2)}
                 data-testid="intro-next-goal-btn"
-                className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-emerald-brand px-6 py-3 text-sm font-bold text-surface transition-colors hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-emerald-brand px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
                 <span>Next: Pick Goal</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -283,7 +283,7 @@ export function IntroExperience() {
                 Pick your current vibe
               </h2>
               <p className="mt-1.5 bangla-safe text-sm text-ink-secondary">
-                Tel komate chan naki gym gains lock in korben? Tap one to tune your feed.
+                Lean hote chan naki strength ar muscle build korte chan? Tap one to tune your feed.
               </p>
 
               <div className="mt-5 grid grid-cols-1 gap-2.5">
@@ -297,8 +297,8 @@ export function IntroExperience() {
                       data-testid={`intro-goal-${g.id}`}
                       className={`flex min-h-[52px] items-center justify-between rounded-2xl border px-4 py-3 text-left text-sm font-bold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
                         active
-                          ? "border-emerald-brand bg-mint-soft text-[#065F46]"
-                          : "border-[rgba(17,24,21,0.1)] bg-canvas text-ink hover:bg-subtle"
+                          ? "border-emerald-brand bg-mint-soft text-emerald-badge"
+                          : "border-hairline bg-canvas text-ink hover:bg-subtle"
                       }`}
                     >
                       <span>{g.label}</span>
@@ -325,7 +325,7 @@ export function IntroExperience() {
                 Where in Dhaka do you eat?
               </h2>
               <p className="mt-1.5 bangla-safe text-sm text-ink-secondary">
-                Apnar basha ba office area choose korun — pasher kitchens age dekhabe.
+                Apnar basha ba office area choose korun, pasher kitchens age dekhabe.
               </p>
 
               <div className="mt-5 flex flex-wrap gap-2">
@@ -335,8 +335,8 @@ export function IntroExperience() {
                   data-testid="intro-area-all"
                   className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border px-4 py-2 text-xs font-bold touch-manipulation ${
                     profile.areaSlug === "all"
-                      ? "border-emerald-brand bg-emerald-brand text-surface"
-                      : "border-[rgba(17,24,21,0.1)] bg-canvas text-ink hover:bg-subtle"
+                      ? "border-emerald-brand bg-emerald-brand text-white"
+                      : "border-hairline bg-canvas text-ink hover:bg-subtle"
                   }`}
                 >
                   All Dhaka
@@ -351,8 +351,8 @@ export function IntroExperience() {
                       data-testid={`intro-area-${area.slug}`}
                       className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border px-4 py-2 text-xs font-bold touch-manipulation ${
                         active
-                          ? "border-emerald-brand bg-emerald-brand text-surface"
-                          : "border-[rgba(17,24,21,0.1)] bg-canvas text-ink hover:bg-subtle"
+                          ? "border-emerald-brand bg-emerald-brand text-white"
+                          : "border-hairline bg-canvas text-ink hover:bg-subtle"
                       }`}
                     >
                       {area.nameEn}

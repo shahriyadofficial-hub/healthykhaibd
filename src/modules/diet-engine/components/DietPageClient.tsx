@@ -97,7 +97,7 @@ export function DietPageClient({
               </h1>
               <p className="mt-2.5 bangla-safe text-sm text-ink-secondary sm:text-base">
                 Doctor ba coach-er chart upload korun, free Deshi meal blueprint banan,
-                ba vetted coach khujun — Dhaka homemade kitchens-er shathe instant match.
+                ba vetted coach khujun, Dhaka homemade kitchens-er shathe instant match.
               </p>
             </div>
 

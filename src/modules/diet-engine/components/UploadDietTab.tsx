@@ -342,7 +342,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
 
     if (rawFile.size > MAX_UPLOAD_BYTES) {
       setFileError(
-        `File is ${formatFileSize(rawFile.size)} — please pick a PDF or image under 5 MB.`
+        `File is ${formatFileSize(rawFile.size)}, please pick a PDF or image under 5 MB.`
       );
       return;
     }
@@ -472,7 +472,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
         });
       } catch {
         setUploadError(
-          "Network hiccup on mobile data. Your file is still ready — tap Save Plan to retry."
+          "Network hiccup on mobile data. Your file is still ready, tap Save Plan to retry."
         );
       } finally {
         setIsUploading(false);
@@ -669,7 +669,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                 Match Your Chart to Dhaka Kitchens
               </h2>
               <p className="mt-1 bangla-safe text-sm text-ink-secondary">
-                Chart-e ki ki item ache tap korun — instant nearby kitchen match dekhun,
+                Chart-e ki ki item ache tap korun, instant nearby kitchen match dekhun,
                 login charai.
               </p>
             </div>
@@ -806,7 +806,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                 Save Your Diet Chart Privately
               </h2>
               <p className="mt-1 bangla-safe text-sm text-ink-secondary">
-                Doctor ba nutritionist-er PDF/photo ekhane rakhun — pore jekono shomoy
+                Doctor ba nutritionist-er PDF/photo ekhane rakhun, pore jekono shomoy
                 access korte parben.
               </p>
             </div>
@@ -820,7 +820,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
               aria-hidden="true"
             />
             <p className="text-xs font-semibold text-emerald-deep">
-              Stored in encrypted private vault — 60s signed access only
+              Stored in encrypted private vault, 60s signed access only
             </p>
           </div>
 
@@ -1056,7 +1056,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                           </h3>
                           <p className="mt-0.5 bangla-safe text-xs text-ink-secondary">
                             Apnar personal diet chart private rakhte 1-bar WhatsApp number
-                            confirm korun — tarpor auto-save hoye jabe.
+                            confirm korun, tarpor auto-save hoye jabe.
                           </p>
                         </div>
                       </div>
@@ -1103,7 +1103,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                           <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
                             <span>
                               {pendingInbound.expired
-                                ? "Code expired — request a fresh one."
+                                ? "Code expired, request a fresh one."
                                 : "Waiting for WhatsApp confirmation..."}
                             </span>
                             <button

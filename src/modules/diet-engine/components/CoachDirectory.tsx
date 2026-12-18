@@ -181,7 +181,7 @@ export function CoachDirectory({ coaches }: CoachDirectoryProps) {
             </h2>
             <p className="mt-1.5 bangla-safe text-sm leading-relaxed text-ink-secondary">
               Hostel meal, bashar khabar ar busy Dhaka routine bujhe personal diet &amp;
-              workout check-in — coach-er shathe direct WhatsApp-e kotha bolun.
+              workout check-in, coach-er shathe direct WhatsApp-e kotha bolun.
             </p>
           </div>
 
@@ -191,7 +191,7 @@ export function CoachDirectory({ coaches }: CoachDirectoryProps) {
               strokeWidth={1.9}
               aria-hidden="true"
             />
-            <span>Direct WhatsApp coaching — HealthyKhai charges ৳0 commission</span>
+            <span>Direct WhatsApp coaching, HealthyKhai charges ৳0 commission</span>
           </div>
         </div>
 
@@ -294,7 +294,7 @@ export function CoachDirectory({ coaches }: CoachDirectoryProps) {
                       aria-hidden="true"
                     />
                     <span>
-                      Direct WhatsApp coaching — HealthyKhai charges ৳0 commission.
+                      Direct WhatsApp coaching, HealthyKhai charges ৳0 commission.
                       Fee &amp; schedule directly coach-er shathe fix korun.
                     </span>
                   </p>
@@ -333,7 +333,7 @@ export function CoachDirectory({ coaches }: CoachDirectoryProps) {
           </h3>
           <p className="mt-1.5 bangla-safe text-sm leading-relaxed text-ink-secondary">
             {coaches.length > 0
-              ? "Shob vetted Dhaka online coaches dekhte filter reset korun — beshirbhag coach fat loss, muscle gain ar hostel budget dutoi handle koren."
+              ? "Shob vetted Dhaka online coaches dekhte filter reset korun, beshirbhag coach fat loss, muscle gain ar hostel budget dutoi handle koren."
               : "Amra Dhaka lifestyle ar Deshi meals bujhe emon coaches verify korchi. Ekhoni free Deshi plan banate Build Free Plan tab use korun."}
           </p>
           {coaches.length > 0 ? (

@@ -15,6 +15,7 @@ import type { ReactNode } from "react";
 import { AppShellChrome } from "@/components/AppShellChrome";
 import { MotionProvider } from "@/components/MotionProvider";
 import { PwaRegister } from "@/components/PwaRegister";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
 
 const fontDisplay = Plus_Jakarta_Sans({
@@ -48,11 +49,11 @@ const fontBangla = Hind_Siliguri({
 export const metadata: Metadata = {
   applicationName: "HealthyKhai",
   title: {
-    default: "HealthyKhai (by Ojon) — Dhaka Homemade Healthy Meals",
+    default: "HealthyKhai (by Ojon) · Dhaka Homemade Healthy Meals",
     template: "%s | HealthyKhai (by Ojon)",
   },
   description:
-    "Zero-commission healthy homemade meal marketplace for Dhaka. Discover taste-checked neighborhood kitchens with zero delivery markups.",
+    "Zero-commission healthy homemade meal marketplace for Dhaka. Discover verified neighborhood kitchens with zero delivery markups.",
   appleWebApp: {
     capable: true,
     title: "HealthyKhai",
@@ -94,21 +95,23 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var p=location.pathname,s=location.search||"";var force=s.indexOf("intro=1")!==-1;if(p!=="/"&&!force)return;var bot=/bot|crawl|spider|slurp|facebookexternalhit|whatsapp|preview/i.test(navigator.userAgent||"");if(!force&&(navigator.webdriver||bot))return;if(force||!localStorage.getItem("hk_intro_done_v1")){document.documentElement.dataset.intro="1";}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem("hk_theme");var d=t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.classList.add("dark");}}catch(e){}try{var p=location.pathname,s=location.search||"";var force=s.indexOf("intro=1")!==-1;if(p!=="/"&&!force)return;var bot=/bot|crawl|spider|slurp|facebookexternalhit|whatsapp|preview/i.test(navigator.userAgent||"");if(!force&&(navigator.webdriver||bot))return;if(force||!localStorage.getItem("hk_intro_done_v1")){document.documentElement.dataset.intro="1";}}catch(e){}})();`,
           }}
         />
       </head>
       <body className="min-h-dvh bg-canvas font-sans text-ink antialiased">
-        <MotionProvider>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-full focus:bg-emerald-brand focus:px-4 focus:text-sm focus:font-semibold focus:text-surface focus:outline-none focus:ring-2 focus:ring-emerald-deep"
-          >
-            Skip to main content
-          </a>
-          <AppShellChrome>{children}</AppShellChrome>
-          <PwaRegister />
-        </MotionProvider>
+        <ThemeProvider>
+          <MotionProvider>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-full focus:bg-emerald-brand focus:px-4 focus:text-sm focus:font-semibold focus:text-white focus:outline-none focus:ring-2 focus:ring-emerald-deep"
+            >
+              Skip to main content
+            </a>
+            <AppShellChrome>{children}</AppShellChrome>
+            <PwaRegister />
+          </MotionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

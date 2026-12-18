@@ -208,7 +208,7 @@ export function KitchenCard({
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={imageSrc}
-            alt={`${kitchen.name} — healthy homemade meal box`}
+            alt={`${kitchen.name}, healthy homemade meal box`}
             loading="lazy"
             decoding="async"
             onError={() => setImageError(true)}
@@ -221,7 +221,7 @@ export function KitchenCard({
         {/* Top-left frosted verification badge */}
         <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
           {isVerifiedPartner ? (
-            <span className="surface-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-[#065F46]">
+            <span className="surface-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-emerald-badge">
               <ShieldCheck
                 className="h-3.5 w-3.5 text-emerald-brand"
                 strokeWidth={1.9}
@@ -230,13 +230,13 @@ export function KitchenCard({
               <span>Verified Partner</span>
             </span>
           ) : isTasted ? (
-            <span className="surface-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-[#065F46]">
+            <span className="surface-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-emerald-badge">
               <BadgeCheck
                 className="h-3.5 w-3.5 text-emerald-brand"
                 strokeWidth={1.9}
                 aria-hidden="true"
               />
-              <span>HealthyKhai Tasted</span>
+              <span>Kitchen Checked</span>
             </span>
           ) : (
             <span className="surface-glass inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold text-ink">
@@ -248,7 +248,7 @@ export function KitchenCard({
         {/* Bottom-left Demo Offer pill (Warm Apricot / Terracotta AA) */}
         {hasDemoOffer && demoLabel ? (
           <div className="pointer-events-none absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)]">
-            <span className="tnum inline-flex items-center truncate rounded-full border border-[rgba(234,88,12,0.24)] bg-apricot-soft/95 px-3 py-1 text-xs font-bold text-[#9A3412] backdrop-blur-sm">
+            <span className="tnum inline-flex items-center truncate rounded-full border border-[rgba(234,88,12,0.24)] bg-apricot-soft/95 px-3 py-1 text-xs font-bold text-terracotta-ink backdrop-blur-sm">
               {demoLabel}
             </span>
           </div>

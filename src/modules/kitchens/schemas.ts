@@ -187,7 +187,7 @@ export const starterMenuItemSchema = z.object({
     })
     .int("Dish price must be a whole number in BDT.")
     .min(50, "Dish price must be at least ৳50.")
-    .max(15000, "Dish price looks too high — please double-check."),
+    .max(15000, "Dish price looks too high, please double-check."),
   caloriesEst: z.preprocess(
     optionalNumericPreprocess,
     z.coerce

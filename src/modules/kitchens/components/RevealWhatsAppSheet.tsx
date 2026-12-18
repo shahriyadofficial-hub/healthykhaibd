@@ -592,7 +592,7 @@ export function RevealWhatsAppSheet({
     effectiveStep === "unlocked"
       ? isCoach
         ? "Direct WhatsApp connect ready. Referral code-ta message-e add kore pathan."
-        : "Direct kitchen WhatsApp ready! Demo Code diye order korun — zero commission."
+        : "Direct kitchen WhatsApp ready! Demo Code diye order korun, zero commission."
       : "WhatsApp number verify kore 1-tap e direct contact unlock korun.";
 
   return (
@@ -624,7 +624,7 @@ export function RevealWhatsAppSheet({
                   : "Checking your HealthyKhai session..."}
               </p>
               <p className="mt-1 bangla-safe text-xs text-ink-secondary">
-                Ek second — direct contact ar unique Demo Code ready hocche.
+                Ek second, direct contact ar unique Demo Code ready hocche.
               </p>
             </div>
           </m.div>
@@ -805,7 +805,7 @@ export function RevealWhatsAppSheet({
                 Send this 1-time code on WhatsApp
               </p>
               <p className="mt-1 bangla-safe text-xs text-ink-secondary">
-                Nicher code-ta HealthyKhai WhatsApp-e pathan — 5 second-er moddhe
+                Nicher code-ta HealthyKhai WhatsApp-e pathan, 5 second-er moddhe
                 auto-unlock hoye jabe.
               </p>
 
@@ -882,7 +882,7 @@ export function RevealWhatsAppSheet({
                   ) : (
                     <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                   )}
-                  <span>I&apos;ve Sent It — Check Verification</span>
+                  <span>I&apos;ve Sent It, Check Verification</span>
                 </button>
               </div>
             )}

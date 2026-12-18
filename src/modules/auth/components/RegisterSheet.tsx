@@ -162,7 +162,7 @@ export function RegisterSheet({
           }, 2200);
         }
       } catch {
-        setErrorMessage("Network slow lagche — abar try korun.");
+        setErrorMessage("Network slow lagche, abar try korun.");
       } finally {
         setSubmitting(false);
       }
@@ -191,8 +191,8 @@ export function RegisterSheet({
       title={authUser ? "You're in" : "Join HealthyKhai"}
       description={
         authUser
-          ? "Apnar WhatsApp-verified account active ache — kitchen contacts, wallet, ar cloud diet sync ready."
-          : "Pick how you want to roll in Dhaka — zero spam, zero commission."
+          ? "Apnar WhatsApp-verified account active ache, kitchen contacts, wallet, ar cloud diet sync ready."
+          : "Pick how you want to roll in Dhaka, zero spam, zero commission."
       }
     >
       {authUser ? (
@@ -288,7 +288,7 @@ export function RegisterSheet({
                 </span>
               </div>
               <p className="mt-1.5 bangla-safe text-xs text-ink-secondary">
-                Bashay healthy meal banan? Direct buyers paben bKash/Nagad/COD-te — apply korun 2 minute-e.
+                Bashay healthy meal banan? Direct buyers paben bKash/Nagad/COD-te, apply korun 2 minute-e.
               </p>
             </Link>
           </div>

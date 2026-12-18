@@ -45,7 +45,7 @@ export const DIET_MEAL_TAG_OPTIONS: readonly DietMealTagOption[] = [
     id: "low_oil",
     label: "Low Oil",
     labelBn: "কম তেল",
-    shortHint: "Tel kom ranna, fat-loss friendly",
+    shortHint: "Light home cooking, fat loss friendly",
     kitchenTagAliases: ["low_oil"],
   },
   {

@@ -128,7 +128,7 @@ export function InstallAppCard({ className = "" }: InstallAppCardProps) {
             </h3>
             <p className="mt-1 bangla-safe text-xs text-ink-secondary">
               Browser menu theke &ldquo;Add to Home screen&rdquo; ba &ldquo;Install app&rdquo;
-              tap korlei 1-tap Dhaka kitchen access paben — zero Play Store storage.
+              tap korlei 1-tap Dhaka kitchen access paben, zero Play Store storage.
             </p>
           </div>
         </div>
@@ -151,7 +151,7 @@ export function InstallAppCard({ className = "" }: InstallAppCardProps) {
           {deferredPrompt ? (
             <>
               <p className="mt-1 bangla-safe text-xs text-ink-secondary">
-                Home screen-e pin kore rakho — 1 tap-e Khao, streaks, ar Calorie
+                Home screen-e pin kore rakho, 1 tap-e Khao, streaks, ar Calorie
                 tracker khulbe.
               </p>
               <button

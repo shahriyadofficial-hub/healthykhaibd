@@ -236,7 +236,7 @@ export function answerAsk(
     const multLabel = mult !== 1 ? `${mult}x ` : "";
     return {
       kind: "food_facts",
-      answer: `${multLabel}${first.nameEn}-e ache ~${first.kcal} kcal ar ${first.proteinG}g protein, no cap. Niche full macro breakdown dekhun — 1 tap-e Calorie-te log korte parben.`,
+      answer: `${multLabel}${first.nameEn}-e ache ~${first.kcal} kcal ar ${first.proteinG}g protein, no cap. Niche full macro breakdown dekhun, 1 tap-e Calorie-te log korte parben.`,
       dishes: [],
       foods: facts,
     };
@@ -318,7 +318,7 @@ export function answerAsk(
 
     return {
       kind: "dishes",
-      answer: `${areaPhrase} top homemade plates${budgetPhrase} lock in korechi — zero commission, direct kitchen WhatsApp-e order korun, W!`,
+      answer: `${areaPhrase} top homemade plates${budgetPhrase} lock in korechi, zero commission, direct kitchen WhatsApp-e order korun, W!`,
       dishes: topDishes,
       foods: [],
     };
@@ -327,7 +327,7 @@ export function answerAsk(
   return {
     kind: "tip",
     answer:
-      "Plate-e 1 cup bhat + double protein (dim/mach/chicken) + shosha rakhlei Dhaka routine-e steady fat loss hoy — niche popular Deshi macros ba kitchens check korun!",
+      "Plate-e 1 cup bhat + double protein (dim/mach/chicken) + shosha rakhlei Dhaka routine-e steady fat loss hoy, niche popular Deshi macros ba kitchens check korun!",
     dishes: dishes.slice(0, 4),
     foods: uniqueFoods.slice(0, 3).map((food) => ({
       id: food.id,

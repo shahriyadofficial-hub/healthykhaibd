@@ -23,7 +23,7 @@ const CANONICAL_URL = `${SITE_URL}/partners/ads`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Transparent Co-Op Meta Ad Pool Ledger — Dhaka Kitchens",
+  title: "Transparent Co-Op Meta Ad Pool Ledger, Dhaka Kitchens",
   description:
     "Public weekly ledger of Dhaka cluster Co-Op Meta Ad spend, per-kitchen budget splits, WhatsApp leads generated, and cost-per-lead on HealthyKhai.",
   alternates: {
@@ -84,7 +84,7 @@ function buildAdPoolJsonLd(
         "@type": "WebPage",
         "@id": `${CANONICAL_URL}#webpage`,
         url: CANONICAL_URL,
-        name: "Transparent Co-Op Meta Ad Pool Ledger — HealthyKhai (by Ojon)",
+        name: "Transparent Co-Op Meta Ad Pool Ledger, HealthyKhai (by Ojon)",
         description:
           "Kitchens optionally pool weekly Meta Ad budgets per Dhaka cluster; per-kitchen contribution is published transparently here once a cluster cycle goes live.",
         inLanguage: ["en", "bn"],
@@ -210,7 +210,7 @@ export default async function PartnersAdPoolPage() {
 
             <p className="mt-2 bangla-safe text-sm leading-relaxed text-ink-muted sm:text-base">
               প্রতিটি ক্লাস্টারে কত টাকা বিজ্ঞাপনে খরচ হয়েছে, কোন কিচেনের
-              শেয়ার কত, আর কতজন ক্রেতা WhatsApp নাম্বার unlock করেছে — সব হিসাব
+              শেয়ার কত, আর কতজন ক্রেতা WhatsApp নাম্বার unlock করেছে, সব হিসাব
               এখানে সবার জন্য উন্মুক্ত।
             </p>
           </div>

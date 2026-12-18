@@ -34,7 +34,7 @@ export default function OfflinePage() {
           You&rsquo;re offline
         </h1>
         <p className="mt-2 bangla-safe text-sm text-ink-secondary">
-          Network ektu slow lagche — internet back korlei apnar Dhaka home kitchens
+          Network ektu slow lagche, internet back korlei apnar Dhaka home kitchens
           ar Ojon logs abar sync hoye jabe, no cap.
         </p>
 

@@ -13,7 +13,7 @@ import {
   listActiveAreas,
 } from "@/modules/kitchens/service";
 
-export const alt = "HealthyKhai (by Ojon) — Tasted Dhaka Home Kitchen";
+export const alt = "HealthyKhai (by Ojon), Tasted Dhaka Home Kitchen";
 export const size = {
   width: 1200,
   height: 630,

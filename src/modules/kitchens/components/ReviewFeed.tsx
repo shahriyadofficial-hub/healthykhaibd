@@ -167,7 +167,7 @@ export function ReviewFeed({
           </div>
           <p className="mt-1 bangla-safe text-sm text-ink-secondary">
             Every published review is admin-checked with a real buyer meal photo
-            — zero fake ratings.
+           , zero fake ratings.
           </p>
         </div>
 

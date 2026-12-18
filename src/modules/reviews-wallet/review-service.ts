@@ -47,11 +47,11 @@ const DEFAULT_SAMPLE_KITCHEN_OWNER_PHONE = "+8801700000001";
 
 /** Polite Dhaka Banglish celebration copy from docs/01-BRANDING-DESIGN.md (§2.2). */
 export const REVIEW_REWARD_ADDED_MESSAGE =
-  "+৳10 Added to Your HealthyWallet! Aro ৳90 holei bKash withdraw — ba ajkei next kitchen-e voucher hishebe use korun.";
+  "+৳10 Added to Your HealthyWallet! Aro ৳90 holei bKash withdraw, ba ajkei next kitchen-e voucher hishebe use korun.";
 
 /** Polite Dhaka Banglish velocity-cap copy from docs/01-BRANDING-DESIGN.md (§2.2). */
 export const REVIEW_REWARD_CAP_MESSAGE =
-  "Ei kitchen-er jonno ei shoptah-er rewarded review dewa hoye geche! Apni chaire normal review dite paren — next reward 7 din por unlock hobe.";
+  "Ei kitchen-er jonno ei shoptah-er rewarded review dewa hoye geche! Apni chaire normal review dite paren, next reward 7 din por unlock hobe.";
 
 /**
  * Input passed from `POST /api/reviews` into `submitVerifiedReview`.

@@ -69,7 +69,7 @@ export function AskOjonSheet({
 
         setResult(payload.data);
       } catch {
-        setError("Network slow lagche — try again in a second.");
+        setError("Network slow lagche, try again in a second.");
       } finally {
         setLoading(false);
       }
@@ -90,7 +90,7 @@ export function AskOjonSheet({
       isOpen={isOpen}
       onClose={onClose}
       title="Ask Ojon"
-      description="Meal budget, Dhaka area, ba Deshi food macros jiggesh korun — instant lock in."
+      description="Meal budget, Dhaka area, ba Deshi food macros jiggesh korun, instant lock in."
       maxWidthClassName="max-w-xl"
     >
       <div className="space-y-4">

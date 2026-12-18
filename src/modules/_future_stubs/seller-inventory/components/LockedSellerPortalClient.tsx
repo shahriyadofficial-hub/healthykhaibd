@@ -92,7 +92,7 @@ const SCENARIO_BATCHES: Readonly<Record<InventoryScenarioId, readonly InventoryB
       id: "batch-lunch-demo",
       batchDate: "2027-01-03",
       deliverySlot: "lunch",
-      deliveryWindowLabel: "12:30 PM – 1:30 PM (Mirpur & Kazipara)",
+      deliveryWindowLabel: "12:30 PM, 1:30 PM (Mirpur & Kazipara)",
       maxBoxes: 35,
       ordersCount: 24,
       prepStatus: "prepping",
@@ -102,7 +102,7 @@ const SCENARIO_BATCHES: Readonly<Record<InventoryScenarioId, readonly InventoryB
       id: "batch-dinner-demo",
       batchDate: "2027-01-03",
       deliverySlot: "dinner",
-      deliveryWindowLabel: "7:30 PM – 8:30 PM (Mirpur 10 & DOHS)",
+      deliveryWindowLabel: "7:30 PM, 8:30 PM (Mirpur 10 & DOHS)",
       maxBoxes: 25,
       ordersCount: 16,
       prepStatus: "scheduled",
@@ -114,7 +114,7 @@ const SCENARIO_BATCHES: Readonly<Record<InventoryScenarioId, readonly InventoryB
       id: "batch-lunch-peak",
       batchDate: "2027-01-04",
       deliverySlot: "lunch",
-      deliveryWindowLabel: "12:30 PM – 1:30 PM (Mirpur & Kazipara)",
+      deliveryWindowLabel: "12:30 PM, 1:30 PM (Mirpur & Kazipara)",
       maxBoxes: 45,
       ordersCount: 41,
       prepStatus: "prepping",
@@ -124,7 +124,7 @@ const SCENARIO_BATCHES: Readonly<Record<InventoryScenarioId, readonly InventoryB
       id: "batch-dinner-peak",
       batchDate: "2027-01-04",
       deliverySlot: "dinner",
-      deliveryWindowLabel: "7:30 PM – 8:30 PM (Mirpur 10 & DOHS)",
+      deliveryWindowLabel: "7:30 PM, 8:30 PM (Mirpur 10 & DOHS)",
       maxBoxes: 35,
       ordersCount: 29,
       prepStatus: "scheduled",
@@ -467,7 +467,7 @@ export function LockedSellerPortalClient() {
                     <code className="rounded bg-canvas px-1.5 py-0.5 text-xs">
                       computeDailyInventoryPlan
                     </code>{" "}
-                    — switch sample demand below to preview auto-calculated
+                   , switch sample demand below to preview auto-calculated
                     bazar deficits.
                   </p>
                 </div>
@@ -607,7 +607,7 @@ export function LockedSellerPortalClient() {
                     aria-hidden="true"
                   />
                   <span>
-                    Zero rider dispatch in Phase 1 — kitchens coordinate directly
+                    Zero rider dispatch in Phase 1, kitchens coordinate directly
                     with buyers via WhatsApp.
                   </span>
                 </div>

@@ -115,7 +115,7 @@ export function KitchenHeroMedia({
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={safeSrc}
-          alt={`${kitchenName} — healthy homemade meal box`}
+          alt={`${kitchenName}, healthy homemade meal box`}
           decoding="async"
           onError={() => setImageError(true)}
           className="h-full w-full object-cover"
@@ -172,7 +172,7 @@ export function KitchenHeroMedia({
       {/* Top-left frosted verification badge */}
       <div className="pointer-events-none absolute left-3.5 top-3.5 flex flex-wrap items-center gap-2">
         {isVerifiedPartner ? (
-          <span className="surface-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-emerald-deep">
+          <span className="surface-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-emerald-badge">
             <ShieldCheck
               className="h-4 w-4 text-emerald-brand"
               strokeWidth={1.9}
@@ -181,13 +181,13 @@ export function KitchenHeroMedia({
             <span>Verified Partner</span>
           </span>
         ) : isTasted ? (
-          <span className="surface-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-emerald-deep">
+          <span className="surface-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-emerald-badge">
             <BadgeCheck
               className="h-4 w-4 text-emerald-brand"
               strokeWidth={1.9}
               aria-hidden="true"
             />
-            <span>HealthyKhai Tasted</span>
+            <span>Kitchen Checked</span>
           </span>
         ) : (
           <span className="surface-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-semibold text-ink">
@@ -199,7 +199,7 @@ export function KitchenHeroMedia({
       {/* Bottom-left Demo Offer pill (Warm Apricot / Terracotta) */}
       {demoOfferLabel ? (
         <div className="pointer-events-none absolute bottom-3.5 left-3.5 max-w-[calc(100%-1.75rem)]">
-          <span className="tnum inline-flex items-center truncate rounded-full border border-[rgba(234,88,12,0.24)] bg-apricot-soft/95 px-3.5 py-1.5 text-xs font-bold text-[#9A3412] backdrop-blur-sm sm:text-sm">
+          <span className="tnum inline-flex items-center truncate rounded-full border border-[rgba(234,88,12,0.24)] bg-apricot-soft/95 px-3.5 py-1.5 text-xs font-bold text-terracotta-ink backdrop-blur-sm sm:text-sm">
             {demoOfferLabel}
           </span>
         </div>
@@ -302,7 +302,7 @@ export function MenuSection({
           </h2>
           <p className="mt-1 bangla-safe text-sm text-ink-secondary">
             Demo box diye start korun, bhalo lagle weekly ba monthly plan-e
-            shift korun — zero middleman markup.
+            shift korun, zero middleman markup.
           </p>
         </div>
 

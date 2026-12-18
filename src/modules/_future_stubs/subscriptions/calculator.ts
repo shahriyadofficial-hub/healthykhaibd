@@ -193,6 +193,6 @@ export function buildCustomDateSubscriptionPlan(
     pricePerMealBdt: safePricePerMeal,
     estimatedTotalBdt,
     directPaymentNote:
-      "Pay the kitchen directly via bKash, Nagad, or COD — HealthyKhai charges ৳0 commission and runs zero escrow.",
+      "Pay the kitchen directly via bKash, Nagad, or COD, HealthyKhai charges ৳0 commission and runs zero escrow.",
   };
 }

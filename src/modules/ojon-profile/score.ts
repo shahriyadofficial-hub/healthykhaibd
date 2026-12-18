@@ -130,14 +130,14 @@ export const HABIT_QUESTIONS: readonly [
       },
       {
         value: "3_to_5",
-        label: "3 – 5 hours",
+        label: "3, 5 hours",
         sublabel: "Work/study + mild evening scrolling",
         shortStat: "3–5h Screen",
         points: 14,
       },
       {
         value: "5_to_8",
-        label: "5 – 8 hours",
+        label: "5, 8 hours",
         sublabel: "Jam-e ar raat-e besh kichukhon scroll hoy",
         shortStat: "5–8h Screen",
         points: 7,
@@ -155,7 +155,7 @@ export const HABIT_QUESTIONS: readonly [
     id: "pushups",
     stepNumber: 2,
     title: "Ek Din-e Koto-gulo Push-ups?",
-    subtitleBn: "Bench, wall, knee ba standard — jekono style count hobe!",
+    subtitleBn: "Bench, wall, knee ba standard, jekono style count hobe!",
     categoryLabel: "Movement",
     options: [
       {
@@ -167,22 +167,22 @@ export const HABIT_QUESTIONS: readonly [
       },
       {
         value: "16_to_30",
-        label: "16 – 30 push-ups",
+        label: "16, 30 push-ups",
         sublabel: "Consistent daily strength check",
         shortStat: "16–30 Push-ups",
         points: 14,
       },
       {
         value: "6_to_15",
-        label: "6 – 15 push-ups",
+        label: "6, 15 push-ups",
         sublabel: "Warm-up cholche, aste aste barche",
         shortStat: "6–15 Push-ups",
         points: 7,
       },
       {
         value: "0_to_5",
-        label: "0 – 5 push-ups",
-        sublabel: "Desk life heavy — ajk thekei shuru kora jay",
+        label: "0, 5 push-ups",
+        sublabel: "Desk life heavy, ajk thekei shuru kora jay",
         shortStat: "0–5 Push-ups",
         points: 0,
       },
@@ -197,21 +197,21 @@ export const HABIT_QUESTIONS: readonly [
     options: [
       {
         value: "0_to_1",
-        label: "0 – 1 cup / day",
+        label: "0, 1 cup / day",
         sublabel: "Black/lal cha ba zero-sugar champion",
         shortStat: "0–1 Cha/Day",
         points: 20,
       },
       {
         value: "2_to_3",
-        label: "2 – 3 cups / day",
+        label: "2, 3 cups / day",
         sublabel: "Classic Dhaka work & adda balance",
         shortStat: "2–3 Cha/Day",
         points: 14,
       },
       {
         value: "4_to_5",
-        label: "4 – 5 cups / day",
+        label: "4, 5 cups / day",
         sublabel: "Tong-er mama-r VIP regular customer",
         shortStat: "4–5 Cha/Day",
         points: 7,
@@ -234,14 +234,14 @@ export const HABIT_QUESTIONS: readonly [
     options: [
       {
         value: "7_to_8",
-        label: "7 – 8 hours",
-        sublabel: "Sweet spot recovery — brain & body fresh",
+        label: "7, 8 hours",
+        sublabel: "Sweet spot recovery, brain & body fresh",
         shortStat: "7–8h Sleep",
         points: 20,
       },
       {
         value: "6_to_7",
-        label: "6 – 7 hours",
+        label: "6, 7 hours",
         sublabel: "Dhaka commute routine-e decent sleep",
         shortStat: "6–7h Sleep",
         points: 14,
@@ -249,14 +249,14 @@ export const HABIT_QUESTIONS: readonly [
       {
         value: "9_plus",
         label: "9+ hours",
-        sublabel: "Extra rest — daytime walk add korle darun",
+        sublabel: "Extra rest, daytime walk add korle darun",
         shortStat: "9h+ Sleep",
         points: 10,
       },
       {
         value: "under_6",
         label: "Under 6 hours",
-        sublabel: "Night owl hustle — 30 min age ghumalei magic",
+        sublabel: "Night owl hustle, 30 min age ghumalei magic",
         shortStat: "< 6h Sleep",
         points: 0,
       },
@@ -278,14 +278,14 @@ export const HABIT_QUESTIONS: readonly [
       },
       {
         value: "5_to_7",
-        label: "5 – 7 glasses (1.5L)",
+        label: "5, 7 glasses (1.5L)",
         sublabel: "Good base, just 2 glass baralei perfect",
         shortStat: "5–7 Water",
         points: 14,
       },
       {
         value: "3_to_4",
-        label: "3 – 4 glasses (1L)",
+        label: "3, 4 glasses (1L)",
         sublabel: "Kaj-er chape pani khaoa bhule jai",
         shortStat: "3–4 Water",
         points: 7,
@@ -293,7 +293,7 @@ export const HABIT_QUESTIONS: readonly [
       {
         value: "under_3",
         label: "Under 3 glasses",
-        sublabel: "Cha beshi, pani kom — reminder lagbe!",
+        sublabel: "Cha beshi, pani kom, reminder lagbe!",
         shortStat: "< 3 Water",
         points: 0,
       },
@@ -313,7 +313,7 @@ export const OJON_ARCHETYPES: readonly OjonArchetypeMeta[] = [
     nameBn: "রাতের বিরিয়ানি স্কলার",
     badge: "Night-Owl Mode",
     blurb:
-      "Midnight reel ar heavy dinner-e raat par — tension nei! Ajk 2 glass pani ar tel-kom homemade lunch diyei momentum flip korun.",
+      "Midnight reel ar heavy dinner e raat par, tension nei! Ajk 2 glass pani ar light homemade lunch diyei momentum flip korun.",
     tone: "terracotta",
   },
   {
@@ -324,7 +324,7 @@ export const OJON_ARCHETYPES: readonly OjonArchetypeMeta[] = [
     nameBn: "হোস্টেল হাসলার",
     badge: "Grind Mode",
     blurb:
-      "Class, deadline ba traffic hustle-e routine ulta-palta — ekta budget clean meal ar 10 ta push-up-ei energy wapas ashbe!",
+      "Class, deadline ba traffic hustle e routine ulta palta. Ekta budget clean meal ar 10 ta push up ei energy wapas ashbe!",
     tone: "amber",
   },
   {
@@ -335,7 +335,7 @@ export const OJON_ARCHETYPES: readonly OjonArchetypeMeta[] = [
     nameBn: "চা-ব্রেক ফিলোসফার",
     badge: "Steady Mover",
     blurb:
-      "Tong-er adda ar kaj duitai balanced — ekta cha-e chini komiye ar protein-packed deshi tiffin nilei instant level up.",
+      "Tong er adda ar kaj duitai balanced. Ekta cha e chini komiye ar protein rich deshi tiffin nilei instant level up.",
     tone: "amber",
   },
   {
@@ -382,11 +382,11 @@ function buildGoalTip(
   switch (goal) {
     case "fat_loss":
       return weakest?.id === "chaCups"
-        ? "Fat Loss tip: Milk cha-er chini half korlei daily ~120 kcal free-te save hobe."
-        : "Fat Loss tip: Tel-kom homemade lunch + 2 glass extra pani rakhle cravings kom thakbe.";
+        ? "Fat Loss tip: Milk cha er chini half korlei daily ~120 kcal free te save hobe."
+        : "Fat Loss tip: Balanced homemade lunch ar 2 glass extra pani rakhle cravings kom thakbe.";
     case "muscle_gain":
       return weakest?.id === "sleepHours"
-        ? "Muscle tip: 7+ hr ghum chara protein absorb slow hoy — ajk 30 min age ghum try korun."
+        ? "Muscle tip: 7+ hr ghum chara protein absorb slow hoy, ajk 30 min age ghum try korun."
         : "Muscle tip: Daily push-up streak-er sathe protidin 2 ta boiled dim ba grilled chicken add korun.";
     case "budget_clean":
       return "Budget Clean tip: Dal-bhat-er sathe boiled dim + shosha add korle kom khoroch-ei clean protein paben.";

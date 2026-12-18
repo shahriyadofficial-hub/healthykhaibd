@@ -37,17 +37,17 @@ export function DisclaimerBanner({
         </span>
 
         <div className="min-w-0 flex-1">
-          <p className="font-display text-sm font-bold tracking-tight text-[#9A3412]">
+          <p className="font-display text-sm font-bold tracking-tight text-terracotta-ink">
             Direct Kitchen Order · ৳0 Commission
           </p>
           <p
-            className={`mt-1 bangla-safe text-[#7C2D12] ${
+            className={`mt-1 bangla-safe text-terracotta-ink/90 ${
               isCompact ? "text-xs leading-relaxed" : "text-sm leading-relaxed"
             }`}
           >
-            Pay kitchens directly via bKash, Nagad, or COD — HealthyKhai charges
-            ৳0 commission and runs zero delivery/escrow. Cooking, packaging, and
-            delivery are handled directly by the kitchen.
+            Pay kitchens directly via bKash, Nagad, or COD. HealthyKhai charges
+            ৳0 commission and runs zero delivery or escrow. Cooking, packaging,
+            and delivery are handled directly by the kitchen.
           </p>
         </div>
       </div>

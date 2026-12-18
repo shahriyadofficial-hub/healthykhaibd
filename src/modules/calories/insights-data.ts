@@ -92,9 +92,9 @@ export const HEALTH_INSIGHTS: readonly CalorieHealthInsight[] = [
   {
     id: "hotel-oil-math",
     tag: "Hidden Oil Math",
-    titleBn: "হোটেলের ভুনা বনাম বাসার রান্না — আসল তফাৎ তেলে",
+    titleBn: "হোটেলের ভুনা বনাম বাসার রান্না, আসল তফাৎ তেলে",
     bodyBn:
-      "Baire 1 plate hotel chicken bhuna-y prai 2–3 chamoch extra soyabean tel thake. Shudhu 1 tablespoon tel-ei 120 kcal — tai homemade low-oil jhol khele pet same bhora thake, calorie kome onek.",
+      "Baire 1 plate hotel chicken bhuna-y prai 2–3 chamoch extra soyabean tel thake. Shudhu 1 tablespoon tel-ei 120 kcal, tai homemade low-oil jhol khele pet same bhora thake, calorie kome onek.",
     swapHighlight: "Swap: Hotel Chicken Bhuna -> Homemade Murgir Jhol",
     kcalImpactLabel: "-115 kcal / meal",
     iconKey: "droplets",
@@ -116,7 +116,7 @@ export const HEALTH_INSIGHTS: readonly CalorieHealthInsight[] = [
     tag: "Student Budget Protein",
     titleBn: "হোস্টেল বাজেটে ৮০ টাকার মধ্যেই ২৩ গ্রাম প্রোটিন",
     bodyBn:
-      "Clean protein mane expensive whey ba salmon noy. 2-ta shiddho dim (~৳28) + 1 cup ghono dal + 1 bowl shiddho chola milei prai 28–30g protein pawa jay — mess ar university budget-ei possible.",
+      "Clean protein mane expensive whey ba salmon noy. 2-ta shiddho dim (~৳28) + 1 cup ghono dal + 1 bowl shiddho chola milei prai 28–30g protein pawa jay, mess ar university budget-ei possible.",
     swapHighlight: "Combo: 2 Boiled Eggs + 1 cup Dal + Boiled Chola",
     kcalImpactLabel: "+28g protein",
     iconKey: "egg",
@@ -125,7 +125,7 @@ export const HEALTH_INSIGHTS: readonly CalorieHealthInsight[] = [
   {
     id: "bhat-portion-balance",
     tag: "Deshi Carb Peace",
-    titleBn: "ভাত ছাড়তে হবে না — প্লেটের ব্যালেন্স বদলান",
+    titleBn: "ভাত ছাড়তে হবে না, প্লেটের ব্যালেন্স বদলান",
     bodyBn:
       "1 cup sada bhat matro 195 kcal! Shomosha bhat noy, shomosha 3 cup bhat-er shathe 1 piece mach. Plate-e 1 cup bhat + double protein + 1 bati shobji-shosha rakhlei fat loss ar energy duitai thakbe.",
     swapHighlight: "Plate Rule: 1 cup Bhat + 2x Protein + Shosha Salad",
@@ -138,7 +138,7 @@ export const HEALTH_INSIGHTS: readonly CalorieHealthInsight[] = [
     tag: "Dhaka Night Craving",
     titleBn: "রাতে বিরিয়ানি বা তেহারি খেতে ইচ্ছা করলে?",
     bodyBn:
-      "Guilt niye diet chharben na. Half plate tehari ba morog polao order kore shathe 1 cup tok doi ar shosha nin — taste-o 100% paben, porer din sokale heavy ba bloated lagbe na.",
+      "Guilt niye diet chharben na. Half plate tehari ba morog polao order kore shathe 1 cup tok doi ar shosha nin, taste-o 100% paben, porer din sokale heavy ba bloated lagbe na.",
     swapHighlight: "Smart Split: Half Tehari + Tok Doi + Shosha",
     kcalImpactLabel: "-260 kcal saved",
     iconKey: "moon",
@@ -147,7 +147,7 @@ export const HEALTH_INSIGHTS: readonly CalorieHealthInsight[] = [
   {
     id: "dhaka-heat-hydration",
     tag: "Dhaka Heat Hydration",
-    titleBn: "গরমে কোল্ড ড্রিংক্স নয় — ডাব বা লেবু-লবণ",
+    titleBn: "গরমে কোল্ড ড্রিংক্স নয়, ডাব বা লেবু-লবণ",
     bodyBn:
       "Traffic jam-e ghamle onek shomoy trishna-ke khida mone hoy. 1 bottle sugary soda (~210 kcal) bad diye 1 glass dab-er pani (50 kcal) ba chini-chara lebu-bit-lobon khele natural electrolyte paben.",
     swapHighlight: "Swap: Soft Drink -> Dab-er Pani / Lebu-Lobon",
@@ -182,7 +182,7 @@ export const HEALTH_INSIGHTS: readonly CalorieHealthInsight[] = [
     tag: "Gym Recovery",
     titleBn: "জিমের পর দামি সাপ্লিমেন্ট ছাড়াই ৩৫ গ্রাম প্রোটিন",
     bodyBn:
-      "Workout-er 1–2 ghontar moddhe 100g grilled chicken breast (31g protein) + 1-ta kola ba 2-ta shiddho dim khele muscle recovery super fast hoy — daily homemade meal box-ei target hit kora easy.",
+      "Workout-er 1–2 ghontar moddhe 100g grilled chicken breast (31g protein) + 1-ta kola ba 2-ta shiddho dim khele muscle recovery super fast hoy, daily homemade meal box-ei target hit kora easy.",
     swapHighlight: "Post-Gym: 100g Grilled Chicken + 1 Kola",
     kcalImpactLabel: "+32g lean protein",
     iconKey: "dumbbell",

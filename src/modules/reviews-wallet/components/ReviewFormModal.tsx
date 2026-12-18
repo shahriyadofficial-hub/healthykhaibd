@@ -905,7 +905,7 @@ export function ReviewFormModal({
         // Session expired mid-form: keep filled stars/comment/photo intact and re-verify WhatsApp cleanly.
         setUser(null);
         setAuthError(
-          "Session expired — apnar review ar chobi save ache. Shudhu WhatsApp number verify kore Submit korun."
+          "Session expired, apnar review ar chobi save ache. Shudhu WhatsApp number verify kore Submit korun."
         );
         setStep("auth_form");
         return;
@@ -935,7 +935,7 @@ export function ReviewFormModal({
       onSubmittedRef.current?.(payload.data);
     } catch {
       setFormError(
-        "Network ektu slow lagche. Reload na kore abar Submit tap korun — apnar likha ar chobi save ache."
+        "Network ektu slow lagche. Reload na kore abar Submit tap korun, apnar likha ar chobi save ache."
       );
     } finally {
       setSubmittingReview(false);
@@ -972,7 +972,7 @@ export function ReviewFormModal({
             Checking your HealthyKhai session…
           </p>
           <p className="mt-1 bangla-safe text-xs text-ink-secondary">
-            Ek second — apnar review form ready hocche.
+            Ek second, apnar review form ready hocche.
           </p>
         </m.div>
       ) : null}
@@ -1138,7 +1138,7 @@ export function ReviewFormModal({
               Send this 1-time code on WhatsApp
             </p>
             <p className="mt-1 bangla-safe text-xs text-ink-secondary">
-              Nicher code-ta HealthyKhai WhatsApp-e pathan — verify hoye gelei
+              Nicher code-ta HealthyKhai WhatsApp-e pathan, verify hoye gelei
               review form khule jabe.
             </p>
 
@@ -1233,7 +1233,7 @@ export function ReviewFormModal({
                 ) : (
                   <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
-                <span>I&apos;ve Sent It — Check Verification</span>
+                <span>I&apos;ve Sent It, Check Verification</span>
               </button>
             </div>
           )}
@@ -1303,7 +1303,7 @@ export function ReviewFormModal({
             {/* Optional Sub-Ratings Grid (Taste, Hygiene, Portion, Delivery) */}
             <div className="mt-5 border-t border-[rgba(17,24,21,0.08)] pt-4">
               <p className="text-xs font-bold text-ink-secondary">
-                Quick Sub-Ratings (Optional — tap active star again to clear)
+                Quick Sub-Ratings (Optional, tap active star again to clear)
               </p>
               <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {SUB_RATING_FIELDS.map((field) => (
@@ -1578,7 +1578,7 @@ export function ReviewFormModal({
                   </span>
                 </label>
                 <p className="mt-0.5 bangla-safe text-xs text-ink-secondary">
-                  Faster admin approval — JPG, PNG, WebP, or PDF (&le;3 MB).
+                  Faster admin approval, JPG, PNG, WebP, or PDF (&le;3 MB).
                 </p>
               </div>
             </div>

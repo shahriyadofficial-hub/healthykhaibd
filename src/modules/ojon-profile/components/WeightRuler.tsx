@@ -228,7 +228,7 @@ export function WeightRuler({
             aria-valuemin={MIN_WEIGHT_KG}
             aria-valuemax={MAX_WEIGHT_KG}
             aria-valuenow={profile.weightKg}
-            aria-valuetext={`${profile.weightKg} kg — ${targets.zone.badge}`}
+            aria-valuetext={`${profile.weightKg} kg, ${targets.zone.badge}`}
             onChange={(event) =>
               handleWeightUpdate(Number(event.currentTarget.value), false)
             }

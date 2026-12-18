@@ -161,7 +161,7 @@ export function ShareableScoreCard({
         await navigator.share({
           files: [file],
           title: `Ojon Score ${scoreResult.score}/100 · ${scoreResult.archetype}`,
-          text: `My Dhaka Ojon Check: ${scoreResult.score}/100 (${scoreResult.archetype}) — healthykhaibd.com`,
+          text: `My Dhaka Ojon Check: ${scoreResult.score}/100 (${scoreResult.archetype}), healthykhaibd.com`,
         });
 
         trackEvent("ojon_score_shared", {
@@ -185,7 +185,7 @@ export function ShareableScoreCard({
           ojon_score: scoreResult.score,
           area_slug: targets.areaSlug,
         });
-        setStatusMessage("Web Share unavailable here — PNG downloaded instead!");
+        setStatusMessage("Web Share unavailable here, PNG downloaded instead!");
       }
     } catch (error) {
       if (error instanceof DOMException && error.name === "AbortError") {
@@ -222,7 +222,7 @@ export function ShareableScoreCard({
           Share Your 9:16 Story Card
         </h2>
         <p className="bangla-safe text-xs text-ink-secondary">
-          Instagram ba Facebook Story-te share korar jonno crisp 1080×1920 card — zero phone
+          Instagram ba Facebook Story-te share korar jonno crisp 1080×1920 card, zero phone
           ba personal name charai.
         </p>
       </div>

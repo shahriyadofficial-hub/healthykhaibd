@@ -262,8 +262,8 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
       setPendingReviews((prev) => prev.filter((r) => r.id !== reviewId));
       showSuccess(
         decision === "approve"
-          ? "Review approved — +৳10 HealthyWallet credit promoted to Available and kitchen cache revalidated."
-          : "Review rejected — pending credit reversed and logged to audit trail."
+          ? "Review approved, +৳10 HealthyWallet credit promoted to Available and kitchen cache revalidated."
+          : "Review rejected, pending credit reversed and logged to audit trail."
       );
       router.refresh();
     } catch {

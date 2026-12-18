@@ -423,7 +423,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
             });
 
             if (!response.ok) {
-              setSyncNotice("Saved on device — cloud sync will retry next visit.");
+              setSyncNotice("Saved on device, cloud sync will retry next visit.");
               return;
             }
 
@@ -441,7 +441,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
               )
             );
           } catch {
-            setSyncNotice("Saved on device — network ektu slow lagche.");
+            setSyncNotice("Saved on device, network ektu slow lagche.");
           }
         })();
       }
@@ -495,7 +495,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
         );
         searchInputRef.current?.focus();
       } catch {
-        showTransientFeedback("Photo saved skipped — pick your foods below.");
+        showTransientFeedback("Photo saved skipped, pick your foods below.");
       } finally {
         setSnapBusy(false);
       }
@@ -582,7 +582,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                 <span className="text-ojon-gradient">Deshi Calorie</span> Lookup
               </h1>
               <p className="mt-2.5 bangla-safe text-sm text-ink-secondary sm:text-base">
-                Bhat, dal, dim, singara ba dudh cha — 1-tap-e log korun ar live Ojon
+                Bhat, dal, dim, singara ba dudh cha, 1-tap-e log korun ar live Ojon
                 macro ring-e dekhun ajk koto calorie baki ache.
               </p>
             </div>
@@ -970,7 +970,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                 Type or Snap Your Plate ({MEAL_SLOTS.find((s) => s.id === activeMealSlot)?.label})
               </h2>
               <p className="bangla-safe text-xs text-ink-secondary">
-                Write naturally like &ldquo;2 atta ruti, 1 dim bhaji, half dudh cha&rdquo; — Ojon matches every item.
+                Write naturally like &ldquo;2 atta ruti, 1 dim bhaji, half dudh cha&rdquo;, Ojon matches every item.
               </p>
             </div>
 
@@ -1050,7 +1050,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                 </span>
               </h2>
               <p className="mt-1 bangla-safe text-sm text-ink-secondary">
-                English, Bangla (ভাত, ডিম, চা) ba Banglish-e khujun — portion select kore + Add
+                English, Bangla (ভাত, ডিম, চা) ba Banglish-e khujun, portion select kore + Add
                 tap korun.
               </p>
             </div>
@@ -1331,7 +1331,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                 Dhaka Health Insights
               </h2>
               <p className="mt-1 bangla-safe text-sm text-ink-secondary">
-                No guilt, no body-shaming — practical Dhaka swap math je-ta protidin kaje lage.
+                No guilt, no body-shaming, practical Dhaka swap math je-ta protidin kaje lage.
               </p>
             </div>
 
@@ -1409,18 +1409,18 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
         {/* Contextual CTA bridging daily tracking to Dhaka homemade kitchens */}
         <section className="flex flex-col items-start justify-between gap-4 rounded-[24px] border border-[rgba(15,118,110,0.16)] bg-mint-soft/60 p-5 sm:flex-row sm:items-center sm:p-6">
           <div>
-            <h2 className="font-display text-lg font-bold tracking-tight text-emerald-deep">
-              Hotel-er tel komiye everyday clean meal box khujchen?
+            <h2 className="font-display text-lg font-bold tracking-tight text-emerald-badge">
+              Everyday home style meal box khujchen?
             </h2>
             <p className="mt-1 bangla-safe text-sm text-ink-secondary">
-              Apnar {targets.kcalTarget} kcal &amp; {targets.proteinTargetG}g protein target-er
-              shathe matched taste-checked Dhaka home kitchens dekhun.
+              Apnar {targets.kcalTarget} kcal &amp; {targets.proteinTargetG}g protein target er
+              shathe matched Dhaka home kitchens dekhun.
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
             <Link
               href="/"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-5 text-sm font-bold text-surface transition-colors hover:bg-emerald-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-deep"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-5 text-sm font-bold text-white transition-colors hover:bg-emerald-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-deep"
             >
               Explore Kitchens
             </Link>

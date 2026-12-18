@@ -327,7 +327,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
             source: "local_blueprint",
             fallbackUsed: true,
             aiFallbackReason:
-              "Showing your instant zero-cost Deshi Blueprint — copy the Master Prompt below for free AI assistant customization.",
+              "Showing your instant zero-cost Deshi Blueprint, copy the Master Prompt below for free AI assistant customization.",
             blueprint: localBlueprint,
             masterPrompt: localMasterPrompt,
             savedPlanId: null,
@@ -348,7 +348,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
             source: "local_blueprint",
             fallbackUsed: true,
             aiFallbackReason:
-              "Mobile connection hiccup while reaching AI — your instant Dhaka Deshi Blueprint is ready right here.",
+              "Mobile connection hiccup while reaching AI, your instant Dhaka Deshi Blueprint is ready right here.",
             blueprint: localBlueprint,
             masterPrompt: localMasterPrompt,
             savedPlanId: null,
@@ -431,7 +431,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
               Build Your Free Dhaka Plan
             </h2>
             <p className="mt-1 bangla-safe text-sm text-ink-secondary">
-              5-ti simple info din — instant Deshi meal blueprint + Master AI Prompt,
+              5-ti simple info din, instant Deshi meal blueprint + Master AI Prompt,
               login charai.
             </p>
           </div>
@@ -973,7 +973,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
                 Master AI Prompt (Free 7-Day Rotation)
               </h3>
               <p className="mt-1 bangla-safe text-sm text-ink-secondary">
-                Apnar favorite AI assistant-e 1-tap paste korun — apnar weight, macros ar{" "}
+                Apnar favorite AI assistant-e 1-tap paste korun, apnar weight, macros ar{" "}
                 <span className="tnum font-semibold text-ink">
                   ৳{activeBlueprint.input.dailyBudgetBdt}/day
                 </span>{" "}
@@ -1035,7 +1035,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
                 className="mt-3 inline-flex items-center gap-2 rounded-full border border-[rgba(15,118,110,0.22)] bg-mint-soft px-3.5 py-1.5 text-xs font-semibold text-emerald-deep"
               >
                 <Check className="h-3.5 w-3.5 text-emerald-brand" aria-hidden="true" />
-                <span>Master AI Prompt copied — ready to paste into any AI assistant.</span>
+                <span>Master AI Prompt copied, ready to paste into any AI assistant.</span>
               </m.div>
             ) : null}
           </AnimatePresence>

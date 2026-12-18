@@ -102,7 +102,7 @@ export async function POST(request: Request): Promise<NextResponse> {
         error: {
           code: "RATE_LIMITED",
           message:
-            "Onk beshi request hoye geche — ektu por abar try korun.",
+            "Onk beshi request hoye geche, ektu por abar try korun.",
         },
       },
       { status: 429, headers: rateLimitHeaders(rateLimit) }
@@ -226,7 +226,7 @@ export async function POST(request: Request): Promise<NextResponse> {
         error: {
           code: "INTERNAL_ERROR",
           message:
-            "Vote save korte ektu shomossha hocche — ektu por abar try korun.",
+            "Vote save korte ektu shomossha hocche, ektu por abar try korun.",
         },
       },
       { status: 500, headers: rateLimitHeaders(rateLimit) }

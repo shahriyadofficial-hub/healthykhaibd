@@ -54,13 +54,13 @@ describe("getWeightZone (all 6 Banglish zones)", () => {
     expect(getWeightZone(63).id).toBe("63_to_75");
     expect(getWeightZone(75).id).toBe("63_to_75");
     expect(getWeightZone(75).reaction).toBe(
-      "Dhaka classic zone — tel komay protein baralei game change!"
+      "Dhaka classic zone. Clean protein ar balanced portion rakhlei game change!"
     );
 
     expect(getWeightZone(76).id).toBe("76_to_88");
     expect(getWeightZone(88).id).toBe("76_to_88");
     expect(getWeightZone(88).reaction).toBe(
-      "Power build! Fat cut korben naki strength-er jonno clean fuel?"
+      "Power build! Fat cut korben naki strength er jonno clean fuel?"
     );
 
     expect(getWeightZone(89).id).toBe("89_to_105");

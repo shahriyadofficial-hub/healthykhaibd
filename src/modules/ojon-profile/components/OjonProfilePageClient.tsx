@@ -450,7 +450,7 @@ export function OjonProfilePageClient() {
           }, 2200);
         }
       } catch {
-        setAuthError("Network slow lagche — try again.");
+        setAuthError("Network slow lagche, try again.");
       } finally {
         setAuthSubmitting(false);
       }
@@ -484,7 +484,7 @@ export function OjonProfilePageClient() {
             : "Today's photo updated on this device."
         );
       } catch {
-        setStreakToast("Could not process photo — pick a clearer image.");
+        setStreakToast("Could not process photo, pick a clearer image.");
       } finally {
         setPhotoBusyType(null);
       }
@@ -581,7 +581,7 @@ export function OjonProfilePageClient() {
                     /100
                   </>
                 ) : (
-                  "Personalize at your own pace — every answer sharpens your Dhaka meal picks."
+                  "Personalize at your own pace, every answer sharpens your Dhaka meal picks."
                 )}
               </p>
             </div>
@@ -776,7 +776,7 @@ export function OjonProfilePageClient() {
                   <span className="tnum block text-xs text-ink-secondary">
                     {scoreResult
                       ? `Score ${scoreResult.score}/100 · ${scoreResult.archetype}`
-                      : `${answeredHabitCount}/5 habits answered — tap to unlock Ojon Score`}
+                      : `${answeredHabitCount}/5 habits answered, tap to unlock Ojon Score`}
                   </span>
                 </span>
               </span>
@@ -987,7 +987,7 @@ export function OjonProfilePageClient() {
                     Open a Home Kitchen
                   </span>
                   <span className="block bangla-safe text-xs text-ink-secondary">
-                    ৳0 commission — sell healthy homemade meals in your Dhaka neighborhood
+                    ৳0 commission, sell healthy homemade meals in your Dhaka neighborhood
                   </span>
                 </span>
               </span>
@@ -1015,7 +1015,7 @@ export function OjonProfilePageClient() {
           <p>
             Shob extra biometrics (height, age, allergies, streak photos) strictly apnar
             device-er <code className="rounded bg-subtle px-1.5 py-0.5 text-xs">localStorage</code>-e
-            save thake — zero data selling, zero guilt.
+            save thake, zero data selling, zero guilt.
           </p>
         </div>
       </GlassSheet>
@@ -1318,7 +1318,7 @@ export function OjonProfilePageClient() {
         isOpen={activeSheet === "habits"}
         onClose={() => setActiveSheet(null)}
         title="5-Tap Lifestyle Check"
-        description="Screen time, push-ups, cha, ghum, ar pani — unlock your 0-100 Ojon Score."
+        description="Screen time, push-ups, cha, ghum, ar pani, unlock your 0-100 Ojon Score."
         maxWidthClassName="max-w-xl"
       >
         <div className="space-y-4">
@@ -1488,7 +1488,7 @@ export function OjonProfilePageClient() {
         isOpen={activeSheet === "story"}
         onClose={() => setActiveSheet(null)}
         title="9:16 Dhaka Story Card"
-        description="Zero PII — download your 1080×1920 PNG for Stories."
+        description="Zero PII, download your 1080×1920 PNG for Stories."
         maxWidthClassName="max-w-xl"
       >
         {scoreResult ? (
@@ -1505,7 +1505,7 @@ export function OjonProfilePageClient() {
         isOpen={activeSheet === "install"}
         onClose={() => setActiveSheet(null)}
         title="Install HealthyKhai"
-        description="Fast standalone home-screen launch — zero app store bloat."
+        description="Fast standalone home-screen launch, zero app store bloat."
       >
         <InstallAppCard />
       </GlassSheet>

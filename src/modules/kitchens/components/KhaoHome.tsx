@@ -216,7 +216,7 @@ export function KhaoHome({
               <span className="tnum font-semibold text-[#065F46]">
                 {targets.kcalTarget} kcal / {targets.proteinTargetG}g protein
               </span>{" "}
-              — tap any plate to lock in.
+             , tap any plate to lock in.
             </p>
           </div>
 

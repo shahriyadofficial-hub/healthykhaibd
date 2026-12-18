@@ -399,11 +399,11 @@ export function KitchenExplorer({
             id="kitchen-directory-heading"
             className="font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl"
           >
-            Tasted Dhaka Home Kitchens
+            Dhaka Home Kitchens
           </h2>
           <p className="mt-1 bangla-safe text-sm text-ink-secondary">
             Zero-commission homemade boxes in{" "}
-            <span className="font-semibold text-ink">{activeAreaLabel}</span> —
+            <span className="font-semibold text-ink">{activeAreaLabel}</span>,
             ranked for{" "}
             <span className="font-semibold text-emerald-brand">
               {targets.goalMeta.shortLabel}
@@ -635,7 +635,7 @@ export function KitchenExplorer({
             {initialKitchens.length > 0 ? (
               <div>
                 <h3 className="font-display text-base font-bold tracking-tight text-ink">
-                  Meanwhile, active tasted kitchens in Dhaka
+                  Meanwhile, active home kitchens in Dhaka
                 </h3>
                 <p className="mt-1 text-xs text-ink-secondary">
                   Check out live partner kitchens in neighboring areas while we
@@ -662,11 +662,11 @@ export function KitchenExplorer({
             className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-6 text-center sm:p-8"
           >
             <h3 className="font-display text-lg font-bold tracking-tight text-ink">
-              Ei filter-e kono kitchen pawa jayni
+              Ei filter e kono kitchen pawa jayni
             </h3>
             <p className="mx-auto mt-1.5 max-w-md bangla-safe text-sm text-ink-secondary">
-              Budget ba diet filter ektu loose kore dekhun — {activeAreaLabel}-e
-              baki tasted kitchen-gulo dekhte parben.
+              Budget ba diet filter ektu loose kore dekhun, {activeAreaLabel} er
+              baki home kitchens dekhte parben.
             </p>
             <button
               type="button"

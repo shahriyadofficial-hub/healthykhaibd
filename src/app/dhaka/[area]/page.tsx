@@ -101,16 +101,16 @@ function buildAreaSeoCopy(
   const title = `${area.name_en} (${area.name_bn}) Healthy Homemade Meals`;
 
   if (areaKitchens.length > 0 && lowestMealPrice !== null) {
-    const kitchenLabel = areaKitchens.length === 1 ? "tasted home kitchen" : "tasted home kitchens";
+    const kitchenLabel = areaKitchens.length === 1 ? "home kitchen" : "home kitchens";
     return {
       title,
-      description: `Order zero-commission homemade healthy meals in ${area.name_en} (${area.name_bn}), Dhaka from ৳${lowestMealPrice}/meal. ${areaKitchens.length} ${kitchenLabel} — direct bKash, Nagad & COD.`,
+      description: `Order zero-commission homemade healthy meals in ${area.name_en} (${area.name_bn}), Dhaka from ৳${lowestMealPrice}/meal. ${areaKitchens.length} ${kitchenLabel}, direct bKash, Nagad & COD.`,
     };
   }
 
   return {
     title,
-    description: `Healthy homemade meals coming to ${area.name_en} (${area.name_bn}), Dhaka. Vote to bring zero-commission tasted home kitchens to your neighborhood — direct bKash, Nagad & COD.`,
+    description: `Healthy homemade meals coming to ${area.name_en} (${area.name_bn}), Dhaka. Vote to bring zero-commission home kitchens to your neighborhood with direct bKash, Nagad & COD.`,
   };
 }
 
@@ -187,7 +187,7 @@ function buildAreaJsonLd(
         "@type": "CollectionPage",
         "@id": `${canonicalUrl}#webpage`,
         url: canonicalUrl,
-        name: `${seo.title} — HealthyKhai`,
+        name: `${seo.title}, HealthyKhai`,
         description: seo.description,
         inLanguage: ["en", "bn"],
         about: {
@@ -358,9 +358,10 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
               <p className="mt-3 max-w-2xl bangla-safe text-sm text-ink-secondary sm:text-base">
                 {areaKitchens.length > 0 ? (
                   <>
-                    {currentArea.name_en}-e barir ranna healthy meal box — tel
-                    kom, protein beshi, direct neighborhood home kitchen theke
-                    order korun. Pay kitchens directly via bKash, Nagad, or COD.
+                    {currentArea.name_en} e barir ranna healthy meal box, balanced
+                    portion ar protein rich menu, direct neighborhood home kitchen
+                    theke order korun. Pay kitchens directly via bKash, Nagad, or
+                    COD.
                   </>
                 ) : (
                   <>
@@ -368,8 +369,8 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
                     <span lang="bn" className="bangla-safe">
                       {currentArea.name_bn}
                     </span>
-                    )-e ekhono tasted home kitchen launch hoyni — niche 1-tap
-                    vote korun. 10 jon request korlei amra ei elakay kitchen
+                    ) e ekhono verified home kitchen launch hoyni. Niche 1 tap
+                    vote korun, 10 jon request korlei amra ei elakay kitchen
                     onboard korbo.
                   </>
                 )}
@@ -383,7 +384,7 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
                   <div>
                     <p className="text-xs font-semibold text-ink-muted">
                       {areaKitchens.length > 0
-                        ? "Live Tasted Coverage"
+                        ? "Live Neighborhood Coverage"
                         : "Neighborhood Expansion"}
                     </p>
                     <p className="tnum mt-1 font-display text-3xl font-extrabold tracking-tight text-ink">

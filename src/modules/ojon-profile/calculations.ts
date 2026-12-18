@@ -127,9 +127,9 @@ export const OJON_GOALS: readonly OjonGoalMeta[] = [
   {
     id: "fat_loss",
     alias: "cut",
-    label: "Fat Loss (Tel Kom)",
+    label: "Fat Loss (Light & Clean)",
     shortLabel: "Fat Loss",
-    banglishHint: "Tel kom, pet bhora",
+    banglishHint: "Balanced portion, steady energy",
     recommendedDietTag: "low_oil",
     budgetTier: "150_220",
     budgetLabel: "৳150–৳220/meal",
@@ -372,7 +372,7 @@ export function getWeightZone(weightKg: number): WeightZoneInfo {
       id: "63_to_75",
       rangeLabel: "63–75 kg",
       badge: "Dhaka classic zone",
-      reaction: "Dhaka classic zone — tel komay protein baralei game change!",
+      reaction: "Dhaka classic zone. Clean protein ar balanced portion rakhlei game change!",
       tone: "emerald",
     };
   }
@@ -382,7 +382,7 @@ export function getWeightZone(weightKg: number): WeightZoneInfo {
       id: "76_to_88",
       rangeLabel: "76–88 kg",
       badge: "Power build",
-      reaction: "Power build! Fat cut korben naki strength-er jonno clean fuel?",
+      reaction: "Power build! Fat cut korben naki strength er jonno clean fuel?",
       tone: "terracotta",
     };
   }

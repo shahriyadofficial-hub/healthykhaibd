@@ -81,7 +81,7 @@ export function EmptyAreaVoteCard({
       if (!response.ok || !payload.ok || !payload.data) {
         setErrorMessage(
           payload.error?.message ??
-            "Vote pathate shomossha hocche — ektu por abar try korun."
+            "Vote pathate shomossha hocche, ektu por abar try korun."
         );
         return;
       }
@@ -97,7 +97,7 @@ export function EmptyAreaVoteCard({
       });
     } catch {
       setErrorMessage(
-        "Network ektu slow lagche — connection check kore abar try korun."
+        "Network ektu slow lagche, connection check kore abar try korun."
       );
     } finally {
       setSubmitting(false);
@@ -124,12 +124,12 @@ export function EmptyAreaVoteCard({
           </span>
 
           <h3 className="mt-3 font-display text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
-            Ei elakay ekhono tasted kitchen launch hoyni — vote korun!
+            Ei elakay ekhono home kitchen launch hoyni, vote korun!
           </h3>
 
           <p className="mt-2 bangla-safe text-sm text-ink-secondary">
-            Apnar area-te ({areaName}) ekhono amader tasted kitchen add hoyni!
-            Area-ta vote korun — 10 jon request korlei amra okhane kitchen
+            Apnar area te ({areaName}) ekhono amader verified kitchen add hoyni.
+            Area ta vote korun, 10 jon request korlei amra okhane kitchen
             onboard korbo.
           </p>
         </div>
@@ -197,7 +197,7 @@ export function EmptyAreaVoteCard({
               htmlFor={`vote-whatsapp-${areaSlug}`}
               className="block text-xs font-bold tracking-tight text-ink-secondary"
             >
-              WhatsApp number (optional — {areaName}-e launch hole janabo)
+              WhatsApp number (optional, {areaName}-e launch hole janabo)
             </label>
             <input
               id={`vote-whatsapp-${areaSlug}`}

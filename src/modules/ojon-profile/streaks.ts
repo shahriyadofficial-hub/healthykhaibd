@@ -47,7 +47,7 @@ export const STREAK_METADATA: readonly StreakMeta[] = [
     id: "plate_drop",
     title: "Plate Drop",
     cadenceLabel: "Daily",
-    descriptionBn: "Daily homemade meal photo drop korun — instant +10 aura.",
+    descriptionBn: "Daily homemade meal photo drop korun, instant +10 aura.",
     mode: "photo",
   },
   {
@@ -75,7 +75,7 @@ export const STREAK_METADATA: readonly StreakMeta[] = [
     id: "scale_check",
     title: "Scale Check",
     cadenceLabel: "Weekly",
-    descriptionBn: "Weekly ojon update — steady progress beats delulu crash diets.",
+    descriptionBn: "Weekly ojon update, steady progress beats delulu crash diets.",
     mode: "weight",
   },
 ] as const;

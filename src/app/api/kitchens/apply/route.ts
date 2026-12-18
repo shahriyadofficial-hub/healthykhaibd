@@ -193,7 +193,7 @@ export async function POST(request: Request): Promise<NextResponse> {
         error: {
           code: "RATE_LIMITED",
           message:
-            "Onk beshi application pathano hoyeche — ektu por abar try korun.",
+            "Onk beshi application pathano hoyeche, ektu por abar try korun.",
         },
       },
       { status: 429, headers: responseHeaders }
@@ -397,7 +397,7 @@ export async function POST(request: Request): Promise<NextResponse> {
           error: {
             code: "DATABASE_ERROR",
             message:
-              "Application save korte ektu shomossha hoyeche — ektu por abar try korun.",
+              "Application save korte ektu shomossha hoyeche, ektu por abar try korun.",
           },
         },
         { status: 500, headers: responseHeaders }
@@ -428,7 +428,7 @@ export async function POST(request: Request): Promise<NextResponse> {
           error: {
             code: "DATABASE_ERROR",
             message:
-              "Application save korte ektu shomossha hoyeche — ektu por abar try korun.",
+              "Application save korte ektu shomossha hoyeche, ektu por abar try korun.",
           },
         },
         { status: 500, headers: responseHeaders }
@@ -453,7 +453,7 @@ export async function POST(request: Request): Promise<NextResponse> {
           error: {
             code: "DATABASE_ERROR",
             message:
-              "Application save korte ektu shomossha hoyeche — ektu por abar try korun.",
+              "Application save korte ektu shomossha hoyeche, ektu por abar try korun.",
           },
         },
         { status: 500, headers: responseHeaders }
@@ -494,7 +494,7 @@ export async function POST(request: Request): Promise<NextResponse> {
         error: {
           code: "INTERNAL_ERROR",
           message:
-            "Application save korte ektu shomossha hoyeche — ektu por abar try korun.",
+            "Application save korte ektu shomossha hoyeche, ektu por abar try korun.",
         },
       },
       { status: 500, headers: responseHeaders }

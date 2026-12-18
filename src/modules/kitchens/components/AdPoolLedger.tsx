@@ -388,7 +388,7 @@ function AdPoolCycleCard({
 
       {isSamplePreview ? (
         <p className="mt-3 rounded-2xl border border-[rgba(234,88,12,0.16)] bg-apricot-soft px-3.5 py-2.5 text-xs leading-relaxed text-[#7C2D12]">
-          Sample format preview only — actual weekly pool spend and per-kitchen
+          Sample format preview only, actual weekly pool spend and per-kitchen
           contributions are published here only when a Dhaka cluster cycle goes
           live.
         </p>

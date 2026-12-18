@@ -150,7 +150,7 @@ export async function generateMetadata({
       ? `First Demo meal ৳${kitchen.demo_price}, regular meals from ৳${kitchen.min_meal_price}.`
       : `Homemade meals from ৳${kitchen.min_meal_price}/meal.`;
 
-  const title = `${kitchen.name} — Healthy Homemade Meals in ${primaryAreaName}`;
+  const title = `${kitchen.name}, Healthy Homemade Meals in ${primaryAreaName}`;
   const description = `${kitchen.tagline} ${priceSummary} Delivering to ${areaNamesPreview || "Dhaka"} with ৳0 commission (direct bKash, Nagad & COD).`;
   const canonicalUrl = `${SITE_URL}/kitchen/${kitchen.slug}`;
   const fullOgTitle = `${kitchen.name} | HealthyKhai (by Ojon)`;

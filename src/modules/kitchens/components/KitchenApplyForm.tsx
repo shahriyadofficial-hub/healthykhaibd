@@ -393,7 +393,7 @@ export function KitchenApplyForm() {
         }
         setFormError(
           body.error?.message ??
-            "Application submit korte ektu shomossha hoyeche — abar try korun."
+            "Application submit korte ektu shomossha hoyeche, abar try korun."
         );
         errorBannerRef.current?.scrollIntoView({
           behavior: "smooth",
@@ -431,7 +431,7 @@ export function KitchenApplyForm() {
       });
     } catch {
       setFormError(
-        "Network issue — apnar Dhaka internet connection check kore abar try korun."
+        "Network issue, apnar Dhaka internet connection check kore abar try korun."
       );
       errorBannerRef.current?.scrollIntoView({
         behavior: "smooth",
@@ -460,7 +460,7 @@ export function KitchenApplyForm() {
           </div>
 
           <h2 className="mt-4 font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
-            Application Received — Taste-Check Scheduled!
+            Application Received, Taste-Check Scheduled!
           </h2>
 
           <p className="mt-3 bangla-safe text-base text-ink-secondary">
@@ -907,7 +907,7 @@ export function KitchenApplyForm() {
                     className={`${INPUT_CLASS} tnum`}
                   />
                   <p className="mt-1 text-xs text-ink-muted">
-                    First-time Demo Offer set by you — helps new buyers try
+                    First-time Demo Offer set by you, helps new buyers try
                     before subscribing.
                   </p>
                   {fieldErrors.demoPrice ? (

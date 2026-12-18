@@ -10,6 +10,7 @@ import { Bell, Flame } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { ThemeToggle } from "@/components/ThemeToggle";
 import {
   CalorieGlyph,
   DietGlyph,
@@ -108,16 +109,24 @@ export function TopNav({
               alt="HealthyKhai"
               width={144}
               height={31}
-              className="h-7 w-auto object-contain"
+              className="h-7 w-auto object-contain dark:hidden"
             />
-            <span className="rounded-full border border-[rgba(17,24,21,0.08)] bg-subtle px-2.5 py-0.5 text-xs font-semibold text-ink-secondary">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/healthykhai-logo-horizontal-white.png"
+              alt="HealthyKhai"
+              width={144}
+              height={31}
+              className="hidden h-7 w-auto object-contain dark:block"
+            />
+            <span className="rounded-full border border-hairline bg-subtle px-2.5 py-0.5 text-xs font-semibold text-ink-secondary">
               by Ojon
             </span>
           </Link>
 
           <nav
             aria-label="Desktop primary navigation"
-            className="flex items-center gap-1 rounded-full border border-[rgba(17,24,21,0.08)] bg-subtle/80 p-1"
+            className="flex items-center gap-1 rounded-full border border-hairline bg-subtle/80 p-1"
           >
             {slots.map((slot) => {
               const active = slot.href
@@ -142,7 +151,7 @@ export function TopNav({
 
               const sharedClass = `relative inline-flex min-h-[38px] items-center justify-center rounded-full px-3.5 text-sm transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
                 active
-                  ? "font-bold text-[#065F46]"
+                  ? "font-bold text-emerald-badge"
                   : "font-semibold text-ink-secondary hover:text-ink"
               }`;
 
@@ -179,18 +188,20 @@ export function TopNav({
             {streakCount > 0 ? (
               <Link
                 href="/ojon"
-                className="tnum inline-flex min-h-[44px] items-center gap-1 rounded-full border border-[rgba(234,88,12,0.2)] bg-apricot-soft px-3 py-1.5 text-xs font-bold text-[#9A3412]"
+                className="tnum inline-flex min-h-[44px] items-center gap-1 rounded-full border border-[rgba(234,88,12,0.2)] bg-apricot-soft px-3 py-1.5 text-xs font-bold text-terracotta-ink"
               >
                 <Flame className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
                 <span>{streakCount}d</span>
               </Link>
             ) : null}
 
+            <ThemeToggle />
+
             <button
               type="button"
               onClick={onOpenNotifications}
               aria-label="Open insights and nudges"
-              className="relative inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[rgba(17,24,21,0.08)] bg-surface text-ink transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+              className="relative inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-surface text-ink transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
             >
               <Bell className="h-4 w-4" strokeWidth={1.85} aria-hidden="true" />
               {hasUnreadNudges ? (

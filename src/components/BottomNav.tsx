@@ -123,7 +123,7 @@ export function BottomNav({
                   {slot.id === "ojon" && streakCount > 0 ? (
                     <span
                       aria-label={`${streakCount} day streak`}
-                      className="tnum absolute -right-2.5 -top-1.5 rounded-full bg-terracotta px-1 text-[9px] font-extrabold leading-tight text-surface"
+                      className="tnum absolute -right-2.5 -top-1.5 rounded-full bg-terracotta px-1 text-[9px] font-extrabold leading-tight text-white"
                     >
                       {streakCount}
                     </span>
@@ -132,7 +132,7 @@ export function BottomNav({
 
                 <span
                   className={`relative z-10 leading-none ${
-                    active ? "font-bold text-[#065F46]" : "font-semibold"
+                    active ? "font-bold text-emerald-badge" : "font-semibold"
                   }`}
                 >
                   {slot.label}
@@ -141,7 +141,7 @@ export function BottomNav({
             );
 
             const sharedClass = `relative flex min-h-[44px] min-w-[44px] flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5 text-[10px] tracking-tight transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
-              active ? "text-[#065F46]" : "text-ink-secondary hover:text-ink"
+              active ? "text-emerald-badge" : "text-ink-secondary hover:text-ink"
             }`;
 
             if (!slot.href) {

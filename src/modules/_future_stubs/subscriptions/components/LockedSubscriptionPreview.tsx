@@ -135,7 +135,7 @@ export function LockedSubscriptionPreview() {
 
               <p className="mt-3 bangla-safe text-sm leading-relaxed text-ink-secondary sm:text-base">
                 Office off-day, varsity break, ba home-dinner thakle shei date
-                gulo 1-tap-e pause ba skip korun — shudhu jei din meal lagbe
+                gulo 1-tap-e pause ba skip korun, shudhu jei din meal lagbe
                 tar direct kitchen bill dekhun. Automated saving Phase 2-te
                 unlock hobe.
               </p>
@@ -145,7 +145,7 @@ export function LockedSubscriptionPreview() {
             <aside className="rounded-[22px] border border-[rgba(234,88,12,0.22)] bg-apricot-soft/75 p-5 lg:col-span-5">
               <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#9A3412]">
                 <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Upcoming · Phase 2 Locked — Order Demo via WhatsApp Today</span>
+                <span>Upcoming · Phase 2 Locked, Order Demo via WhatsApp Today</span>
               </p>
               <p className="mt-2 text-xs leading-relaxed text-[#7C2D12]">
                 Online subscription booking is locked in Phase 1. Pick a kitchen,
