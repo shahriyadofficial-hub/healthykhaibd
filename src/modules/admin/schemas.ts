@@ -9,6 +9,7 @@ import { parseBdPhone } from "@/lib/bd-phone";
 import {
   KITCHEN_DELIVERY_SLOT_VALUES,
   KITCHEN_DIET_TAG_VALUES,
+  MENU_ITEM_CATEGORY_VALUES,
 } from "@/modules/kitchens/schemas";
 import { DHAKA_AREAS } from "@/modules/ojon-profile/calculations";
 
@@ -493,3 +494,119 @@ export const publishAdPoolCycleSchema = z.object({
 });
 
 export type PublishAdPoolCycleInput = z.infer<typeof publishAdPoolCycleSchema>;
+
+/**
+ * Route params schema for `/api/admin/kitchens/[id]/menu/[itemId]`.
+ */
+export const adminMenuItemParamSchema = z.object({
+  id: z.string().trim().uuid("Invalid kitchen ID."),
+  itemId: z.string().trim().uuid("Invalid menu item ID."),
+});
+
+/**
+ * Restricts menu dish imagery strictly to local `/images/...` assets or Supabase
+ * `public-media` public storage objects (`AGENTS.md` §4.5, T-33).
+ */
+const safeMenuImageUrlSchema = z.preprocess(
+  blankStringToUndefinedPreserveNull,
+  z
+    .union([
+      z.null(),
+      z
+        .string()
+        .trim()
+        .max(400, "Image URL must be 400 characters or fewer.")
+        .superRefine((raw, ctx) => {
+          if (raw.startsWith("/images/")) {
+            if (raw.includes("..")) {
+              ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "Relative image path cannot traverse directories.",
+              });
+            }
+            return;
+          }
+          refineStrictHttpsUrl(raw, ctx);
+          if (!raw.includes("/storage/v1/object/public/public-media/")) {
+            ctx.addIssue({
+              code: z.ZodIssueCode.custom,
+              message: "Menu image URL must reside in the public-media bucket or /images/.",
+            });
+          }
+        }),
+    ])
+    .optional()
+);
+
+export const adminCreateMenuItemSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, "Dish name must be at least 2 characters.")
+    .max(120, "Dish name must be 120 characters or fewer."),
+  description: z.preprocess(
+    blankStringToUndefinedPreserveNull,
+    z
+      .union([
+        z.null(),
+        z.string().trim().max(500, "Description must be 500 characters or fewer."),
+      ])
+      .optional()
+  ),
+  category: z.enum(MENU_ITEM_CATEGORY_VALUES, {
+    errorMap: () => ({ message: "Category must be demo, daily, weekly, or monthly." }),
+  }),
+  priceBdt: z.coerce
+    .number({ invalid_type_error: "Price must be a number in BDT." })
+    .int("Price must be a whole number in BDT.")
+    .min(30, "Price must be at least ৳30.")
+    .max(30000, "Price must be ৳30,000 or less."),
+  caloriesEst: z.preprocess(
+    blankStringToUndefinedPreserveNull,
+    z
+      .union([
+        z.null(),
+        z.coerce.number().int().min(30).max(5000),
+      ])
+      .optional()
+  ),
+  proteinGEst: z.preprocess(
+    blankStringToUndefinedPreserveNull,
+    z
+      .union([
+        z.null(),
+        z.coerce.number().int().min(0).max(400),
+      ])
+      .optional()
+  ),
+  imageUrl: safeMenuImageUrlSchema,
+  isAvailable: z.boolean().default(true),
+});
+
+export type AdminCreateMenuItemInput = z.infer<typeof adminCreateMenuItemSchema>;
+
+export const adminUpdateMenuItemSchema = z
+  .object({
+    name: z.string().trim().min(2).max(120).optional(),
+    description: z.preprocess(
+      blankStringToUndefinedPreserveNull,
+      z.union([z.null(), z.string().trim().max(500)]).optional()
+    ),
+    category: z.enum(MENU_ITEM_CATEGORY_VALUES).optional(),
+    priceBdt: z.coerce.number().int().min(30).max(30000).optional(),
+    caloriesEst: z.preprocess(
+      blankStringToUndefinedPreserveNull,
+      z.union([z.null(), z.coerce.number().int().min(30).max(5000)]).optional()
+    ),
+    proteinGEst: z.preprocess(
+      blankStringToUndefinedPreserveNull,
+      z.union([z.null(), z.coerce.number().int().min(0).max(400)]).optional()
+    ),
+    imageUrl: safeMenuImageUrlSchema,
+    isAvailable: z.boolean().optional(),
+  })
+  .refine((payload) => Object.values(payload).some((val) => val !== undefined), {
+    message: "Provide at least one menu field to update.",
+  });
+
+export type AdminUpdateMenuItemInput = z.infer<typeof adminUpdateMenuItemSchema>;

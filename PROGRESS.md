@@ -244,3 +244,10 @@
 - **Files Created/Modified:** `src/modules/calories/meal-parser.ts`, `src/modules/calories/__tests__/meal-parser.test.ts`, `src/modules/calories/components/CalorieTracker.tsx`, `TASKS.md`
 - **Key Decisions / Gotchas:** Built `parseNaturalMealText` supporting English/Banglish/Bangla numerals and `"half"` multipliers with single-vs-pair egg disambiguation; upgraded `CalorieTracker` with a 7-day Dhaka mini-ring week strip, kcal-left + macro progress bars, 4 meal slots (`breakfast`/`lunch`/`snacks`/`dinner` stored locally), Quick-Type + Snap Plate Drop + Search logging, water glasses tracker, compact `AskOjonBar`, and `?food=` prefill.
 - **Next Unchecked Task:** `T-33`
+
+## [2026-12-18] T-33 — Admin Kitchen Studio (`/admin`) Media Upload & Inline Menu Editor
+- **Branch:** `feat/T-33-admin-kitchen-studio` (merged to `main`)
+- **Status:** Completed & Verified (`kitchen-studio.test.ts` 3/3 green)
+- **Files Created/Modified:** `src/modules/admin/schemas.ts`, `src/modules/admin/studio-service.ts`, `src/app/api/admin/media/route.ts`, `src/app/api/admin/kitchens/[id]/menu/route.ts`, `src/app/api/admin/kitchens/[id]/menu/[itemId]/route.ts`, `src/modules/admin/components/KitchenStudio.tsx`, `src/modules/admin/components/AdminDashboard.tsx`, `src/modules/admin/__tests__/kitchen-studio.test.ts`, `TASKS.md`
+- **Key Decisions / Gotchas:** Kept public UI free of any admin login/button while giving DB-verified admins a mobile-friendly (`390px`) `Kitchen Studio` tab inside `/admin` backed by `POST /api/admin/media` (`inspectAndSanitizeUpload` magic-byte + EXIF strip into `public-media`) and full menu CRUD with `admin_audit_logs` + ISR revalidation.
+- **Next Unchecked Task:** `T-34`
