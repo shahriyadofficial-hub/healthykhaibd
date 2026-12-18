@@ -113,6 +113,12 @@ export const RATE_LIMIT_PRESETS = {
     limit: 60,
     windowMs: 60 * 60 * 1000,
   },
+  /** POST /api/ojon/ask — 30 req / day / IP hash */
+  ojonAsk: {
+    prefix: "hk:rl:ojon:ask",
+    limit: 30,
+    windowMs: 24 * 60 * 60 * 1000,
+  },
 } as const satisfies Record<string, RateLimitRule>;
 
 /**

@@ -12,6 +12,7 @@ import {
   listPublicDishFeed,
   listPublicKitchens,
 } from "@/modules/kitchens/service";
+import { AskOjonBar } from "@/modules/ojon-profile/components/AskOjonBar";
 import { IntroExperience } from "@/modules/ojon-profile/components/IntroExperience";
 
 export const revalidate = 300;
@@ -31,6 +32,7 @@ export default async function HomePage() {
         initialDishes={dishes}
         initialKitchens={kitchens}
         areas={areas}
+        askBarSlot={<AskOjonBar />}
       />
 
       <section

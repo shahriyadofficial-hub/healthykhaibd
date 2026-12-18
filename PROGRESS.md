@@ -216,3 +216,10 @@
 - **Files Created/Modified:** `scripts/process-food-images.mjs`, `public/images/food/*`, `src/lib/sonic-logo.ts`, `src/modules/ojon-profile/components/WeightRuler.tsx`, `src/modules/ojon-profile/components/IntroExperience.tsx`, `src/modules/kitchens/service.ts`, `src/modules/kitchens/__tests__/service.test.ts`, `src/modules/kitchens/components/KhaoHome.tsx`, `src/modules/kitchens/components/MenuSection.tsx`, `src/app/page.tsx`, `src/app/layout.tsx`, `src/app/globals.css`, `src/components/{BottomNav,TopNav,MobileAppBar,InstallAppCard}.tsx`, `src/app/{manifest.ts,offline/page.tsx}`
 - **Key Decisions / Gotchas:** Renamed `Khujo` -> `Khao` across navigation, manifest shortcuts, and home copy per founder direction; processed 9 photorealistic homemade Bangladeshi dish `.webp` assets + `320px` thumbs; extracted `WeightRuler`, added WebAudio pentatonic chime triggered on user tap, added `<head>` pre-hydration `data-intro` flash guard (skipping webdriver/bots unless `?intro=1`), and built `KhaoHome` with `Dishes | Kitchens` + explicit `Calorie Peek` padding.
 - **Next Unchecked Task:** `T-29`
+
+## [2026-12-18] T-29 — Ask Ojon Natural-Language Prompt Bar & `/api/ojon/ask`
+- **Branch:** `feat/T-29-ask-ojon` (merged to `main`)
+- **Status:** Completed & Verified (`ask-service.test.ts` 3/3 green)
+- **Files Created/Modified:** `src/modules/ojon-profile/ask-service.ts`, `src/app/api/ojon/ask/route.ts`, `src/modules/ojon-profile/components/AskOjonBar.tsx`, `src/modules/ojon-profile/components/AskOjonSheet.tsx`, `src/lib/rate-limit.ts`, `src/app/page.tsx`, `src/modules/ojon-profile/__tests__/ask-service.test.ts`, `TASKS.md`
+- **Key Decisions / Gotchas:** Built deterministic Banglish/English parser normalizing Bengali numerals for budget (`under ৳200`), Dhaka neighborhood, meal slots, diet tags, and Deshi calorie/protein math, backed by `30/day/IP` rate limiting and optional zero-PII 8s AI summary polish.
+- **Next Unchecked Task:** `T-30`
