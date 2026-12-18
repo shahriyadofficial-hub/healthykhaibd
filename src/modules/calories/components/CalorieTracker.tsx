@@ -57,11 +57,20 @@ import {
   type InsightIconKey,
   type InsightTone,
 } from "@/modules/calories/insights-data";
+import {
+  generateLocalCalorieLogId as generateLocalId,
+  getClientLogsSnapshot,
+  getServerLogsSnapshot,
+  subscribeToStoredLogs,
+  updateStoredLogs,
+  type LoggedCalorieEntry,
+} from "@/modules/calories/local-log-store";
 import { useOjonProfile } from "@/modules/ojon-profile/store";
+
+export type { LoggedCalorieEntry };
 
 const DESHI_FOODS = deshiFoodsRaw as readonly DeshiFoodItem[];
 
-const STORAGE_PREFIX = "hk_calorie_logs_v1:";
 const SERVING_OPTIONS = [0.5, 1, 2] as const;
 type ServingMultiplier = (typeof SERVING_OPTIONS)[number];
 
@@ -69,23 +78,6 @@ type ServingMultiplier = (typeof SERVING_OPTIONS)[number];
 const QUICK_STARTER_IDS = ["bhat-sada", "dim-shiddho-pair", "dudh-cha"] as const;
 
 const INITIAL_VISIBLE_FOODS = 18;
-
-export interface LoggedCalorieEntry {
-  /** Client-stable unique identifier for React keys & local removal. */
-  readonly localId: string;
-  /** Server UUID returned by `POST /api/calories/log` when synced for signed-in users. */
-  readonly serverId: string | null;
-  readonly foodId: string;
-  readonly foodName: string;
-  readonly foodNameBn: string;
-  readonly servingLabel: string;
-  readonly servings: number;
-  readonly caloriesKcal: number;
-  readonly proteinG: number;
-  readonly carbsG: number;
-  readonly fatG: number;
-  readonly createdAt: string;
-}
 
 export interface CalorieTrackerProps {
   /** Dhaka calendar date (`YYYY-MM-DD`) computed on the server for hydration parity. */
@@ -130,84 +122,6 @@ const INSIGHT_TONE_STYLES: Record<
   },
 };
 
-function getStorageKey(dateStr: string): string {
-  return `${STORAGE_PREFIX}${dateStr}`;
-}
-
-function generateLocalId(): string {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-    return crypto.randomUUID();
-  }
-  return `loc_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 9)}`;
-}
-
-/**
- * Reads and sanitizes today's persisted calorie entries from `localStorage`.
- * Fails safely to `[]` in strict Facebook/Instagram Android in-app WebViews.
- */
-function readLocalLogs(dateStr: string): LoggedCalorieEntry[] {
-  if (typeof window === "undefined") {
-    return [];
-  }
-
-  try {
-    const raw = window.localStorage.getItem(getStorageKey(dateStr));
-    if (!raw) {
-      return [];
-    }
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) {
-      return [];
-    }
-
-    const valid: LoggedCalorieEntry[] = [];
-    for (const item of parsed) {
-      if (!item || typeof item !== "object") continue;
-      const rec = item as Record<string, unknown>;
-      if (
-        typeof rec.localId === "string" &&
-        typeof rec.foodId === "string" &&
-        typeof rec.foodName === "string" &&
-        typeof rec.servings === "number" &&
-        typeof rec.caloriesKcal === "number" &&
-        typeof rec.proteinG === "number" &&
-        typeof rec.carbsG === "number" &&
-        typeof rec.fatG === "number"
-      ) {
-        valid.push({
-          localId: rec.localId,
-          serverId: typeof rec.serverId === "string" ? rec.serverId : null,
-          foodId: rec.foodId,
-          foodName: rec.foodName,
-          foodNameBn: typeof rec.foodNameBn === "string" ? rec.foodNameBn : "",
-          servingLabel: typeof rec.servingLabel === "string" ? rec.servingLabel : "1 serving",
-          servings: rec.servings,
-          caloriesKcal: rec.caloriesKcal,
-          proteinG: rec.proteinG,
-          carbsG: rec.carbsG,
-          fatG: rec.fatG,
-          createdAt:
-            typeof rec.createdAt === "string" ? rec.createdAt : new Date().toISOString(),
-        });
-      }
-    }
-    return valid;
-  } catch {
-    return [];
-  }
-}
-
-function writeLocalLogs(dateStr: string, entries: readonly LoggedCalorieEntry[]): void {
-  if (typeof window === "undefined") {
-    return;
-  }
-  try {
-    window.localStorage.setItem(getStorageKey(dateStr), JSON.stringify(entries));
-  } catch {
-    // Storage quota or restricted privacy mode must never break interactive logging.
-  }
-}
-
 function formatReadableDate(dateStr: string): string {
   const parts = dateStr.split("-").map(Number);
   if (parts.length !== 3 || parts.some((n) => !Number.isFinite(n))) {
@@ -226,69 +140,6 @@ function formatReadableDate(dateStr: string): string {
  */
 function formatServingBadge(servings: number): string {
   return Number.isInteger(servings) ? `${servings}x` : `${servings}x`;
-}
-
-const EMPTY_LOGS: readonly LoggedCalorieEntry[] = Object.freeze([]);
-const logCacheByDate = new Map<string, readonly LoggedCalorieEntry[]>();
-const logListeners = new Set<() => void>();
-
-function emitLogStoreChange(): void {
-  for (const listener of logListeners) {
-    listener();
-  }
-}
-
-function getClientLogsSnapshot(dateStr: string): readonly LoggedCalorieEntry[] {
-  if (typeof window === "undefined") {
-    return EMPTY_LOGS;
-  }
-  const cached = logCacheByDate.get(dateStr);
-  if (cached !== undefined) {
-    return cached;
-  }
-  const loaded = readLocalLogs(dateStr);
-  const stable = loaded.length > 0 ? loaded : EMPTY_LOGS;
-  logCacheByDate.set(dateStr, stable);
-  return stable;
-}
-
-function getServerLogsSnapshot(): readonly LoggedCalorieEntry[] {
-  return EMPTY_LOGS;
-}
-
-function updateStoredLogs(
-  dateStr: string,
-  updater: (prev: readonly LoggedCalorieEntry[]) => readonly LoggedCalorieEntry[]
-): void {
-  const current = getClientLogsSnapshot(dateStr);
-  const next = updater(current);
-  const stable = next.length > 0 ? [...next] : EMPTY_LOGS;
-  logCacheByDate.set(dateStr, stable);
-  writeLocalLogs(dateStr, stable);
-  emitLogStoreChange();
-}
-
-function subscribeToStoredLogs(dateStr: string, onChange: () => void): () => void {
-  logListeners.add(onChange);
-  if (typeof window === "undefined") {
-    return () => {
-      logListeners.delete(onChange);
-    };
-  }
-
-  const key = getStorageKey(dateStr);
-  const handleStorage = (event: StorageEvent) => {
-    if (event.key === null || event.key === key) {
-      logCacheByDate.delete(dateStr);
-      emitLogStoreChange();
-    }
-  };
-
-  window.addEventListener("storage", handleStorage);
-  return () => {
-    logListeners.delete(onChange);
-    window.removeEventListener("storage", handleStorage);
-  };
 }
 
 /**

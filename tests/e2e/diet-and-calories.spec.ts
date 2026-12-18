@@ -164,7 +164,8 @@ test.describe("3-Mode Diet Plan Tab & Deshi Calorie Tracker", () => {
     // 3. Search singara -> 1-tap log -> MacroRing & Ajker Plate update
     await searchInput.fill("singara");
     const addSingaraBtn = page
-      .getByRole("button", { name: /Add.*Singara/i })
+      .locator('section[aria-label="Deshi Food Calorie Lookup"]')
+      .getByRole("button", { name: /^Add.*Singara/i })
       .first();
     await expect(addSingaraBtn).toBeVisible();
     await addSingaraBtn.click();

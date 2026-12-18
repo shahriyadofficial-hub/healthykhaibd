@@ -259,7 +259,7 @@
   * **Verify:** `npm run lint && npm run typecheck && npm test && npm run build` + Playwright `390x844` / `1440x900`
   * **Complexity:** Medium
 
-* \[ \] **T-27: App Shell Revamp — Custom Nav Glyphs, MobileAppBar, InsightTicker & RegisterSheet**
+* \[x\] **T-27: App Shell Revamp — Custom Nav Glyphs, MobileAppBar, InsightTicker & RegisterSheet**
 
   * **Branch:** `feat/T-27-app-shell`
   * **Files:** `src/components/nav/NavGlyphs.tsx`, `src/components/BottomNav.tsx`, `src/components/TopNav.tsx`, `src/components/MobileAppBar.tsx`, `src/modules/auth/components/RegisterSheet.tsx`, `src/components/NotificationSheet.tsx`

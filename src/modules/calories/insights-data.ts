@@ -306,3 +306,17 @@ export function scaleFoodMacros(
     fatG: Math.max(0, Math.round(food.fatG * safeServings * 10) / 10),
   };
 }
+
+/**
+ * Deterministically picks one daily Dhaka insight card based on the `Asia/Dhaka`
+ * calendar date (`YYYY-MM-DD`) so SSR and CSR never hydrate-mismatch.
+ */
+export function getDailyInsight(
+  dateStr: string = getDhakaDateString()
+): CalorieHealthInsight {
+  let hash = 0;
+  for (let i = 0; i < dateStr.length; i += 1) {
+    hash = (hash * 31 + dateStr.charCodeAt(i)) >>> 0;
+  }
+  return HEALTH_INSIGHTS[hash % HEALTH_INSIGHTS.length] ?? HEALTH_INSIGHTS[0];
+}

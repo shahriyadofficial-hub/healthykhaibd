@@ -107,4 +107,39 @@ test.describe("PWA Foundation, Overflow Sweep & Brand Scrub", () => {
       );
     }
   });
+
+  test("navigation shell displays 5 tabs (Khujo/Diet Plan/Calorie/My Ojon/Join) and RegisterSheet has Eater + Home Kitchen with no admin", async ({
+    page,
+  }, testInfo) => {
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+
+    const isMobile = testInfo.project.name === "mobile-390";
+    const nav = page.getByRole("navigation", {
+      name: isMobile ? "Mobile primary navigation" : "Desktop primary navigation",
+    });
+    await expect(nav).toBeVisible();
+
+    for (const label of ["Khujo", "Diet Plan", "Calorie", "My Ojon", "Join"]) {
+      await expect(nav.getByText(label, { exact: true })).toBeVisible();
+    }
+
+    // Open RegisterSheet via Join button
+    await nav.getByText("Join", { exact: true }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText("Eater", { exact: true })).toBeVisible();
+    await expect(dialog.getByText("Home Kitchen", { exact: true })).toBeVisible();
+    const dialogText = await dialog.innerText();
+    expect(dialogText).not.toMatch(/admin/i);
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+
+    if (isMobile) {
+      await page.getByTestId("insight-ticker-btn").click();
+      await expect(page.getByRole("dialog")).toBeVisible();
+      await expect(page.getByText(/Daily Insight & Nudges/i)).toBeVisible();
+      await page.keyboard.press("Escape");
+    }
+  });
 });
