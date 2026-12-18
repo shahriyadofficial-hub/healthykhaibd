@@ -26,6 +26,7 @@ import {
   filterAndSortPublicKitchens,
   getPublicKitchenDetailBySlug,
   listActiveAreas,
+  listPublicDishFeed,
   listPublicKitchenSlugs,
   listPublicKitchens,
   resetInMemoryAreaVotes,
@@ -474,5 +475,23 @@ describe("POST /api/areas/vote", () => {
     const json = (await blocked.json()) as { ok: boolean; error: { code: string } };
     expect(json.ok).toBe(false);
     expect(json.error.code).toBe("RATE_LIMITED");
+  });
+});
+
+describe("listPublicDishFeed", () => {
+  it("projects public dish cards cleanly with resolved WebP imagery and zero phone/contact keys", async () => {
+    delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+    delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+    const dishes = await listPublicDishFeed();
+    expect(dishes.length).toBeGreaterThan(0);
+    for (const dish of dishes) {
+      expect(dish.resolved_image_url).toMatch(/^\/images\/food\/.*\.webp$/);
+      expect(dish.kitchen_slug).toBeTruthy();
+      expect(Object.keys(dish)).not.toContain("whatsapp_number");
+      expect(Object.keys(dish)).not.toContain("phone");
+      expect(Object.keys(dish)).not.toContain("kitchen_contacts");
+    }
+    expect(JSON.stringify(dishes)).not.toMatch(BD_PHONE_PATTERN);
   });
 });

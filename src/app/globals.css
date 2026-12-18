@@ -119,3 +119,8 @@ a,
   font-family: var(--font-bangla), system-ui, sans-serif;
   line-height: 1.55;
 }
+
+/* Pre-hydration flash guard when first-visit IntroExperience overlay is active on `/` */
+html[data-intro="1"] #main-content {
+  visibility: hidden;
+}

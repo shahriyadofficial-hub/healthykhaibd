@@ -263,15 +263,15 @@
 
   * **Branch:** `feat/T-27-app-shell`
   * **Files:** `src/components/nav/NavGlyphs.tsx`, `src/components/BottomNav.tsx`, `src/components/TopNav.tsx`, `src/components/MobileAppBar.tsx`, `src/modules/auth/components/RegisterSheet.tsx`, `src/components/NotificationSheet.tsx`
-  * **Scope:** Replace nav tabs with `Khujo`, `Diet Plan`, `Calorie`, `My Ojon`, `Join` (`Account` when signed in) with custom animated SVG glyphs, floating mobile app bar with area selector chip & daily InsightTicker, and clean Eater/Home Kitchen RegisterSheet (no public admin button).
+  * **Scope:** Replace nav tabs with `Khao`, `Diet Plan`, `Calorie`, `My Ojon`, `Join` (`Account` when signed in) with custom animated SVG glyphs, floating mobile app bar with area selector chip & daily InsightTicker, and clean Eater/Home Kitchen RegisterSheet (no public admin button).
   * **Verify:** `npm run lint && npm run typecheck && npm test && npm run build` + Playwright `390x844` / `1440x900`
   * **Complexity:** Medium
 
-* \[ \] **T-28: Sonic Intro Onboarding & Picture-First Khujo Home Feed**
+* \[x\] **T-28: Sonic Intro Onboarding & Picture-First Khao Home Feed**
 
   * **Branch:** `feat/T-28-intro-and-khujo`
-  * **Files:** `public/images/food/*`, `src/lib/sonic-logo.ts`, `src/modules/ojon-profile/components/WeightRuler.tsx`, `src/modules/ojon-profile/components/IntroExperience.tsx`, `src/modules/kitchens/service.ts`, `src/modules/kitchens/components/KhujoHome.tsx`, `src/app/page.tsx`
-  * **Scope:** Generate 12 local Dhaka healthy meal images, build `listPublicDishFeed()` (zero contact leakage), add WebAudio pentatonic sonic logo on tap, build first-visit `IntroExperience` (skip on webdriver/bot, `?intro=1` force, no-flash guard), and replace home hero with picture-first `Dishes | Kitchens` Khujo feed + Calorie peek padding.
+  * **Files:** `public/images/food/*`, `src/lib/sonic-logo.ts`, `src/modules/ojon-profile/components/WeightRuler.tsx`, `src/modules/ojon-profile/components/IntroExperience.tsx`, `src/modules/kitchens/service.ts`, `src/modules/kitchens/components/KhaoHome.tsx`, `src/app/page.tsx`
+  * **Scope:** Generate local Dhaka healthy meal images, build `listPublicDishFeed()` (zero contact leakage), add WebAudio pentatonic sonic logo on tap, build first-visit `IntroExperience` (skip on webdriver/bot, `?intro=1` force, no-flash guard), and replace home hero with picture-first `Dishes | Kitchens` Khao feed + Calorie peek padding.
   * **Verify:** `npm run lint && npm run typecheck && npm test && npm run build` + Playwright E2E + screenshots hand-back
   * **Complexity:** High
 

@@ -51,6 +51,18 @@ export interface PublicKitchenDetailDTO {
 }
 
 /**
+ * Strictly public dish feed card payload combining `PublicMenuItemDTO` with public
+ * parent kitchen display metadata. Zero contact or phone columns ever included.
+ */
+export interface PublicDishDTO extends PublicMenuItemDTO {
+  readonly kitchen_slug: string;
+  readonly kitchen_name: string;
+  readonly area_slugs: readonly string[];
+  readonly diet_tags: readonly string[];
+  readonly resolved_image_url: string;
+}
+
+/**
  * Explicit public column projection for Dhaka neighborhoods (`public.areas`).
  */
 export const PUBLIC_AREA_COLUMNS =
@@ -1012,5 +1024,131 @@ export async function listPublishedAdPoolCycles(): Promise<
     return await getCachedPublishedAdPoolCycles();
   } catch {
     return fetchPublishedAdPoolCyclesRaw();
+  }
+}
+
+const LOCAL_FOOD_FALLBACKS_BY_CATEGORY: Record<
+  PublicMenuItemDTO["category"],
+  string
+> = {
+  demo: "/images/food/grilled-chicken-red-rice.webp",
+  daily: "/images/food/rui-fish-curry.webp",
+  weekly: "/images/food/dal-sabzi-thali.webp",
+  monthly: "/images/food/bhuna-khichuri-egg.webp",
+};
+
+/**
+ * Resolves a guaranteed-valid visual meal photograph for a public dish card:
+ * `item.image_url` -> non-placeholder `kitchen.hero_image_url` -> category-mapped local `.webp`.
+ */
+export function resolveDishImageUrl(
+  item: Pick<PublicMenuItemDTO, "image_url" | "category">,
+  kitchenHeroUrl: string | null | undefined
+): string {
+  const itemImg = item.image_url?.trim();
+  if (itemImg) {
+    return itemImg;
+  }
+  const hero = kitchenHeroUrl?.trim();
+  if (
+    hero &&
+    hero !== "/images/sample-meal-1.svg" &&
+    hero !== "/images/sample-meal-1.webp"
+  ) {
+    return hero;
+  }
+  return (
+    LOCAL_FOOD_FALLBACKS_BY_CATEGORY[item.category] ??
+    "/images/food/grilled-chicken-red-rice.webp"
+  );
+}
+
+function buildFallbackDishFeed(
+  kitchens: readonly PublicKitchenDTO[]
+): PublicDishDTO[] {
+  const kitchenById = new Map(kitchens.map((k) => [k.id, k]));
+  const result: PublicDishDTO[] = [];
+  for (const rawItem of FALLBACK_SAMPLE_MENU_ITEMS) {
+    if (!rawItem.is_available) continue;
+    const kitchen = kitchenById.get(rawItem.kitchen_id);
+    if (!kitchen) continue;
+    const item = toPublicMenuItemDTO(rawItem);
+    result.push({
+      ...item,
+      kitchen_slug: kitchen.slug,
+      kitchen_name: kitchen.name,
+      area_slugs: [...kitchen.area_slugs],
+      diet_tags: [...kitchen.diet_tags],
+      resolved_image_url: resolveDishImageUrl(item, kitchen.hero_image_url),
+    });
+  }
+  return result;
+}
+
+async function fetchPublicDishFeedRaw(): Promise<PublicDishDTO[]> {
+  const activeKitchens = await fetchAllActiveKitchensRaw();
+  if (activeKitchens.length === 0) {
+    return [];
+  }
+
+  if (!hasPublicSupabaseEnv()) {
+    return buildFallbackDishFeed(activeKitchens);
+  }
+
+  try {
+    const supabase = createSupabaseAnonClient();
+    const kitchenById = new Map(activeKitchens.map((k) => [k.id, k]));
+    const kitchenIds = activeKitchens.map((k) => k.id);
+
+    const { data, error } = await supabase
+      .from("menu_items")
+      .select(PUBLIC_MENU_ITEM_COLUMNS)
+      .in("kitchen_id", kitchenIds)
+      .eq("is_available", true)
+      .order("price_bdt", { ascending: true })
+      .limit(80);
+
+    if (error || !Array.isArray(data) || data.length === 0) {
+      return buildFallbackDishFeed(activeKitchens);
+    }
+
+    const dishes: PublicDishDTO[] = [];
+    for (const rawRow of data as PublicMenuItemDTO[]) {
+      const kitchen = kitchenById.get(rawRow.kitchen_id);
+      if (!kitchen) continue;
+      const item = toPublicMenuItemDTO(rawRow);
+      dishes.push({
+        ...item,
+        kitchen_slug: kitchen.slug,
+        kitchen_name: kitchen.name,
+        area_slugs: [...kitchen.area_slugs],
+        diet_tags: [...kitchen.diet_tags],
+        resolved_image_url: resolveDishImageUrl(item, kitchen.hero_image_url),
+      });
+    }
+    return dishes.length > 0 ? dishes : buildFallbackDishFeed(activeKitchens);
+  } catch {
+    return buildFallbackDishFeed(activeKitchens);
+  }
+}
+
+const getCachedPublicDishFeed = unstable_cache(
+  fetchPublicDishFeedRaw,
+  ["hk-public-dish-feed-v1"],
+  { revalidate: 300, tags: ["kitchens"] }
+);
+
+/**
+ * Lists available public dishes across all active Dhaka kitchens using explicit
+ * `PUBLIC_MENU_ITEM_COLUMNS` + `PUBLIC_KITCHEN_COLUMNS` projections (zero contact leakage).
+ */
+export async function listPublicDishFeed(): Promise<PublicDishDTO[]> {
+  if (process.env.VITEST) {
+    return fetchPublicDishFeedRaw();
+  }
+  try {
+    return await getCachedPublicDishFeed();
+  } catch {
+    return fetchPublicDishFeedRaw();
   }
 }

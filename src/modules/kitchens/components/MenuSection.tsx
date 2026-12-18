@@ -371,9 +371,10 @@ export function MenuSection({
             return (
               <m.article
                 key={item.id}
+                id={`menu-${item.id}`}
                 whileTap={{ scale: 0.99 }}
                 transition={SPRING_SNAPPY}
-                className={`rounded-[20px] border p-4 sm:p-5 transition-colors duration-150 ${
+                className={`scroll-mt-24 rounded-[20px] border p-4 sm:p-5 transition-colors duration-150 ${
                   isSelected
                     ? "border-emerald-brand bg-mint-soft/45"
                     : isDemo
