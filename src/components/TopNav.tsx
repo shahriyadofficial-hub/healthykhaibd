@@ -6,7 +6,7 @@
 "use client";
 
 import { LazyMotion, domMax, m } from "framer-motion";
-import { Bell, Flame } from "lucide-react";
+import { Bell, Flame, Lock } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -37,6 +37,7 @@ interface TopNavSlot {
   readonly id: NavTabId;
   readonly label: string;
   readonly href?: string;
+  readonly locked?: boolean;
 }
 
 function isLinkActive(pathname: string, href: string): boolean {
@@ -67,7 +68,7 @@ export function TopNav({
 
   const slots: readonly TopNavSlot[] = [
     { id: "khujo", label: "Khao", href: "/" },
-    { id: "diet", label: "Diet Plan", href: "/diet" },
+    { id: "diet", label: "Diet Plan", href: "/diet", locked: true },
     { id: "calorie", label: "Calorie", href: "/calories" },
     { id: "ojon", label: "My Ojon", href: "/ojon" },
     { id: "join", label: isSignedIn ? "Account" : "Join" },
@@ -145,6 +146,9 @@ export function TopNav({
                   <span className="relative z-10 flex items-center gap-1.5">
                     {renderGlyph(slot.id, active)}
                     <span>{slot.label}</span>
+                    {slot.locked ? (
+                    <Lock aria-hidden="true" className="ml-0.5 inline h-2.5 w-2.5 opacity-60" />
+                  ) : null}
                   </span>
                 </>
               );

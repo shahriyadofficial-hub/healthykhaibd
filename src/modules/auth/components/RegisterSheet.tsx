@@ -191,7 +191,7 @@ export function RegisterSheet({
       title={authUser ? "You're in" : "Join HealthyKhai"}
       description={
         authUser
-          ? "Apnar WhatsApp-verified account active ache, kitchen contacts, wallet, ar cloud diet sync ready."
+          ? "Apnar WhatsApp-verified account active ache, kitchen contacts ar reviews ready."
           : "Pick how you want to roll in Dhaka, zero spam, zero commission."
       }
     >
@@ -269,7 +269,7 @@ export function RegisterSheet({
                 </span>
               </div>
               <p className="mt-1.5 bangla-safe text-xs text-ink-secondary">
-                Kitchen WhatsApp khulun, diet chart save korun, ar photo review diye ৳10 credits earn korun.
+                Kitchen WhatsApp khulun, ar photo review diye onno buyers-der help korun.
               </p>
             </button>
 

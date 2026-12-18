@@ -73,12 +73,6 @@ export default async function AdminPage() {
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>Back to Explore</span>
             </Link>
-            <Link
-              href="/wallet"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-ink/15 bg-canvas px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-subtle"
-            >
-              <span>Open HealthyWallet</span>
-            </Link>
           </div>
         </section>
       </main>

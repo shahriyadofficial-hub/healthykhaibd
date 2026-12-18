@@ -16,6 +16,8 @@ export const UPCOMING_FEATURE_FLAGS = {
   sellerInventory: false,
   customSubscriptions: false,
   sellerSelfPortal: false,
+  walletRewards: false,
+  dietPlan: false,
 } as const;
 
 export type UpcomingFeatureKey = keyof typeof UPCOMING_FEATURE_FLAGS;
@@ -54,6 +56,22 @@ export const UPCOMING_FEATURE_METADATA: Readonly<
     previewRoute: "/seller",
     lockedMessage:
       "Self-serve seller editing unlocks in Phase 2. Submit your kitchen via /list-your-kitchen for admin taste-check & approval.",
+  },
+  walletRewards: {
+    key: "walletRewards",
+    title: "HealthyWallet Rewards & Payouts",
+    phase: "Phase 2",
+    previewRoute: "/wallet",
+    lockedMessage:
+      "Rewards and payouts are not open yet. Reviews still help other buyers, and we will tell you when rewards start.",
+  },
+  dietPlan: {
+    key: "dietPlan",
+    title: "Diet Plan Builder & Coaches",
+    phase: "Phase 2",
+    previewRoute: "/diet",
+    lockedMessage:
+      "Diet Plan is coming soon. For now, use Calorie and Ask Ojon to check your meals.",
   },
 };
 

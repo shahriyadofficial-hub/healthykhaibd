@@ -6,6 +6,7 @@
  * Implements docs/02-PRD.md (Story 4.3), docs/03-TRD.md (§4),
  * docs/04-DATABASE-RLS.md (§1.3), and AGENTS.md (§4.4).
  */
+import { isFeatureEnabled, lockedFeatureJsonResponse } from "@/lib/feature-flags";
 import { NextResponse } from "next/server";
 import {
   RATE_LIMIT_PRESETS,
@@ -27,6 +28,9 @@ const NO_STORE_HEADERS = {
  * Rejects unauthenticated guests with `HTTP 401` and sets `Cache-Control: no-store`.
  */
 export async function GET(request: Request): Promise<NextResponse> {
+  if (!isFeatureEnabled("walletRewards")) {
+    return lockedFeatureJsonResponse("walletRewards");
+  }
   const user = await getSessionUser(request);
   if (!user) {
     return NextResponse.json(

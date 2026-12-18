@@ -96,16 +96,19 @@ export type VerifyInboundNonceResult =
     };
 
 /**
- * Resolves active authentication mode from `AUTH_MODE` env var.
- * Defaults to `"instant_soft_verify"` for Day-1 zero-friction launch when Meta Cloud API
- * approval is pending (`docs/03-TRD.md` §3).
+ * Resolves active authentication mode from the `AUTH_MODE` env var.
+ * Defaults to `"whatsapp_inbound"` so a session always proves control of the phone number.
+ * `"instant_soft_verify"` (no proof of ownership) must be requested explicitly and is
+ * ignored on Vercel production.
  *
  * @returns Active `AuthMode`.
  */
 export function getAuthMode(): AuthMode {
-  return process.env.AUTH_MODE?.trim() === "whatsapp_inbound"
-    ? "whatsapp_inbound"
-    : "instant_soft_verify";
+  const requested = process.env.AUTH_MODE?.trim();
+  if (requested === "instant_soft_verify" && process.env.VERCEL_ENV !== "production") {
+    return "instant_soft_verify";
+  }
+  return "whatsapp_inbound";
 }
 
 /**

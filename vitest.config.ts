@@ -13,6 +13,8 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    // Wallet and diet routes are locked at launch; their unit tests exercise the logic behind the lock.
+    env: { HK_PHASE2_STAGING_FLAGS: "walletRewards,dietPlan" },
     include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
   },
 });

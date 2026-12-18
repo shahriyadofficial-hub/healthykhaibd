@@ -4,6 +4,7 @@
  * and guaranteed HTTP 200 silent fallback to the zero-cost local blueprint.
  * Implements docs/02-PRD.md (Story 5.2, §3), docs/03-TRD.md (§4), and AGENTS.md (§1.2, §4).
  */
+import { isFeatureEnabled, lockedFeatureJsonResponse } from "@/lib/feature-flags";
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 
@@ -295,6 +296,9 @@ async function persistDietPlanBestEffort(params: {
  * mode with guaranteed HTTP 200 silent fallback to `'local_blueprint'`.
  */
 export async function POST(request: Request): Promise<NextResponse> {
+  if (!isFeatureEnabled("dietPlan")) {
+    return lockedFeatureJsonResponse("dietPlan");
+  }
   // 1. Apply lightweight IP burst guard via shared composite rate limiter.
   const ipHash = getClientIpHash(request);
   const ipRateLimit = await checkCompositeRateLimit([

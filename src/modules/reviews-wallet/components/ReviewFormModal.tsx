@@ -995,9 +995,7 @@ export function ReviewFormModal({
                 aria-hidden="true"
               />
               <p className="bangla-safe text-xs font-semibold text-emerald-deep">
-                Step 1 of 2: Verify WhatsApp so your{" "}
-                <span className="tnum font-bold">+৳10</span> credit lands in your
-                HealthyWallet.
+                Step 1 of 2: Verify your WhatsApp number to post your review.
               </p>
             </div>
           </div>

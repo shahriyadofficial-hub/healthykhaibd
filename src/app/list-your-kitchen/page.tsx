@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   description:
     "List your Dhaka healthy homemade kitchen on HealthyKhai for ৳0 commission. Keep 100% of direct bKash, Nagad, or COD orders and earn the Kitchen Checked badge.",
   openGraph: {
-    title: "List Your Dhaka Kitchen on HealthyKhai · ৳0 Commission",
+    title: "List Your Dhaka Kitchen on HealthyKhai · Free to list",
     description:
       "Free listing, direct WhatsApp orders, zero delivery markup, and pre-listing sample quality check for Dhaka homemade healthy kitchens.",
   },
@@ -31,9 +31,9 @@ const PARTNER_PROMISES: ReadonlyArray<{
 }> = [
   {
     stat: "৳0",
-    title: "Commission forever",
+    title: "Free to list, no commission",
     detail:
-      "List your real direct menu prices. Keep 100% of every bKash, Nagad, or COD order without 25%–30% app markups.",
+      "Listing is free until the end of February 2027. You set your own menu prices and keep what customers pay you by bKash, Nagad or cash.",
   },
   {
     stat: "1-on-1",

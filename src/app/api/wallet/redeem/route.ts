@@ -10,6 +10,7 @@
  * Implements docs/02-PRD.md (Story 4.3), docs/04-DATABASE-RLS.md (§4),
  * docs/06-SECURITY-ANTIFRAUD.md (§2.2, §3.2), and AGENTS.md (§4.3–§4.4).
  */
+import { isFeatureEnabled, lockedFeatureJsonResponse } from "@/lib/feature-flags";
 import { NextResponse } from "next/server";
 import {
   RATE_LIMIT_PRESETS,
@@ -32,6 +33,9 @@ const NO_STORE_HEADERS = {
  * `409` on `INSUFFICIENT_BALANCE`, and `429` when daily redemption rate limit is exceeded.
  */
 export async function POST(request: Request): Promise<NextResponse> {
+  if (!isFeatureEnabled("walletRewards")) {
+    return lockedFeatureJsonResponse("walletRewards");
+  }
   // 1. Authenticate before consuming rate-limit budget or touching the ledger RPC.
   const user = await getSessionUser(request);
   if (!user) {

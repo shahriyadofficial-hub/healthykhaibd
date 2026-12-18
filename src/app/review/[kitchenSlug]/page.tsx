@@ -11,7 +11,7 @@ import {
   BadgeCheck,
   ShieldCheck,
   Tag,
-  Wallet,
+
 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -60,8 +60,8 @@ export async function generateMetadata({
   }
 
   const { kitchen } = detail;
-  const title = `Review ${kitchen.name} & Earn +৳10`;
-  const description = `Share an honest meal photo review for ${kitchen.name} on HealthyKhai and earn +৳10 HealthyWallet credit after admin verification.`;
+  const title = `Review ${kitchen.name}`;
+  const description = `Share an honest meal photo review for ${kitchen.name} on HealthyKhai to help other Dhaka buyers choose.`;
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -165,48 +165,14 @@ export default async function ReviewKitchenPage({
           </h1>
 
           <p className="mt-1.5 bangla-safe text-sm text-ink-secondary sm:text-base">
-            Khabar-er 1ta chobi ar honest review share korun, Dhaka-r onno
-            buyers-der help hobe, ar apnar HealthyWallet-e{" "}
-            <span className="tnum font-bold text-emerald-deep">+৳10</span> jog
-            hobe.
+            Khabar-er 1ta chobi ar honest review share korun. Dhaka-r onno
+            buyers-der choose korte help hobe.
           </p>
         </div>
       </section>
 
       {/* Main Single-Column Editorial Review Flow */}
       <div className="mx-auto w-full max-w-2xl space-y-5 px-4 pt-5 sm:px-6 sm:pt-6">
-        {/* Transparent +৳10 HealthyWallet Reward Rules Callout */}
-        <aside
-          aria-label="HealthyWallet Review Reward Rules"
-          className="rounded-[20px] border border-[rgba(15,118,110,0.2)] bg-mint-soft/75 p-4"
-        >
-          <div className="flex items-start gap-3">
-            <span
-              aria-hidden="true"
-              className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[rgba(15,118,110,0.2)] bg-surface text-emerald-brand"
-            >
-              <Wallet className="h-4 w-4" strokeWidth={1.9} />
-            </span>
-
-            <div className="min-w-0 flex-1">
-              <p className="tnum font-display text-sm font-bold tracking-tight text-emerald-deep">
-                +৳10 HealthyWallet Credit · Fair-Use Rules
-              </p>
-              <p className="mt-1 bangla-safe text-xs leading-relaxed text-ink-secondary">
-                Each original meal-photo review earns{" "}
-                <strong className="tnum text-ink">+৳10 pending</strong> (unlocked
-                after admin check). Max{" "}
-                <strong className="tnum text-ink">1 rewarded review/kitchen/7 days</strong>{" "}
-                and <strong className="tnum text-ink">3/week</strong> across
-                HealthyKhai. Redeem from{" "}
-                <strong className="tnum text-ink">৳20</strong> as a voucher or
-                withdraw at <strong className="tnum text-ink">৳100</strong> via
-                bKash/Nagad.
-              </p>
-            </div>
-          </div>
-        </aside>
-
         {/* Embedded Verified Photo Review Form */}
         <section
           aria-label={`Submit verified meal review for ${kitchen.name}`}

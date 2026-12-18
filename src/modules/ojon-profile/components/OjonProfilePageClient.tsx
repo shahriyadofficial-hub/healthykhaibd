@@ -28,7 +28,6 @@ import {
   Utensils,
   Volume2,
   VolumeX,
-  Wallet,
   Zap,
 } from "lucide-react";
 import Link from "next/link";
@@ -830,25 +829,6 @@ export function OjonProfilePageClient() {
               </span>
               <ChevronRight className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
             </button>
-
-            <Link
-              href="/wallet"
-              data-testid="profile-row-wallet"
-              className="flex min-h-[56px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-subtle/60 touch-manipulation"
-            >
-              <span className="flex items-center gap-3">
-                <Wallet className="h-5 w-5 shrink-0 text-emerald-brand" aria-hidden="true" />
-                <span>
-                  <span className="block font-display text-sm font-bold text-ink">
-                    HealthyWallet
-                  </span>
-                  <span className="block bangla-safe text-xs text-ink-secondary">
-                    ৳10 verified photo review credits, vouchers &amp; bKash/Nagad payout
-                  </span>
-                </span>
-              </span>
-              <ChevronRight className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
-            </Link>
 
             <button
               type="button"

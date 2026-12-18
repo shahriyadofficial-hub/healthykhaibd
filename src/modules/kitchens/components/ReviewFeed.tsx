@@ -5,7 +5,7 @@
  */
 "use client";
 
-import { BadgeCheck, Camera, Star, Wallet } from "lucide-react";
+import { BadgeCheck, Camera, Star } from "lucide-react";
 import { useState } from "react";
 
 import type { PublicReviewDTO } from "@/lib/supabase/types";
@@ -178,7 +178,7 @@ export function ReviewFeed({
           className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.24)] bg-mint-soft px-4 py-2 text-xs font-bold text-emerald-deep transition-colors duration-150 hover:bg-emerald-brand hover:text-surface touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
         >
           <Camera className="h-4 w-4 shrink-0" strokeWidth={1.85} aria-hidden="true" />
-          <span className="tnum">Write a Verified Review (+৳10)</span>
+          <span className="tnum">Write a Verified Review</span>
         </button>
       </div>
 
@@ -261,25 +261,13 @@ export function ReviewFeed({
         <div className="mt-5 rounded-[20px] border border-[rgba(15,118,110,0.16)] bg-canvas p-5 sm:p-6">
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0 flex-1">
-              <span className="tnum inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-3 py-1 text-xs font-bold text-emerald-deep">
-                <Wallet
-                  className="h-3.5 w-3.5 text-emerald-brand"
-                  strokeWidth={1.9}
-                  aria-hidden="true"
-                />
-                <span>+৳10 HealthyWallet Credit</span>
-              </span>
-
               <h3 className="mt-3 font-display text-lg font-bold tracking-tight text-ink">
                 Prothom verified photo review din
               </h3>
 
               <p className="mt-1 bangla-safe text-sm text-ink-secondary">
                 {kitchenName} theke meal order kore thakle khabarer 1ta chobi o
-                honest review share korun. Admin approve korlei apnar
-                HealthyWallet-e{" "}
-                <span className="tnum font-bold text-emerald-deep">+৳10</span>{" "}
-                credit add hobe.
+                honest review share korun, onno buyers-der help hobe.
               </p>
             </div>
 
@@ -290,7 +278,7 @@ export function ReviewFeed({
               className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-emerald-brand px-5 py-2.5 text-sm font-semibold text-surface transition-colors duration-150 hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
               <Camera className="h-4 w-4 shrink-0" strokeWidth={1.9} aria-hidden="true" />
-              <span className="tnum">Write a Verified Review (+৳10)</span>
+              <span className="tnum">Write a Verified Review</span>
             </button>
           </div>
         </div>

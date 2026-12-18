@@ -6,6 +6,7 @@
  * and returns a 60-second owner-scoped signed URL (`Cache-Control: no-store`).
  * Implements docs/02-PRD.md (Story 5.1), docs/03-TRD.md (§4), and AGENTS.md (§1.2, §4.4–§4.5).
  */
+import { isFeatureEnabled, lockedFeatureJsonResponse } from "@/lib/feature-flags";
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -176,6 +177,9 @@ function readOptionalTextField(formData: FormData, key: string): string | undefi
  * `private-uploads` storage -> `diet_plans` insert -> 60-second signed URL.
  */
 export async function POST(request: Request): Promise<NextResponse> {
+  if (!isFeatureEnabled("dietPlan")) {
+    return lockedFeatureJsonResponse("dietPlan");
+  }
   // 1. Saving a private diet plan to cloud requires WhatsApp verification (AGENTS.md §1.2).
   const user = await getSessionUser(request);
   if (!user) {
