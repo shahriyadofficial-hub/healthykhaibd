@@ -180,7 +180,7 @@ export function parseAskIntent(prompt: string): ParsedAskIntent {
     areaSlug,
     slot,
     dietTags,
-    isNutritionQuery: hasNutritionKeyword && !maxBudgetBdt && !areaSlug,
+    isNutritionQuery: hasNutritionKeyword && !hasDiscoveryKeyword,
     quantityMultiplier,
     foodQuery: cleanedFoodQuery,
   };

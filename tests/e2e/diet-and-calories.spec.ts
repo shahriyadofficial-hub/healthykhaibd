@@ -176,9 +176,17 @@ test.describe("3-Mode Diet Plan Tab & Deshi Calorie Tracker", () => {
       .innerText();
     expect(plateTextBeforeReload).toMatch(/Singara/i);
 
-    // 4. Reload and verify localStorage persistence
+    // 4. Verify Quick-Type meal parser & Water tracker + reload persistence
+    await expect(page.getByTestId("calorie-week-strip")).toBeVisible();
+    await page.getByTestId("water-add-btn").click();
+    await expect(page.getByTestId("water-tracker-card")).toContainText("1 / 8 glasses");
+
+    await page.getByTestId("quick-type-meal-input").fill("2 atta ruti");
+    await page.getByTestId("quick-type-log-btn").click();
+    await expect(page.getByText(/2 items logged/i)).toBeVisible();
+
     await page.reload();
-    await expect(page.getByText(/1 item logged/i)).toBeVisible();
+    await expect(page.getByText(/2 items logged/i)).toBeVisible();
     await expect(
       page.locator("section[aria-label=\"Today's Logged Meals\"]")
     ).toContainText(/Singara/i);

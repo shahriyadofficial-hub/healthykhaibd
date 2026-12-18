@@ -108,7 +108,7 @@ test.describe("PWA Foundation, Overflow Sweep & Brand Scrub", () => {
     }
   });
 
-  test("navigation shell displays 5 tabs (Khujo/Diet Plan/Calorie/My Ojon/Join) and RegisterSheet has Eater + Home Kitchen with no admin", async ({
+  test("navigation shell displays 5 tabs (Khao/Diet Plan/Calorie/My Ojon/Join) and RegisterSheet has Eater + Home Kitchen with no admin", async ({
     page,
   }, testInfo) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
@@ -119,7 +119,7 @@ test.describe("PWA Foundation, Overflow Sweep & Brand Scrub", () => {
     });
     await expect(nav).toBeVisible();
 
-    for (const label of ["Khujo", "Diet Plan", "Calorie", "My Ojon", "Join"]) {
+    for (const label of ["Khao", "Diet Plan", "Calorie", "My Ojon", "Join"]) {
       await expect(nav.getByText(label, { exact: true })).toBeVisible();
     }
 

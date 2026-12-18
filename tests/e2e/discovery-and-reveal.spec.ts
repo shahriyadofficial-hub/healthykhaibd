@@ -116,8 +116,18 @@ test.describe("Discovery, Ojon Slider, Zero-Leak Proof & WhatsApp Reveal", () =>
       await expect(mobileNav).toBeHidden();
     }
 
-    // 3. Interact with Ojon slider (38–130 kg) and verify Banglish zone changes
-    await expect(page.getByText(/Apnar ojon koto\?/i)).toBeVisible();
+    // 3. Picture-first Khao dish grid is visible by default + Kitchens toggle works
+    await expect(page.getByTestId("khao-dishes-grid")).toBeVisible();
+    await expect(
+      page.getByTestId("dish-card-sample-fit-tiffin-mirpur").first()
+    ).toBeVisible();
+
+    // 4. Launch IntroExperience via ?intro=1, interact with WeightRuler (38–130 kg), pick Goal & Area, and verify persistence
+    await page.goto("/?intro=1");
+    const introOverlay = page.getByTestId("intro-experience-overlay");
+    await expect(introOverlay).toBeVisible();
+
+    await page.getByTestId("intro-start-btn").click();
     const slider = page.getByTestId("ojon-weight-slider");
     await expect(slider).toHaveAttribute("min", "38");
     await expect(slider).toHaveAttribute("max", "130");
@@ -134,25 +144,20 @@ test.describe("Discovery, Ojon Slider, Zero-Leak Proof & WhatsApp Reveal", () =>
       /Power build/i
     );
 
-    // 4. Select Goal & Mirpur 10 Area, reload, and verify persistence
-    await page.getByTestId("goal-pill-muscle_gain").click();
-    await expect(page.getByTestId("goal-pill-muscle_gain")).toHaveAttribute(
-      "aria-pressed",
-      "true"
-    );
+    await page.getByTestId("intro-next-goal-btn").click();
+    await page.getByTestId("intro-goal-muscle_gain").click();
+    await page.getByTestId("intro-area-mirpur-10").click();
 
-    await page.getByTestId("ojon-area-select").selectOption("mirpur-10");
-    await expect(page.getByTestId("ojon-area-select")).toHaveValue("mirpur-10");
+    // Skip/finish loader and verify intro does NOT reappear on reload
+    await page.getByTestId("intro-skip-btn").click();
+    await expect(introOverlay).toBeHidden();
 
     await page.reload();
-    await expect(page.getByTestId("ojon-weight-readout")).toHaveText("82");
-    await expect(page.getByTestId("goal-pill-muscle_gain")).toHaveAttribute(
-      "aria-pressed",
-      "true"
-    );
-    await expect(page.getByTestId("ojon-area-select")).toHaveValue("mirpur-10");
+    await expect(introOverlay).toBeHidden();
+    await expect(page.getByText(/82 kg · Gym & Muscle/i)).toBeVisible();
 
-    // 5. Verify directory filtering on `/` shows sample Mirpur kitchen
+    // 5. Switch to Kitchens tab on Khao and verify sample Mirpur kitchen filtering
+    await page.getByTestId("khao-tab-kitchens").click();
     const kitchenLink = page
       .locator("a[href='/kitchen/sample-fit-tiffin-mirpur']")
       .first();
