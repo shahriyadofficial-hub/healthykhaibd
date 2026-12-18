@@ -15,6 +15,9 @@ import { NotificationSheet } from "@/components/NotificationSheet";
 import { TopNav } from "@/components/TopNav";
 import type { PublicUserDTO } from "@/lib/supabase/types";
 import { RegisterSheet } from "@/modules/auth/components/RegisterSheet";
+import { useTodayCalorieProgress } from "@/modules/calories/local-log-store";
+import { useOjonProfile } from "@/modules/ojon-profile/store";
+import { checkInStreak, useOjonStreaks } from "@/modules/ojon-profile/streak-store";
 
 export interface AppShellChromeProps {
   readonly children: ReactNode;
@@ -27,6 +30,18 @@ export function AppShellChrome({ children }: AppShellChromeProps) {
   const [authUser, setAuthUser] = useState<PublicUserDTO | null>(null);
   const [registerOpen, setRegisterOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const { targets } = useOjonProfile();
+  const { kcalLogged, proteinG } = useTodayCalorieProgress(targets.kcalTarget);
+  const { topStreak, auraPoints, hasUnreadNudges } = useOjonStreaks();
+
+  useEffect(() => {
+    if (kcalLogged > 0) {
+      checkInStreak("log_lock_in");
+    }
+    if (targets.proteinTargetG > 0 && proteinG >= targets.proteinTargetG * 0.85) {
+      checkInStreak("protein_era");
+    }
+  }, [kcalLogged, proteinG, targets.proteinTargetG]);
 
   useEffect(() => {
     let active = true;
@@ -77,10 +92,17 @@ export function AppShellChrome({ children }: AppShellChromeProps) {
         isRegisterOpen={registerOpen}
         onOpenRegister={() => setRegisterOpen(true)}
         onOpenNotifications={() => setNotificationsOpen(true)}
+        streakCount={topStreak}
+        hasUnreadNudges={hasUnreadNudges}
       />
 
       {!isAdminRoute ? (
-        <MobileAppBar onOpenNotifications={() => setNotificationsOpen(true)} />
+        <MobileAppBar
+          onOpenNotifications={() => setNotificationsOpen(true)}
+          streakCount={topStreak}
+          auraPoints={auraPoints}
+          hasUnreadNudges={hasUnreadNudges}
+        />
       ) : null}
 
       <div
@@ -98,6 +120,7 @@ export function AppShellChrome({ children }: AppShellChromeProps) {
           isSignedIn={isSignedIn}
           isRegisterOpen={registerOpen}
           onOpenRegister={() => setRegisterOpen(true)}
+          streakCount={topStreak}
         />
       ) : null}
 

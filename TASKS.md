@@ -283,7 +283,7 @@
   * **Verify:** `npm run lint && npm run typecheck && npm test && npm run build` + Playwright
   * **Complexity:** Medium
 
-* \[ \] **T-30: Daily/Weekly Streaks, Aura Points & Brutal Habit Nudges**
+* \[x\] **T-30: Daily/Weekly Streaks, Aura Points & Brutal Habit Nudges**
 
   * **Branch:** `feat/T-30-streaks-nudges`
   * **Files:** `src/modules/ojon-profile/streaks.ts`, `src/modules/ojon-profile/streak-store.ts`, `src/modules/calories/nudges.ts`, `src/components/NotificationSheet.tsx`, `src/components/MobileAppBar.tsx`
