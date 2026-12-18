@@ -114,7 +114,7 @@ const MENU_CATEGORY_OPTIONS: ReadonlyArray<{
 
 const RESPONSIBILITY_CLAUSES: readonly string[] = [
   "Cooking Hygiene & Freshness: Your kitchen is solely responsible for ingredient quality, clean preparation, accurate portioning, and food-safe packaging.",
-  "Direct Delivery Ownership: Your kitchen arranges delivery (own rider, Pathao Parcel, Steadfast, or local drop-off) directly within your selected Dhaka neighborhoods.",
+  "Direct Delivery Ownership: Your kitchen arranges delivery (own rider, local courier parcel, or neighborhood drop-off) directly within your selected Dhaka neighborhoods.",
   "Direct Payment & ৳0 Commission: Buyers pay your kitchen directly via bKash, Nagad, or Cash on Delivery. HealthyKhai charges ৳0 commission and holds zero payment escrow.",
   "Pre-Listing Sample Taste-Check & Compliance: Before your draft goes live, HealthyKhai will purchase and taste-check 1 sample meal. You confirm compliance with applicable local food safety standards.",
   "Trust & Fair Reviews: Self-reviews are blocked. Repeated verified hygiene or fulfillment complaints may result in immediate delisting to protect Dhaka buyers.",

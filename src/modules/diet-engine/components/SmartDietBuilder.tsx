@@ -327,7 +327,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
             source: "local_blueprint",
             fallbackUsed: true,
             aiFallbackReason:
-              "Showing your instant zero-cost Deshi Blueprint — copy the Master Prompt below for free ChatGPT/Gemini customization.",
+              "Showing your instant zero-cost Deshi Blueprint — copy the Master Prompt below for free AI assistant customization.",
             blueprint: localBlueprint,
             masterPrompt: localMasterPrompt,
             savedPlanId: null,
@@ -742,7 +742,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
               {isEnhancingAi ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  <span>Personalizing with Gemini Flash...</span>
+                  <span>Personalizing with Ojon AI...</span>
                 </>
               ) : (
                 <>
@@ -973,7 +973,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
                 Master AI Prompt (Free 7-Day Rotation)
               </h3>
               <p className="mt-1 bangla-safe text-sm text-ink-secondary">
-                ChatGPT, Gemini, ba Claude-e 1-tap paste korun — apnar weight, macros ar{" "}
+                Apnar favorite AI assistant-e 1-tap paste korun — apnar weight, macros ar{" "}
                 <span className="tnum font-semibold text-ink">
                   ৳{activeBlueprint.input.dailyBudgetBdt}/day
                 </span>{" "}
@@ -995,7 +995,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
               {copiedPrompt ? (
                 <>
                   <Check className="h-4 w-4 text-mint-brand" strokeWidth={2.25} aria-hidden="true" />
-                  <span>Copied! Paste in ChatGPT / Gemini</span>
+                  <span>Copied! Paste in any AI</span>
                 </>
               ) : (
                 <>
@@ -1035,7 +1035,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
                 className="mt-3 inline-flex items-center gap-2 rounded-full border border-[rgba(15,118,110,0.22)] bg-mint-soft px-3.5 py-1.5 text-xs font-semibold text-emerald-deep"
               >
                 <Check className="h-3.5 w-3.5 text-emerald-brand" aria-hidden="true" />
-                <span>Master AI Prompt copied — ready to paste into ChatGPT, Gemini, or Claude.</span>
+                <span>Master AI Prompt copied — ready to paste into any AI assistant.</span>
               </m.div>
             ) : null}
           </AnimatePresence>
