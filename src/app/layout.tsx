@@ -12,10 +12,9 @@ import {
 } from "next/font/google";
 import type { ReactNode } from "react";
 
-import { BottomNav } from "@/components/BottomNav";
+import { AppShellChrome } from "@/components/AppShellChrome";
 import { MotionProvider } from "@/components/MotionProvider";
 import { PwaRegister } from "@/components/PwaRegister";
-import { TopNav } from "@/components/TopNav";
 import "./globals.css";
 
 const fontDisplay = Plus_Jakarta_Sans({
@@ -99,12 +98,7 @@ export default function RootLayout({
           >
             Skip to main content
           </a>
-          <TopNav />
-          {/* Reserve bottom clearance on mobile so content is never hidden beneath the floating BottomNav dock */}
-          <div className="pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-10">
-            {children}
-          </div>
-          <BottomNav />
+          <AppShellChrome>{children}</AppShellChrome>
           <PwaRegister />
         </MotionProvider>
       </body>
