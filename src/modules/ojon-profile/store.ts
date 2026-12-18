@@ -1,7 +1,7 @@
 /**
  * SSR-safe localStorage persistence and cross-component reactive store for the Ojon profile.
- * Keeps OjonHeroDial (T-06), KitchenExplorer (T-07), CalorieTracker (T-19), and /ojon (T-20)
- * synchronized without hydration mismatches using React 19's `useSyncExternalStore`.
+ * Extended in T-31 with optional local-only biometric & food preference fields while
+ * remaining 100% backward-compatible with `hk_ojon_profile_v1`.
  */
 "use client";
 
@@ -16,8 +16,12 @@ import {
   clampWeightKg,
   normalizeAreaSlug,
   normalizeOjonGoal,
+  type OjonActivityLevel,
+  type OjonDietPreference,
   type OjonGoalInput,
   type OjonMacroTargets,
+  type OjonSex,
+  type OjonSpiceLevel,
 } from "./calculations";
 
 export const OJON_PROFILE_STORAGE_KEY = "hk_ojon_profile_v1";
@@ -27,12 +31,32 @@ export interface OjonProfileState {
   goal: OjonGoalType;
   areaSlug: string;
   updatedAt: string | null;
+  heightCm?: number;
+  ageYears?: number;
+  sex?: OjonSex;
+  activityLevel?: OjonActivityLevel;
+  targetWeightKg?: number;
+  dietPreference?: OjonDietPreference;
+  allergies?: readonly string[];
+  budgetPerMealBdt?: number;
+  spiceLevel?: OjonSpiceLevel;
+  displayName?: string;
 }
 
 export interface OjonProfilePatch {
   weightKg?: number;
   goal?: OjonGoalInput;
   areaSlug?: string;
+  heightCm?: number | null;
+  ageYears?: number | null;
+  sex?: OjonSex | null;
+  activityLevel?: OjonActivityLevel | null;
+  targetWeightKg?: number | null;
+  dietPreference?: OjonDietPreference | null;
+  allergies?: readonly string[] | null;
+  budgetPerMealBdt?: number | null;
+  spiceLevel?: OjonSpiceLevel | null;
+  displayName?: string | null;
 }
 
 const SERVER_SNAPSHOT: OjonProfileState = Object.freeze({
@@ -47,12 +71,18 @@ let cachedSnapshot: OjonProfileState = SERVER_SNAPSHOT;
 let hasInitializedFromStorage = false;
 
 function isSameState(a: OjonProfileState, b: OjonProfileState): boolean {
-  return (
-    a.weightKg === b.weightKg &&
-    a.goal === b.goal &&
-    a.areaSlug === b.areaSlug &&
-    a.updatedAt === b.updatedAt
-  );
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+
+function sanitizeOptionalInt(
+  val: unknown,
+  min: number,
+  max: number
+): number | undefined {
+  if (typeof val !== "number" || !Number.isFinite(val)) return undefined;
+  const rounded = Math.round(val);
+  if (rounded < min || rounded > max) return undefined;
+  return rounded;
 }
 
 function sanitizeStoredState(raw: unknown): OjonProfileState {
@@ -78,14 +108,66 @@ function sanitizeStoredState(raw: unknown): OjonProfileState {
       ? candidate.updatedAt
       : null;
 
-  return { weightKg, goal, areaSlug, updatedAt };
+  const heightCm = sanitizeOptionalInt(candidate.heightCm, 110, 230);
+  const ageYears = sanitizeOptionalInt(candidate.ageYears, 13, 100);
+  const sex: OjonSex | undefined =
+    candidate.sex === "male" || candidate.sex === "female" || candidate.sex === "other"
+      ? candidate.sex
+      : undefined;
+  const activityLevel: OjonActivityLevel | undefined =
+    candidate.activityLevel === "sedentary" ||
+    candidate.activityLevel === "light" ||
+    candidate.activityLevel === "moderate" ||
+    candidate.activityLevel === "active"
+      ? candidate.activityLevel
+      : undefined;
+  const targetWeightKg =
+    typeof candidate.targetWeightKg === "number" && Number.isFinite(candidate.targetWeightKg)
+      ? clampWeightKg(candidate.targetWeightKg)
+      : undefined;
+  const dietPreference: OjonDietPreference | undefined =
+    candidate.dietPreference === "veg" ||
+    candidate.dietPreference === "fish" ||
+    candidate.dietPreference === "chicken" ||
+    candidate.dietPreference === "everything"
+      ? candidate.dietPreference
+      : undefined;
+  const allergies = Array.isArray(candidate.allergies)
+    ? candidate.allergies
+        .filter((x): x is string => typeof x === "string" && x.trim().length > 0)
+        .map((x) => x.trim().slice(0, 32))
+        .slice(0, 12)
+    : undefined;
+  const budgetPerMealBdt = sanitizeOptionalInt(candidate.budgetPerMealBdt, 60, 1500);
+  const spiceLevel: OjonSpiceLevel | undefined =
+    candidate.spiceLevel === "mild" ||
+    candidate.spiceLevel === "medium" ||
+    candidate.spiceLevel === "spicy"
+      ? candidate.spiceLevel
+      : undefined;
+  const displayName =
+    typeof candidate.displayName === "string" && candidate.displayName.trim().length > 0
+      ? candidate.displayName.trim().slice(0, 40)
+      : undefined;
+
+  return {
+    weightKg,
+    goal,
+    areaSlug,
+    updatedAt,
+    ...(heightCm !== undefined ? { heightCm } : {}),
+    ...(ageYears !== undefined ? { ageYears } : {}),
+    ...(sex !== undefined ? { sex } : {}),
+    ...(activityLevel !== undefined ? { activityLevel } : {}),
+    ...(targetWeightKg !== undefined ? { targetWeightKg } : {}),
+    ...(dietPreference !== undefined ? { dietPreference } : {}),
+    ...(allergies && allergies.length > 0 ? { allergies } : {}),
+    ...(budgetPerMealBdt !== undefined ? { budgetPerMealBdt } : {}),
+    ...(spiceLevel !== undefined ? { spiceLevel } : {}),
+    ...(displayName !== undefined ? { displayName } : {}),
+  };
 }
 
-/**
- * Reads and validates the persisted Ojon profile from `localStorage`.
- * Returns `SERVER_SNAPSHOT` on the server or when storage is unavailable/blocked
- * (e.g., strict Facebook/Instagram Android in-app browsers).
- */
 export function readStoredOjonProfile(): OjonProfileState {
   if (typeof window === "undefined") {
     return SERVER_SNAPSHOT;
@@ -143,8 +225,6 @@ function subscribe(onStoreChange: () => void): () => void {
 }
 
 function getClientSnapshot(): OjonProfileState {
-  // Lazily hydrate cache on first client read so reload restores saved weight/goal/area
-  // while keeping snapshot identity stable between renders.
   if (!hasInitializedFromStorage && typeof window !== "undefined") {
     return syncCacheFromStorage();
   }
@@ -165,20 +245,14 @@ function useIsHydrated(): boolean {
   );
 }
 
-/**
- * Updates one or more Ojon profile fields, persists to `localStorage`,
- * and notifies every subscribed component in the current and sibling tabs.
- *
- * @param patch - Partial profile update (`weightKg`, `goal`, `areaSlug`).
- * @returns Normalized next profile state.
- */
 export function updateOjonProfile(patch: OjonProfilePatch): OjonProfileState {
   const current =
     typeof window !== "undefined" && !hasInitializedFromStorage
       ? syncCacheFromStorage()
       : cachedSnapshot;
 
-  const next: OjonProfileState = {
+  const merged: Record<string, unknown> = {
+    ...current,
     weightKg:
       patch.weightKg !== undefined
         ? clampWeightKg(patch.weightKg)
@@ -192,6 +266,31 @@ export function updateOjonProfile(patch: OjonProfilePatch): OjonProfileState {
     updatedAt: new Date().toISOString(),
   };
 
+  const optionalKeys = [
+    "heightCm",
+    "ageYears",
+    "sex",
+    "activityLevel",
+    "targetWeightKg",
+    "dietPreference",
+    "allergies",
+    "budgetPerMealBdt",
+    "spiceLevel",
+    "displayName",
+  ] as const;
+
+  for (const key of optionalKeys) {
+    if (key in patch) {
+      const val = patch[key];
+      if (val === null || val === undefined) {
+        delete merged[key];
+      } else {
+        merged[key] = val;
+      }
+    }
+  }
+
+  const next = sanitizeStoredState(merged);
   cachedSnapshot = next;
   hasInitializedFromStorage = true;
 
@@ -199,7 +298,7 @@ export function updateOjonProfile(patch: OjonProfilePatch): OjonProfileState {
     try {
       window.localStorage.setItem(OJON_PROFILE_STORAGE_KEY, JSON.stringify(next));
     } catch {
-      // Storage quota or privacy mode must never break interactive UI state.
+      // Non-fatal.
     }
   }
 
@@ -207,11 +306,6 @@ export function updateOjonProfile(patch: OjonProfilePatch): OjonProfileState {
   return next;
 }
 
-/**
- * Resets the Ojon profile back to default guest values (`68 kg`, `fat_loss`, `all`).
- *
- * @returns Default `OjonProfileState`.
- */
 export function resetOjonProfile(): OjonProfileState {
   cachedSnapshot = SERVER_SNAPSHOT;
   hasInitializedFromStorage = true;
@@ -220,7 +314,7 @@ export function resetOjonProfile(): OjonProfileState {
     try {
       window.localStorage.removeItem(OJON_PROFILE_STORAGE_KEY);
     } catch {
-      // Safe no-op when storage is blocked.
+      // Safe no-op.
     }
   }
 
@@ -239,11 +333,6 @@ export interface UseOjonProfileReturn {
   resetProfile: () => OjonProfileState;
 }
 
-/**
- * React hook subscribing to the shared Ojon profile & derived daily macro targets.
- * Safe for Next.js SSR/CSR hydration: renders deterministic defaults during SSR
- * and seamlessly reconciles with `localStorage` immediately after mount.
- */
 export function useOjonProfile(): UseOjonProfileReturn {
   const profile = useSyncExternalStore(
     subscribe,
@@ -258,8 +347,20 @@ export function useOjonProfile(): UseOjonProfileReturn {
         weightKg: profile.weightKg,
         goal: profile.goal,
         areaSlug: profile.areaSlug,
+        heightCm: profile.heightCm,
+        ageYears: profile.ageYears,
+        sex: profile.sex,
+        activityLevel: profile.activityLevel,
       }),
-    [profile.weightKg, profile.goal, profile.areaSlug]
+    [
+      profile.weightKg,
+      profile.goal,
+      profile.areaSlug,
+      profile.heightCm,
+      profile.ageYears,
+      profile.sex,
+      profile.activityLevel,
+    ]
   );
 
   const setWeightKg = useCallback((weightKg: number) => {

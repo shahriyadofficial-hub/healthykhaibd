@@ -149,4 +149,27 @@ describe("calculateOjonTargets & toMacroRingProps", () => {
     expect(preview.protein).toBe(targets.sampleMealProteinG);
     expect(preview.subtitle).toContain("Dhanmondi");
   });
+
+  it("uses personalized Mifflin-St Jeor × activity factor when heightCm, ageYears, and sex are provided", () => {
+    const maleActive = calculateOjonTargets({
+      weightKg: 75,
+      goal: "muscle_gain",
+      heightCm: 180,
+      ageYears: 24,
+      sex: "male",
+      activityLevel: "active",
+    });
+    const femaleSedentary = calculateOjonTargets({
+      weightKg: 75,
+      goal: "muscle_gain",
+      heightCm: 158,
+      ageYears: 34,
+      sex: "female",
+      activityLevel: "sedentary",
+    });
+
+    expect(maleActive.bmrKcal).toBeGreaterThan(femaleSedentary.bmrKcal);
+    expect(maleActive.tdeeKcal).toBeGreaterThan(femaleSedentary.tdeeKcal);
+    expect(maleActive.kcalTarget).toBeGreaterThan(femaleSedentary.kcalTarget);
+  });
 });

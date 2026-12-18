@@ -41,17 +41,20 @@ test.describe("Ojon Story PNG, Co-Op Ad Ledger, Locked Phase 2 & Admin Gate", ()
     );
     expect(overflow).toBe(false);
 
-    // Complete all 5 habit quiz cards
+    // Open Lifestyle Habits sheet from Ojon Profile hub and complete all 5 habit cards
+    await page.getByTestId("profile-row-habits").click();
     const quizSection = page.locator("section[aria-label='Ojon Habit Check Quiz']");
+    await expect(quizSection).toBeVisible();
     for (let step = 0; step < 5; step++) {
       const optionBtn = quizSection.locator("button[aria-pressed]").first();
       await expect(optionBtn).toBeVisible();
       await optionBtn.click();
     }
 
-    // Score reveal + archetype + PII-free 9:16 story card preview
-    await expect(page.getByTestId("ojon-score-value")).toBeVisible();
-    await expect(page.getByTestId("ojon-archetype-name")).toBeVisible();
+    // Score reveal + archetype inside quiz summary & open 9:16 Story Card sheet
+    await expect(page.getByTestId("ojon-score-value").first()).toBeVisible();
+    await expect(page.getByTestId("ojon-archetype-name").first()).toBeVisible();
+    await page.getByTestId("open-story-card-from-quiz-btn").click();
 
     const storyCard = page.getByTestId("ojon-story-card");
     await expect(storyCard).toBeVisible();
