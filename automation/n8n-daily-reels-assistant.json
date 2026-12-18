@@ -1,0 +1,216 @@
+{
+  "name": "HealthyKhai — Daily 10 AM Dhaka Reels & Deshi Macro Assistant",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dhaka"
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "healthykhaibd"
+    },
+    {
+      "name": "reels-content"
+    }
+  ],
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "nodes": [
+    {
+      "id": "hk-reels-01-cron",
+      "name": "Daily 10 AM Dhaka Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 300],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 10 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hk-reels-02-prompt",
+      "name": "Build Zero-Body-Shaming Reels Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 300],
+      "parameters": {
+        "jsCode": "const REEL_TOPICS = [\n  {\n    day: 1,\n    pillar: 'Hotel Oil Reality',\n    hook: 'Dhaka-r ekta regular restaurant lunch-e koto chamoch tel thake janen?',\n    deshiPlate: '1 cup controlled bhat (195 kcal) + 150g grilled chicken (248 kcal, 38g protein) + steamed shak/shobji (55 kcal) = ~498 kcal, 41g protein',\n    cta: 'healthykhaibd.com-e giye apnar Dhaka area-r tasted kitchen check korun.'\n  },\n  {\n    day: 2,\n    pillar: 'Cha Calorie Swap',\n    hook: 'Din-e 3 cup chini-dudh cha = shoptah-e koto extra calorie?',\n    deshiPlate: '2 ruti (170 kcal) + 2 boiled dim (144 kcal, 12g protein) + lal cha kom chini (35 kcal) = ~349 kcal, 17g protein',\n    cta: 'healthykhaibd.com/ojon-e giye apnar Cha Counter ar Dhaka Health Score dekhun.'\n  },\n  {\n    day: 3,\n    pillar: 'Hostel & Mess Budget Protein',\n    hook: 'Student budget ৳200/day-te 80g protein kibhabe milaben?',\n    deshiPlate: '3 boiled dim + 2 ruti (~৳55, 22g protein) + under-৳150 homemade chicken box (35g protein) + bashar dal-shobji (20g) = ~77g protein',\n    cta: 'healthykhaibd.com-e under-৳150 Dhaka kitchens filter korun.'\n  },\n  {\n    day: 4,\n    pillar: 'Bhat vs No-Bhat Debate',\n    hook: 'Bhat chere diet korben naki 1 cup bhat kheyei fat loss?',\n    deshiPlate: '50% shosha/shak-shobji + 25% rui mach/chicken (35g protein) + 25% controlled bhat (1 cup) = ~480 kcal, zero crash',\n    cta: 'healthykhaibd.com/calories-e 2 tap-e Deshi plate log korun.'\n  },\n  {\n    day: 5,\n    pillar: '৳10 Photo Review Wallet',\n    hook: 'Healthy khabar kheye chobi tule review dilei ৳10 HealthyWallet credit?',\n    deshiPlate: 'First Demo Box (৳150-৳180, [DEMO_DISCOUNT_STANDARD_TBD]) -> real meal photo upload -> +৳10 credit -> ৳20 voucher ba ৳100 bKash',\n    cta: 'Ajkei 1-ta Demo Box try kore honest photo review din healthykhaibd.com-e.'\n  }\n];\n\nconst now = new Date();\nconst dayOfYear = Math.floor((now.getTime() - new Date(now.getUTCFullYear(), 0, 0).getTime()) / 86400000);\nconst topic = REEL_TOPICS[dayOfYear % REEL_TOPICS.length];\n\nconst geminiPrompt = [\n  'You are writing a 30-second vertical 9:16 Bangla/Banglish Reels script for HealthyKhai (healthykhaibd.com) in Dhaka.',\n  'STRICT RULES:',\n  '- Zero body-shaming, zero guilt, warm supportive Dhaka Banglish + Bangla tone.',\n  '- No AI-sounding cliches (never write \"it is not X, it is Y\", \"no X, no Y, no Z\", or generic hype).',\n  '- Include: (1) 3-second scroll-stopping hook, (2) 20-second visual shot-by-shot script with Deshi plate macro breakdown, (3) 5-second CTA.',\n  '- Generate 3 short caption variants: Official Page, Unofficial Lab Debate, Meme Roast.',\n  `Today Pillar: ${topic.pillar}`,\n  `Base Hook: ${topic.hook}`,\n  `Deshi Plate Macro Breakdown: ${topic.deshiPlate}`,\n  `CTA: ${topic.cta}`,\n  `Official FB Page: ${$env.HK_OFFICIAL_FB_PAGE_URL || '[OFFICIAL_FB_PAGE_URL_TBD]'}`\n].join('\\n');\n\nreturn [{\n  json: {\n    topic,\n    geminiPrompt,\n    fbPageUrl: $env.HK_OFFICIAL_FB_PAGE_URL || '[OFFICIAL_FB_PAGE_URL_TBD]',\n    founderWhatsapp: $env.HK_FOUNDER_WHATSAPP || '[OFFICIAL_WHATSAPP_NUMBER_TBD]'\n  }\n}];"
+      }
+    },
+    {
+      "id": "hk-reels-03-gemini",
+      "name": "Generate Reels Script via Gemini Flash",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 300],
+      "continueOnFail": true,
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": "={{ $env.GEMINI_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: $json.geminiPrompt }] }], generationConfig: { temperature: 0.7, maxOutputTokens: 600 } }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "hk-reels-04-format",
+      "name": "Format Founder Daily Brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [920, 300],
+      "parameters": {
+        "jsCode": "const promptNode = $node['Build Zero-Body-Shaming Reels Prompt'].json;\nconst geminiJson = $json || {};\nconst aiText = geminiJson?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();\nconst topic = promptNode.topic;\n\nconst fallbackScript = [\n  `3s Hook: \"${topic.hook}\"`,\n  `Deshi Plate Macros: ${topic.deshiPlate}`,\n  `CTA (last 5s): ${topic.cta}`,\n  `Official FB: ${promptNode.fbPageUrl}`\n].join('\\n\\n');\n\nconst founderBrief = `Good morning! HealthyKhai 10 AM Daily Reels Brief (${topic.pillar}):\\n\\n${aiText || fallbackScript}`;\n\nreturn [{\n  json: {\n    recipientWhatsapp: promptNode.founderWhatsapp,\n    usedGemini: Boolean(aiText),\n    founderBrief\n  }\n}];"
+      }
+    },
+    {
+      "id": "hk-reels-05-check-phone",
+      "name": "Has Founder WhatsApp?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1160, 300],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-founder-not-empty",
+              "leftValue": "={{ $json.recipientWhatsapp }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            },
+            {
+              "id": "cond-founder-not-tbd",
+              "leftValue": "={{ $json.recipientWhatsapp }}",
+              "rightValue": "[OFFICIAL_WHATSAPP_NUMBER_TBD]",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "hk-reels-06-send-wa",
+      "name": "Send Daily Reels Brief to Founder",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1400, 220],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $env.WHATSAPP_PHONE_NUMBER_ID }}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.WHATSAPP_ACCESS_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: $json.recipientWhatsapp.replace(/^\\+/, ''), type: 'text', text: { preview_url: false, body: $json.founderBrief } }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Daily 10 AM Dhaka Schedule": {
+      "main": [
+        [
+          {
+            "node": "Build Zero-Body-Shaming Reels Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Zero-Body-Shaming Reels Prompt": {
+      "main": [
+        [
+          {
+            "node": "Generate Reels Script via Gemini Flash",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Reels Script via Gemini Flash": {
+      "main": [
+        [
+          {
+            "node": "Format Founder Daily Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Founder Daily Brief": {
+      "main": [
+        [
+          {
+            "node": "Has Founder WhatsApp?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Founder WhatsApp?": {
+      "main": [
+        [
+          {
+            "node": "Send Daily Reels Brief to Founder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  }
+}

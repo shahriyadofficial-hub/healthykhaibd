@@ -1,0 +1,263 @@
+{
+  "name": "HealthyKhai — Sunday Weekly Kitchen Lead & ROI WhatsApp Report",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dhaka"
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "healthykhaibd"
+    },
+    {
+      "name": "kitchen-roi"
+    }
+  ],
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "nodes": [
+    {
+      "id": "hk-weekly-01-cron",
+      "name": "Sunday 11 AM Dhaka Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 300],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 11 * * 0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hk-weekly-02-leads-export",
+      "name": "Fetch Weekly Leads Export",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 300],
+      "parameters": {
+        "method": "GET",
+        "url": "https://healthykhaibd.com/api/admin/leads/export?days=7&format=json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Cookie",
+              "value": "=hk_session={{ $env.HK_ADMIN_SESSION_COOKIE }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "hk-weekly-03-contacts",
+      "name": "Fetch Partner Kitchen Contacts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 300],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.SUPABASE_URL }}/rest/v1/kitchen_contacts?select=kitchen_id,whatsapp_number",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $env.SUPABASE_SERVICE_ROLE_KEY }}"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.SUPABASE_SERVICE_ROLE_KEY }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      }
+    },
+    {
+      "id": "hk-weekly-04-ad-pool",
+      "name": "Fetch Latest Co-Op Ad Pool Cycles",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [920, 300],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.SUPABASE_URL }}/rest/v1/ad_pool_cycles?order=week_start.desc&limit=10&select=cluster_id,week_start,total_spend_bdt,participating_kitchens,leads_generated",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $env.SUPABASE_SERVICE_ROLE_KEY }}"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.SUPABASE_SERVICE_ROLE_KEY }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      }
+    },
+    {
+      "id": "hk-weekly-05-format",
+      "name": "Format Weekly Kitchen ROI Reports",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1160, 300],
+      "parameters": {
+        "jsCode": "const exportResponse = $node['Fetch Weekly Leads Export'].json || {};\nconst exportData = exportResponse.data || exportResponse;\nconst rows = Array.isArray(exportData.rows) ? exportData.rows : [];\n\nconst contactsRaw = $node['Fetch Partner Kitchen Contacts'].json;\nconst contactsList = Array.isArray(contactsRaw) ? contactsRaw : [];\nconst contactByKitchenId = new Map(\n  contactsList.map((c) => [c.kitchen_id, c.whatsapp_number])\n);\n\nconst cyclesRaw = $node['Fetch Latest Co-Op Ad Pool Cycles'].json;\nconst cycles = Array.isArray(cyclesRaw) ? cyclesRaw : [];\nconst contributionByKitchenId = new Map();\n\nfor (const cycle of cycles) {\n  const participants = Array.isArray(cycle.participating_kitchens) ? cycle.participating_kitchens : [];\n  for (const p of participants) {\n    if (p && p.kitchen_id && !contributionByKitchenId.has(p.kitchen_id)) {\n      contributionByKitchenId.set(p.kitchen_id, Number(p.contribution_bdt || 0));\n    }\n  }\n}\n\nconst outputs = [];\n\nfor (const row of rows) {\n  const kitchenId = row.kitchenId || '';\n  const kitchenName = row.kitchenName || 'Partner Kitchen';\n  const reveals = Number(row.totalReveals || 0);\n  const uniqueUsers = Number(row.uniqueUsers || 0);\n  const shareBdt = contributionByKitchenId.get(kitchenId) ?? null;\n  const cplText = shareBdt && reveals > 0 ? `৳${Math.round(shareBdt / reveals)}` : '[COOP_AD_PRICE_TBD]';\n  const shareText = shareBdt !== null ? `৳${shareBdt}` : '[COOP_AD_PRICE_TBD]';\n  const recipientWhatsapp = contactByKitchenId.get(kitchenId) || '[OFFICIAL_WHATSAPP_NUMBER_TBD]';\n\n  const messageText = reveals > 0\n    ? `Assalamu Alaikum ${kitchenName} team! Ei shoptah-er HealthyKhai Co-Op Report ready:\\n\\n• Cluster Meta Ad Share: ${shareText}\\n• Verified WhatsApp Reveals: ${reveals} (${uniqueUsers} jon unique Dhaka buyer)\\n• Cost per warm lead: Matro ${cplText}\\n• Transparent Ledger: https://healthykhaibd.com/partners/ads\\n\\nNext week-er cluster ad pool lock korchi ajk rat 10-tay. Continue korben? (Reply STOP to opt out)`\n    : `Assalamu Alaikum ${kitchenName} team! Ei shoptah-e apnar kitchen-e 0-ta notun WhatsApp reveal record hoyeche. First-Time Demo offer ([DEMO_DISCOUNT_STANDARD_TBD]) ba fresh meal photo update korte chaile amader reply korun! Ledger: https://healthykhaibd.com/partners/ads (Reply STOP to opt out)`;\n\n  outputs.push({\n    json: {\n      kitchenId,\n      kitchenName,\n      totalReveals: reveals,\n      uniqueUsers,\n      recipientWhatsapp,\n      messageText\n    }\n  });\n}\n\nreturn outputs;"
+      }
+    },
+    {
+      "id": "hk-weekly-06-filter",
+      "name": "Has Valid Kitchen WhatsApp?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1400, 300],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-phone-not-empty",
+              "leftValue": "={{ $json.recipientWhatsapp }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            },
+            {
+              "id": "cond-phone-not-tbd",
+              "leftValue": "={{ $json.recipientWhatsapp }}",
+              "rightValue": "[OFFICIAL_WHATSAPP_NUMBER_TBD]",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "hk-weekly-07-send-wa",
+      "name": "Send Weekly WhatsApp ROI Report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1640, 220],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $env.WHATSAPP_PHONE_NUMBER_ID }}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.WHATSAPP_ACCESS_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: $json.recipientWhatsapp.replace(/^\\+/, ''), type: 'text', text: { preview_url: false, body: $json.messageText } }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Sunday 11 AM Dhaka Schedule": {
+      "main": [
+        [
+          {
+            "node": "Fetch Weekly Leads Export",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Weekly Leads Export": {
+      "main": [
+        [
+          {
+            "node": "Fetch Partner Kitchen Contacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Partner Kitchen Contacts": {
+      "main": [
+        [
+          {
+            "node": "Fetch Latest Co-Op Ad Pool Cycles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Latest Co-Op Ad Pool Cycles": {
+      "main": [
+        [
+          {
+            "node": "Format Weekly Kitchen ROI Reports",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Weekly Kitchen ROI Reports": {
+      "main": [
+        [
+          {
+            "node": "Has Valid Kitchen WhatsApp?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Valid Kitchen WhatsApp?": {
+      "main": [
+        [
+          {
+            "node": "Send Weekly WhatsApp ROI Report",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  }
+}
