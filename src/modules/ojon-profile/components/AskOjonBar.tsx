@@ -1,0 +1,60 @@
+/**
+ * Prompt-style trigger bar (`AskOjonBar`) mounted on `Khao` (`/`) and `/calories`.
+ * Rotates real Dhaka prompt examples and opens `AskOjonSheet` in 1 tap.
+ */
+"use client";
+
+import { Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+
+import { AskOjonSheet } from "@/modules/ojon-profile/components/AskOjonSheet";
+
+const ROTATING_EXAMPLES = [
+  "Ask Ojon: high protein lunch under ৳200 in Mirpur…",
+  "Ask Ojon: calories in 2 atta ruti + dim bhaji…",
+  "Ask Ojon: low oil fish plate in Dhanmondi…",
+  "Ask Ojon: protein in bhuna khichuri + 2 dim…",
+] as const;
+
+export interface AskOjonBarProps {
+  readonly compact?: boolean;
+}
+
+export function AskOjonBar({ compact = false }: AskOjonBarProps) {
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [exampleIdx, setExampleIdx] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setExampleIdx((prev) => (prev + 1) % ROTATING_EXAMPLES.length);
+    }, 3800);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setSheetOpen(true)}
+        data-testid="ask-ojon-bar-btn"
+        className={`group flex min-h-[48px] w-full items-center justify-between gap-3 rounded-full border border-[rgba(15,118,110,0.22)] bg-surface px-4 text-left shadow-[0_4px_14px_rgba(17,24,21,0.04)] transition-colors hover:border-emerald-brand hover:bg-mint-soft/35 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
+          compact ? "py-2" : "py-2.5"
+        }`}
+      >
+        <span className="flex min-w-0 flex-1 items-center gap-2.5">
+          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint-soft text-emerald-brand">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+          </span>
+          <span className="truncate text-xs font-medium text-ink-secondary sm:text-sm">
+            {ROTATING_EXAMPLES[exampleIdx]}
+          </span>
+        </span>
+        <span className="shrink-0 rounded-full bg-emerald-brand px-3 py-1 text-xs font-bold text-surface transition-colors group-hover:bg-emerald-deep">
+          Ask
+        </span>
+      </button>
+
+      <AskOjonSheet isOpen={sheetOpen} onClose={() => setSheetOpen(false)} />
+    </>
+  );
+}

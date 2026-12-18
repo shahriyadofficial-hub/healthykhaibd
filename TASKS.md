@@ -275,7 +275,7 @@
   * **Verify:** `npm run lint && npm run typecheck && npm test && npm run build` + Playwright E2E + screenshots hand-back
   * **Complexity:** High
 
-* \[ \] **T-29: Ask Ojon AI Prompt Discovery Bar & Route**
+* \[x\] **T-29: Ask Ojon AI Prompt Discovery Bar & Route**
 
   * **Branch:** `feat/T-29-ask-ojon`
   * **Files:** `src/modules/ojon-profile/ask-service.ts`, `src/app/api/ojon/ask/route.ts`, `src/modules/ojon-profile/components/AskOjonBar.tsx`, `src/modules/ojon-profile/components/AskOjonSheet.tsx`, `src/lib/rate-limit.ts`
