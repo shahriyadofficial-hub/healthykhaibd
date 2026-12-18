@@ -291,7 +291,7 @@
   * **Verify:** `npm run lint && npm run typecheck && npm test && npm run build` + Playwright
   * **Complexity:** Medium
 
-* \[ \] **T-31: Ojon Profile Progressive Questions & Lifestyle Hub (`/ojon`)**
+* \[x\] **T-31: Ojon Profile Progressive Questions & Lifestyle Hub (`/ojon`)**
 
   * **Branch:** `feat/T-31-ojon-profile`
   * **Files:** `src/modules/ojon-profile/store.ts`, `src/modules/ojon-profile/calculations.ts`, `src/modules/ojon-profile/components/OjonProfilePageClient.tsx`, `src/app/ojon/page.tsx`

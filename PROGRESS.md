@@ -230,3 +230,10 @@
 - **Files Created/Modified:** `src/modules/ojon-profile/streaks.ts`, `src/modules/ojon-profile/streak-store.ts`, `src/modules/calories/nudges.ts`, `src/components/NotificationSheet.tsx`, `src/components/AppShellChrome.tsx`, `src/modules/ojon-profile/components/WeightRuler.tsx`, `src/modules/ojon-profile/__tests__/streaks-and-nudges.test.ts`, `TASKS.md`
 - **Key Decisions / Gotchas:** Added 5 habit streaks (`plate_drop`, `gym_receipt` with 1 weekly freeze, `protein_era`, `log_lock_in`, `scale_check`) with `+10` daily & `+50` 7-day Aura bonuses and compressed `<=160px` local-only thumbnails; wired live top streak, aura, and unread dot into root chrome and verified zero body-shaming vocabulary in unit tests.
 - **Next Unchecked Task:** `T-31`
+
+## [2026-12-18] T-31 — Ojon Profile Progressive Questions & Lifestyle Hub (`/ojon`)
+- **Branch:** `feat/T-31-ojon-profile` (merged to `main`)
+- **Status:** Completed & Verified (`typecheck`, `calculations.test.ts` 9/9 green)
+- **Files Created/Modified:** `src/modules/ojon-profile/calculations.ts`, `src/modules/ojon-profile/store.ts`, `src/modules/ojon-profile/components/OjonProfilePageClient.tsx`, `src/app/ojon/page.tsx`, `src/modules/ojon-profile/__tests__/calculations.test.ts`, `tests/e2e/upcoming-locks-and-ojon.spec.ts`, `TASKS.md`
+- **Key Decisions / Gotchas:** Extended `hk_ojon_profile_v1` backward-compatibly with optional local-only biometrics (`heightCm`, `ageYears`, `sex`, `activityLevel`, `targetWeightKg`) and food preferences (`dietPreference`, `budgetPerMealBdt`, `spiceLevel`, `allergies`), activating personalized Mifflin-St Jeor × activity math when biometrics are provided; rebuilt `/ojon` into a progressive single-topic bottom-sheet hub with completeness ring and Weight Journey SVG sparkline.
+- **Next Unchecked Task:** `T-32`

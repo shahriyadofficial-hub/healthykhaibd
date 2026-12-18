@@ -61,10 +61,19 @@ export interface DhakaAreaOption {
   clusterId: string;
 }
 
+export type OjonSex = "male" | "female" | "other";
+export type OjonActivityLevel = "sedentary" | "light" | "moderate" | "active";
+export type OjonDietPreference = "veg" | "fish" | "chicken" | "everything";
+export type OjonSpiceLevel = "mild" | "medium" | "spicy";
+
 export interface OjonTargetInput {
   weightKg: number;
   goal: OjonGoalInput;
   areaSlug?: string;
+  heightCm?: number;
+  ageYears?: number;
+  sex?: OjonSex;
+  activityLevel?: OjonActivityLevel;
 }
 
 export interface OjonMacroTargets {
@@ -404,6 +413,13 @@ export function getWeightZone(weightKg: number): WeightZoneInfo {
  * @param input - Current dial weight, goal, and optional Dhaka area slug.
  * @returns Full macro targets, weight zone reaction, and sample single-meal macro preview.
  */
+const ACTIVITY_FACTORS: Record<OjonActivityLevel, number> = {
+  sedentary: 1.2,
+  light: 1.375,
+  moderate: 1.55,
+  active: 1.725,
+};
+
 export function calculateOjonTargets(input: OjonTargetInput): OjonMacroTargets {
   const weightKg = clampWeightKg(input.weightKg);
   const goal = normalizeOjonGoal(input.goal);
@@ -413,10 +429,35 @@ export function calculateOjonTargets(input: OjonTargetInput): OjonMacroTargets {
   const zone = getWeightZone(weightKg);
   const config = GOAL_MACRO_CONFIG[goal];
 
+  const hasFullBiometrics =
+    typeof input.heightCm === "number" &&
+    Number.isFinite(input.heightCm) &&
+    input.heightCm >= 110 &&
+    input.heightCm <= 230 &&
+    typeof input.ageYears === "number" &&
+    Number.isFinite(input.ageYears) &&
+    input.ageYears >= 13 &&
+    input.ageYears <= 100 &&
+    (input.sex === "male" || input.sex === "female" || input.sex === "other");
+
+  const heightCm = hasFullBiometrics ? Math.round(input.heightCm!) : BASELINE_HEIGHT_CM;
+  const ageYears = hasFullBiometrics ? Math.round(input.ageYears!) : BASELINE_AGE_YEARS;
+  const sexOffset = hasFullBiometrics
+    ? input.sex === "male"
+      ? 5
+      : input.sex === "female"
+        ? -161
+        : BASELINE_SEX_OFFSET
+    : BASELINE_SEX_OFFSET;
+  const activityFactor =
+    hasFullBiometrics && input.activityLevel && ACTIVITY_FACTORS[input.activityLevel]
+      ? ACTIVITY_FACTORS[input.activityLevel]
+      : BASELINE_ACTIVITY_FACTOR;
+
   const bmrKcal = Math.round(
-    10 * weightKg + 6.25 * BASELINE_HEIGHT_CM - 5 * BASELINE_AGE_YEARS + BASELINE_SEX_OFFSET
+    10 * weightKg + 6.25 * heightCm - 5 * ageYears + sexOffset
   );
-  const tdeeKcal = Math.round(bmrKcal * BASELINE_ACTIVITY_FACTOR);
+  const tdeeKcal = Math.round(bmrKcal * activityFactor);
 
   // Round to nearest 10 kcal for clean, human-readable Dhaka meal-plan targets.
   const rawKcal = Math.round((tdeeKcal + config.kcalDelta) / 10) * 10;
