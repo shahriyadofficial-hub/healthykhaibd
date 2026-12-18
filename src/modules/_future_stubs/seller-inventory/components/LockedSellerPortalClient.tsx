@@ -162,19 +162,19 @@ const PREP_STATUS_STYLES: Readonly<
 > = {
   scheduled: {
     label: "Scheduled",
-    className: "bg-subtle text-ink-secondary border-[rgba(17,24,21,0.08)]",
+    className: "bg-subtle text-ink-secondary border-hairline",
   },
   prepping: {
     label: "Prepping Now",
-    className: "bg-apricot-soft text-[#9A3412] border-[rgba(234,88,12,0.22)]",
+    className: "bg-apricot-soft text-terracotta-ink border-[rgba(234,88,12,0.22)]",
   },
   dispatched: {
     label: "Out for Delivery",
-    className: "bg-mint-soft text-[#065F46] border-[rgba(15,118,110,0.2)]",
+    className: "bg-mint-soft text-emerald-badge border-[rgba(15,118,110,0.2)]",
   },
   completed: {
     label: "Delivered",
-    className: "bg-mint-soft text-[#065F46] border-[rgba(15,118,110,0.2)]",
+    className: "bg-mint-soft text-emerald-badge border-[rgba(15,118,110,0.2)]",
   },
 };
 
@@ -206,23 +206,23 @@ export function LockedSellerPortalClient() {
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[rgba(17,24,21,0.1)] bg-surface/90 px-4 text-sm font-semibold text-ink-secondary transition-colors hover:bg-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-hairline bg-surface/90 px-4 text-sm font-semibold text-ink-secondary transition-colors hover:bg-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           >
             <ArrowLeft className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             <span>Back to Dhaka Kitchens</span>
           </Link>
 
-          <span className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.28)] bg-apricot-soft px-3.5 py-1 text-xs font-bold text-[#9A3412]">
+          <span className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.28)] bg-apricot-soft px-3.5 py-1 text-xs font-bold text-terracotta-ink">
             <Lock className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
             <span>Coming soon</span>
           </span>
         </div>
 
         {/* Hero & Phase 2 Lock Banner */}
-        <header className="rounded-[28px] border border-[rgba(17,24,21,0.08)] bg-surface p-6 shadow-[0_8px_32px_rgba(17,24,21,0.04)] sm:p-8">
+        <header className="rounded-[28px] border border-hairline bg-surface p-6 shadow-[0_8px_32px_rgba(17,24,21,0.04)] sm:p-8">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <p className="inline-flex items-center gap-2 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3.5 py-1 text-xs font-semibold text-[#065F46]">
+              <p className="inline-flex items-center gap-2 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3.5 py-1 text-xs font-semibold text-emerald-badge">
                 <ChefHat className="h-3.5 w-3.5 text-emerald-brand" aria-hidden="true" />
                 <span>Seller Operations Preview · Dhaka Home Kitchens</span>
               </p>
@@ -246,7 +246,7 @@ export function LockedSellerPortalClient() {
 
             {/* Active Phase 1 Onboarding Card */}
             <aside className="w-full rounded-[22px] border border-[rgba(15,118,110,0.22)] bg-mint-soft/70 p-4 sm:p-5 lg:max-w-sm">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#065F46]">
+              <div className="flex items-center gap-2 text-xs font-bold text-emerald-badge">
                 <BadgeCheck className="h-4 w-4 text-emerald-brand" aria-hidden="true" />
                 <span>Want to join Dhaka Kitchens today?</span>
               </div>
@@ -269,7 +269,7 @@ export function LockedSellerPortalClient() {
           <div
             role="tablist"
             aria-label="Seller portal preview sections"
-            className="mt-6 flex flex-wrap gap-2 border-t border-[rgba(17,24,21,0.08)] pt-5"
+            className="mt-6 flex flex-wrap gap-2 border-t border-hairline pt-5"
           >
             <button
               type="button"
@@ -279,7 +279,7 @@ export function LockedSellerPortalClient() {
               className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                 activeTab === "profile"
                   ? "border-emerald-brand bg-emerald-brand text-surface"
-                  : "border-[rgba(17,24,21,0.1)] bg-canvas text-ink-secondary hover:bg-subtle hover:text-ink"
+                  : "border-hairline bg-canvas text-ink-secondary hover:bg-subtle hover:text-ink"
               }`}
             >
               <Store className="h-4 w-4" aria-hidden="true" />
@@ -294,7 +294,7 @@ export function LockedSellerPortalClient() {
               className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                 activeTab === "inventory"
                   ? "border-emerald-brand bg-emerald-brand text-surface"
-                  : "border-[rgba(17,24,21,0.1)] bg-canvas text-ink-secondary hover:bg-subtle hover:text-ink"
+                  : "border-hairline bg-canvas text-ink-secondary hover:bg-subtle hover:text-ink"
               }`}
             >
               <ShoppingBasket className="h-4 w-4" aria-hidden="true" />
@@ -310,12 +310,12 @@ export function LockedSellerPortalClient() {
             className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12"
           >
             {/* Approval Flow Card */}
-            <div className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6 lg:col-span-6">
+            <div className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6 lg:col-span-6">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="font-display text-xl font-bold text-ink">
                   Kitchen Profile Creation &amp; Admin Approval
                 </h2>
-                <span className="rounded-full bg-mint-soft px-3 py-1 text-xs font-bold text-[#065F46]">
+                <span className="rounded-full bg-mint-soft px-3 py-1 text-xs font-bold text-emerald-badge">
                   Active in MVP
                 </span>
               </div>
@@ -329,7 +329,7 @@ export function LockedSellerPortalClient() {
                 {APPROVAL_STAGES.map((stage) => (
                   <li
                     key={stage.step}
-                    className="flex items-start gap-3.5 rounded-[18px] border border-[rgba(17,24,21,0.08)] bg-canvas p-4"
+                    className="flex items-start gap-3.5 rounded-[18px] border border-hairline bg-canvas p-4"
                   >
                     <span className="tnum inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-mint-soft font-display text-xs font-bold text-emerald-brand">
                       {stage.step}
@@ -339,7 +339,7 @@ export function LockedSellerPortalClient() {
                         <p className="text-sm font-bold text-ink">
                           {stage.title}
                         </p>
-                        <span className="rounded-full border border-[rgba(15,118,110,0.2)] bg-surface px-2.5 py-0.5 text-[11px] font-semibold text-[#065F46]">
+                        <span className="rounded-full border border-[rgba(15,118,110,0.2)] bg-surface px-2.5 py-0.5 text-[11px] font-semibold text-emerald-badge">
                           {stage.statusLabel}
                         </span>
                       </div>
@@ -362,7 +362,7 @@ export function LockedSellerPortalClient() {
                 <Link
                   href="/admin"
                   prefetch={false}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[rgba(17,24,21,0.12)] bg-canvas px-5 py-2.5 text-sm font-semibold text-ink hover:bg-subtle"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-hairline bg-canvas px-5 py-2.5 text-sm font-semibold text-ink hover:bg-subtle"
                 >
                   <span>Admin Approval Console</span>
                 </Link>
@@ -370,12 +370,12 @@ export function LockedSellerPortalClient() {
             </div>
 
             {/* Locked Self-Serve Profile Editor Preview */}
-            <div className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6 lg:col-span-6">
+            <div className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6 lg:col-span-6">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="font-display text-xl font-bold text-ink">
                   Self-Serve Profile Editor
                 </h2>
-                <span className="inline-flex items-center gap-1 rounded-full border border-[rgba(234,88,12,0.24)] bg-apricot-soft px-3 py-1 text-xs font-bold text-[#9A3412]">
+                <span className="inline-flex items-center gap-1 rounded-full border border-[rgba(234,88,12,0.24)] bg-apricot-soft px-3 py-1 text-xs font-bold text-terracotta-ink">
                   <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Phase 2 Locked</span>
                 </span>
@@ -386,20 +386,20 @@ export function LockedSellerPortalClient() {
               </p>
 
               <div className="mt-5 space-y-3.5 opacity-85">
-                <div className="rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas p-3.5">
+                <div className="rounded-2xl border border-hairline bg-canvas p-3.5">
                   <p className="text-xs font-semibold text-ink-muted">
                     Kitchen Name &amp; Verification Tier
                   </p>
                   <p className="mt-1 font-display text-base font-bold text-ink">
                     Sample Fit Tiffin · Mirpur{" "}
-                    <span className="ml-1.5 rounded-full bg-mint-soft px-2.5 py-0.5 text-xs font-semibold text-[#065F46]">
+                    <span className="ml-1.5 rounded-full bg-mint-soft px-2.5 py-0.5 text-xs font-semibold text-emerald-badge">
                       HealthyKhai Tasted
                     </span>
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas p-3.5">
+                  <div className="rounded-2xl border border-hairline bg-canvas p-3.5">
                     <p className="text-xs font-semibold text-ink-muted">
                       Intro Demo Box
                     </p>
@@ -411,7 +411,7 @@ export function LockedSellerPortalClient() {
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas p-3.5">
+                  <div className="rounded-2xl border border-hairline bg-canvas p-3.5">
                     <p className="text-xs font-semibold text-ink-muted">
                       Locked WhatsApp Vault
                     </p>
@@ -421,7 +421,7 @@ export function LockedSellerPortalClient() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas p-3.5">
+                <div className="rounded-2xl border border-hairline bg-canvas p-3.5">
                   <p className="text-xs font-semibold text-ink-muted">
                     Covered Dhaka Areas
                   </p>
@@ -429,7 +429,7 @@ export function LockedSellerPortalClient() {
                     {["Mirpur 10", "Mirpur DOHS", "Kazipara"].map((area) => (
                       <span
                         key={area}
-                        className="rounded-full border border-[rgba(17,24,21,0.08)] bg-surface px-3 py-1 text-xs font-semibold text-ink"
+                        className="rounded-full border border-hairline bg-surface px-3 py-1 text-xs font-semibold text-ink"
                       >
                         {area}
                       </span>
@@ -441,7 +441,7 @@ export function LockedSellerPortalClient() {
                   type="button"
                   disabled
                   aria-disabled="true"
-                  className="inline-flex min-h-[44px] w-full cursor-not-allowed items-center justify-center gap-2 rounded-full border border-[rgba(234,88,12,0.28)] bg-apricot-soft px-4 py-2.5 text-sm font-bold text-[#9A3412]"
+                  className="inline-flex min-h-[44px] w-full cursor-not-allowed items-center justify-center gap-2 rounded-full border border-[rgba(234,88,12,0.28)] bg-apricot-soft px-4 py-2.5 text-sm font-bold text-terracotta-ink"
                 >
                   <Lock className="h-4 w-4" aria-hidden="true" />
                   <span>Save Profile Edits (Locked · Phase 2)</span>
@@ -456,7 +456,7 @@ export function LockedSellerPortalClient() {
             className="mt-6 space-y-6"
           >
             {/* Scenario Switcher + Top KPIs */}
-            <div className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6">
+            <div className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h2 className="font-display text-xl font-bold text-ink">
@@ -483,7 +483,7 @@ export function LockedSellerPortalClient() {
                     className={`min-h-[44px] rounded-full border px-4 text-xs font-semibold transition-colors touch-manipulation ${
                       scenario === "standard"
                         ? "border-emerald-brand bg-emerald-brand text-surface"
-                        : "border-[rgba(17,24,21,0.1)] bg-canvas text-ink-secondary hover:bg-subtle"
+                        : "border-hairline bg-canvas text-ink-secondary hover:bg-subtle"
                     }`}
                   >
                     Today: 40 Orders
@@ -494,7 +494,7 @@ export function LockedSellerPortalClient() {
                     className={`min-h-[44px] rounded-full border px-4 text-xs font-semibold transition-colors touch-manipulation ${
                       scenario === "peak"
                         ? "border-emerald-brand bg-emerald-brand text-surface"
-                        : "border-[rgba(17,24,21,0.1)] bg-canvas text-ink-secondary hover:bg-subtle"
+                        : "border-hairline bg-canvas text-ink-secondary hover:bg-subtle"
                     }`}
                   >
                     Peak Weekday: 70 Orders
@@ -504,7 +504,7 @@ export function LockedSellerPortalClient() {
 
               {/* 4 KPI Summary Cards */}
               <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-                <div className="rounded-[20px] border border-[rgba(17,24,21,0.08)] bg-canvas p-4">
+                <div className="rounded-[20px] border border-hairline bg-canvas p-4">
                   <p className="text-xs font-medium text-ink-secondary">
                     Confirmed Orders
                   </p>
@@ -516,7 +516,7 @@ export function LockedSellerPortalClient() {
                   </p>
                 </div>
 
-                <div className="rounded-[20px] border border-[rgba(17,24,21,0.08)] bg-canvas p-4">
+                <div className="rounded-[20px] border border-hairline bg-canvas p-4">
                   <p className="text-xs font-medium text-ink-secondary">
                     Remaining Capacity
                   </p>
@@ -525,7 +525,7 @@ export function LockedSellerPortalClient() {
                   </p>
                 </div>
 
-                <div className="rounded-[20px] border border-[rgba(17,24,21,0.08)] bg-canvas p-4">
+                <div className="rounded-[20px] border border-hairline bg-canvas p-4">
                   <p className="text-xs font-medium text-ink-secondary">
                     Estimated Bazar Budget
                   </p>
@@ -534,7 +534,7 @@ export function LockedSellerPortalClient() {
                   </p>
                 </div>
 
-                <div className="rounded-[20px] border border-[rgba(17,24,21,0.08)] bg-canvas p-4">
+                <div className="rounded-[20px] border border-hairline bg-canvas p-4">
                   <p className="text-xs font-medium text-ink-secondary">
                     Prep Readiness
                   </p>
@@ -547,7 +547,7 @@ export function LockedSellerPortalClient() {
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               {/* When to Deliver (Delivery Schedule & Batch Capacity) */}
-              <div className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6 lg:col-span-5">
+              <div className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6 lg:col-span-5">
                 <div className="flex items-center gap-2">
                   <Clock className="h-5 w-5 text-emerald-brand" aria-hidden="true" />
                   <h3 className="font-display text-lg font-bold text-ink">
@@ -564,7 +564,7 @@ export function LockedSellerPortalClient() {
                     return (
                       <article
                         key={slot.batchId}
-                        className="rounded-[18px] border border-[rgba(17,24,21,0.08)] bg-canvas p-4"
+                        className="rounded-[18px] border border-hairline bg-canvas p-4"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="text-xs font-bold uppercase tracking-wide text-emerald-brand">
@@ -601,7 +601,7 @@ export function LockedSellerPortalClient() {
                   })}
                 </div>
 
-                <div className="mt-4 flex items-center gap-2 rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas px-4 py-3 text-xs text-ink-secondary">
+                <div className="mt-4 flex items-center gap-2 rounded-2xl border border-hairline bg-canvas px-4 py-3 text-xs text-ink-secondary">
                   <PackageCheck
                     className="h-4 w-4 shrink-0 text-emerald-brand"
                     aria-hidden="true"
@@ -614,7 +614,7 @@ export function LockedSellerPortalClient() {
               </div>
 
               {/* What to Buy (Auto-Calculated Bazar Shopping List) */}
-              <div className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6 lg:col-span-7">
+              <div className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6 lg:col-span-7">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <ShoppingBasket
@@ -625,7 +625,7 @@ export function LockedSellerPortalClient() {
                       What to Buy (Auto Bazar List)
                     </h3>
                   </div>
-                  <span className="tnum rounded-full border border-[rgba(234,88,12,0.24)] bg-apricot-soft px-3 py-1 text-xs font-bold text-[#9A3412]">
+                  <span className="tnum rounded-full border border-[rgba(234,88,12,0.24)] bg-apricot-soft px-3 py-1 text-xs font-bold text-terracotta-ink">
                     Total Deficit: ৳{inventoryPlan.totalBazarBudgetBdt.toLocaleString("en-US")}
                   </span>
                 </div>
@@ -638,7 +638,7 @@ export function LockedSellerPortalClient() {
                   {inventoryPlan.shoppingList.map((item) => (
                     <div
                       key={item.ingredientId}
-                      className="rounded-[18px] border border-[rgba(17,24,21,0.08)] bg-canvas p-3.5 text-xs"
+                      className="rounded-[18px] border border-hairline bg-canvas p-3.5 text-xs"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <span className="font-semibold text-ink">
@@ -668,10 +668,10 @@ export function LockedSellerPortalClient() {
                   ))}
                 </div>
 
-                <div className="mt-4 hidden overflow-x-auto rounded-[18px] border border-[rgba(17,24,21,0.08)] sm:block">
+                <div className="mt-4 hidden overflow-x-auto rounded-[18px] border border-hairline sm:block">
                   <table className="w-full min-w-[480px] border-collapse text-left text-xs sm:text-sm">
                     <thead>
-                      <tr className="border-b border-[rgba(17,24,21,0.08)] bg-canvas text-xs font-semibold text-ink-secondary">
+                      <tr className="border-b border-hairline bg-canvas text-xs font-semibold text-ink-secondary">
                         <th className="px-4 py-3">Ingredient</th>
                         <th className="px-3 py-3 text-right">Needed</th>
                         <th className="px-3 py-3 text-right">In Stock</th>
@@ -685,7 +685,7 @@ export function LockedSellerPortalClient() {
                           <td className="px-4 py-3 font-semibold text-ink">
                             <span>{item.name}</span>
                             {item.needsReorder && item.toBuyQty === 0 ? (
-                              <span className="ml-2 inline-block rounded-full bg-apricot-soft px-2 py-0.5 text-[10px] font-bold text-[#9A3412]">
+                              <span className="ml-2 inline-block rounded-full bg-apricot-soft px-2 py-0.5 text-[10px] font-bold text-terracotta-ink">
                                 Low post-prep
                               </span>
                             ) : null}
@@ -721,7 +721,7 @@ export function LockedSellerPortalClient() {
                     type="button"
                     disabled
                     aria-disabled="true"
-                    className="inline-flex min-h-[44px] cursor-not-allowed items-center justify-center gap-2 rounded-full border border-[rgba(234,88,12,0.28)] bg-apricot-soft px-5 py-2.5 text-sm font-bold text-[#9A3412]"
+                    className="inline-flex min-h-[44px] cursor-not-allowed items-center justify-center gap-2 rounded-full border border-[rgba(234,88,12,0.28)] bg-apricot-soft px-5 py-2.5 text-sm font-bold text-terracotta-ink"
                   >
                     <Lock className="h-4 w-4" aria-hidden="true" />
                     <span>Save Batch &amp; Bazar Plan (Locked · Phase 2)</span>

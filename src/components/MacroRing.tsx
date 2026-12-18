@@ -134,7 +134,7 @@ export function MacroRing({
   return (
     <section
       aria-label={title}
-      className={`rounded-3xl border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6 ${className}`}
+      className={`rounded-3xl border border-hairline bg-surface p-5 sm:p-6 ${className}`}
     >
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative mx-auto flex h-44 w-44 shrink-0 items-center justify-center sm:mx-0">
@@ -195,7 +195,7 @@ export function MacroRing({
             <h3 className="font-display text-lg font-bold tracking-tight text-ink">
               {title}
             </h3>
-            <span className="tnum rounded-full bg-mint-soft px-2.5 py-1 text-xs font-semibold text-[#065F46]">
+            <span className="tnum rounded-full bg-mint-soft px-2.5 py-1 text-xs font-semibold text-emerald-badge">
               {numberFormatter.format(remainingKcal)} kcal left
             </span>
           </div>
@@ -211,7 +211,7 @@ export function MacroRing({
               return (
                 <li
                   key={ring.id}
-                  className="flex min-w-0 flex-col justify-between gap-1 rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas px-3.5 py-2.5"
+                  className="flex min-w-0 flex-col justify-between gap-1 rounded-2xl border border-hairline bg-canvas px-3.5 py-2.5"
                 >
                   <div className="flex min-w-0 items-center justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-2">

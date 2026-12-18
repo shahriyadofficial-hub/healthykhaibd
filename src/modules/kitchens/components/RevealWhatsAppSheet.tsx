@@ -612,7 +612,7 @@ export function RevealWhatsAppSheet({
             exit="exit"
             className="space-y-4 py-4"
           >
-            <div className="flex flex-col items-center justify-center rounded-[20px] border border-[rgba(17,24,21,0.08)] bg-canvas px-5 py-8 text-center">
+            <div className="flex flex-col items-center justify-center rounded-[20px] border border-hairline bg-canvas px-5 py-8 text-center">
               <Loader2
                 className="h-7 w-7 animate-spin text-emerald-brand"
                 strokeWidth={2}
@@ -640,7 +640,7 @@ export function RevealWhatsAppSheet({
             className="space-y-4"
           >
             {/* Locked Target Preview (ZERO real phone numbers present) */}
-            <div className="rounded-[20px] border border-[rgba(17,24,21,0.08)] bg-canvas p-4">
+            <div className="rounded-[20px] border border-hairline bg-canvas p-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-secondary">
                   <Lock
@@ -652,7 +652,7 @@ export function RevealWhatsAppSheet({
                 </span>
 
                 {highlightPriceBdt !== null ? (
-                  <span className="tnum rounded-full border border-[rgba(234,88,12,0.2)] bg-apricot-soft px-2.5 py-0.5 text-xs font-bold text-[#9A3412]">
+                  <span className="tnum rounded-full border border-[rgba(234,88,12,0.2)] bg-apricot-soft px-2.5 py-0.5 text-xs font-bold text-terracotta-ink">
                     ৳{highlightPriceBdt}
                   </span>
                 ) : null}
@@ -670,7 +670,7 @@ export function RevealWhatsAppSheet({
                   Selected: {packageInterest}
                 </p>
               ) : demoOfferText ? (
-                <p className="mt-1 text-xs font-medium text-[#9A3412]">
+                <p className="mt-1 text-xs font-medium text-terracotta-ink">
                   {demoOfferText}
                 </p>
               ) : null}
@@ -697,7 +697,7 @@ export function RevealWhatsAppSheet({
                     if (formError) setFormError(null);
                   }}
                   placeholder="e.g., Tanvir Ahmed"
-                  className="mt-1.5 min-h-[44px] w-full rounded-[16px] border border-[rgba(17,24,21,0.14)] bg-surface px-4 py-2.5 text-base text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
+                  className="mt-1.5 min-h-[44px] w-full rounded-[16px] border border-hairline bg-surface px-4 py-2.5 text-base text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
                 />
               </div>
 
@@ -721,7 +721,7 @@ export function RevealWhatsAppSheet({
                     if (formError) setFormError(null);
                   }}
                   placeholder="01712-345678 বা ০১৭১২৩৪৫৬৭৮"
-                  className="tnum mt-1.5 min-h-[44px] w-full rounded-[16px] border border-[rgba(17,24,21,0.14)] bg-surface px-4 py-2.5 text-base text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
+                  className="tnum mt-1.5 min-h-[44px] w-full rounded-[16px] border border-hairline bg-surface px-4 py-2.5 text-base text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
                 />
                 <p className="mt-1 bangla-safe text-xs text-ink-muted">
                   01X, +8801X, ba Bangla digits (০১...) shob format-e kaj korbe.
@@ -745,7 +745,7 @@ export function RevealWhatsAppSheet({
               {formError ? (
                 <div
                   role="alert"
-                  className="flex items-start gap-2 rounded-[16px] border border-[rgba(220,38,38,0.24)] bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-medium text-danger"
+                  className="flex items-start gap-2 rounded-[16px] border border-[rgba(220,38,38,0.24)] bg-danger-soft px-3.5 py-2.5 text-xs font-medium text-danger"
                 >
                   <AlertCircle
                     className="mt-0.5 h-4 w-4 shrink-0"
@@ -819,7 +819,7 @@ export function RevealWhatsAppSheet({
                     const ok = await copyTextSafe(`VERIFY ${inboundState.nonce}`);
                     if (ok) flashCopied("nonce");
                   }}
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-full border border-[rgba(17,24,21,0.1)] bg-canvas px-3 text-xs font-semibold text-ink hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-full border border-hairline bg-canvas px-3 text-xs font-semibold text-ink hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
                 >
                   {copiedKey === "nonce" ? (
                     <>
@@ -839,7 +839,7 @@ export function RevealWhatsAppSheet({
             {inboundState.expired ? (
               <div
                 role="alert"
-                className="rounded-[16px] border border-[rgba(220,38,38,0.24)] bg-[#FEF2F2] p-3.5 text-xs font-medium text-danger"
+                className="rounded-[16px] border border-[rgba(220,38,38,0.24)] bg-danger-soft p-3.5 text-xs font-medium text-danger"
               >
                 Verification code expired (5 min limit). Request a fresh code to continue.
               </div>
@@ -857,7 +857,7 @@ export function RevealWhatsAppSheet({
                     <span>Open WhatsApp to Verify</span>
                   </a>
                 ) : (
-                  <p className="bangla-safe rounded-[14px] border border-[rgba(17,24,21,0.08)] bg-canvas px-3.5 py-2.5 text-xs text-ink-secondary">
+                  <p className="bangla-safe rounded-[14px] border border-hairline bg-canvas px-3.5 py-2.5 text-xs text-ink-secondary">
                     Send <strong className="tnum text-ink">VERIFY {inboundState.nonce}</strong> to{" "}
                     <span className="tnum font-semibold text-ink">
                       {inboundState.officialWhatsappNumber}
@@ -893,7 +893,7 @@ export function RevealWhatsAppSheet({
                 setInboundState(null);
                 setStep("auth_form");
               }}
-              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-[rgba(17,24,21,0.12)] bg-canvas px-4 py-2 text-xs font-semibold text-ink-secondary hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-hairline bg-canvas px-4 py-2 text-xs font-semibold text-ink-secondary hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
             >
               Change WhatsApp Number
             </button>
@@ -928,7 +928,7 @@ export function RevealWhatsAppSheet({
             </div>
 
             {/* Unlocked WhatsApp Number + Copyable Demo Code Card */}
-            <div className="rounded-[20px] border border-[rgba(17,24,21,0.08)] bg-canvas p-3.5">
+            <div className="rounded-[20px] border border-hairline bg-canvas p-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span className="text-[11px] font-semibold text-ink-muted">
@@ -946,7 +946,7 @@ export function RevealWhatsAppSheet({
                   type="button"
                   onClick={handleCopyDemoCode}
                   data-testid="reveal-demo-code"
-                  className="tnum inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.24)] bg-apricot-soft px-3 py-1.5 text-xs font-extrabold text-[#9A3412] transition-colors duration-150 hover:bg-[#FFEDD5] touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+                  className="tnum inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.24)] bg-apricot-soft px-3 py-1.5 text-xs font-extrabold text-terracotta-ink transition-colors duration-150 hover:bg-apricot-soft touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
                 >
                   <span>
                     {isCoach ? "Code" : "Demo Code"}: {revealed.demoCode}
@@ -960,7 +960,7 @@ export function RevealWhatsAppSheet({
               </div>
 
               {/* Quiet Preview of the Prefilled Demo Message */}
-              <div className="mt-2.5 rounded-[14px] border border-[rgba(17,24,21,0.08)] bg-surface px-3 py-2">
+              <div className="mt-2.5 rounded-[14px] border border-hairline bg-surface px-3 py-2">
                 <p className="text-[11px] font-semibold text-ink-muted">
                   Pre-filled Demo Message
                 </p>
@@ -1017,7 +1017,7 @@ export function RevealWhatsAppSheet({
                 type="button"
                 onClick={handleCopyDemoMessage}
                 data-testid="reveal-copy-message"
-                className="inline-flex min-h-[44px] min-w-[44px] w-full items-center justify-center gap-1.5 rounded-full border border-[rgba(17,24,21,0.14)] bg-canvas px-3 py-2 text-xs font-bold text-ink transition-colors duration-150 hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                className="inline-flex min-h-[44px] min-w-[44px] w-full items-center justify-center gap-1.5 rounded-full border border-hairline bg-canvas px-3 py-2 text-xs font-bold text-ink transition-colors duration-150 hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               >
                 {copiedKey === "message" ? (
                   <>
@@ -1043,7 +1043,7 @@ export function RevealWhatsAppSheet({
                 href={revealed.fbPageUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full border border-[rgba(17,24,21,0.08)] bg-surface px-4 py-2 text-xs font-semibold text-ink-secondary transition-colors duration-150 hover:bg-subtle hover:text-ink touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full border border-hairline bg-surface px-4 py-2 text-xs font-semibold text-ink-secondary transition-colors duration-150 hover:bg-subtle hover:text-ink touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
                 <span>View Kitchen Facebook Page</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1065,7 +1065,7 @@ export function RevealWhatsAppSheet({
           >
             <div
               role="alert"
-              className="flex items-start gap-2.5 rounded-[18px] border border-[rgba(220,38,38,0.24)] bg-[#FEF2F2] p-4 text-sm font-medium text-danger"
+              className="flex items-start gap-2.5 rounded-[18px] border border-[rgba(220,38,38,0.24)] bg-danger-soft p-4 text-sm font-medium text-danger"
             >
               <AlertCircle
                 className="mt-0.5 h-5 w-5 shrink-0"
@@ -1095,7 +1095,7 @@ export function RevealWhatsAppSheet({
               <button
                 type="button"
                 onClick={handleClose}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full border border-[rgba(17,24,21,0.12)] bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full border border-hairline bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
                 Close
               </button>

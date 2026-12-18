@@ -34,10 +34,10 @@ const REACTION_VARIANTS = {
 };
 
 const ZONE_TONE_CLASSES: Record<WeightZoneTone, string> = {
-  mint: "border-[rgba(15,118,110,0.18)] bg-mint-soft text-[#065F46]",
-  emerald: "border-[rgba(15,118,110,0.18)] bg-mint-soft text-[#065F46]",
-  terracotta: "border-[rgba(234,88,12,0.20)] bg-apricot-soft text-[#9A3412]",
-  amber: "border-[rgba(234,88,12,0.22)] bg-apricot-soft text-[#9A3412]",
+  mint: "border-[rgba(15,118,110,0.18)] bg-mint-soft text-emerald-badge",
+  emerald: "border-[rgba(15,118,110,0.18)] bg-mint-soft text-emerald-badge",
+  terracotta: "border-[rgba(234,88,12,0.20)] bg-apricot-soft text-terracotta-ink",
+  amber: "border-[rgba(234,88,12,0.22)] bg-apricot-soft text-terracotta-ink",
 };
 
 const RULER_TICKS = Array.from(
@@ -152,7 +152,7 @@ export function WeightRuler({
           onClick={() => handleWeightUpdate(profile.weightKg - 1, true)}
           disabled={profile.weightKg <= MIN_WEIGHT_KG}
           aria-label="Decrease weight by 1 kg"
-          className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-[rgba(17,24,21,0.08)] bg-subtle text-ink transition-colors hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-40 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+          className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-hairline bg-subtle text-ink transition-colors hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-40 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
         >
           <Minus className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
         </button>
@@ -180,7 +180,7 @@ export function WeightRuler({
           onClick={() => handleWeightUpdate(profile.weightKg + 1, true)}
           disabled={profile.weightKg >= MAX_WEIGHT_KG}
           aria-label="Increase weight by 1 kg"
-          className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-[rgba(17,24,21,0.08)] bg-subtle text-ink transition-colors hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-40 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+          className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-hairline bg-subtle text-ink transition-colors hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-40 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
         >
           <Plus className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
         </button>
@@ -194,7 +194,7 @@ export function WeightRuler({
         <div className="relative flex min-h-[56px] w-full items-center">
           <div
             aria-hidden="true"
-            className="pointer-events-none relative h-11 w-full overflow-hidden rounded-2xl border border-[rgba(17,24,21,0.08)] bg-subtle"
+            className="pointer-events-none relative h-11 w-full overflow-hidden rounded-2xl border border-hairline bg-subtle"
           >
             <m.div
               className="absolute inset-y-0 left-0 w-full origin-left bg-mint-soft"

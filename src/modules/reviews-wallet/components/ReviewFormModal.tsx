@@ -310,7 +310,7 @@ function StarRatingRow({
             {label}
           </span>
           {required ? (
-            <span className="ml-1.5 rounded-full bg-apricot-soft px-2 py-0.5 text-[11px] font-bold text-[#9A3412]">
+            <span className="ml-1.5 rounded-full bg-apricot-soft px-2 py-0.5 text-[11px] font-bold text-terracotta-ink">
               Required
             </span>
           ) : (
@@ -360,7 +360,7 @@ function StarRatingRow({
               className={`inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-[14px] border transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                 isFilled
                   ? "border-[rgba(217,119,6,0.34)] bg-apricot-soft text-turmeric"
-                  : "border-[rgba(17,24,21,0.1)] bg-canvas text-ink-muted hover:border-[rgba(217,119,6,0.28)] hover:bg-apricot-soft/50"
+                  : "border-hairline bg-canvas text-ink-muted hover:border-[rgba(217,119,6,0.28)] hover:bg-apricot-soft/50"
               }`}
             >
               <Star
@@ -961,7 +961,7 @@ export function ReviewFormModal({
           initial="hidden"
           animate="visible"
           exit="exit"
-          className="flex flex-col items-center justify-center rounded-[20px] border border-[rgba(17,24,21,0.08)] bg-canvas px-5 py-10 text-center"
+          className="flex flex-col items-center justify-center rounded-[20px] border border-hairline bg-canvas px-5 py-10 text-center"
         >
           <Loader2
             className="h-7 w-7 animate-spin text-emerald-brand"
@@ -1026,7 +1026,7 @@ export function ReviewFormModal({
                   if (authError) setAuthError(null);
                 }}
                 placeholder="e.g., Nafisa Rahman…"
-                className="mt-1.5 min-h-[44px] w-full rounded-[16px] border border-[rgba(17,24,21,0.14)] bg-surface px-4 py-2.5 text-base text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
+                className="mt-1.5 min-h-[44px] w-full rounded-[16px] border border-hairline bg-surface px-4 py-2.5 text-base text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
               />
             </div>
 
@@ -1051,7 +1051,7 @@ export function ReviewFormModal({
                   if (authError) setAuthError(null);
                 }}
                 placeholder="01712-345678 বা ০১৭১২৩৪৫৬৭৮…"
-                className="tnum mt-1.5 min-h-[44px] w-full rounded-[16px] border border-[rgba(17,24,21,0.14)] bg-surface px-4 py-2.5 text-base text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
+                className="tnum mt-1.5 min-h-[44px] w-full rounded-[16px] border border-hairline bg-surface px-4 py-2.5 text-base text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
               />
               <p className="mt-1 bangla-safe text-xs text-ink-muted">
                 Kono password lagbe na, spam korbo na. Order-er por review dilei{" "}
@@ -1078,7 +1078,7 @@ export function ReviewFormModal({
               <div
                 role="alert"
                 aria-live="polite"
-                className="flex items-start gap-2 rounded-[16px] border border-[rgba(220,38,38,0.24)] bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-medium text-danger"
+                className="flex items-start gap-2 rounded-[16px] border border-[rgba(220,38,38,0.24)] bg-danger-soft px-3.5 py-2.5 text-xs font-medium text-danger"
               >
                 <AlertCircle
                   className="mt-0.5 h-4 w-4 shrink-0"
@@ -1161,7 +1161,7 @@ export function ReviewFormModal({
                     }, 2200);
                   }
                 }}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-full border border-[rgba(17,24,21,0.1)] bg-canvas px-3 text-xs font-semibold text-ink transition-colors duration-150 hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-full border border-hairline bg-canvas px-3 text-xs font-semibold text-ink transition-colors duration-150 hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
                 {copiedNonce ? (
                   <>
@@ -1184,7 +1184,7 @@ export function ReviewFormModal({
           {inboundState.expired ? (
             <div
               role="alert"
-              className="rounded-[16px] border border-[rgba(220,38,38,0.24)] bg-[#FEF2F2] p-3.5 text-xs font-medium text-danger"
+              className="rounded-[16px] border border-[rgba(220,38,38,0.24)] bg-danger-soft p-3.5 text-xs font-medium text-danger"
             >
               Verification code expired (5 min limit). Request a fresh code to continue.
             </div>
@@ -1202,7 +1202,7 @@ export function ReviewFormModal({
                   <span>Open WhatsApp to Verify</span>
                 </a>
               ) : (
-                <p className="bangla-safe rounded-[14px] border border-[rgba(17,24,21,0.08)] bg-canvas px-3.5 py-2.5 text-xs text-ink-secondary">
+                <p className="bangla-safe rounded-[14px] border border-hairline bg-canvas px-3.5 py-2.5 text-xs text-ink-secondary">
                   Send{" "}
                   <strong translate="no" className="tnum text-ink">
                     VERIFY {inboundState.nonce}
@@ -1242,7 +1242,7 @@ export function ReviewFormModal({
               setInboundState(null);
               setStep("auth_form");
             }}
-            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-[rgba(17,24,21,0.12)] bg-canvas px-4 py-2 text-xs font-semibold text-ink-secondary transition-colors duration-150 hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-hairline bg-canvas px-4 py-2 text-xs font-semibold text-ink-secondary transition-colors duration-150 hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
           >
             Change WhatsApp Number
           </button>
@@ -1284,7 +1284,7 @@ export function ReviewFormModal({
           ) : null}
 
           {/* Overall Star Rating (Required) */}
-          <div className="rounded-[20px] border border-[rgba(17,24,21,0.08)] bg-canvas p-4">
+          <div className="rounded-[20px] border border-hairline bg-canvas p-4">
             <StarRatingRow
               id={overallLabelId}
               label={`Overall Rating for ${kitchenName}`}
@@ -1299,7 +1299,7 @@ export function ReviewFormModal({
             />
 
             {/* Optional Sub-Ratings Grid (Taste, Hygiene, Portion, Delivery) */}
-            <div className="mt-5 border-t border-[rgba(17,24,21,0.08)] pt-4">
+            <div className="mt-5 border-t border-hairline pt-4">
               <p className="text-xs font-bold text-ink-secondary">
                 Quick Sub-Ratings (Optional, tap active star again to clear)
               </p>
@@ -1348,7 +1348,7 @@ export function ReviewFormModal({
                 if (demoCodeError) setDemoCodeError(null);
               }}
               placeholder="e.g., HK-MIR42…"
-              className="tnum mt-1.5 min-h-[44px] w-full rounded-[16px] border border-[rgba(17,24,21,0.14)] bg-surface px-4 py-2.5 text-base font-semibold uppercase tracking-wide text-ink placeholder:font-normal placeholder:normal-case placeholder:tracking-normal placeholder:text-ink-muted focus:border-emerald-brand focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
+              className="tnum mt-1.5 min-h-[44px] w-full rounded-[16px] border border-hairline bg-surface px-4 py-2.5 text-base font-semibold uppercase tracking-wide text-ink placeholder:font-normal placeholder:normal-case placeholder:tracking-normal placeholder:text-ink-muted focus:border-emerald-brand focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
             />
             {demoCodeError ? (
               <p
@@ -1368,7 +1368,7 @@ export function ReviewFormModal({
                 className="text-sm font-semibold text-ink"
               >
                 Your Honest Meal Review{" "}
-                <span className="text-[#9A3412]">*</span>
+                <span className="text-terracotta-ink">*</span>
               </label>
               <span
                 data-testid="review-char-count"
@@ -1403,7 +1403,7 @@ export function ReviewFormModal({
                 if (formError) setFormError(null);
               }}
               placeholder="Khabar-er tel kemon chilo? Portion, hygiene, ar delivery time niye apnar honest experience likhun…"
-              className="bangla-safe mt-1.5 w-full rounded-[18px] border border-[rgba(17,24,21,0.14)] bg-surface px-4 py-3 text-base text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
+              className="bangla-safe mt-1.5 w-full rounded-[18px] border border-hairline bg-surface px-4 py-3 text-base text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
             />
 
             {commentError ? (
@@ -1423,7 +1423,7 @@ export function ReviewFormModal({
           </div>
 
           {/* Meal Photo Upload (Required, client-compressed <= 600KB + EXIF stripped) */}
-          <div className="rounded-[20px] border border-[rgba(17,24,21,0.08)] bg-canvas p-4">
+          <div className="rounded-[20px] border border-hairline bg-canvas p-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0 flex-1">
                 <label
@@ -1436,7 +1436,7 @@ export function ReviewFormModal({
                     aria-hidden="true"
                   />
                   <span>Meal Photo</span>
-                  <span className="rounded-full bg-apricot-soft px-2 py-0.5 text-[11px] font-bold text-[#9A3412]">
+                  <span className="rounded-full bg-apricot-soft px-2 py-0.5 text-[11px] font-bold text-terracotta-ink">
                     Required
                   </span>
                 </label>
@@ -1475,7 +1475,7 @@ export function ReviewFormModal({
               </div>
             ) : mealPhoto ? (
               <div className="mt-3 flex flex-col gap-3 rounded-[16px] border border-[rgba(15,118,110,0.22)] bg-surface p-3 sm:flex-row sm:items-center">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-[rgba(17,24,21,0.08)] bg-[#EFECE6] sm:w-36 sm:shrink-0">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-hairline bg-subtle sm:w-36 sm:shrink-0">
                   {/* Local blob: preview URLs generated by URL.createObjectURL cannot use next/image optimization. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -1515,7 +1515,7 @@ export function ReviewFormModal({
                       ref={mealTriggerRef}
                       type="button"
                       onClick={() => mealInputRef.current?.click()}
-                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-[rgba(17,24,21,0.12)] bg-canvas px-3.5 py-2 text-xs font-semibold text-ink transition-colors duration-150 hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-hairline bg-canvas px-3.5 py-2 text-xs font-semibold text-ink transition-colors duration-150 hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
                     >
                       <Upload className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Change Photo</span>
@@ -1525,7 +1525,7 @@ export function ReviewFormModal({
                       type="button"
                       onClick={() => replaceMealPhotoPreview(null)}
                       aria-label="Remove meal photo"
-                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-[rgba(220,38,38,0.2)] bg-[#FEF2F2] px-3.5 py-2 text-xs font-semibold text-danger transition-colors duration-150 hover:bg-[#FEE2E2] touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-[rgba(220,38,38,0.2)] bg-danger-soft px-3.5 py-2 text-xs font-semibold text-danger transition-colors duration-150 hover:bg-danger-soft touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
                     >
                       <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Remove</span>
@@ -1558,7 +1558,7 @@ export function ReviewFormModal({
           </div>
 
           {/* Receipt / Delivery Proof Upload (Optional, Private bucket) */}
-          <div className="rounded-[20px] border border-[rgba(17,24,21,0.08)] bg-canvas p-4">
+          <div className="rounded-[20px] border border-hairline bg-canvas p-4">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0 flex-1">
                 <label
@@ -1593,7 +1593,7 @@ export function ReviewFormModal({
             />
 
             {processingReceipt ? (
-              <div className="mt-3 flex items-center gap-2.5 rounded-[14px] border border-[rgba(17,24,21,0.08)] bg-surface px-3.5 py-3 text-xs font-semibold text-ink">
+              <div className="mt-3 flex items-center gap-2.5 rounded-[14px] border border-hairline bg-surface px-3.5 py-3 text-xs font-semibold text-ink">
                 <Loader2
                   className="h-4 w-4 animate-spin text-emerald-brand"
                   aria-hidden="true"
@@ -1611,7 +1611,7 @@ export function ReviewFormModal({
                       alt="Private receipt proof preview"
                       width={48}
                       height={48}
-                      className="h-12 w-12 shrink-0 rounded-[10px] border border-[rgba(17,24,21,0.08)] object-cover"
+                      className="h-12 w-12 shrink-0 rounded-[10px] border border-hairline object-cover"
                     />
                   ) : (
                     <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] bg-mint-soft text-emerald-brand">
@@ -1633,7 +1633,7 @@ export function ReviewFormModal({
                   type="button"
                   onClick={() => replaceReceiptPreview(null)}
                   aria-label="Remove receipt proof"
-                  className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-[rgba(220,38,38,0.2)] bg-[#FEF2F2] text-danger transition-colors duration-150 hover:bg-[#FEE2E2] touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
+                  className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-[rgba(220,38,38,0.2)] bg-danger-soft text-danger transition-colors duration-150 hover:bg-danger-soft touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -1643,7 +1643,7 @@ export function ReviewFormModal({
                 type="button"
                 onClick={() => receiptInputRef.current?.click()}
                 data-testid="review-receipt-trigger"
-                className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[14px] border border-[rgba(17,24,21,0.14)] bg-surface px-4 py-2.5 text-xs font-semibold text-ink-secondary transition-colors duration-150 hover:border-emerald-brand hover:text-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[14px] border border-hairline bg-surface px-4 py-2.5 text-xs font-semibold text-ink-secondary transition-colors duration-150 hover:border-emerald-brand hover:text-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
                 <Upload className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Attach Receipt Screenshot or PDF (Optional)</span>
@@ -1678,7 +1678,7 @@ export function ReviewFormModal({
               role="alert"
               aria-live="polite"
               data-testid="review-form-error"
-              className="flex items-start gap-2.5 rounded-[16px] border border-[rgba(220,38,38,0.24)] bg-[#FEF2F2] px-4 py-3 text-xs font-semibold text-danger"
+              className="flex items-start gap-2.5 rounded-[16px] border border-[rgba(220,38,38,0.24)] bg-danger-soft px-4 py-3 text-xs font-semibold text-danger"
             >
               <AlertCircle
                 className="mt-0.5 h-4 w-4 shrink-0"
@@ -1738,8 +1738,8 @@ export function ReviewFormModal({
             animate="visible"
             className={`mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full border ${
               submittedResult.rewardEligible
-                ? "border-[rgba(16,185,129,0.34)] bg-mint-soft text-[#065F46]"
-                : "border-[rgba(234,88,12,0.24)] bg-apricot-soft text-[#9A3412]"
+                ? "border-[rgba(16,185,129,0.34)] bg-mint-soft text-emerald-badge"
+                : "border-[rgba(234,88,12,0.24)] bg-apricot-soft text-terracotta-ink"
             }`}
           >
             {submittedResult.rewardEligible ? (
@@ -1782,7 +1782,7 @@ export function ReviewFormModal({
               </>
             ) : (
               <>
-                <p className="inline-flex items-center gap-1.5 rounded-full bg-apricot-soft px-3 py-1 text-xs font-bold text-[#9A3412]">
+                <p className="inline-flex items-center gap-1.5 rounded-full bg-apricot-soft px-3 py-1 text-xs font-bold text-terracotta-ink">
                   <BadgeCheck className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
                   <span>Community Review Received</span>
                 </p>
@@ -1817,14 +1817,14 @@ export function ReviewFormModal({
               <button
                 type="button"
                 onClick={handleCloseModal}
-                className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-full border border-[rgba(17,24,21,0.14)] bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-full border border-hairline bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
               >
                 Back to {kitchenName}
               </button>
             ) : (
               <Link
                 href={`/kitchen/${kitchenSlug}`}
-                className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-full border border-[rgba(17,24,21,0.14)] bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-full border border-hairline bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
               >
                 Back to {kitchenName}
               </Link>

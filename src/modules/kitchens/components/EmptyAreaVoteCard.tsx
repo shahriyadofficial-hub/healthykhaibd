@@ -107,11 +107,11 @@ export function EmptyAreaVoteCard({
   return (
     <div
       data-testid="empty-area-vote-card"
-      className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-7"
+      className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-7"
     >
       <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
         <div className="max-w-xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.2)] bg-apricot-soft px-3 py-1 text-xs font-bold text-[#9A3412]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.2)] bg-apricot-soft px-3 py-1 text-xs font-bold text-terracotta-ink">
             <MapPinOff
               className="h-3.5 w-3.5"
               strokeWidth={1.8}
@@ -138,7 +138,7 @@ export function EmptyAreaVoteCard({
           <button
             type="button"
             onClick={onViewAllAreas}
-            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-[rgba(17,24,21,0.12)] bg-canvas px-4 py-2 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-hairline bg-canvas px-4 py-2 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
             Browse All Dhaka Areas
           </button>
@@ -211,7 +211,7 @@ export function EmptyAreaVoteCard({
               aria-describedby={
                 errorMessage ? `vote-error-${areaSlug}` : undefined
               }
-              className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-[rgba(17,24,21,0.12)] bg-canvas px-4 text-sm font-medium text-ink placeholder:text-ink-muted transition-colors duration-150 focus-visible:border-emerald-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+              className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-hairline bg-canvas px-4 text-sm font-medium text-ink placeholder:text-ink-muted transition-colors duration-150 focus-visible:border-emerald-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             />
           </div>
 

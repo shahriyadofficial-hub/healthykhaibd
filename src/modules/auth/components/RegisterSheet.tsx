@@ -205,7 +205,7 @@ export function RegisterSheet({
               <p className="truncate font-display text-base font-bold text-ink">
                 {authUser.display_name || "Dhaka Foodie"}
               </p>
-              <p className="text-xs font-medium text-[#065F46]">
+              <p className="text-xs font-medium text-emerald-badge">
                 WhatsApp verified · Ready to unlock kitchens &amp; streaks
               </p>
             </div>
@@ -215,7 +215,7 @@ export function RegisterSheet({
             <Link
               href="/ojon"
               onClick={handleClose}
-              className="flex min-h-[52px] items-center justify-between rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas px-4 py-3 text-sm font-semibold text-ink transition-colors hover:bg-subtle touch-manipulation"
+              className="flex min-h-[52px] items-center justify-between rounded-2xl border border-hairline bg-canvas px-4 py-3 text-sm font-semibold text-ink transition-colors hover:bg-subtle touch-manipulation"
             >
               <span>Open Ojon Profile</span>
               <Sparkles className="h-4 w-4 text-emerald-brand" aria-hidden="true" />
@@ -224,10 +224,10 @@ export function RegisterSheet({
             <Link
               href="/list-your-kitchen"
               onClick={handleClose}
-              className="flex min-h-[52px] items-center justify-between rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas px-4 py-3 text-sm font-semibold text-ink transition-colors hover:bg-subtle touch-manipulation"
+              className="flex min-h-[52px] items-center justify-between rounded-2xl border border-hairline bg-canvas px-4 py-3 text-sm font-semibold text-ink transition-colors hover:bg-subtle touch-manipulation"
             >
               <span>Open a home kitchen</span>
-              <ChefHat className="h-4 w-4 text-[#9A3412]" aria-hidden="true" />
+              <ChefHat className="h-4 w-4 text-terracotta-ink" aria-hidden="true" />
             </Link>
           </div>
 
@@ -235,7 +235,7 @@ export function RegisterSheet({
             type="button"
             disabled={loggingOut}
             onClick={handleLogout}
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[rgba(17,24,21,0.12)] bg-surface px-4 py-2.5 text-sm font-semibold text-ink-secondary transition-colors hover:bg-subtle hover:text-ink disabled:opacity-60 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-hairline bg-surface px-4 py-2.5 text-sm font-semibold text-ink-secondary transition-colors hover:bg-subtle hover:text-ink disabled:opacity-60 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
           >
             {loggingOut ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -257,14 +257,14 @@ export function RegisterSheet({
               className={`flex min-h-[88px] flex-col items-start justify-between rounded-[22px] border p-4 text-left transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
                 selectedRole === "eater"
                   ? "border-emerald-brand bg-mint-soft/75"
-                  : "border-[rgba(17,24,21,0.1)] bg-canvas hover:bg-subtle"
+                  : "border-hairline bg-canvas hover:bg-subtle"
               }`}
             >
               <div className="flex w-full items-center justify-between gap-2">
                 <span className="font-display text-base font-bold text-ink">
                   Eater
                 </span>
-                <span className="rounded-full bg-surface px-2.5 py-0.5 text-[11px] font-bold text-[#065F46]">
+                <span className="rounded-full bg-surface px-2.5 py-0.5 text-[11px] font-bold text-emerald-badge">
                   1-Tap WhatsApp
                 </span>
               </div>
@@ -283,7 +283,7 @@ export function RegisterSheet({
                 <span className="font-display text-base font-bold text-ink">
                   Home Kitchen
                 </span>
-                <span className="rounded-full bg-surface px-2.5 py-0.5 text-[11px] font-bold text-[#9A3412]">
+                <span className="rounded-full bg-surface px-2.5 py-0.5 text-[11px] font-bold text-terracotta-ink">
                   ৳0 Commission
                 </span>
               </div>
@@ -296,7 +296,7 @@ export function RegisterSheet({
           {selectedRole === "eater" ? (
             <form
               onSubmit={handleEaterSubmit}
-              className="space-y-3 rounded-[22px] border border-[rgba(17,24,21,0.08)] bg-canvas p-4"
+              className="space-y-3 rounded-[22px] border border-hairline bg-canvas p-4"
             >
               <div>
                 <label
@@ -315,7 +315,7 @@ export function RegisterSheet({
                   placeholder="017XXXXXXXX…"
                   value={phoneInput}
                   onChange={(e) => setPhoneInput(e.target.value)}
-                  className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-[rgba(17,24,21,0.12)] bg-surface px-3.5 text-base font-medium text-ink placeholder:text-ink-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                  className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-hairline bg-surface px-3.5 text-base font-medium text-ink placeholder:text-ink-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
                 />
               </div>
 
@@ -334,7 +334,7 @@ export function RegisterSheet({
                   placeholder="e.g. Rafi, Tanisha…"
                   value={nameInput}
                   onChange={(e) => setNameInput(e.target.value)}
-                  className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-[rgba(17,24,21,0.12)] bg-surface px-3.5 text-base font-medium text-ink placeholder:text-ink-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                  className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-hairline bg-surface px-3.5 text-base font-medium text-ink placeholder:text-ink-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
                 />
               </div>
 
@@ -352,7 +352,7 @@ export function RegisterSheet({
               {errorMessage ? (
                 <p
                   role="alert"
-                  className="bangla-safe rounded-xl bg-[#FEF2F2] px-3 py-2 text-xs font-semibold text-danger"
+                  className="bangla-safe rounded-xl bg-danger-soft px-3 py-2 text-xs font-semibold text-danger"
                 >
                   {errorMessage}
                 </p>
@@ -360,7 +360,7 @@ export function RegisterSheet({
 
               {pendingState ? (
                 <div className="space-y-2.5 rounded-2xl border border-[rgba(15,118,110,0.2)] bg-mint-soft/60 p-3.5">
-                  <p className="flex items-center gap-1.5 text-xs font-bold text-[#065F46]">
+                  <p className="flex items-center gap-1.5 text-xs font-bold text-emerald-badge">
                     <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>Send verification code on WhatsApp: {pendingState.nonce}</span>
                   </p>

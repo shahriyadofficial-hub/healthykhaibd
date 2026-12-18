@@ -164,7 +164,7 @@ export function GlassSheet({
               dragElastic={{ top: 0.04, bottom: 0.55 }}
               dragSnapToOrigin
               onDragEnd={handleDragEnd}
-              className={`relative z-10 flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[28px] border border-[rgba(17,24,21,0.08)] bg-[rgba(255,255,255,0.92)] shadow-[0_16px_48px_rgba(17,24,21,0.12)] backdrop-blur-2xl overscroll-contain md:rounded-[28px] ${maxWidthClassName}`}
+              className={`relative z-10 flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[28px] border border-hairline bg-[rgba(255,255,255,0.92)] shadow-[0_16px_48px_rgba(17,24,21,0.12)] backdrop-blur-2xl overscroll-contain md:rounded-[28px] ${maxWidthClassName}`}
             >
               {/* Drag handle hit area (>= 44px touch target) */}
               <div
@@ -177,7 +177,7 @@ export function GlassSheet({
 
               <div
                 onPointerDown={(event) => dragControls.start(event)}
-                className="flex items-start justify-between gap-4 border-b border-[rgba(17,24,21,0.08)] px-5 pb-4 pt-2 md:pt-5"
+                className="flex items-start justify-between gap-4 border-b border-hairline px-5 pb-4 pt-2 md:pt-5"
               >
                 <div className="min-w-0 flex-1">
                   <h2
@@ -201,7 +201,7 @@ export function GlassSheet({
                   type="button"
                   onClick={onClose}
                   aria-label="Close sheet"
-                  className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-[rgba(17,24,21,0.08)] bg-subtle text-ink-secondary transition-colors duration-150 hover:bg-canvas hover:text-ink touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                  className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-hairline bg-subtle text-ink-secondary transition-colors duration-150 hover:bg-canvas hover:text-ink touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 >
                   <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                 </button>

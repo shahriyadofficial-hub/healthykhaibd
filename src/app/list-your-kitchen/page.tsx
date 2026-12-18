@@ -89,7 +89,7 @@ export default function ListYourKitchenPage() {
         <div className="mb-5">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[rgba(17,24,21,0.1)] bg-surface/90 px-4 text-sm font-semibold text-ink-secondary transition-colors hover:bg-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-hairline bg-surface/90 px-4 text-sm font-semibold text-ink-secondary transition-colors hover:bg-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           >
             <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
             Back to Dhaka Kitchens
@@ -97,7 +97,7 @@ export default function ListYourKitchenPage() {
         </div>
 
         {/* Editorial Bilingual Hero Header */}
-        <header className="rounded-[28px] border border-[rgba(17,24,21,0.08)] bg-surface p-6 shadow-[0_8px_32px_rgba(17,24,21,0.04)] sm:p-8 lg:p-10">
+        <header className="rounded-[28px] border border-hairline bg-surface p-6 shadow-[0_8px_32px_rgba(17,24,21,0.04)] sm:p-8 lg:p-10">
           <div className="max-w-3xl">
             <p className="bangla-safe inline-flex flex-wrap items-center gap-2 rounded-full border border-[rgba(15,118,110,0.18)] bg-mint-soft px-3.5 py-1.5 text-xs font-semibold text-emerald-deep sm:text-sm">
               <UtensilsCrossed className="h-4 w-4 shrink-0 text-emerald-brand" />
@@ -120,7 +120,7 @@ export default function ListYourKitchenPage() {
           </div>
 
           {/* Editorial 4-Column Partner Terms Ledger (hairline borders, zero generic icon-box cards) */}
-          <dl className="mt-7 grid grid-cols-1 gap-4 border-t border-[rgba(17,24,21,0.08)] pt-6 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="mt-7 grid grid-cols-1 gap-4 border-t border-hairline pt-6 sm:grid-cols-2 lg:grid-cols-4">
             {PARTNER_PROMISES.map((item) => (
               <div
                 key={item.title}
@@ -158,7 +158,7 @@ export default function ListYourKitchenPage() {
             className="space-y-5 lg:sticky lg:top-24 lg:col-span-5"
           >
             {/* Sequential Taste-Check Timeline */}
-            <section className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6">
+            <section className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6">
               <h2 className="font-display text-lg font-bold tracking-tight text-ink">
                 How onboarding works
               </h2>
@@ -185,7 +185,7 @@ export default function ListYourKitchenPage() {
             </section>
 
             {/* Privacy & Demo Offer Note */}
-            <section className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6">
+            <section className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6">
               <div className="flex items-center gap-2.5">
                 <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-apricot-soft text-terracotta">
                   <Lock className="h-4 w-4" strokeWidth={1.75} />

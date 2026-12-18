@@ -106,7 +106,7 @@ export function AskOjonSheet({
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="e.g. high protein lunch under ৳200…"
             maxLength={280}
-            className="min-h-[46px] min-w-0 flex-1 rounded-full border border-[rgba(17,24,21,0.14)] bg-canvas px-4 text-base font-medium text-ink placeholder:text-ink-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+            className="min-h-[46px] min-w-0 flex-1 rounded-full border border-hairline bg-canvas px-4 text-base font-medium text-ink placeholder:text-ink-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
           />
           <button
             type="submit"
@@ -133,7 +133,7 @@ export function AskOjonSheet({
                 setPrompt(suggestion);
                 void runQuery(suggestion);
               }}
-              className="inline-flex min-h-[44px] items-center rounded-full border border-[rgba(17,24,21,0.08)] bg-subtle px-3.5 py-1.5 text-left text-xs font-semibold text-ink-secondary transition-colors hover:border-emerald-brand/30 hover:bg-mint-soft hover:text-[#065F46] touch-manipulation"
+              className="inline-flex min-h-[44px] items-center rounded-full border border-hairline bg-subtle px-3.5 py-1.5 text-left text-xs font-semibold text-ink-secondary transition-colors hover:border-emerald-brand/30 hover:bg-mint-soft hover:text-emerald-badge touch-manipulation"
             >
               {suggestion}
             </button>
@@ -143,7 +143,7 @@ export function AskOjonSheet({
         {error ? (
           <p
             role="alert"
-            className="rounded-2xl bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-semibold text-danger"
+            className="rounded-2xl bg-danger-soft px-3.5 py-2.5 text-xs font-semibold text-danger"
           >
             {error}
           </p>
@@ -152,7 +152,7 @@ export function AskOjonSheet({
         {result ? (
           <div className="space-y-3" data-testid="ask-ojon-results">
             <div className="rounded-[20px] border border-[rgba(15,118,110,0.2)] bg-mint-soft/65 p-4">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#065F46]">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-badge">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Ojon Pick</span>
               </div>
@@ -168,7 +168,7 @@ export function AskOjonSheet({
                     key={food.id}
                     href={`/calories?food=${encodeURIComponent(food.id)}`}
                     onClick={onClose}
-                    className="flex items-center justify-between gap-3 rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas p-3.5 transition-colors hover:border-emerald-brand/30"
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-hairline bg-canvas p-3.5 transition-colors hover:border-emerald-brand/30"
                   >
                     <div className="min-w-0 flex-1">
                       <p className="font-display text-sm font-bold text-ink">
@@ -186,7 +186,7 @@ export function AskOjonSheet({
                       <p className="font-display text-sm font-extrabold text-ink">
                         {food.kcal} kcal
                       </p>
-                      <p className="text-xs font-bold text-[#065F46]">
+                      <p className="text-xs font-bold text-emerald-badge">
                         {food.proteinG}g protein
                       </p>
                     </div>
@@ -202,7 +202,7 @@ export function AskOjonSheet({
                     key={dish.id}
                     href={`/kitchen/${dish.kitchen_slug}#menu-${dish.id}`}
                     onClick={onClose}
-                    className="flex flex-col overflow-hidden rounded-2xl border border-[rgba(17,24,21,0.08)] bg-surface"
+                    className="flex flex-col overflow-hidden rounded-2xl border border-hairline bg-surface"
                   >
                     <div className="relative aspect-[4/3] w-full bg-subtle">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -222,7 +222,7 @@ export function AskOjonSheet({
                       <p className="line-clamp-1 font-display text-xs font-bold text-ink">
                         {dish.name}
                       </p>
-                      <p className="mt-0.5 flex items-center gap-1 text-[11px] font-semibold text-[#065F46]">
+                      <p className="mt-0.5 flex items-center gap-1 text-[11px] font-semibold text-emerald-badge">
                         <Flame className="h-3 w-3 text-terracotta" aria-hidden="true" />
                         <span className="tnum">
                           {dish.calories_est ?? "~500"} kcal · {dish.protein_g_est ?? 30}g P

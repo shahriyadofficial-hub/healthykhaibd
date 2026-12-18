@@ -116,7 +116,7 @@ export function InstallAppCard({ className = "" }: InstallAppCardProps) {
   if (!deferredPrompt && !env.isIosSafari) {
     return (
       <div
-        className={`rounded-[22px] border border-[rgba(17,24,21,0.08)] bg-surface p-4 ${className}`}
+        className={`rounded-[22px] border border-hairline bg-surface p-4 ${className}`}
       >
         <div className="flex items-start gap-3">
           <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-mint-soft text-emerald-brand">

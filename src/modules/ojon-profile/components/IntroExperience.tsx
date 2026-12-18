@@ -165,7 +165,7 @@ export function IntroExperience() {
             onClick={handleToggleMute}
             aria-label={muted ? "Unmute intro chime" : "Mute intro chime"}
             data-testid="intro-mute-toggle"
-            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[rgba(17,24,21,0.1)] bg-surface text-ink-secondary transition-colors hover:text-ink touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-surface text-ink-secondary transition-colors hover:text-ink touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
           >
             {muted ? (
               <VolumeX className="h-4 w-4" aria-hidden="true" />
@@ -178,7 +178,7 @@ export function IntroExperience() {
             type="button"
             onClick={finishIntro}
             data-testid="intro-skip-btn"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[rgba(17,24,21,0.1)] bg-surface px-4 py-2 text-xs font-bold text-ink-secondary transition-colors hover:bg-subtle hover:text-ink touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-surface px-4 py-2 text-xs font-bold text-ink-secondary transition-colors hover:bg-subtle hover:text-ink touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
           >
             Skip
           </button>
@@ -195,7 +195,7 @@ export function IntroExperience() {
               initial="initial"
               animate="animate"
               exit="exit"
-              className="rounded-[28px] border border-[rgba(17,24,21,0.08)] bg-surface p-6 text-center shadow-[0_16px_40px_rgba(17,24,21,0.06)] sm:p-8"
+              className="rounded-[28px] border border-hairline bg-surface p-6 text-center shadow-[0_16px_40px_rgba(17,24,21,0.06)] sm:p-8"
             >
               <m.div
                 initial={{ scale: 0.88, opacity: 0 }}
@@ -245,7 +245,7 @@ export function IntroExperience() {
               initial="initial"
               animate="animate"
               exit="exit"
-              className="rounded-[28px] border border-[rgba(17,24,21,0.08)] bg-surface p-6 shadow-[0_16px_40px_rgba(17,24,21,0.06)] sm:p-8"
+              className="rounded-[28px] border border-hairline bg-surface p-6 shadow-[0_16px_40px_rgba(17,24,21,0.06)] sm:p-8"
             >
               <h2 className="font-display text-2xl font-extrabold tracking-tight text-ink">
                 What is your current weight?
@@ -277,7 +277,7 @@ export function IntroExperience() {
               initial="initial"
               animate="animate"
               exit="exit"
-              className="rounded-[28px] border border-[rgba(17,24,21,0.08)] bg-surface p-6 shadow-[0_16px_40px_rgba(17,24,21,0.06)] sm:p-8"
+              className="rounded-[28px] border border-hairline bg-surface p-6 shadow-[0_16px_40px_rgba(17,24,21,0.06)] sm:p-8"
             >
               <h2 className="font-display text-2xl font-extrabold tracking-tight text-ink">
                 Pick your current vibe
@@ -319,7 +319,7 @@ export function IntroExperience() {
               initial="initial"
               animate="animate"
               exit="exit"
-              className="rounded-[28px] border border-[rgba(17,24,21,0.08)] bg-surface p-6 shadow-[0_16px_40px_rgba(17,24,21,0.06)] sm:p-8"
+              className="rounded-[28px] border border-hairline bg-surface p-6 shadow-[0_16px_40px_rgba(17,24,21,0.06)] sm:p-8"
             >
               <h2 className="font-display text-2xl font-extrabold tracking-tight text-ink">
                 Where in Dhaka do you eat?

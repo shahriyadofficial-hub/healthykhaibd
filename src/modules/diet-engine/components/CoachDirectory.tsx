@@ -104,7 +104,7 @@ function CoachAvatar({ name, avatarUrl }: CoachAvatarProps) {
 
   if (avatarUrl && !imageFailed) {
     return (
-      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[18px] border border-[rgba(17,24,21,0.08)] bg-subtle">
+      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[18px] border border-hairline bg-subtle">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={avatarUrl}
@@ -173,7 +173,7 @@ export function CoachDirectory({ coaches }: CoachDirectoryProps) {
   return (
     <div className="space-y-6" data-testid="coach-directory">
       {/* Editorial Intro + Zero-Commission Transparency Strip */}
-      <section className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6">
+      <section className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <h2 className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
@@ -213,7 +213,7 @@ export function CoachDirectory({ coaches }: CoachDirectoryProps) {
                 className={`inline-flex min-h-[44px] items-center justify-center rounded-full border px-4 py-2 text-xs font-semibold transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface sm:text-sm ${
                   isActive
                     ? "border-emerald-brand bg-emerald-brand text-surface"
-                    : "border-[rgba(17,24,21,0.1)] bg-canvas text-ink-secondary hover:border-emerald-brand/35 hover:text-ink"
+                    : "border-hairline bg-canvas text-ink-secondary hover:border-emerald-brand/35 hover:text-ink"
                 }`}
               >
                 {filter.label}
@@ -236,7 +236,7 @@ export function CoachDirectory({ coaches }: CoachDirectoryProps) {
               <article
                 key={coach.id}
                 data-testid={`coach-card-${coach.id}`}
-                className="flex flex-col justify-between rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6"
+                className="flex flex-col justify-between rounded-[24px] border border-hairline bg-surface p-5 sm:p-6"
               >
                 <div>
                   {/* Header: Monogram/Avatar, Identity & Monthly Fee */}
@@ -274,7 +274,7 @@ export function CoachDirectory({ coaches }: CoachDirectoryProps) {
 
                   {/* Full Specialty Chip (never truncated on 390px mobile) */}
                   <div className="mt-3.5">
-                    <span className="inline-flex items-center rounded-full border border-[rgba(234,88,12,0.2)] bg-apricot-soft px-3 py-1 text-xs font-semibold text-[#9A3412]">
+                    <span className="inline-flex items-center rounded-full border border-[rgba(234,88,12,0.2)] bg-apricot-soft px-3 py-1 text-xs font-semibold text-terracotta-ink">
                       {coach.specialty}
                     </span>
                   </div>
@@ -286,8 +286,8 @@ export function CoachDirectory({ coaches }: CoachDirectoryProps) {
                 </div>
 
                 {/* Commission-Free Note & WhatsApp Reveal CTA */}
-                <div className="mt-5 space-y-3 border-t border-[rgba(17,24,21,0.08)] pt-4">
-                  <p className="flex items-start gap-2 rounded-[14px] border border-[rgba(17,24,21,0.06)] bg-canvas px-3 py-2 text-xs font-medium text-ink-secondary">
+                <div className="mt-5 space-y-3 border-t border-hairline pt-4">
+                  <p className="flex items-start gap-2 rounded-[14px] border border-hairline bg-canvas px-3 py-2 text-xs font-medium text-ink-secondary">
                     <ShieldCheck
                       className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-brand"
                       strokeWidth={1.9}
@@ -321,7 +321,7 @@ export function CoachDirectory({ coaches }: CoachDirectoryProps) {
       ) : (
         <section
           data-testid="coach-empty-state"
-          className="mx-auto max-w-xl rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-6 text-center sm:p-8"
+          className="mx-auto max-w-xl rounded-[24px] border border-hairline bg-surface p-6 text-center sm:p-8"
         >
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-mint-soft text-emerald-brand">
             <UserCheck className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />

@@ -169,10 +169,10 @@ function createInitialDish(
 }
 
 const INPUT_CLASS =
-  "min-h-[46px] w-full rounded-2xl border border-[rgba(17,24,21,0.12)] bg-canvas px-4 py-2.5 text-base text-ink placeholder:text-ink-muted transition-colors focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-[rgba(15,118,110,0.2)]";
+  "min-h-[46px] w-full rounded-2xl border border-hairline bg-canvas px-4 py-2.5 text-base text-ink placeholder:text-ink-muted transition-colors focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-[rgba(15,118,110,0.2)]";
 
 const TEXTAREA_CLASS =
-  "w-full rounded-2xl border border-[rgba(17,24,21,0.12)] bg-canvas px-4 py-3 text-base text-ink placeholder:text-ink-muted transition-colors focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-[rgba(15,118,110,0.2)]";
+  "w-full rounded-2xl border border-hairline bg-canvas px-4 py-3 text-base text-ink placeholder:text-ink-muted transition-colors focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-[rgba(15,118,110,0.2)]";
 
 /**
  * Public Dhaka Kitchen Partner Application Form with client-side + server-side Zod validation,
@@ -473,7 +473,7 @@ export function KitchenApplyForm() {
             schedule korbe.
           </p>
 
-          <dl className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas p-4 sm:grid-cols-3">
+          <dl className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-hairline bg-canvas p-4 sm:grid-cols-3">
             <div>
               <dt className="text-xs font-medium text-ink-muted">Status</dt>
               <dd className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-brand">
@@ -502,7 +502,7 @@ export function KitchenApplyForm() {
             </div>
           </dl>
 
-          <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-[rgba(17,24,21,0.08)] bg-subtle px-4 py-3 text-xs leading-relaxed text-ink-secondary">
+          <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-hairline bg-subtle px-4 py-3 text-xs leading-relaxed text-ink-secondary">
             <Lock
               className="mt-0.5 h-4 w-4 shrink-0 text-emerald-brand"
               strokeWidth={1.75}
@@ -524,7 +524,7 @@ export function KitchenApplyForm() {
             <button
               type="button"
               onClick={resetForm}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[rgba(17,24,21,0.14)] bg-surface px-6 text-sm font-semibold text-ink transition-colors hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-hairline bg-surface px-6 text-sm font-semibold text-ink transition-colors hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             >
               Submit Another Kitchen
             </button>
@@ -561,7 +561,7 @@ export function KitchenApplyForm() {
             <div
               ref={errorBannerRef}
               role="alert"
-              className="flex items-start gap-3 rounded-2xl border border-[rgba(220,38,38,0.22)] bg-[#FEF2F2] px-4 py-3.5 text-sm text-[#991B1B]"
+              className="flex items-start gap-3 rounded-2xl border border-[rgba(220,38,38,0.22)] bg-danger-soft px-4 py-3.5 text-sm text-danger-ink"
             >
               <AlertCircle
                 className="mt-0.5 h-5 w-5 shrink-0 text-danger"
@@ -572,7 +572,7 @@ export function KitchenApplyForm() {
           ) : null}
 
           {/* SECTION 1: Kitchen Identity */}
-          <section className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6">
+          <section className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6">
             <div className="flex items-baseline gap-3">
               <span className="tnum inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint-soft font-display text-xs font-bold text-emerald-brand">
                 1
@@ -680,7 +680,7 @@ export function KitchenApplyForm() {
           </section>
 
           {/* SECTION 2: Dhaka Coverage, Diet Tags, Slots & Pricing */}
-          <section className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6">
+          <section className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6">
             <div className="flex items-baseline justify-between gap-3">
               <div className="flex items-baseline gap-3">
                 <span className="tnum inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint-soft font-display text-xs font-bold text-emerald-brand">
@@ -712,7 +712,7 @@ export function KitchenApplyForm() {
                   {DHAKA_CLUSTER_GROUPS.map((cluster) => (
                     <div
                       key={cluster.id}
-                      className="rounded-2xl border border-[rgba(17,24,21,0.06)] bg-canvas p-3.5"
+                      className="rounded-2xl border border-hairline bg-canvas p-3.5"
                     >
                       <p className="text-xs font-semibold text-ink-secondary">
                         {cluster.label}
@@ -729,7 +729,7 @@ export function KitchenApplyForm() {
                               className={`bangla-safe inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
                                 selected
                                   ? "border-emerald-brand bg-emerald-brand text-surface"
-                                  : "border-[rgba(17,24,21,0.12)] bg-surface text-ink hover:bg-subtle"
+                                  : "border-hairline bg-surface text-ink hover:bg-subtle"
                               }`}
                             >
                               {selected ? (
@@ -777,7 +777,7 @@ export function KitchenApplyForm() {
                         className={`flex min-h-[48px] items-center justify-between gap-2 rounded-2xl border px-4 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                           selected
                             ? "border-[rgba(15,118,110,0.35)] bg-mint-soft text-emerald-deep"
-                            : "border-[rgba(17,24,21,0.1)] bg-canvas text-ink hover:bg-subtle"
+                            : "border-hairline bg-canvas text-ink hover:bg-subtle"
                         }`}
                       >
                         <span className="min-w-0">
@@ -826,7 +826,7 @@ export function KitchenApplyForm() {
                         className={`flex min-h-[52px] flex-col justify-center rounded-2xl border px-4 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                           selected
                             ? "border-[rgba(15,118,110,0.35)] bg-mint-soft text-emerald-deep"
-                            : "border-[rgba(17,24,21,0.1)] bg-canvas text-ink hover:bg-subtle"
+                            : "border-hairline bg-canvas text-ink hover:bg-subtle"
                         }`}
                       >
                         <span className="text-sm font-semibold">
@@ -943,7 +943,7 @@ export function KitchenApplyForm() {
           </section>
 
           {/* SECTION 3: Starter Menu Items (1–3) */}
-          <section className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6">
+          <section className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-baseline gap-3">
                 <span className="tnum inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint-soft font-display text-xs font-bold text-emerald-brand">
@@ -988,7 +988,7 @@ export function KitchenApplyForm() {
                 return (
                   <div
                     key={dish.key}
-                    className="rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas p-4"
+                    className="rounded-2xl border border-hairline bg-canvas p-4"
                   >
                     <div className="mb-3 flex items-center justify-between gap-2">
                       <span className="tnum text-xs font-semibold text-ink-secondary">
@@ -999,7 +999,7 @@ export function KitchenApplyForm() {
                           type="button"
                           onClick={() => removeDish(dish.key)}
                           aria-label={`Remove starter dish ${index + 1}`}
-                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-full px-3 text-xs font-semibold text-danger transition-colors hover:bg-[#FEF2F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
+                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-full px-3 text-xs font-semibold text-danger transition-colors hover:bg-danger-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
                         >
                           <Trash2 className="h-4 w-4" />
                           Remove
@@ -1158,7 +1158,7 @@ export function KitchenApplyForm() {
           </section>
 
           {/* SECTION 4: Locked Owner Contact & 1-Page Kitchen Responsibility Acknowledgment */}
-          <section className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6">
+          <section className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6">
             <div className="flex items-baseline gap-3">
               <span className="tnum inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint-soft font-display text-xs font-bold text-emerald-brand">
                 4
@@ -1327,8 +1327,8 @@ export function KitchenApplyForm() {
                     agreementAccepted
                       ? "border-emerald-brand bg-mint-soft"
                       : fieldErrors.agreementAccepted
-                        ? "border-danger bg-[#FEF2F2]"
-                        : "border-[rgba(17,24,21,0.14)] bg-surface hover:bg-subtle"
+                        ? "border-danger bg-danger-soft"
+                        : "border-hairline bg-surface hover:bg-subtle"
                   }`}
                 >
                   <span className="flex min-h-[24px] min-w-[24px] items-center justify-center pt-0.5">

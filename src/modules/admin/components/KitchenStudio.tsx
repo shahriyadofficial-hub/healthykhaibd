@@ -643,7 +643,7 @@ export function KitchenStudio({
                   }}
                   className={`min-h-[44px] rounded-full border px-3.5 text-xs font-bold ${
                     item.is_available
-                      ? "border-emerald-brand/30 bg-mint-soft text-[#065F46]"
+                      ? "border-emerald-brand/30 bg-mint-soft text-emerald-badge"
                       : "border-ink/15 bg-subtle text-ink-secondary"
                   }`}
                 >

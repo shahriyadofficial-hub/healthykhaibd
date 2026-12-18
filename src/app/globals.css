@@ -32,6 +32,10 @@
   --color-turmeric: var(--hk-turmeric);
   --color-apricot-soft: var(--hk-apricot-soft);
   --color-danger: var(--hk-danger);
+  --color-danger-soft: var(--hk-danger-soft);
+  --color-danger-ink: var(--hk-danger-ink);
+  --color-warn-soft: var(--hk-warn-soft);
+  --color-warn-ink: var(--hk-warn-ink);
   --color-hairline: var(--border-hairline);
 
   /* Radii (Apple Squircle-Inspired Soft Geometry) */
@@ -61,6 +65,10 @@
   --hk-turmeric: #D97706;
   --hk-apricot-soft: #FFF7ED;
   --hk-danger: #DC2626;
+  --hk-danger-soft: #FEF2F2;
+  --hk-danger-ink: #991B1B;
+  --hk-warn-soft: #FEF3C7;
+  --hk-warn-ink: #92400E;
 
   --bg-glass: rgba(255, 255, 255, 0.78);
   --border-hairline: rgba(17, 24, 21, 0.08);
@@ -90,6 +98,10 @@ html.dark {
   --hk-turmeric: #FBBF24;
   --hk-apricot-soft: rgba(234, 88, 12, 0.15);
   --hk-danger: #F87171;
+  --hk-danger-soft: rgba(248, 113, 113, 0.14);
+  --hk-danger-ink: #FCA5A5;
+  --hk-warn-soft: rgba(251, 191, 36, 0.14);
+  --hk-warn-ink: #FCD34D;
 
   --bg-glass: rgba(24, 32, 28, 0.84);
   --border-hairline: rgba(255, 255, 255, 0.10);

@@ -345,7 +345,7 @@ export default async function KitchenDetailPage({
       <section
         aria-labelledby="kitchen-title-heading"
         style={{ backgroundImage: "var(--grad-hero-mesh)" }}
-        className="border-b border-[rgba(17,24,21,0.08)]"
+        className="border-b border-hairline"
       >
         <div className="mx-auto w-full max-w-6xl px-4 pb-8 pt-4 sm:px-6 sm:pb-10 sm:pt-6">
           {/* Semantic Breadcrumb (>= 44px touch targets) */}
@@ -403,7 +403,7 @@ export default async function KitchenDetailPage({
               {/* Verification & Rating Badges */}
               <div className="flex flex-wrap items-center gap-2">
                 {isVerifiedPartner ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3 py-1 text-xs font-semibold text-[#065F46]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3 py-1 text-xs font-semibold text-emerald-badge">
                     <ShieldCheck
                       className="h-3.5 w-3.5 text-emerald-brand"
                       strokeWidth={1.9}
@@ -412,7 +412,7 @@ export default async function KitchenDetailPage({
                     <span>Verified Partner</span>
                   </span>
                 ) : isTasted ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3 py-1 text-xs font-semibold text-[#065F46]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3 py-1 text-xs font-semibold text-emerald-badge">
                     <BadgeCheck
                       className="h-3.5 w-3.5 text-emerald-brand"
                       strokeWidth={1.9}
@@ -424,7 +424,7 @@ export default async function KitchenDetailPage({
 
                 {kitchen.review_count > 0 && kitchen.avg_rating > 0 ? (
                   <span
-                    className="tnum inline-flex items-center gap-1 rounded-full border border-[rgba(17,24,21,0.08)] bg-surface px-3 py-1 text-xs font-bold text-ink"
+                    className="tnum inline-flex items-center gap-1 rounded-full border border-hairline bg-surface px-3 py-1 text-xs font-bold text-ink"
                     aria-label={`Rated ${kitchen.avg_rating.toFixed(1)} out of 5 from ${kitchen.review_count} reviews`}
                   >
                     <Star
@@ -438,7 +438,7 @@ export default async function KitchenDetailPage({
                     </span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center rounded-full bg-mint-soft px-3 py-1 text-xs font-semibold text-[#065F46]">
+                  <span className="inline-flex items-center rounded-full bg-mint-soft px-3 py-1 text-xs font-semibold text-emerald-badge">
                     New Kitchen
                   </span>
                 )}
@@ -457,17 +457,17 @@ export default async function KitchenDetailPage({
 
               {/* Key Pricing & Delivery Slots Strip */}
               <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold">
-                <span className="tnum inline-flex items-center rounded-full border border-[rgba(17,24,21,0.08)] bg-surface px-3 py-1.5 text-ink">
+                <span className="tnum inline-flex items-center rounded-full border border-hairline bg-surface px-3 py-1.5 text-ink">
                   From ৳{kitchen.min_meal_price}/meal
                 </span>
 
                 {kitchen.demo_price !== null ? (
-                  <span className="tnum inline-flex items-center rounded-full border border-[rgba(234,88,12,0.24)] bg-apricot-soft px-3 py-1.5 text-[#9A3412]">
+                  <span className="tnum inline-flex items-center rounded-full border border-[rgba(234,88,12,0.24)] bg-apricot-soft px-3 py-1.5 text-terracotta-ink">
                     Demo Box ৳{kitchen.demo_price}
                   </span>
                 ) : null}
 
-                <span className="inline-flex items-center gap-1 rounded-full border border-[rgba(17,24,21,0.08)] bg-surface px-3 py-1.5 text-ink-secondary">
+                <span className="inline-flex items-center gap-1 rounded-full border border-hairline bg-surface px-3 py-1.5 text-ink-secondary">
                   <Clock
                     className="h-3.5 w-3.5 text-emerald-brand"
                     strokeWidth={1.8}
@@ -483,7 +483,7 @@ export default async function KitchenDetailPage({
                   {kitchen.diet_tags.map((tag) => (
                     <span
                       key={tag}
-                      className="inline-flex items-center rounded-full border border-[rgba(17,24,21,0.08)] bg-surface/90 px-3 py-1 text-xs font-semibold text-ink-secondary"
+                      className="inline-flex items-center rounded-full border border-hairline bg-surface/90 px-3 py-1 text-xs font-semibold text-ink-secondary"
                     >
                       {formatDietTag(tag)}
                     </span>
@@ -503,7 +503,7 @@ export default async function KitchenDetailPage({
             {/* About & Covered Dhaka Areas */}
             <section
               aria-labelledby="kitchen-about-heading"
-              className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6"
+              className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6"
             >
               <h2
                 id="kitchen-about-heading"
@@ -517,7 +517,7 @@ export default async function KitchenDetailPage({
 
               {/* Clickable Dhaka Delivery Areas -> /dhaka/[area] (>= 44px touch targets) */}
               {resolvedAreas.length > 0 ? (
-                <div className="mt-5 border-t border-[rgba(17,24,21,0.08)] pt-4">
+                <div className="mt-5 border-t border-hairline pt-4">
                   <p className="flex items-center gap-1.5 text-xs font-bold tracking-tight text-ink-secondary">
                     <MapPin
                       className="h-3.5 w-3.5 text-emerald-brand"
@@ -532,7 +532,7 @@ export default async function KitchenDetailPage({
                         key={area.slug}
                         href={`/dhaka/${area.slug}`}
                         prefetch={false}
-                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-[rgba(17,24,21,0.08)] bg-canvas px-4 py-2 text-xs font-semibold text-ink transition-colors duration-150 hover:border-[rgba(15,118,110,0.28)] hover:bg-mint-soft hover:text-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-hairline bg-canvas px-4 py-2 text-xs font-semibold text-ink transition-colors duration-150 hover:border-[rgba(15,118,110,0.28)] hover:bg-mint-soft hover:text-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                       >
                         <span>{area.name_en}</span>
                         {area.name_bn ? (

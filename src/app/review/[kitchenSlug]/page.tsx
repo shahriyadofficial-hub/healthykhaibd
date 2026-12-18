@@ -109,12 +109,12 @@ export default async function ReviewKitchenPage({
       <section
         aria-labelledby="review-page-heading"
         style={{ backgroundImage: "var(--grad-hero-mesh)" }}
-        className="border-b border-[rgba(17,24,21,0.08)]"
+        className="border-b border-hairline"
       >
         <div className="mx-auto w-full max-w-2xl px-4 pb-7 pt-4 sm:px-6 sm:pb-8 sm:pt-6">
           <Link
             href={`/kitchen/${kitchen.slug}`}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[rgba(17,24,21,0.1)] bg-surface/85 px-3.5 py-2 text-xs font-semibold text-ink-secondary transition-colors duration-150 hover:bg-surface hover:text-ink touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-hairline bg-surface/85 px-3.5 py-2 text-xs font-semibold text-ink-secondary transition-colors duration-150 hover:bg-surface hover:text-ink touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           >
             <ArrowLeft className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
             <span>Back to {kitchen.name}</span>
@@ -140,7 +140,7 @@ export default async function ReviewKitchenPage({
                 <span>HealthyKhai Tasted</span>
               </span>
             ) : (
-              <span className="inline-flex items-center rounded-full border border-[rgba(17,24,21,0.08)] bg-surface px-3 py-1 text-xs font-semibold text-ink-secondary">
+              <span className="inline-flex items-center rounded-full border border-hairline bg-surface px-3 py-1 text-xs font-semibold text-ink-secondary">
                 Dhaka Home Kitchen
               </span>
             )}
@@ -149,7 +149,7 @@ export default async function ReviewKitchenPage({
               <span
                 translate="no"
                 data-testid="review-header-demo-code"
-                className="tnum inline-flex items-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.26)] bg-apricot-soft px-3 py-1 text-xs font-extrabold text-[#9A3412]"
+                className="tnum inline-flex items-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.26)] bg-apricot-soft px-3 py-1 text-xs font-extrabold text-terracotta-ink"
               >
                 <Tag className="h-3.5 w-3.5 text-terracotta" strokeWidth={2} aria-hidden="true" />
                 <span>Demo Code: {prefilledDemoCode}</span>
@@ -176,7 +176,7 @@ export default async function ReviewKitchenPage({
         {/* Embedded Verified Photo Review Form */}
         <section
           aria-label={`Submit verified meal review for ${kitchen.name}`}
-          className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-4 sm:p-6"
+          className="rounded-[24px] border border-hairline bg-surface p-4 sm:p-6"
         >
           <ReviewFormModal
             mode="inline"

@@ -213,7 +213,7 @@ export function KhaoHome({
             </h1>
             <p className="mt-0.5 bangla-safe text-xs text-ink-secondary sm:text-sm">
               {activeAreaMeta ? activeAreaMeta.nameEn : "All Dhaka"} · tuned for{" "}
-              <span className="tnum font-semibold text-[#065F46]">
+              <span className="tnum font-semibold text-emerald-badge">
                 {targets.kcalTarget} kcal / {targets.proteinTargetG}g protein
               </span>{" "}
              , tap any plate to lock in.
@@ -269,7 +269,7 @@ export function KhaoHome({
               className={`inline-flex min-h-[48px] shrink-0 items-center gap-2.5 rounded-full border p-1.5 pr-4 text-xs font-bold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
                 active
                   ? "border-emerald-brand bg-emerald-brand text-surface shadow-xs"
-                  : "border-[rgba(17,24,21,0.08)] bg-surface text-ink hover:bg-subtle"
+                  : "border-hairline bg-surface text-ink hover:bg-subtle"
               }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -291,7 +291,7 @@ export function KhaoHome({
         <div
           role="tablist"
           aria-label="Khao view mode"
-          className="inline-flex rounded-full border border-[rgba(17,24,21,0.08)] bg-subtle p-1"
+          className="inline-flex rounded-full border border-hairline bg-subtle p-1"
         >
           <button
             type="button"
@@ -301,7 +301,7 @@ export function KhaoHome({
             onClick={() => setViewMode("dishes")}
             className={`inline-flex min-h-[44px] min-w-[104px] items-center justify-center gap-1.5 rounded-full px-4 text-xs font-bold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand sm:text-sm ${
               viewMode === "dishes"
-                ? "bg-surface text-[#065F46] shadow-xs"
+                ? "bg-surface text-emerald-badge shadow-xs"
                 : "text-ink-secondary hover:text-ink"
             }`}
           >
@@ -317,7 +317,7 @@ export function KhaoHome({
             onClick={() => setViewMode("kitchens")}
             className={`inline-flex min-h-[44px] min-w-[108px] items-center justify-center gap-1.5 rounded-full px-4 text-xs font-bold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand sm:text-sm ${
               viewMode === "kitchens"
-                ? "bg-surface text-[#065F46] shadow-xs"
+                ? "bg-surface text-emerald-badge shadow-xs"
                 : "text-ink-secondary hover:text-ink"
             }`}
           >
@@ -328,7 +328,7 @@ export function KhaoHome({
 
         <Link
           href="/ojon"
-          className="tnum inline-flex min-h-[44px] items-center rounded-full border border-[rgba(17,24,21,0.08)] bg-surface px-3.5 py-2 text-xs font-semibold text-ink-secondary transition-colors hover:border-emerald-brand/40 hover:text-ink"
+          className="tnum inline-flex min-h-[44px] items-center rounded-full border border-hairline bg-surface px-3.5 py-2 text-xs font-semibold text-ink-secondary transition-colors hover:border-emerald-brand/40 hover:text-ink"
         >
           {profile.weightKg} kg · {targets.goalMeta.shortLabel}
         </Link>
@@ -347,7 +347,7 @@ export function KhaoHome({
               href={`/kitchen/${dish.kitchen_slug}#menu-${dish.id}`}
               prefetch={false}
               data-testid={`dish-card-${dish.kitchen_slug}`}
-              className="group flex flex-col overflow-hidden rounded-[22px] border border-[rgba(17,24,21,0.08)] bg-surface transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+              className="group flex flex-col overflow-hidden rounded-[22px] border border-hairline bg-surface transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
             >
               <div className="relative aspect-square w-full overflow-hidden bg-subtle">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -376,7 +376,7 @@ export function KhaoHome({
                   <h2 className="line-clamp-2 font-display text-sm font-bold leading-snug text-ink">
                     {dish.name}
                   </h2>
-                  <p className="mt-0.5 truncate text-[11px] font-semibold text-[#065F46]">
+                  <p className="mt-0.5 truncate text-[11px] font-semibold text-emerald-badge">
                     {dish.kitchen_name}
                   </p>
                 </div>
@@ -409,7 +409,7 @@ export function KhaoHome({
                   loading={filteredDishes.length + idx < 4 ? "eager" : "lazy"}
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
-                <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-[rgba(15,118,110,0.22)] bg-mint-soft/95 px-2.5 py-1 text-[10px] font-extrabold text-[#065F46]">
+                <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-[rgba(15,118,110,0.22)] bg-mint-soft/95 px-2.5 py-1 text-[10px] font-extrabold text-emerald-badge">
                   <Sparkles className="h-3 w-3" aria-hidden="true" />
                   <span>Calorie Peek</span>
                 </span>

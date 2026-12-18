@@ -210,19 +210,19 @@ function getStatusBadgeMeta(status: WalletEntryStatus): {
       return {
         label: "Processing",
         className:
-          "border-[rgba(234,88,12,0.28)] bg-apricot-soft text-[#9A3412]",
+          "border-[rgba(234,88,12,0.28)] bg-apricot-soft text-terracotta-ink",
       };
     case "pending":
       return {
         label: "Pending",
         className:
-          "border-[rgba(217,119,6,0.28)] bg-apricot-soft text-[#92400E]",
+          "border-[rgba(217,119,6,0.28)] bg-apricot-soft text-warn-ink",
       };
     case "reversed":
       return {
         label: "Reversed",
         className:
-          "border-[rgba(220,38,38,0.24)] bg-[#FEF2F2] text-danger",
+          "border-[rgba(220,38,38,0.24)] bg-danger-soft text-danger",
       };
   }
 }
@@ -692,7 +692,7 @@ export function WalletDashboard({
         <section
           aria-labelledby="wallet-guest-heading"
           style={{ backgroundImage: "var(--grad-hero-mesh)" }}
-          className="border-b border-[rgba(17,24,21,0.08)]"
+          className="border-b border-hairline"
         >
           <div className="mx-auto w-full max-w-5xl px-4 pb-8 pt-6 sm:px-6 sm:pb-10 sm:pt-10">
             <div className="max-w-2xl">
@@ -727,7 +727,7 @@ export function WalletDashboard({
           {/* Left: Inline WhatsApp Verification Gate (Zero Dead Ends) */}
           <section
             aria-label="Sign in with WhatsApp to open your HealthyWallet"
-            className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-7 lg:col-span-7"
+            className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-7 lg:col-span-7"
           >
             <AnimatePresence mode="wait">
               {inboundAuth ? (
@@ -775,7 +775,7 @@ export function WalletDashboard({
                   {inboundAuth.expired ? (
                     <div
                       role="alert"
-                      className="flex items-start gap-2.5 rounded-[16px] border border-[rgba(220,38,38,0.22)] bg-[#FEF2F2] p-3.5 text-sm text-danger"
+                      className="flex items-start gap-2.5 rounded-[16px] border border-[rgba(220,38,38,0.22)] bg-danger-soft p-3.5 text-sm text-danger"
                     >
                       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>
@@ -805,7 +805,7 @@ export function WalletDashboard({
                           `VERIFY ${inboundAuth.nonce}`
                         )
                       }
-                      className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full border border-[rgba(17,24,21,0.12)] bg-canvas px-5 text-sm font-bold text-ink transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2"
+                      className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full border border-hairline bg-canvas px-5 text-sm font-bold text-ink transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2"
                     >
                       {copiedKey === "wa-nonce" ? (
                         <>
@@ -904,7 +904,7 @@ export function WalletDashboard({
                         setAuthFullName(e.target.value);
                         if (authError) setAuthError(null);
                       }}
-                      className="w-full min-h-[48px] rounded-[14px] border border-[rgba(17,24,21,0.14)] bg-canvas px-4 text-base text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
+                      className="w-full min-h-[48px] rounded-[14px] border border-hairline bg-canvas px-4 text-base text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
                     />
                   </div>
 
@@ -928,7 +928,7 @@ export function WalletDashboard({
                         setAuthPhone(e.target.value);
                         if (authError) setAuthError(null);
                       }}
-                      className="tnum bangla-safe w-full min-h-[48px] rounded-[14px] border border-[rgba(17,24,21,0.14)] bg-canvas px-4 text-base text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
+                      className="tnum bangla-safe w-full min-h-[48px] rounded-[14px] border border-hairline bg-canvas px-4 text-base text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
                     />
                     {authPhonePreview?.ok ? (
                       <p className="tnum flex items-center gap-1.5 text-xs font-semibold text-emerald-deep">
@@ -946,7 +946,7 @@ export function WalletDashboard({
                     <div
                       role="alert"
                       data-testid="wallet-auth-error"
-                      className="flex items-start gap-2.5 rounded-[14px] border border-[rgba(220,38,38,0.22)] bg-[#FEF2F2] p-3.5 text-sm font-medium text-danger"
+                      className="flex items-start gap-2.5 rounded-[14px] border border-[rgba(220,38,38,0.22)] bg-danger-soft p-3.5 text-sm font-medium text-danger"
                     >
                       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{authError}</span>
@@ -981,7 +981,7 @@ export function WalletDashboard({
             aria-label="How HealthyWallet rewards work"
             className="space-y-4 lg:col-span-5"
           >
-            <div className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5">
+            <div className="rounded-[24px] border border-hairline bg-surface p-5">
               <h2 className="font-display text-base font-extrabold tracking-tight text-ink">
                 Two ways to use your credits
               </h2>
@@ -1006,11 +1006,11 @@ export function WalletDashboard({
 
                 <div className="rounded-[18px] border border-[rgba(234,88,12,0.2)] bg-apricot-soft/75 p-4">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2 font-display text-sm font-bold text-[#9A3412]">
+                    <span className="inline-flex items-center gap-2 font-display text-sm font-bold text-terracotta-ink">
                       <Smartphone className="h-4 w-4 text-terracotta" aria-hidden="true" />
                       <span>bKash / Nagad Cashout</span>
                     </span>
-                    <span className="tnum rounded-full bg-surface px-2.5 py-0.5 text-xs font-extrabold text-[#9A3412]">
+                    <span className="tnum rounded-full bg-surface px-2.5 py-0.5 text-xs font-extrabold text-terracotta-ink">
                       ৳100+
                     </span>
                   </div>
@@ -1022,7 +1022,7 @@ export function WalletDashboard({
                 </div>
               </div>
 
-              <div className="mt-4 flex items-center gap-2 border-t border-[rgba(17,24,21,0.08)] pt-4 text-xs text-ink-muted">
+              <div className="mt-4 flex items-center gap-2 border-t border-hairline pt-4 text-xs text-ink-muted">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-brand" aria-hidden="true" />
                 <span>
                   Max 1 rewarded review/kitchen/7 days &amp; 3/week. All entries
@@ -1033,7 +1033,7 @@ export function WalletDashboard({
 
             <Link
               href="/"
-              className="flex min-h-[48px] w-full items-center justify-between rounded-[20px] border border-[rgba(17,24,21,0.08)] bg-surface px-5 py-3 text-sm font-bold text-ink transition-colors hover:bg-subtle touch-manipulation"
+              className="flex min-h-[48px] w-full items-center justify-between rounded-[20px] border border-hairline bg-surface px-5 py-3 text-sm font-bold text-ink transition-colors hover:bg-subtle touch-manipulation"
             >
               <span className="inline-flex items-center gap-2.5">
                 <Compass className="h-4 w-4 text-emerald-brand" aria-hidden="true" />
@@ -1085,7 +1085,7 @@ export function WalletDashboard({
       <section
         aria-labelledby="wallet-dashboard-heading"
         style={{ backgroundImage: "var(--grad-hero-mesh)" }}
-        className="border-b border-[rgba(17,24,21,0.08)]"
+        className="border-b border-hairline"
       >
         <div className="mx-auto w-full max-w-5xl px-4 pb-6 pt-5 sm:px-6 sm:pb-8 sm:pt-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1106,7 +1106,7 @@ export function WalletDashboard({
               onClick={() => void fetchWalletSummary()}
               disabled={loadingSummary}
               aria-label="Refresh HealthyWallet balance and ledger"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full border border-[rgba(17,24,21,0.1)] bg-surface/90 px-4 text-xs font-bold text-ink transition-colors hover:bg-surface disabled:opacity-60 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full border border-hairline bg-surface/90 px-4 text-xs font-bold text-ink transition-colors hover:bg-surface disabled:opacity-60 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2"
             >
               <RefreshCw
                 className={`h-4 w-4 text-emerald-brand ${loadingSummary ? "animate-spin" : ""}`}
@@ -1124,7 +1124,7 @@ export function WalletDashboard({
           {summaryError ? (
             <div
               role="alert"
-              className="flex items-start gap-2.5 rounded-[18px] border border-[rgba(220,38,38,0.22)] bg-[#FEF2F2] p-4 text-sm font-medium text-danger"
+              className="flex items-start gap-2.5 rounded-[18px] border border-[rgba(220,38,38,0.22)] bg-danger-soft p-4 text-sm font-medium text-danger"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{summaryError}</span>
@@ -1134,7 +1134,7 @@ export function WalletDashboard({
           {/* Hero Balance & ৳100 Threshold Progress Card */}
           <section
             aria-label="HealthyWallet balance overview"
-            className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6"
+            className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6"
           >
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
@@ -1151,7 +1151,7 @@ export function WalletDashboard({
 
               <div className="flex flex-wrap items-center gap-2.5">
                 <div className="rounded-[16px] border border-[rgba(217,119,6,0.22)] bg-apricot-soft/75 px-3.5 py-2">
-                  <p className="text-[11px] font-semibold text-[#92400E]">
+                  <p className="text-[11px] font-semibold text-warn-ink">
                     Pending Approval
                   </p>
                   <p
@@ -1162,7 +1162,7 @@ export function WalletDashboard({
                   </p>
                 </div>
 
-                <div className="rounded-[16px] border border-[rgba(17,24,21,0.08)] bg-canvas px-3.5 py-2">
+                <div className="rounded-[16px] border border-hairline bg-canvas px-3.5 py-2">
                   <p className="text-[11px] font-semibold text-ink-muted">
                     Lifetime Earned
                   </p>
@@ -1215,8 +1215,8 @@ export function WalletDashboard({
 
               <div className="flex items-center justify-between text-[11px] font-semibold text-ink-secondary">
                 <span className="tnum">৳0</span>
-                <span className="tnum text-[#065F46]">৳20 Voucher</span>
-                <span className="tnum text-[#9A3412]">৳100 Cashout</span>
+                <span className="tnum text-emerald-badge">৳20 Voucher</span>
+                <span className="tnum text-terracotta-ink">৳100 Cashout</span>
               </div>
 
               <p className="bangla-safe pt-1 text-xs leading-relaxed text-ink-secondary">
@@ -1310,7 +1310,7 @@ export function WalletDashboard({
                           {confirmation.payoutMethod === "nagad" ? "Nagad" : "bKash"}{" "}
                           Request Submitted
                         </h2>
-                        <span className="rounded-full border border-[rgba(234,88,12,0.28)] bg-apricot-soft px-2.5 py-0.5 text-[11px] font-bold text-[#9A3412]">
+                        <span className="rounded-full border border-[rgba(234,88,12,0.28)] bg-apricot-soft px-2.5 py-0.5 text-[11px] font-bold text-terracotta-ink">
                           Processing (24–48h)
                         </span>
                       </div>
@@ -1336,7 +1336,7 @@ export function WalletDashboard({
           {/* Two-Tab Redemption Studio */}
           <section
             aria-label="Redeem HealthyWallet credits"
-            className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6"
+            className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6"
           >
             <div
               role="tablist"
@@ -1396,7 +1396,7 @@ export function WalletDashboard({
               <div
                 role="alert"
                 data-testid="wallet-redeem-error"
-                className="mt-4 flex items-start gap-2.5 rounded-[14px] border border-[rgba(220,38,38,0.22)] bg-[#FEF2F2] p-3.5 text-sm font-medium text-danger"
+                className="mt-4 flex items-start gap-2.5 rounded-[14px] border border-[rgba(220,38,38,0.22)] bg-danger-soft p-3.5 text-sm font-medium text-danger"
               >
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{redeemError}</span>
@@ -1440,7 +1440,7 @@ export function WalletDashboard({
                         setSelectedKitchenId(e.target.value);
                         if (redeemError) setRedeemError(null);
                       }}
-                      className="w-full min-h-[48px] rounded-[14px] border border-[rgba(17,24,21,0.14)] bg-canvas px-4 text-sm font-medium text-ink focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
+                      className="w-full min-h-[48px] rounded-[14px] border border-hairline bg-canvas px-4 text-sm font-medium text-ink focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
                     >
                       {kitchens.length === 0 ? (
                         <option value="">No active kitchens available</option>
@@ -1478,7 +1478,7 @@ export function WalletDashboard({
                             className={`tnum min-h-[46px] rounded-[14px] border text-sm font-extrabold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 ${
                               selected
                                 ? "border-emerald-brand bg-mint-soft text-emerald-deep"
-                                : "border-[rgba(17,24,21,0.12)] bg-canvas text-ink hover:bg-subtle"
+                                : "border-hairline bg-canvas text-ink hover:bg-subtle"
                             }`}
                           >
                             ৳{preset}
@@ -1507,13 +1507,13 @@ export function WalletDashboard({
                           setVoucherAmount(Number.isFinite(nextVal) ? nextVal : 20);
                           if (redeemError) setRedeemError(null);
                         }}
-                        className="tnum w-28 min-h-[44px] rounded-[12px] border border-[rgba(17,24,21,0.14)] bg-canvas px-3 text-sm font-bold text-ink focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
+                        className="tnum w-28 min-h-[44px] rounded-[12px] border border-hairline bg-canvas px-3 text-sm font-bold text-ink focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
                       />
                     </div>
                   </div>
 
                   {availableBdt < MIN_VOUCHER_BDT ? (
-                    <div className="rounded-[16px] border border-[rgba(17,24,21,0.08)] bg-canvas p-3.5 text-xs leading-relaxed text-ink-secondary">
+                    <div className="rounded-[16px] border border-hairline bg-canvas p-3.5 text-xs leading-relaxed text-ink-secondary">
                       <p className="bangla-safe">
                         Voucher unlock korte minimum{" "}
                         <strong className="tnum text-ink">৳20</strong> available
@@ -1592,7 +1592,7 @@ export function WalletDashboard({
                             className={`flex min-h-[46px] items-center justify-center gap-2 rounded-[14px] border text-sm font-extrabold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 ${
                               active
                                 ? "border-emerald-brand bg-mint-soft text-emerald-deep"
-                                : "border-[rgba(17,24,21,0.12)] bg-canvas text-ink hover:bg-subtle"
+                                : "border-hairline bg-canvas text-ink hover:bg-subtle"
                             }`}
                           >
                             <span>{method === "bkash" ? "bKash" : "Nagad"}</span>
@@ -1623,7 +1623,7 @@ export function WalletDashboard({
                         setPayoutPhone(e.target.value);
                         if (redeemError) setRedeemError(null);
                       }}
-                      className="tnum bangla-safe w-full min-h-[48px] rounded-[14px] border border-[rgba(17,24,21,0.14)] bg-canvas px-4 text-base text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
+                      className="tnum bangla-safe w-full min-h-[48px] rounded-[14px] border border-hairline bg-canvas px-4 text-base text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
                     />
                     {cashoutPhoneParsed?.ok ? (
                       <p className="tnum flex items-center gap-1.5 text-xs font-semibold text-emerald-deep">
@@ -1668,12 +1668,12 @@ export function WalletDashboard({
                         setCashoutAmountInput(e.target.value);
                         if (redeemError) setRedeemError(null);
                       }}
-                      className="tnum w-full min-h-[48px] rounded-[14px] border border-[rgba(17,24,21,0.14)] bg-canvas px-4 text-base font-bold text-ink focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
+                      className="tnum w-full min-h-[48px] rounded-[14px] border border-hairline bg-canvas px-4 text-base font-bold text-ink focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
                     />
                   </div>
 
                   {availableBdt < MIN_CASHOUT_BDT ? (
-                    <div className="rounded-[16px] border border-[rgba(234,88,12,0.2)] bg-apricot-soft/75 p-3.5 text-xs leading-relaxed text-[#9A3412]">
+                    <div className="rounded-[16px] border border-[rgba(234,88,12,0.2)] bg-apricot-soft/75 p-3.5 text-xs leading-relaxed text-terracotta-ink">
                       <p className="bangla-safe">
                         Cashout-er jonno aro{" "}
                         <strong className="tnum">৳{remainingForCashout}</strong>{" "}
@@ -1721,7 +1721,7 @@ export function WalletDashboard({
         {/* Right Column (5 cols desktop): Itemized Immutable Ledger History */}
         <section
           aria-labelledby="wallet-ledger-heading"
-          className="min-w-0 rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6 lg:col-span-5"
+          className="min-w-0 rounded-[24px] border border-hairline bg-surface p-5 sm:p-6 lg:col-span-5"
         >
           <div className="flex items-center justify-between gap-2">
             <div>
@@ -1735,13 +1735,13 @@ export function WalletDashboard({
                 Every credit &amp; redemption in chronological order
               </p>
             </div>
-            <span className="tnum shrink-0 whitespace-nowrap rounded-full border border-[rgba(17,24,21,0.08)] bg-canvas px-3 py-1 text-xs font-bold text-ink-secondary">
+            <span className="tnum shrink-0 whitespace-nowrap rounded-full border border-hairline bg-canvas px-3 py-1 text-xs font-bold text-ink-secondary">
               {ledger.length} {ledger.length === 1 ? "entry" : "entries"}
             </span>
           </div>
 
           {ledger.length === 0 ? (
-            <div className="mt-5 rounded-[18px] border border-dashed border-[rgba(17,24,21,0.14)] bg-canvas p-5 text-center">
+            <div className="mt-5 rounded-[18px] border border-dashed border-hairline bg-canvas p-5 text-center">
               <p className="font-display text-sm font-bold text-ink">
                 No wallet entries yet
               </p>
@@ -1780,8 +1780,8 @@ export function WalletDashboard({
                           aria-hidden="true"
                           className={`mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
                             debit
-                              ? "bg-apricot-soft text-[#9A3412]"
-                              : "bg-mint-soft text-[#065F46]"
+                              ? "bg-apricot-soft text-terracotta-ink"
+                              : "bg-mint-soft text-emerald-badge"
                           }`}
                         >
                           {debit ? (
@@ -1844,7 +1844,7 @@ export function WalletDashboard({
 
                       <span
                         className={`tnum shrink-0 font-display text-sm font-extrabold ${
-                          debit ? "text-[#9A3412]" : "text-[#065F46]"
+                          debit ? "text-terracotta-ink" : "text-emerald-badge"
                         }`}
                       >
                         {signedAmount}

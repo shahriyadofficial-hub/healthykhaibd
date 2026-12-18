@@ -138,8 +138,8 @@ export function MobileAppBar({
             }}
             className={`flex min-h-[44px] items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left text-sm font-semibold touch-manipulation ${
               profile.areaSlug === "all"
-                ? "border-emerald-brand bg-mint-soft text-[#065F46]"
-                : "border-[rgba(17,24,21,0.08)] bg-canvas text-ink hover:bg-subtle"
+                ? "border-emerald-brand bg-mint-soft text-emerald-badge"
+                : "border-hairline bg-canvas text-ink hover:bg-subtle"
             }`}
           >
             <span>All Dhaka</span>
@@ -159,8 +159,8 @@ export function MobileAppBar({
                 }}
                 className={`flex min-h-[44px] items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left text-sm font-semibold touch-manipulation ${
                   active
-                    ? "border-emerald-brand bg-mint-soft text-[#065F46]"
-                    : "border-[rgba(17,24,21,0.08)] bg-canvas text-ink hover:bg-subtle"
+                    ? "border-emerald-brand bg-mint-soft text-emerald-badge"
+                    : "border-hairline bg-canvas text-ink hover:bg-subtle"
                 }`}
               >
                 <span>{area.nameEn}</span>

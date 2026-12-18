@@ -85,8 +85,8 @@ const RESULT_REVEAL_VARIANTS = {
 const TONE_BADGE_STYLES: Record<ScoreArchetypeTone, string> = {
   mint: "border-[rgba(16,185,129,0.24)] bg-mint-soft text-emerald-deep",
   emerald: "border-[rgba(15,118,110,0.22)] bg-mint-soft text-emerald-deep",
-  terracotta: "border-[rgba(234,88,12,0.22)] bg-apricot-soft text-[#9A3412]",
-  amber: "border-[rgba(217,119,6,0.24)] bg-[#FEF3C7] text-[#92400E]",
+  terracotta: "border-[rgba(234,88,12,0.22)] bg-apricot-soft text-terracotta-ink",
+  amber: "border-[rgba(217,119,6,0.24)] bg-warn-soft text-warn-ink",
 };
 
 function findFirstUnansweredStep(answers: PartialHabitAnswers): number {
@@ -160,7 +160,7 @@ export function HabitQuiz({
         variants={RESULT_REVEAL_VARIANTS}
         initial="initial"
         animate="animate"
-        className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6"
+        className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span
@@ -170,7 +170,7 @@ export function HabitQuiz({
             <span>{scoreResult.badge}</span>
           </span>
 
-          <span className="tnum rounded-full border border-[rgba(17,24,21,0.08)] bg-canvas px-3 py-1 text-xs font-semibold text-ink-secondary">
+          <span className="tnum rounded-full border border-hairline bg-canvas px-3 py-1 text-xs font-semibold text-ink-secondary">
             {profile.weightKg} kg · {targets.goalMeta.shortLabel}
           </span>
         </div>
@@ -207,7 +207,7 @@ export function HabitQuiz({
           </div>
         </div>
 
-        <p className="mt-4 bangla-safe rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas px-4 py-3 text-sm leading-relaxed text-ink">
+        <p className="mt-4 bangla-safe rounded-2xl border border-hairline bg-canvas px-4 py-3 text-sm leading-relaxed text-ink">
           {scoreResult.blurb}
         </p>
 
@@ -230,11 +230,11 @@ export function HabitQuiz({
             return (
               <li
                 key={item.id}
-                className="rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas p-3.5"
+                className="rounded-2xl border border-hairline bg-canvas p-3.5"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-2">
-                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface text-emerald-brand border border-[rgba(17,24,21,0.08)]">
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface text-emerald-brand border border-hairline">
                       <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
@@ -269,7 +269,7 @@ export function HabitQuiz({
             whileTap={TAP_SCALE}
             transition={SPRING_SNAPPY}
             onClick={handleStartEdit}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[rgba(17,24,21,0.12)] bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-emerald-brand/50 hover:bg-mint-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-hairline bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-emerald-brand/50 hover:bg-mint-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
           >
             Edit Answers
           </m.button>
@@ -279,7 +279,7 @@ export function HabitQuiz({
             whileTap={TAP_SCALE}
             transition={SPRING_SNAPPY}
             onClick={handleRetake}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[rgba(17,24,21,0.08)] bg-subtle px-4 py-2 text-sm font-semibold text-ink-secondary transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-hairline bg-subtle px-4 py-2 text-sm font-semibold text-ink-secondary transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
           >
             <RotateCcw className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             <span>Reset Quiz</span>
@@ -294,7 +294,7 @@ export function HabitQuiz({
   return (
     <section
       aria-label="Ojon Habit Check Quiz"
-      className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6"
+      className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6"
     >
       {/* Progress & Step Header */}
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -378,7 +378,7 @@ export function HabitQuiz({
                   className={`flex min-h-[64px] w-full items-center justify-between gap-3 rounded-[20px] border px-4 py-3 text-left transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                     isSelected
                       ? "border-emerald-brand bg-mint-soft text-emerald-deep"
-                      : "border-[rgba(17,24,21,0.08)] bg-canvas text-ink hover:border-emerald-brand/40 hover:bg-mint-soft/40"
+                      : "border-hairline bg-canvas text-ink hover:border-emerald-brand/40 hover:bg-mint-soft/40"
                   }`}
                 >
                   <div className="min-w-0">
@@ -395,7 +395,7 @@ export function HabitQuiz({
                     className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border ${
                       isSelected
                         ? "border-emerald-brand bg-emerald-brand text-surface"
-                        : "border-[rgba(17,24,21,0.12)] bg-surface text-transparent"
+                        : "border-hairline bg-surface text-transparent"
                     }`}
                   >
                     <Check className="h-4 w-4" strokeWidth={2.25} />
@@ -408,7 +408,7 @@ export function HabitQuiz({
       </AnimatePresence>
 
       {/* Footer Navigation Controls */}
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[rgba(17,24,21,0.08)] pt-4">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-4">
         <button
           type="button"
           onClick={() => setStepIndex((prev) => Math.max(0, prev - 1))}

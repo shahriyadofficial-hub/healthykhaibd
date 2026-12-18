@@ -429,7 +429,7 @@ export function KitchenExplorer({
       </div>
 
       {/* Filter Bar Container */}
-      <div className="mt-5 rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-4 sm:p-5">
+      <div className="mt-5 rounded-[24px] border border-hairline bg-surface p-4 sm:p-5">
         {/* Top Row: Area + Sort selects */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
           <div className="sm:col-span-7">
@@ -450,7 +450,7 @@ export function KitchenExplorer({
                 data-testid="directory-area-select"
                 value={activeAreaSlug}
                 onChange={(event) => handleAreaChange(event.currentTarget.value)}
-                className="min-h-[44px] w-full appearance-none rounded-2xl border border-[rgba(17,24,21,0.12)] bg-canvas pl-4 pr-10 text-sm font-semibold text-ink transition-colors duration-150 hover:border-[rgba(17,24,21,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                className="min-h-[44px] w-full appearance-none rounded-2xl border border-hairline bg-canvas pl-4 pr-10 text-sm font-semibold text-ink transition-colors duration-150 hover:border-[rgba(17,24,21,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               >
                 <option value={DEFAULT_AREA_SLUG}>
                   All Dhaka Areas (সারা ঢাকা)
@@ -489,7 +489,7 @@ export function KitchenExplorer({
                 onChange={(event) =>
                   handleSortChange(event.currentTarget.value as KitchenSortOption)
                 }
-                className="min-h-[44px] w-full appearance-none rounded-2xl border border-[rgba(17,24,21,0.12)] bg-canvas pl-4 pr-10 text-sm font-semibold text-ink transition-colors duration-150 hover:border-[rgba(17,24,21,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                className="min-h-[44px] w-full appearance-none rounded-2xl border border-hairline bg-canvas pl-4 pr-10 text-sm font-semibold text-ink transition-colors duration-150 hover:border-[rgba(17,24,21,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               >
                 {SORT_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -507,7 +507,7 @@ export function KitchenExplorer({
         </div>
 
         {/* Filter Pill Rows (>= 44px touch targets, >= 8px gap) */}
-        <div className="mt-4 space-y-3 border-t border-[rgba(17,24,21,0.08)] pt-4">
+        <div className="mt-4 space-y-3 border-t border-hairline pt-4">
           {/* Diet Tag Filter */}
           <fieldset>
             <legend className="text-xs font-bold tracking-tight text-ink-secondary">
@@ -526,7 +526,7 @@ export function KitchenExplorer({
                     className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                       active
                         ? "border-emerald-brand bg-emerald-brand text-surface"
-                        : "border-[rgba(17,24,21,0.08)] bg-canvas text-ink hover:bg-subtle"
+                        : "border-hairline bg-canvas text-ink hover:bg-subtle"
                     }`}
                   >
                     {option.label}
@@ -555,7 +555,7 @@ export function KitchenExplorer({
                       className={`tnum inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                         active
                           ? "border-emerald-brand bg-emerald-brand text-surface"
-                          : "border-[rgba(17,24,21,0.08)] bg-canvas text-ink hover:bg-subtle"
+                          : "border-hairline bg-canvas text-ink hover:bg-subtle"
                       }`}
                     >
                       {option.label}
@@ -582,7 +582,7 @@ export function KitchenExplorer({
                       className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                         active
                           ? "border-emerald-brand bg-emerald-brand text-surface"
-                          : "border-[rgba(17,24,21,0.08)] bg-canvas text-ink hover:bg-subtle"
+                          : "border-hairline bg-canvas text-ink hover:bg-subtle"
                       }`}
                     >
                       {option.label}
@@ -595,7 +595,7 @@ export function KitchenExplorer({
         </div>
 
         {/* Live Result Summary Bar */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[rgba(17,24,21,0.08)] pt-3">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-3">
           <p
             aria-live="polite"
             data-testid="kitchen-results-count"
@@ -659,7 +659,7 @@ export function KitchenExplorer({
         ) : visibleKitchens.length === 0 ? (
           <div
             data-testid="kitchen-filter-empty"
-            className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-6 text-center sm:p-8"
+            className="rounded-[24px] border border-hairline bg-surface p-6 text-center sm:p-8"
           >
             <h3 className="font-display text-lg font-bold tracking-tight text-ink">
               Ei filter e kono kitchen pawa jayni

@@ -278,7 +278,7 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
       <section
         aria-labelledby="area-hero-heading"
         style={{ backgroundImage: "var(--grad-hero-mesh)" }}
-        className="border-b border-[rgba(17,24,21,0.08)]"
+        className="border-b border-hairline"
       >
         <div className="mx-auto w-full max-w-6xl px-4 pb-8 pt-4 sm:px-6 sm:pb-10 sm:pt-6">
           {/* Semantic Breadcrumb (>= 44px touch targets) */}
@@ -320,7 +320,7 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
           <div className="mt-3 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3 py-1 text-xs font-semibold text-[#065F46]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3 py-1 text-xs font-semibold text-emerald-badge">
                   <MapPin
                     className="h-3.5 w-3.5 text-emerald-brand"
                     strokeWidth={1.85}
@@ -329,7 +329,7 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
                   <span>{clusterLabel}</span>
                 </span>
 
-                <span className="tnum inline-flex items-center gap-1.5 rounded-full border border-[rgba(17,24,21,0.08)] bg-surface/90 px-3 py-1 text-xs font-semibold text-ink-secondary">
+                <span className="tnum inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface/90 px-3 py-1 text-xs font-semibold text-ink-secondary">
                   <ShieldCheck
                     className="h-3.5 w-3.5 text-emerald-brand"
                     strokeWidth={1.85}
@@ -379,7 +379,7 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
 
             {/* Right Porcelain Area Snapshot Card */}
             <div className="lg:col-span-4">
-              <div className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5">
+              <div className="rounded-[24px] border border-hairline bg-surface p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="text-xs font-semibold text-ink-muted">
@@ -418,17 +418,17 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
 
                 <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold">
                   {pricing.lowestMealPrice !== null ? (
-                    <span className="tnum inline-flex items-center rounded-full border border-[rgba(17,24,21,0.08)] bg-canvas px-3 py-1 text-ink">
+                    <span className="tnum inline-flex items-center rounded-full border border-hairline bg-canvas px-3 py-1 text-ink">
                       From ৳{pricing.lowestMealPrice}/meal
                     </span>
                   ) : (
-                    <span className="tnum inline-flex items-center rounded-full border border-[rgba(234,88,12,0.22)] bg-apricot-soft px-3 py-1 text-[#9A3412]">
+                    <span className="tnum inline-flex items-center rounded-full border border-[rgba(234,88,12,0.22)] bg-apricot-soft px-3 py-1 text-terracotta-ink">
                       10 votes unlocks launch
                     </span>
                   )}
 
                   {pricing.lowestDemoPrice !== null ? (
-                    <span className="tnum inline-flex items-center rounded-full border border-[rgba(234,88,12,0.22)] bg-apricot-soft px-3 py-1 text-[#9A3412]">
+                    <span className="tnum inline-flex items-center rounded-full border border-[rgba(234,88,12,0.22)] bg-apricot-soft px-3 py-1 text-terracotta-ink">
                       Demo from ৳{pricing.lowestDemoPrice}
                     </span>
                   ) : null}
@@ -440,7 +440,7 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
                   ) : null}
                 </div>
 
-                <div className="mt-4 flex flex-wrap gap-2 border-t border-[rgba(17,24,21,0.08)] pt-4">
+                <div className="mt-4 flex flex-wrap gap-2 border-t border-hairline pt-4">
                   <Link
                     href="/#main-content"
                     className="inline-flex min-h-[44px] min-w-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-emerald-brand px-4 py-2 text-xs font-semibold text-surface transition-colors duration-150 hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
@@ -460,7 +460,7 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
           {/* Nearby Cluster Neighborhood Quick-Switch Links (>= 44px touch targets) */}
           <nav
             aria-label={`Nearby neighborhoods in ${clusterLabel}`}
-            className="mt-6 border-t border-[rgba(17,24,21,0.08)] pt-5"
+            className="mt-6 border-t border-hairline pt-5"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs font-bold tracking-tight text-ink-secondary">
@@ -486,7 +486,7 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
                     className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
                       isCurrent
                         ? "border-emerald-brand bg-emerald-brand text-surface"
-                        : "border-[rgba(17,24,21,0.08)] bg-surface text-ink hover:border-[rgba(15,118,110,0.28)] hover:bg-mint-soft hover:text-emerald-deep"
+                        : "border-hairline bg-surface text-ink hover:border-[rgba(15,118,110,0.28)] hover:bg-mint-soft hover:text-emerald-deep"
                     }`}
                   >
                     <span>{nearby.name_en}</span>

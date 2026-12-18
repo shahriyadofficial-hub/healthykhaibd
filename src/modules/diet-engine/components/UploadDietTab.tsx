@@ -658,7 +658,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
         {/* 1. Zero-Wall Instant Meal Tag & Area Matcher */}
         <section
           aria-labelledby="diet-matcher-heading"
-          className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6"
+          className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6"
         >
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -695,7 +695,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
               id={areaSelectId}
               value={activeAreaSlug}
               onChange={(e) => setAreaSlug(e.target.value)}
-              className="mt-1.5 min-h-[44px] w-full rounded-[14px] border border-[rgba(17,24,21,0.12)] bg-canvas px-3.5 py-2.5 text-sm font-medium text-ink transition-colors focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-emerald-brand/20"
+              className="mt-1.5 min-h-[44px] w-full rounded-[14px] border border-hairline bg-canvas px-3.5 py-2.5 text-sm font-medium text-ink transition-colors focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-emerald-brand/20"
             >
               <option value="all">All Dhaka Neighborhoods</option>
               {areas.map((area) => (
@@ -738,8 +738,8 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                       isSelected
                         ? "border-emerald-brand bg-emerald-brand text-surface"
                         : disabled
-                          ? "cursor-not-allowed border-[rgba(17,24,21,0.06)] bg-subtle text-ink-muted opacity-60"
-                          : "border-[rgba(17,24,21,0.1)] bg-canvas text-ink hover:border-emerald-brand/40 hover:bg-mint-soft/50"
+                          ? "cursor-not-allowed border-hairline bg-subtle text-ink-muted opacity-60"
+                          : "border-hairline bg-canvas text-ink hover:border-emerald-brand/40 hover:bg-mint-soft/50"
                     }`}
                   >
                     {isSelected ? (
@@ -781,7 +781,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                     className={`tnum inline-flex min-h-[44px] items-center rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                       active
                         ? "border-[rgba(15,118,110,0.28)] bg-mint-soft text-emerald-deep"
-                        : "border-[rgba(17,24,21,0.08)] bg-canvas text-ink-secondary hover:bg-subtle hover:text-ink"
+                        : "border-hairline bg-canvas text-ink-secondary hover:bg-subtle hover:text-ink"
                     }`}
                   >
                     {preset.label}
@@ -795,7 +795,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
         {/* 2. Private Plan Upload & Cloud Vault Card */}
         <section
           aria-labelledby="diet-vault-heading"
-          className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6"
+          className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6"
         >
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -930,7 +930,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                     value={planTitle}
                     onChange={(e) => setPlanTitle(e.target.value)}
                     placeholder="e.g. Dr. Rahman's Fat Loss Chart"
-                    className="mt-1.5 min-h-[44px] w-full rounded-[14px] border border-[rgba(17,24,21,0.12)] bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-emerald-brand/20"
+                    className="mt-1.5 min-h-[44px] w-full rounded-[14px] border border-hairline bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-emerald-brand/20"
                   />
                 </div>
 
@@ -957,7 +957,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                       className={`rounded-[20px] border-2 border-dashed p-5 text-center transition-colors ${
                         isDragActive
                           ? "border-emerald-brand bg-mint-soft/70"
-                          : "border-[rgba(17,24,21,0.14)] bg-canvas hover:border-emerald-brand/50"
+                          : "border-hairline bg-canvas hover:border-emerald-brand/50"
                       }`}
                     >
                       <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-surface text-emerald-brand shadow-[0_2px_10px_rgba(17,24,21,0.06)]">
@@ -979,7 +979,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                         type="button"
                         disabled={isCompressing}
                         onClick={() => fileInputRef.current?.click()}
-                        className="mt-3.5 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[rgba(17,24,21,0.12)] bg-surface px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-emerald-brand/40 hover:text-emerald-brand touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                        className="mt-3.5 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-hairline bg-surface px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-emerald-brand/40 hover:text-emerald-brand touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
                       >
                         <span>Choose File</span>
                       </button>
@@ -1016,7 +1016,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                           setFileError(null);
                           setUploadError(null);
                         }}
-                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[rgba(17,24,21,0.08)] bg-surface text-ink-secondary transition-colors hover:border-danger/30 hover:text-danger touch-manipulation"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-hairline bg-surface text-ink-secondary transition-colors hover:border-danger/30 hover:text-danger touch-manipulation"
                       >
                         <Trash2 className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
                       </button>
@@ -1063,7 +1063,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
 
                       {pendingInbound ? (
                         <div className="mt-3.5 space-y-3">
-                          <div className="rounded-[14px] border border-[rgba(17,24,21,0.08)] bg-surface p-3">
+                          <div className="rounded-[14px] border border-hairline bg-surface p-3">
                             <p className="text-xs font-medium text-ink-secondary">
                               Send this code to HealthyKhai WhatsApp:
                             </p>
@@ -1089,7 +1089,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                             <button
                               type="button"
                               onClick={handleCopyNonce}
-                              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full border border-[rgba(17,24,21,0.12)] bg-surface px-4 py-2 text-xs font-semibold text-ink transition-colors hover:bg-subtle touch-manipulation"
+                              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full border border-hairline bg-surface px-4 py-2 text-xs font-semibold text-ink transition-colors hover:bg-subtle touch-manipulation"
                             >
                               {copiedNonce ? (
                                 <Check className="h-4 w-4 text-emerald-brand" aria-hidden="true" />
@@ -1161,7 +1161,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                               value={authName}
                               onChange={(e) => setAuthName(e.target.value)}
                               placeholder="e.g. Tanvir Hasan"
-                              className="mt-1 min-h-[44px] w-full rounded-[14px] border border-[rgba(17,24,21,0.12)] bg-surface px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:outline-none focus:ring-2 focus:ring-emerald-brand/20"
+                              className="mt-1 min-h-[44px] w-full rounded-[14px] border border-hairline bg-surface px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:outline-none focus:ring-2 focus:ring-emerald-brand/20"
                             />
                           </div>
 
@@ -1181,7 +1181,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                               value={authPhone}
                               onChange={(e) => setAuthPhone(e.target.value)}
                               placeholder="017XXXXXXXX বা ০১৭XXXXXXXX"
-                              className="tnum mt-1 min-h-[44px] w-full rounded-[14px] border border-[rgba(17,24,21,0.12)] bg-surface px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:outline-none focus:ring-2 focus:ring-emerald-brand/20"
+                              className="tnum mt-1 min-h-[44px] w-full rounded-[14px] border border-hairline bg-surface px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:outline-none focus:ring-2 focus:ring-emerald-brand/20"
                             />
                           </div>
 
@@ -1268,7 +1268,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
         aria-labelledby="matched-kitchens-heading"
         className="space-y-4 lg:col-span-7"
       >
-        <div className="flex flex-wrap items-end justify-between gap-3 rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface px-5 py-4">
+        <div className="flex flex-wrap items-end justify-between gap-3 rounded-[24px] border border-hairline bg-surface px-5 py-4">
           <div>
             <div className="flex items-center gap-2">
               <Utensils
@@ -1295,14 +1295,14 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
           </div>
 
           {activeAreaSlug !== "all" && exactAreaMatchCount === 0 && matchedResults.length > 0 ? (
-            <span className="rounded-full border border-[rgba(234,88,12,0.2)] bg-apricot-soft px-3 py-1 text-xs font-semibold text-[#9A3412]">
+            <span className="rounded-full border border-[rgba(234,88,12,0.2)] bg-apricot-soft px-3 py-1 text-xs font-semibold text-terracotta-ink">
               Showing nearest Dhaka alternatives
             </span>
           ) : null}
         </div>
 
         {matchedResults.length === 0 ? (
-          <div className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-6 text-center">
+          <div className="rounded-[24px] border border-hairline bg-surface p-6 text-center">
             <p className="font-display text-base font-bold text-ink">
               No active kitchens loaded yet
             </p>

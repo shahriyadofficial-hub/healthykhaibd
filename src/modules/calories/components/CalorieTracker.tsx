@@ -110,24 +110,24 @@ const INSIGHT_TONE_STYLES: Record<
   { badge: string; iconWrap: string; swap: string }
 > = {
   emerald: {
-    badge: "bg-mint-soft text-[#065F46]",
+    badge: "bg-mint-soft text-emerald-badge",
     iconWrap: "bg-mint-soft text-emerald-brand",
-    swap: "border-[rgba(15,118,110,0.16)] bg-mint-soft/70 text-[#065F46]",
+    swap: "border-[rgba(15,118,110,0.16)] bg-mint-soft/70 text-emerald-badge",
   },
   terracotta: {
-    badge: "bg-apricot-soft text-[#9A3412]",
-    iconWrap: "bg-apricot-soft text-[#9A3412]",
-    swap: "border-[rgba(234,88,12,0.18)] bg-apricot-soft/80 text-[#9A3412]",
+    badge: "bg-apricot-soft text-terracotta-ink",
+    iconWrap: "bg-apricot-soft text-terracotta-ink",
+    swap: "border-[rgba(234,88,12,0.18)] bg-apricot-soft/80 text-terracotta-ink",
   },
   mint: {
-    badge: "bg-mint-soft text-[#065F46]",
-    iconWrap: "bg-mint-soft text-[#065F46]",
-    swap: "border-[rgba(16,185,129,0.2)] bg-mint-soft/70 text-[#065F46]",
+    badge: "bg-mint-soft text-emerald-badge",
+    iconWrap: "bg-mint-soft text-emerald-badge",
+    swap: "border-[rgba(16,185,129,0.2)] bg-mint-soft/70 text-emerald-badge",
   },
   turmeric: {
-    badge: "bg-[#FEF3C7] text-[#92400E]",
-    iconWrap: "bg-[#FEF3C7] text-turmeric",
-    swap: "border-[rgba(217,119,6,0.2)] bg-[#FEF3C7]/60 text-[#92400E]",
+    badge: "bg-warn-soft text-warn-ink",
+    iconWrap: "bg-warn-soft text-turmeric",
+    swap: "border-[rgba(217,119,6,0.2)] bg-warn-soft/60 text-warn-ink",
   },
 };
 
@@ -573,7 +573,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
       {/* Editorial Daylight Header */}
       <section
         style={{ backgroundImage: "var(--grad-hero-mesh)" }}
-        className="border-b border-[rgba(17,24,21,0.08)] pb-6 pt-6 sm:pb-8 sm:pt-10"
+        className="border-b border-hairline pb-6 pt-6 sm:pb-8 sm:pt-10"
       >
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -590,7 +590,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 href="/"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[rgba(17,24,21,0.08)] bg-surface px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:border-emerald-brand/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-hairline bg-surface px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:border-emerald-brand/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
                 <SlidersHorizontal
                   className="h-3.5 w-3.5 text-emerald-brand"
@@ -606,7 +606,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                 className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold ${
                   authUser
                     ? "border-[rgba(15,118,110,0.2)] bg-mint-soft text-emerald-deep"
-                    : "border-[rgba(17,24,21,0.08)] bg-subtle text-ink-secondary"
+                    : "border-hairline bg-subtle text-ink-secondary"
                 }`}
               >
                 {authUser ? (
@@ -645,7 +645,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
         <section
           aria-label="7-day calorie history strip"
           data-testid="calorie-week-strip"
-          className="flex items-center justify-between gap-1.5 overflow-x-auto rounded-[22px] border border-[rgba(17,24,21,0.08)] bg-surface p-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex items-center justify-between gap-1.5 overflow-x-auto rounded-[22px] border border-hairline bg-surface p-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {weekDates.map((dStr) => {
             const dayLogs = dStr === dateKey ? loggedItems : getClientLogsSnapshot(dStr);
@@ -665,7 +665,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                 aria-pressed={isSelected}
                 className={`flex min-h-[56px] min-w-[48px] flex-1 flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-1.5 text-center transition-colors touch-manipulation ${
                   isSelected
-                    ? "border-emerald-brand bg-mint-soft text-[#065F46]"
+                    ? "border-emerald-brand bg-mint-soft text-emerald-badge"
                     : "border-transparent bg-canvas text-ink-secondary hover:bg-subtle"
                 }`}
               >
@@ -775,7 +775,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
           {/* Today's Logged Plate */}
           <section
             aria-label="Today's Logged Meals"
-            className="flex min-w-0 flex-col rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6 lg:col-span-5"
+            className="flex min-w-0 flex-col rounded-[24px] border border-hairline bg-surface p-5 sm:p-6 lg:col-span-5"
           >
             <div className="flex items-center justify-between gap-2">
               <div>
@@ -795,7 +795,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
             </div>
 
             {loggedItems.length === 0 ? (
-              <div className="mt-4 flex flex-1 flex-col justify-between rounded-2xl border border-dashed border-[rgba(17,24,21,0.12)] bg-canvas p-4">
+              <div className="mt-4 flex flex-1 flex-col justify-between rounded-2xl border border-dashed border-hairline bg-canvas p-4">
                 <div>
                   <p className="bangla-safe text-sm font-medium text-ink">
                     Ajk ekhono kono khabar log koren ni.
@@ -811,7 +811,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                       key={food.id}
                       type="button"
                       onClick={() => handleLogFood(food, 1)}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[rgba(17,24,21,0.08)] bg-surface px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:border-emerald-brand hover:bg-mint-soft hover:text-emerald-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-hairline bg-surface px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:border-emerald-brand hover:bg-mint-soft hover:text-emerald-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
                     >
                       <Plus
                         className="h-3.5 w-3.5 text-emerald-brand"
@@ -834,14 +834,14 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2, ease: EASE_OUT_APPLE }}
-                      className="flex items-center justify-between gap-2 rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas px-3.5 py-2.5"
+                      className="flex items-center justify-between gap-2 rounded-2xl border border-hairline bg-canvas px-3.5 py-2.5"
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span className="truncate text-sm font-semibold text-ink">
                             {entry.foodName}
                           </span>
-                          <span className="tnum rounded-full bg-mint-soft px-2 py-0.5 text-[11px] font-bold text-[#065F46]">
+                          <span className="tnum rounded-full bg-mint-soft px-2 py-0.5 text-[11px] font-bold text-emerald-badge">
                             {formatServingBadge(entry.servings)}
                           </span>
                         </div>
@@ -900,8 +900,8 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                   data-testid={`meal-slot-${slot.id}`}
                   className={`flex min-h-[64px] items-center justify-between gap-2 rounded-[20px] border px-3.5 py-2.5 text-left transition-colors touch-manipulation ${
                     isActiveSlot
-                      ? "border-emerald-brand bg-mint-soft/75 text-[#065F46]"
-                      : "border-[rgba(17,24,21,0.08)] bg-surface text-ink hover:bg-subtle"
+                      ? "border-emerald-brand bg-mint-soft/75 text-emerald-badge"
+                      : "border-hairline bg-surface text-ink hover:bg-subtle"
                   }`}
                 >
                   <span className="min-w-0">
@@ -924,7 +924,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
           <section
             aria-label="Daily water tracker"
             data-testid="water-tracker-card"
-            className="flex items-center justify-between gap-3 rounded-[20px] border border-[rgba(17,24,21,0.08)] bg-surface px-4 py-3 lg:col-span-4"
+            className="flex items-center justify-between gap-3 rounded-[20px] border border-hairline bg-surface px-4 py-3 lg:col-span-4"
           >
             <div className="flex items-center gap-2.5">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-mint-soft text-emerald-brand">
@@ -932,7 +932,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
               </span>
               <div>
                 <h3 className="font-display text-xs font-bold text-ink">Water Intake</h3>
-                <p className="tnum text-sm font-extrabold text-[#065F46]">
+                <p className="tnum text-sm font-extrabold text-emerald-badge">
                   {waterGlasses} / 8 glasses
                 </p>
               </div>
@@ -942,7 +942,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                 type="button"
                 aria-label="Decrease water by 1 glass"
                 onClick={() => handleWaterUpdate(waterGlasses - 1)}
-                className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[rgba(17,24,21,0.1)] bg-canvas text-ink touch-manipulation"
+                className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-canvas text-ink touch-manipulation"
               >
                 <Minus className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -974,7 +974,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
               </p>
             </div>
 
-            <label className="inline-flex min-h-[44px] w-fit shrink-0 cursor-pointer items-center gap-2 rounded-full border border-[rgba(234,88,12,0.24)] bg-apricot-soft px-4 py-2 text-xs font-bold text-[#9A3412] transition-colors hover:bg-apricot-soft/80">
+            <label className="inline-flex min-h-[44px] w-fit shrink-0 cursor-pointer items-center gap-2 rounded-full border border-[rgba(234,88,12,0.24)] bg-apricot-soft px-4 py-2 text-xs font-bold text-terracotta-ink transition-colors hover:bg-apricot-soft/80">
               {snapBusy ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
               ) : (
@@ -1003,7 +1003,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
               value={quickTypeInput}
               onChange={(e) => setQuickTypeInput(e.target.value)}
               placeholder="e.g. 2 atta ruti, 1 dim bhaji, dudh cha…"
-              className="min-h-[44px] min-w-0 flex-1 rounded-full border border-[rgba(17,24,21,0.12)] bg-canvas px-4 text-base font-medium text-ink placeholder:text-ink-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+              className="min-h-[44px] min-w-0 flex-1 rounded-full border border-hairline bg-canvas px-4 text-base font-medium text-ink placeholder:text-ink-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
             />
             <button
               type="button"
@@ -1024,7 +1024,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
               {quickParsedMatches.map((mItem, idx) => (
                 <span
                   key={`${mItem.food.id}-${idx}`}
-                  className="tnum inline-flex items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3 py-1 text-xs font-bold text-[#065F46]"
+                  className="tnum inline-flex items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3 py-1 text-xs font-bold text-emerald-badge"
                 >
                   <span>
                     {mItem.servings}x {mItem.food.nameEn}
@@ -1039,7 +1039,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
         {/* Deshi 85+ Food Lookup & 1-Tap Logger */}
         <section
           aria-label="Deshi Food Calorie Lookup"
-          className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-4 sm:p-6"
+          className="rounded-[24px] border border-hairline bg-surface p-4 sm:p-6"
         >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -1061,7 +1061,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
               <div
                 role="group"
                 aria-label="Serving size multiplier"
-                className="inline-flex items-center gap-1 rounded-full border border-[rgba(17,24,21,0.08)] bg-subtle p-1"
+                className="inline-flex items-center gap-1 rounded-full border border-hairline bg-subtle p-1"
               >
                 {SERVING_OPTIONS.map((multiplier) => {
                   const isActive = selectedServing === multiplier;
@@ -1109,7 +1109,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Search bhat, singara, dim, cha, oats, ভাত, ডিম..."
                 autoComplete="off"
-                className="min-h-[48px] w-full rounded-2xl border border-[rgba(17,24,21,0.1)] bg-canvas py-3 pl-11 pr-12 text-base text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
+                className="min-h-[48px] w-full rounded-2xl border border-hairline bg-canvas py-3 pl-11 pr-12 text-base text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-emerald-brand/25"
               />
               {searchQuery.length > 0 && (
                 <button
@@ -1142,7 +1142,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                 className={`tnum inline-flex min-h-[44px] shrink-0 items-center rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
                   selectedCategory === "all"
                     ? "border-emerald-brand bg-emerald-brand text-surface"
-                    : "border-[rgba(17,24,21,0.08)] bg-canvas text-ink-secondary hover:border-emerald-brand/40 hover:text-ink"
+                    : "border-hairline bg-canvas text-ink-secondary hover:border-emerald-brand/40 hover:text-ink"
                 }`}
               >
                 All ({DESHI_FOODS.length})
@@ -1160,7 +1160,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                     className={`inline-flex min-h-[44px] shrink-0 items-center rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
                       isSelected
                         ? "border-emerald-brand bg-emerald-brand text-surface"
-                        : "border-[rgba(17,24,21,0.08)] bg-canvas text-ink-secondary hover:border-emerald-brand/40 hover:text-ink"
+                        : "border-hairline bg-canvas text-ink-secondary hover:border-emerald-brand/40 hover:text-ink"
                     }`}
                   >
                     {category.shortLabel}
@@ -1191,7 +1191,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
           </div>
 
           {visibleFoods.length === 0 ? (
-            <div className="mt-4 rounded-2xl border border-dashed border-[rgba(17,24,21,0.12)] bg-canvas p-6 text-center">
+            <div className="mt-4 rounded-2xl border border-dashed border-hairline bg-canvas p-6 text-center">
               <p className="bangla-safe text-sm font-semibold text-ink">
                 &ldquo;{searchQuery}&rdquo; diye kono deshi food khuje pawa jayni.
               </p>
@@ -1215,7 +1215,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                   return (
                     <article
                       key={food.id}
-                      className="flex flex-col justify-between gap-3 rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas p-4 transition-colors hover:border-[rgba(15,118,110,0.22)]"
+                      className="flex flex-col justify-between gap-3 rounded-2xl border border-hairline bg-canvas p-4 transition-colors hover:border-[rgba(15,118,110,0.22)]"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0 flex-1">
@@ -1268,7 +1268,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                       {/* Macro Strip */}
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="tnum flex flex-wrap items-center gap-1.5 text-xs">
-                          <span className="rounded-full bg-apricot-soft px-2.5 py-1 font-bold text-[#9A3412]">
+                          <span className="rounded-full bg-apricot-soft px-2.5 py-1 font-bold text-terracotta-ink">
                             {scaled.caloriesKcal} kcal
                           </span>
                           <span className="rounded-full bg-mint-soft px-2.5 py-1 font-semibold text-emerald-deep">
@@ -1311,7 +1311,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                   <button
                     type="button"
                     onClick={() => setShowAllFoods((prev) => !prev)}
-                    className="tnum inline-flex min-h-[44px] items-center justify-center rounded-full border border-[rgba(17,24,21,0.12)] bg-canvas px-6 text-sm font-semibold text-ink transition-colors hover:border-emerald-brand hover:bg-mint-soft hover:text-emerald-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                    className="tnum inline-flex min-h-[44px] items-center justify-center rounded-full border border-hairline bg-canvas px-6 text-sm font-semibold text-ink transition-colors hover:border-emerald-brand hover:bg-mint-soft hover:text-emerald-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
                   >
                     {showAllFoods
                       ? "Show fewer foods"
@@ -1340,7 +1340,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                 type="button"
                 onClick={() => scrollInsightsBy("prev")}
                 aria-label="Previous health insight"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[rgba(17,24,21,0.1)] bg-surface text-ink transition-colors hover:border-emerald-brand hover:text-emerald-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-surface text-ink transition-colors hover:border-emerald-brand hover:text-emerald-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
                 <ChevronLeft className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
               </button>
@@ -1348,7 +1348,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                 type="button"
                 onClick={() => scrollInsightsBy("next")}
                 aria-label="Next health insight"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[rgba(17,24,21,0.1)] bg-surface text-ink transition-colors hover:border-emerald-brand hover:text-emerald-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-surface text-ink transition-colors hover:border-emerald-brand hover:text-emerald-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
                 <ChevronRight className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
               </button>
@@ -1368,7 +1368,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                 return (
                   <article
                     key={insight.id}
-                    className="flex w-[82vw] max-w-[330px] shrink-0 snap-start flex-col justify-between rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:w-[330px]"
+                    className="flex w-[82vw] max-w-[330px] shrink-0 snap-start flex-col justify-between rounded-[24px] border border-hairline bg-surface p-5 sm:w-[330px]"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
@@ -1426,7 +1426,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
             </Link>
             <Link
               href="/diet"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[rgba(17,24,21,0.12)] bg-surface px-5 text-sm font-semibold text-ink transition-colors hover:border-emerald-brand hover:text-emerald-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-hairline bg-surface px-5 text-sm font-semibold text-ink transition-colors hover:border-emerald-brand hover:text-emerald-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
             >
               Build Free Diet Plan
             </Link>

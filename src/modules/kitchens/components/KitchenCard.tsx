@@ -79,7 +79,7 @@ function EditorialMealPlaceholder({ kitchenName }: { kitchenName: string }) {
     <div
       role="img"
       aria-label={`${kitchenName} homemade meal preview`}
-      className="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#FAF9F6] via-[#ECFDF5] to-[#FFF7ED]"
+      className="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-canvas via-mint-soft to-apricot-soft"
     >
       <svg
         viewBox="0 0 320 200"
@@ -199,10 +199,10 @@ export function KitchenCard({
         y: { duration: 0.32, ease: EASE_OUT_APPLE, delay: staggerDelay },
       }}
       data-testid={`kitchen-card-${kitchen.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[rgba(17,24,21,0.08)] bg-surface transition-colors duration-200 hover:border-[rgba(15,118,110,0.24)]"
+      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-hairline bg-surface transition-colors duration-200 hover:border-[rgba(15,118,110,0.24)]"
     >
       {/* Top 16:10 food photography container — fixed aspect prevents CLS on Dhaka 4G */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EFECE6]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-subtle">
         {showImage && imageSrc ? (
           // Standard img handles both local SVG placeholders and remote Supabase/Cloudinary WebP cleanly.
           // eslint-disable-next-line @next/next/no-img-element
@@ -278,7 +278,7 @@ export function KitchenCard({
               </span>
             </span>
           ) : (
-            <span className="inline-flex shrink-0 items-center rounded-full bg-mint-soft px-2.5 py-1 text-xs font-semibold text-[#065F46]">
+            <span className="inline-flex shrink-0 items-center rounded-full bg-mint-soft px-2.5 py-1 text-xs font-semibold text-emerald-badge">
               New
             </span>
           )}
@@ -313,13 +313,13 @@ export function KitchenCard({
           {visibleTags.map((tag) => (
             <span
               key={tag}
-              className="inline-flex items-center rounded-full border border-[rgba(17,24,21,0.08)] bg-canvas px-2.5 py-1 text-xs font-semibold text-ink-secondary"
+              className="inline-flex items-center rounded-full border border-hairline bg-canvas px-2.5 py-1 text-xs font-semibold text-ink-secondary"
             >
               {formatDietTag(tag)}
             </span>
           ))}
           {matchesOjonGoal ? (
-            <span className="inline-flex items-center rounded-full bg-mint-soft px-2.5 py-1 text-xs font-semibold text-[#065F46]">
+            <span className="inline-flex items-center rounded-full bg-mint-soft px-2.5 py-1 text-xs font-semibold text-emerald-badge">
               Goal Match
             </span>
           ) : null}
@@ -327,7 +327,7 @@ export function KitchenCard({
 
         {/* Price anchor + >= 44px CTA footer */}
         <div className="mt-auto pt-4">
-          <div className="flex items-center justify-between gap-3 border-t border-[rgba(17,24,21,0.08)] pt-4">
+          <div className="flex items-center justify-between gap-3 border-t border-hairline pt-4">
             <div>
               <p className="text-[11px] font-medium text-ink-muted">
                 Starting from

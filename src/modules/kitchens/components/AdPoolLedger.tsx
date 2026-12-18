@@ -338,7 +338,7 @@ function AdPoolCycleCard({
   const kitchenCount = cycle.participating_kitchens.length;
 
   return (
-    <article className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 shadow-[0_2px_12px_rgba(17,24,21,0.03)] sm:p-6">
+    <article className="rounded-[24px] border border-hairline bg-surface p-5 shadow-[0_2px_12px_rgba(17,24,21,0.03)] sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
@@ -346,7 +346,7 @@ function AdPoolCycleCard({
               {clusterMeta.fullLabel}
             </span>
             {isSamplePreview ? (
-              <span className="inline-flex items-center rounded-full border border-[rgba(234,88,12,0.2)] bg-apricot-soft px-3 py-1 text-xs font-semibold text-[#9A3412]">
+              <span className="inline-flex items-center rounded-full border border-[rgba(234,88,12,0.2)] bg-apricot-soft px-3 py-1 text-xs font-semibold text-terracotta-ink">
                 [SAMPLE] Layout Preview
               </span>
             ) : null}
@@ -374,7 +374,7 @@ function AdPoolCycleCard({
               <ExternalLink className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
             </a>
           ) : (
-            <span className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[rgba(17,24,21,0.08)] bg-canvas px-4 text-xs font-medium text-ink-muted">
+            <span className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-hairline bg-canvas px-4 text-xs font-medium text-ink-muted">
               <FileCheck2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
               <span>
                 {isSamplePreview
@@ -387,7 +387,7 @@ function AdPoolCycleCard({
       </div>
 
       {isSamplePreview ? (
-        <p className="mt-3 rounded-2xl border border-[rgba(234,88,12,0.16)] bg-apricot-soft px-3.5 py-2.5 text-xs leading-relaxed text-[#7C2D12]">
+        <p className="mt-3 rounded-2xl border border-[rgba(234,88,12,0.16)] bg-apricot-soft px-3.5 py-2.5 text-xs leading-relaxed text-terracotta-ink">
           Sample format preview only, actual weekly pool spend and per-kitchen
           contributions are published here only when a Dhaka cluster cycle goes
           live.
@@ -416,7 +416,7 @@ function AdPoolCycleCard({
           <dt className="text-[11px] font-medium text-ink-secondary">
             Cost-Per-Lead
           </dt>
-          <dd className="tnum mt-1 font-display text-lg font-extrabold text-[#9A3412]">
+          <dd className="tnum mt-1 font-display text-lg font-extrabold text-terracotta-ink">
             {cycleCpl !== null ? formatBdt(cycleCpl) : "N/A"}
           </dd>
         </div>
@@ -456,7 +456,7 @@ function AdPoolCycleCard({
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2, ease: EASE_OUT_APPLE }}
-            className="mt-3 overflow-hidden rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas"
+            className="mt-3 overflow-hidden rounded-2xl border border-hairline bg-canvas"
           >
             {cycle.participating_kitchens.length === 0 ? (
               <p className="px-4 py-3 text-xs text-ink-muted">
@@ -582,7 +582,7 @@ export function AdPoolLedger({ cycles }: AdPoolLedgerProps) {
       className="space-y-6"
     >
       {/* Cluster Filter Bar (>= 44px touch targets, wraps cleanly on 390px mobile) */}
-      <div className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-4 sm:p-5">
+      <div className="rounded-[24px] border border-hairline bg-surface p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2
@@ -595,7 +595,7 @@ export function AdPoolLedger({ cycles }: AdPoolLedgerProps) {
               {selectedClusterMeta.zones}
             </p>
           </div>
-          <span className="tnum inline-flex w-fit items-center rounded-full border border-[rgba(17,24,21,0.08)] bg-canvas px-3 py-1 text-xs font-semibold text-ink-secondary">
+          <span className="tnum inline-flex w-fit items-center rounded-full border border-hairline bg-canvas px-3 py-1 text-xs font-semibold text-ink-secondary">
             {filteredCycles.length}{" "}
             {filteredCycles.length === 1 ? "cycle" : "cycles"} published
           </span>
@@ -617,7 +617,7 @@ export function AdPoolLedger({ cycles }: AdPoolLedgerProps) {
                 className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-4 text-sm font-semibold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                   isSelected
                     ? "border border-emerald-brand bg-emerald-brand text-surface"
-                    : "border border-[rgba(17,24,21,0.1)] bg-canvas text-ink-secondary hover:bg-subtle hover:text-ink"
+                    : "border border-hairline bg-canvas text-ink-secondary hover:bg-subtle hover:text-ink"
                 }`}
               >
                 {cluster.label}
@@ -632,7 +632,7 @@ export function AdPoolLedger({ cycles }: AdPoolLedgerProps) {
         aria-label="Co-Op Meta Ad pool aggregate metrics"
         className="grid grid-cols-1 gap-3.5 sm:grid-cols-3"
       >
-        <div className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5">
+        <div className="rounded-[24px] border border-hairline bg-surface p-5">
           <dt className="text-xs font-semibold text-ink-secondary">
             Total Cluster Spend
           </dt>
@@ -645,7 +645,7 @@ export function AdPoolLedger({ cycles }: AdPoolLedgerProps) {
           </p>
         </div>
 
-        <div className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5">
+        <div className="rounded-[24px] border border-hairline bg-surface p-5">
           <dt className="text-xs font-semibold text-ink-secondary">
             Total WhatsApp Reveals Generated
           </dt>
@@ -657,11 +657,11 @@ export function AdPoolLedger({ cycles }: AdPoolLedgerProps) {
           </p>
         </div>
 
-        <div className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5">
+        <div className="rounded-[24px] border border-hairline bg-surface p-5">
           <dt className="text-xs font-semibold text-ink-secondary">
             Avg Cost-Per-Lead
           </dt>
-          <dd className="tnum mt-2 font-display text-3xl font-extrabold tracking-tight text-[#9A3412]">
+          <dd className="tnum mt-2 font-display text-3xl font-extrabold tracking-tight text-terracotta-ink">
             {metrics.avgCostPerLeadBdt !== null
               ? formatBdt(metrics.avgCostPerLeadBdt)
               : "N/A"}
@@ -677,7 +677,7 @@ export function AdPoolLedger({ cycles }: AdPoolLedgerProps) {
       {/* Ledger Feed: Live Cycles OR Honest Empty State (+ Optional Sample Layout Preview) */}
       {cycles.length === 0 ? (
         <div className="space-y-4">
-          <div className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-6 sm:p-8">
+          <div className="rounded-[24px] border border-hairline bg-surface p-6 sm:p-8">
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.18)] bg-mint-soft px-3 py-1 text-xs font-semibold text-emerald-deep">
                 <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -707,7 +707,7 @@ export function AdPoolLedger({ cycles }: AdPoolLedgerProps) {
                   type="button"
                   aria-expanded={showSamplePreview}
                   onClick={() => setShowSamplePreview((prev) => !prev)}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[rgba(17,24,21,0.12)] bg-canvas px-5 text-sm font-semibold text-ink transition-colors hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-hairline bg-canvas px-5 text-sm font-semibold text-ink transition-colors hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 >
                   <Eye className="h-4 w-4 shrink-0 text-emerald-brand" strokeWidth={1.75} />
                   <span>
@@ -730,7 +730,7 @@ export function AdPoolLedger({ cycles }: AdPoolLedgerProps) {
           ) : null}
         </div>
       ) : filteredCycles.length === 0 ? (
-        <div className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-6 sm:p-8">
+        <div className="rounded-[24px] border border-hairline bg-surface p-6 sm:p-8">
           <h3 className="font-display text-lg font-bold tracking-tight text-ink">
             No published cycles for {selectedClusterMeta.label} yet
           </h3>
@@ -748,7 +748,7 @@ export function AdPoolLedger({ cycles }: AdPoolLedgerProps) {
             </button>
             <Link
               href="/list-your-kitchen"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[rgba(17,24,21,0.12)] bg-canvas px-5 text-sm font-semibold text-ink transition-colors hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-hairline bg-canvas px-5 text-sm font-semibold text-ink transition-colors hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             >
               List Your Kitchen
             </Link>
@@ -768,7 +768,7 @@ export function AdPoolLedger({ cycles }: AdPoolLedgerProps) {
       )}
 
       {/* Partner Onboarding Callout + Phase 1 Operational Boundary */}
-      <div className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6">
+      <div className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-xs font-semibold text-emerald-brand">

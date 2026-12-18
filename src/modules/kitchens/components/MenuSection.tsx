@@ -109,7 +109,7 @@ export function KitchenHeroMedia({
   const isTasted = verificationTier === "tasted";
 
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-[#EFECE6]">
+    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[24px] border border-hairline bg-subtle">
       {!imageError ? (
         // Standard img handles both local SVG editorial placeholders and remote Supabase/Cloudinary WebP cleanly.
         // eslint-disable-next-line @next/next/no-img-element
@@ -124,7 +124,7 @@ export function KitchenHeroMedia({
         <div
           role="img"
           aria-label={`${kitchenName} homemade meal preview`}
-          className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#FAF9F6] via-[#ECFDF5] to-[#FFF7ED]"
+          className="flex h-full w-full items-center justify-center bg-gradient-to-br from-canvas via-mint-soft to-apricot-soft"
         >
           <svg
             viewBox="0 0 320 200"
@@ -290,7 +290,7 @@ export function MenuSection({
   return (
     <section
       aria-labelledby="kitchen-menu-heading"
-      className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6"
+      className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6"
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
@@ -310,13 +310,13 @@ export function MenuSection({
           <Link
             href="/subscriptions"
             prefetch={false}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.22)] bg-apricot-soft/75 px-3.5 py-1.5 text-xs font-semibold text-[#9A3412] transition-colors hover:bg-apricot-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.22)] bg-apricot-soft/75 px-3.5 py-1.5 text-xs font-semibold text-terracotta-ink transition-colors hover:bg-apricot-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
             <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Upcoming: Weekly/Monthly Custom Dates</span>
           </Link>
 
-          <span className="tnum inline-flex items-center rounded-full border border-[rgba(17,24,21,0.08)] bg-canvas px-3 py-1 text-xs font-semibold text-ink-secondary">
+          <span className="tnum inline-flex items-center rounded-full border border-hairline bg-canvas px-3 py-1 text-xs font-semibold text-ink-secondary">
             {sortedItems.length}{" "}
             {sortedItems.length === 1 ? "meal option" : "meal options"}
           </span>
@@ -343,7 +343,7 @@ export function MenuSection({
               className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                 isActive
                   ? "border-emerald-brand bg-emerald-brand text-surface"
-                  : "border-[rgba(17,24,21,0.08)] bg-canvas text-ink-secondary hover:border-[rgba(15,118,110,0.28)] hover:bg-mint-soft hover:text-emerald-deep"
+                  : "border-hairline bg-canvas text-ink-secondary hover:border-[rgba(15,118,110,0.28)] hover:bg-mint-soft hover:text-emerald-deep"
               }`}
             >
               <span>{tab.label}</span>
@@ -379,7 +379,7 @@ export function MenuSection({
                     ? "border-emerald-brand bg-mint-soft/45"
                     : isDemo
                       ? "border-[rgba(234,88,12,0.22)] bg-apricot-soft/40"
-                      : "border-[rgba(17,24,21,0.08)] bg-canvas/70"
+                      : "border-hairline bg-canvas/70"
                 }`}
               >
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -388,15 +388,15 @@ export function MenuSection({
                       <span
                         className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold ${
                           isDemo
-                            ? "border border-[rgba(234,88,12,0.24)] bg-apricot-soft text-[#9A3412]"
-                            : "border border-[rgba(15,118,110,0.18)] bg-mint-soft text-[#065F46]"
+                            ? "border border-[rgba(234,88,12,0.24)] bg-apricot-soft text-terracotta-ink"
+                            : "border border-[rgba(15,118,110,0.18)] bg-mint-soft text-emerald-badge"
                         }`}
                       >
                         {CATEGORY_LABELS[item.category]}
                       </span>
 
                       {item.calories_est !== null ? (
-                        <span className="tnum inline-flex items-center gap-1 rounded-full border border-[rgba(17,24,21,0.08)] bg-surface px-2.5 py-0.5 text-xs font-semibold text-ink-secondary">
+                        <span className="tnum inline-flex items-center gap-1 rounded-full border border-hairline bg-surface px-2.5 py-0.5 text-xs font-semibold text-ink-secondary">
                           <Flame
                             className="h-3.5 w-3.5 text-terracotta"
                             strokeWidth={1.8}
@@ -407,7 +407,7 @@ export function MenuSection({
                       ) : null}
 
                       {item.protein_g_est !== null ? (
-                        <span className="tnum inline-flex items-center gap-1 rounded-full border border-[rgba(15,118,110,0.18)] bg-surface px-2.5 py-0.5 text-xs font-semibold text-[#065F46]">
+                        <span className="tnum inline-flex items-center gap-1 rounded-full border border-[rgba(15,118,110,0.18)] bg-surface px-2.5 py-0.5 text-xs font-semibold text-emerald-badge">
                           <Utensils
                             className="h-3.5 w-3.5 text-emerald-brand"
                             strokeWidth={1.8}
@@ -430,7 +430,7 @@ export function MenuSection({
                   </div>
 
                   {/* Price Anchor + Package Selection Action (>= 44px touch target) */}
-                  <div className="flex flex-row items-center justify-between gap-3 border-t border-[rgba(17,24,21,0.08)] pt-3 sm:min-w-[172px] sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
+                  <div className="flex flex-row items-center justify-between gap-3 border-t border-hairline pt-3 sm:min-w-[172px] sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
                     <div className="text-left sm:text-right">
                       <p className="tnum font-display text-2xl font-extrabold tracking-tight text-ink">
                         ৳{item.price_bdt}
@@ -471,7 +471,7 @@ export function MenuSection({
           })}
         </div>
       ) : (
-        <div className="mt-5 rounded-[20px] border border-[rgba(17,24,21,0.08)] bg-canvas p-5 text-center">
+        <div className="mt-5 rounded-[20px] border border-hairline bg-canvas p-5 text-center">
           <p className="font-display text-base font-bold text-ink">
             No {activeTab} items listed online yet
           </p>
@@ -483,7 +483,7 @@ export function MenuSection({
             <button
               type="button"
               onClick={() => setActiveTab("all")}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[rgba(17,24,21,0.12)] bg-surface px-4 py-2 text-xs font-semibold text-ink transition-colors duration-150 hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-surface px-4 py-2 text-xs font-semibold text-ink transition-colors duration-150 hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
               Show All Menu Items
             </button>
@@ -593,7 +593,7 @@ export function MaskedWhatsAppCta({
       <aside
         id="unlock-whatsapp"
         aria-labelledby="unlock-whatsapp-heading"
-        className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6"
+        className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6"
       >
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -610,17 +610,17 @@ export function MaskedWhatsAppCta({
             </p>
           </div>
 
-          <span className="inline-flex items-center rounded-full bg-mint-soft px-3 py-1 text-xs font-semibold text-[#065F46]">
+          <span className="inline-flex items-center rounded-full bg-mint-soft px-3 py-1 text-xs font-semibold text-emerald-badge">
             {slotSummary}
           </span>
         </div>
 
         {demoOfferText ? (
           <div className="mt-3 rounded-[16px] border border-[rgba(234,88,12,0.2)] bg-apricot-soft px-3.5 py-2.5">
-            <p className="tnum text-xs font-bold text-[#9A3412]">
+            <p className="tnum text-xs font-bold text-terracotta-ink">
               {demoOfferText}
             </p>
-            <p className="mt-0.5 bangla-safe text-xs text-[#7C2D12]">
+            <p className="mt-0.5 bangla-safe text-xs text-terracotta-ink">
               Unlock WhatsApp to get your unique Demo Code for direct order.
             </p>
           </div>
@@ -629,19 +629,19 @@ export function MaskedWhatsAppCta({
         {selectedPackage ? (
           <div className="mt-3 flex items-center justify-between gap-2 rounded-[16px] border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3.5 py-2.5 text-xs">
             <div className="min-w-0 flex-1">
-              <p className="font-bold text-[#065F46]">Selected plan</p>
+              <p className="font-bold text-emerald-badge">Selected plan</p>
               <p className="truncate text-ink-secondary">
                 {selectedPackage.itemName}
               </p>
             </div>
-            <span className="tnum shrink-0 font-bold text-[#065F46]">
+            <span className="tnum shrink-0 font-bold text-emerald-badge">
               ৳{selectedPackage.priceBdt}
             </span>
           </div>
         ) : null}
 
         {/* Masked WhatsApp Number Preview (ZERO real or seeded phone digits) */}
-        <div className="mt-4 rounded-[18px] border border-[rgba(17,24,21,0.08)] bg-canvas px-4 py-3">
+        <div className="mt-4 rounded-[18px] border border-hairline bg-canvas px-4 py-3">
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-secondary">
               <Lock
@@ -683,7 +683,7 @@ export function MaskedWhatsAppCta({
           fallback for Facebook browser.
         </p>
 
-        <div className="mt-4 border-t border-[rgba(17,24,21,0.08)] pt-3.5 text-xs text-ink-secondary">
+        <div className="mt-4 border-t border-hairline pt-3.5 text-xs text-ink-secondary">
           <p className="font-semibold text-ink">
             Direct order · Pay via bKash, Nagad, or COD
           </p>

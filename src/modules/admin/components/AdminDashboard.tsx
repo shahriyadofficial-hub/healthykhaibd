@@ -679,7 +679,7 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
           <p
             className={`mt-0.5 text-xs ${
               flaggedKitchensCount > 0 || pendingApplicationsCount > 0
-                ? "font-semibold text-[#9A3412]"
+                ? "font-semibold text-terracotta-ink"
                 : "text-ink-secondary"
             }`}
           >
@@ -867,7 +867,7 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
                           </span>
                         )}
                         {review.hygieneFlag ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-apricot-soft px-2.5 py-1 text-xs font-semibold text-[#9A3412]">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-apricot-soft px-2.5 py-1 text-xs font-semibold text-terracotta-ink">
                             <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
                             Hygiene flag
                           </span>
@@ -943,7 +943,7 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
                             type="button"
                             disabled={isBusy}
                             onClick={() => handleModerateReview(review.id, "reject")}
-                            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full border border-terracotta/40 bg-apricot-soft px-4 py-2 text-sm font-semibold text-[#9A3412] transition-colors hover:bg-terracotta hover:text-surface disabled:opacity-50 sm:flex-none"
+                            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full border border-terracotta/40 bg-apricot-soft px-4 py-2 text-sm font-semibold text-terracotta-ink transition-colors hover:bg-terracotta hover:text-surface disabled:opacity-50 sm:flex-none"
                           >
                             <X className="h-4 w-4" aria-hidden="true" />
                             <span>Reject</span>
@@ -1006,7 +1006,7 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
                 kitchenFilter === "pending"
                   ? "border-terracotta bg-terracotta text-surface"
                   : pendingApplicationsCount > 0
-                    ? "border-terracotta/40 bg-apricot-soft text-[#9A3412] hover:bg-apricot-soft/80"
+                    ? "border-terracotta/40 bg-apricot-soft text-terracotta-ink hover:bg-apricot-soft/80"
                     : "border-ink/15 bg-surface text-ink-secondary hover:bg-subtle"
               }`}
             >
@@ -1319,7 +1319,7 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
                             className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                               kitchen.isActive
                                 ? "bg-mint-soft text-emerald-deep"
-                                : "bg-apricot-soft text-[#9A3412]"
+                                : "bg-apricot-soft text-terracotta-ink"
                             }`}
                           >
                             {kitchen.isActive ? "Live" : "Pending Application / Draft"}
@@ -1378,7 +1378,7 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
                           onClick={() => handleToggleKitchenActive(kitchen)}
                           className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-colors disabled:opacity-50 ${
                             kitchen.isActive
-                              ? "border border-terracotta/40 bg-apricot-soft text-[#9A3412] hover:bg-terracotta hover:text-surface"
+                              ? "border border-terracotta/40 bg-apricot-soft text-terracotta-ink hover:bg-terracotta hover:text-surface"
                               : "bg-emerald-brand text-surface hover:opacity-95"
                           }`}
                         >

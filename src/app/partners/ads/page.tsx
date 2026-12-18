@@ -190,9 +190,9 @@ export default async function PartnersAdPoolPage() {
         </nav>
 
         {/* Editorial Hero Header */}
-        <header className="mb-6 rounded-3xl border border-[rgba(17,24,21,0.08)] bg-surface p-6 sm:p-8 lg:p-10">
+        <header className="mb-6 rounded-3xl border border-hairline bg-surface p-6 sm:p-8 lg:p-10">
           <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-[rgba(15,118,110,0.18)] bg-mint-soft px-3.5 py-1.5 text-xs font-semibold text-[#065F46] sm:text-sm">
+            <p className="inline-flex items-center gap-2 rounded-full border border-[rgba(15,118,110,0.18)] bg-mint-soft px-3.5 py-1.5 text-xs font-semibold text-emerald-badge sm:text-sm">
               <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-brand" />
               <span>Open Dhaka Cluster Ad Ledger</span>
             </p>
@@ -216,7 +216,7 @@ export default async function PartnersAdPoolPage() {
           </div>
 
           {/* Editorial 3-Cell Operational Ledger Summary */}
-          <dl className="mt-7 grid grid-cols-1 gap-3.5 border-t border-[rgba(17,24,21,0.08)] pt-6 sm:grid-cols-3">
+          <dl className="mt-7 grid grid-cols-1 gap-3.5 border-t border-hairline pt-6 sm:grid-cols-3">
             {COOP_PRINCIPLES.map((item) => (
               <div
                 key={item.label}

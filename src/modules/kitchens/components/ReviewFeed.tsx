@@ -75,7 +75,7 @@ function ReviewPhotoThumbnail({
   const showPhoto = Boolean(trimmed) && !failed;
 
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] border border-[rgba(17,24,21,0.08)] bg-[#EFECE6] sm:w-44 sm:shrink-0">
+    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] border border-hairline bg-subtle sm:w-44 sm:shrink-0">
       {showPhoto ? (
         // Standard img handles both local placeholders and remote Supabase public-media review photos cleanly.
         // eslint-disable-next-line @next/next/no-img-element
@@ -91,7 +91,7 @@ function ReviewPhotoThumbnail({
         <div
           role="img"
           aria-label={`Verified meal photo from ${kitchenName}`}
-          className="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-[#FAF9F6] via-[#ECFDF5] to-[#FFF7ED] px-3 text-center"
+          className="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-canvas via-mint-soft to-apricot-soft px-3 text-center"
         >
           <Camera
             className="h-5 w-5 text-emerald-brand"
@@ -140,7 +140,7 @@ export function ReviewFeed({
   return (
     <section
       aria-labelledby="verified-reviews-heading"
-      className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6"
+      className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -191,7 +191,7 @@ export function ReviewFeed({
             return (
               <article
                 key={review.id}
-                className="rounded-[20px] border border-[rgba(17,24,21,0.08)] bg-canvas/70 p-4 sm:p-5"
+                className="rounded-[20px] border border-hairline bg-canvas/70 p-4 sm:p-5"
               >
                 <div className="flex flex-col gap-4 sm:flex-row">
                   <ReviewPhotoThumbnail
@@ -212,7 +212,7 @@ export function ReviewFeed({
                         </span>
 
                         <span
-                          className="tnum inline-flex items-center gap-1 rounded-full bg-surface px-2.5 py-0.5 text-xs font-bold text-ink border border-[rgba(17,24,21,0.08)]"
+                          className="tnum inline-flex items-center gap-1 rounded-full bg-surface px-2.5 py-0.5 text-xs font-bold text-ink border border-hairline"
                           aria-label={`Overall rating ${review.rating_overall} out of 5`}
                         >
                           <Star
@@ -241,7 +241,7 @@ export function ReviewFeed({
                         {subRatings.map((sub) => (
                           <span
                             key={sub.label}
-                            className="tnum inline-flex items-center gap-1 rounded-full border border-[rgba(17,24,21,0.08)] bg-surface px-2.5 py-1 text-xs font-medium text-ink-secondary"
+                            className="tnum inline-flex items-center gap-1 rounded-full border border-hairline bg-surface px-2.5 py-1 text-xs font-medium text-ink-secondary"
                           >
                             <span>{sub.label}</span>
                             <span className="font-bold text-ink">

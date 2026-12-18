@@ -545,7 +545,7 @@ export function OjonProfilePageClient() {
       <section
         aria-label="Ojon Profile Summary"
         style={{ backgroundImage: "var(--grad-hero-mesh)" }}
-        className="rounded-[28px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 shadow-[0_8px_28px_rgba(17,24,21,0.04)] sm:p-6"
+        className="rounded-[28px] border border-hairline bg-surface p-5 shadow-[0_8px_28px_rgba(17,24,21,0.04)] sm:p-6"
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3.5">
@@ -557,7 +557,7 @@ export function OjonProfilePageClient() {
                 <h1 className="truncate font-display text-2xl font-extrabold tracking-tight text-ink">
                   Ojon Profile
                 </h1>
-                <span className="rounded-full bg-mint-soft px-2.5 py-0.5 text-xs font-bold text-[#065F46]">
+                <span className="rounded-full bg-mint-soft px-2.5 py-0.5 text-xs font-bold text-emerald-badge">
                   {resolvedName}
                 </span>
               </div>
@@ -566,7 +566,7 @@ export function OjonProfilePageClient() {
                   <>
                     <strong
                       data-testid="ojon-archetype-name"
-                      className="font-bold text-[#065F46]"
+                      className="font-bold text-emerald-badge"
                     >
                       {scoreResult.archetype}
                     </strong>{" "}
@@ -619,16 +619,16 @@ export function OjonProfilePageClient() {
         </div>
 
         <p className="mt-3 text-xs font-semibold text-ink-secondary">
-          <span className="tnum font-bold text-[#065F46]">{completenessPct}% done</span>. Finish optional cards below for sharper macro &amp; dish picks.
+          <span className="tnum font-bold text-emerald-badge">{completenessPct}% done</span>. Finish optional cards below for sharper macro &amp; dish picks.
         </p>
 
         {/* Aura & Streak pills */}
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="tnum inline-flex items-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.2)] bg-apricot-soft px-3 py-1 text-xs font-bold text-[#9A3412]">
+          <span className="tnum inline-flex items-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.2)] bg-apricot-soft px-3 py-1 text-xs font-bold text-terracotta-ink">
             <Flame className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
             <span>{topStreak}d top streak</span>
           </span>
-          <span className="tnum inline-flex items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3 py-1 text-xs font-bold text-[#065F46]">
+          <span className="tnum inline-flex items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3 py-1 text-xs font-bold text-emerald-badge">
             <Zap className="h-3.5 w-3.5 text-emerald-brand" aria-hidden="true" />
             <span>{auraPoints} Aura</span>
           </span>
@@ -636,27 +636,27 @@ export function OjonProfilePageClient() {
 
         {/* 2. 4-Column Stat Bar (.tnum) */}
         <dl className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          <div className="rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas px-3.5 py-2.5">
+          <div className="rounded-2xl border border-hairline bg-canvas px-3.5 py-2.5">
             <dt className="text-[11px] font-semibold text-ink-muted">Weight</dt>
             <dd className="tnum mt-0.5 font-display text-lg font-extrabold text-ink">
               {profile.weightKg} kg
             </dd>
           </div>
-          <div className="rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas px-3.5 py-2.5">
+          <div className="rounded-2xl border border-hairline bg-canvas px-3.5 py-2.5">
             <dt className="text-[11px] font-semibold text-ink-muted">Goal</dt>
             <dd className="mt-0.5 truncate font-display text-sm font-extrabold text-ink">
               {targets.goalMeta.shortLabel}
             </dd>
           </div>
-          <div className="rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas px-3.5 py-2.5">
+          <div className="rounded-2xl border border-hairline bg-canvas px-3.5 py-2.5">
             <dt className="text-[11px] font-semibold text-ink-muted">Daily Target</dt>
             <dd className="tnum mt-0.5 font-display text-lg font-extrabold text-ink">
               {targets.kcalTarget} <span className="text-xs font-semibold">kcal</span>
             </dd>
           </div>
-          <div className="rounded-2xl border border-[rgba(17,24,21,0.08)] bg-canvas px-3.5 py-2.5">
+          <div className="rounded-2xl border border-hairline bg-canvas px-3.5 py-2.5">
             <dt className="text-[11px] font-semibold text-ink-muted">Protein</dt>
-            <dd className="tnum mt-0.5 font-display text-lg font-extrabold text-[#065F46]">
+            <dd className="tnum mt-0.5 font-display text-lg font-extrabold text-emerald-badge">
               {targets.proteinTargetG}g
             </dd>
           </div>
@@ -669,7 +669,7 @@ export function OjonProfilePageClient() {
           <h2 className="px-1 font-display text-xs font-extrabold tracking-tight text-ink-secondary">
             Personalize Ojon (All Optional)
           </h2>
-          <div className="mt-2 divide-y divide-[rgba(17,24,21,0.06)] overflow-hidden rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface">
+          <div className="mt-2 divide-y divide-[rgba(17,24,21,0.06)] overflow-hidden rounded-[24px] border border-hairline bg-surface">
             <button
               type="button"
               onClick={() => setActiveSheet("about")}
@@ -788,7 +788,7 @@ export function OjonProfilePageClient() {
           <h2 className="px-1 font-display text-xs font-extrabold tracking-tight text-ink-secondary">
             Streaks, Progress &amp; Rewards
           </h2>
-          <div className="mt-2 divide-y divide-[rgba(17,24,21,0.06)] overflow-hidden rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface">
+          <div className="mt-2 divide-y divide-[rgba(17,24,21,0.06)] overflow-hidden rounded-[24px] border border-hairline bg-surface">
             <button
               type="button"
               onClick={() => setActiveSheet("streaks")}
@@ -861,7 +861,7 @@ export function OjonProfilePageClient() {
           <h2 className="px-1 font-display text-xs font-extrabold tracking-tight text-ink-secondary">
             App, Cloud &amp; Kitchens
           </h2>
-          <div className="mt-2 divide-y divide-[rgba(17,24,21,0.06)] overflow-hidden rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface">
+          <div className="mt-2 divide-y divide-[rgba(17,24,21,0.06)] overflow-hidden rounded-[24px] border border-hairline bg-surface">
             <button
               type="button"
               onClick={() => setActiveSheet("install")}
@@ -960,7 +960,7 @@ export function OjonProfilePageClient() {
               className="flex min-h-[56px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-subtle/60 touch-manipulation"
             >
               <span className="flex items-center gap-3">
-                <ChefHat className="h-5 w-5 shrink-0 text-[#9A3412]" aria-hidden="true" />
+                <ChefHat className="h-5 w-5 shrink-0 text-terracotta-ink" aria-hidden="true" />
                 <span>
                   <span className="block font-display text-sm font-bold text-ink">
                     Open a Home Kitchen
@@ -1029,7 +1029,7 @@ export function OjonProfilePageClient() {
                     heightCm: e.target.value ? Number(e.target.value) : null,
                   })
                 }
-                className="mt-1 min-h-[44px] w-full rounded-2xl border border-[rgba(17,24,21,0.12)] bg-canvas px-3.5 text-base font-semibold text-ink"
+                className="mt-1 min-h-[44px] w-full rounded-2xl border border-hairline bg-canvas px-3.5 text-base font-semibold text-ink"
               />
             </div>
 
@@ -1049,7 +1049,7 @@ export function OjonProfilePageClient() {
                     ageYears: e.target.value ? Number(e.target.value) : null,
                   })
                 }
-                className="mt-1 min-h-[44px] w-full rounded-2xl border border-[rgba(17,24,21,0.12)] bg-canvas px-3.5 text-base font-semibold text-ink"
+                className="mt-1 min-h-[44px] w-full rounded-2xl border border-hairline bg-canvas px-3.5 text-base font-semibold text-ink"
               />
             </div>
           </div>
@@ -1064,8 +1064,8 @@ export function OjonProfilePageClient() {
                   onClick={() => updateProfile({ sex: s })}
                   className={`min-h-[44px] rounded-full border text-xs font-bold capitalize touch-manipulation ${
                     profile.sex === s
-                      ? "border-emerald-brand bg-mint-soft text-[#065F46]"
-                      : "border-[rgba(17,24,21,0.1)] bg-canvas text-ink"
+                      ? "border-emerald-brand bg-mint-soft text-emerald-badge"
+                      : "border-hairline bg-canvas text-ink"
                   }`}
                 >
                   {s}
@@ -1089,7 +1089,7 @@ export function OjonProfilePageClient() {
                   displayName: e.target.value.trim() ? e.target.value : null,
                 })
               }
-              className="mt-1 min-h-[44px] w-full rounded-2xl border border-[rgba(17,24,21,0.12)] bg-canvas px-3.5 text-base font-semibold text-ink"
+              className="mt-1 min-h-[44px] w-full rounded-2xl border border-hairline bg-canvas px-3.5 text-base font-semibold text-ink"
             />
           </div>
         </div>
@@ -1111,8 +1111,8 @@ export function OjonProfilePageClient() {
                 onClick={() => setGoal(g.id)}
                 className={`flex min-h-[48px] items-center justify-between rounded-2xl border px-4 py-2.5 text-left text-sm font-bold touch-manipulation ${
                   profile.goal === g.id
-                    ? "border-emerald-brand bg-mint-soft text-[#065F46]"
-                    : "border-[rgba(17,24,21,0.1)] bg-canvas text-ink"
+                    ? "border-emerald-brand bg-mint-soft text-emerald-badge"
+                    : "border-hairline bg-canvas text-ink"
                 }`}
               >
                 <span>{g.label}</span>
@@ -1138,7 +1138,7 @@ export function OjonProfilePageClient() {
                     targetWeightKg: e.target.value ? Number(e.target.value) : null,
                   })
                 }
-                className="mt-1 min-h-[44px] w-full rounded-2xl border border-[rgba(17,24,21,0.12)] bg-canvas px-3.5 text-base font-semibold text-ink"
+                className="mt-1 min-h-[44px] w-full rounded-2xl border border-hairline bg-canvas px-3.5 text-base font-semibold text-ink"
               />
             </div>
 
@@ -1152,7 +1152,7 @@ export function OjonProfilePageClient() {
                 onChange={(e) =>
                   updateProfile({ activityLevel: e.target.value as OjonActivityLevel })
                 }
-                className="mt-1 min-h-[44px] w-full rounded-2xl border border-[rgba(17,24,21,0.12)] bg-canvas px-3 text-base font-semibold text-ink"
+                className="mt-1 min-h-[44px] w-full rounded-2xl border border-hairline bg-canvas px-3 text-base font-semibold text-ink"
               >
                 <option value="sedentary">Desk / Sedentary</option>
                 <option value="light">Light Walk (1-2x/wk)</option>
@@ -1170,7 +1170,7 @@ export function OjonProfilePageClient() {
               id="ojon-profile-area"
               value={profile.areaSlug}
               onChange={(e) => setAreaSlug(e.target.value)}
-              className="mt-1 min-h-[44px] w-full rounded-2xl border border-[rgba(17,24,21,0.12)] bg-canvas px-3.5 text-base font-semibold text-ink"
+              className="mt-1 min-h-[44px] w-full rounded-2xl border border-hairline bg-canvas px-3.5 text-base font-semibold text-ink"
             >
               <option value="all">All Dhaka</option>
               {DHAKA_AREAS.map((a) => (
@@ -1208,8 +1208,8 @@ export function OjonProfilePageClient() {
                   onClick={() => updateProfile({ dietPreference: opt.id })}
                   className={`min-h-[44px] rounded-2xl border px-3 text-xs font-bold touch-manipulation ${
                     profile.dietPreference === opt.id
-                      ? "border-emerald-brand bg-mint-soft text-[#065F46]"
-                      : "border-[rgba(17,24,21,0.1)] bg-canvas text-ink"
+                      ? "border-emerald-brand bg-mint-soft text-emerald-badge"
+                      : "border-hairline bg-canvas text-ink"
                   }`}
                 >
                   {opt.label}
@@ -1236,7 +1236,7 @@ export function OjonProfilePageClient() {
                     budgetPerMealBdt: e.target.value ? Number(e.target.value) : null,
                   })
                 }
-                className="mt-1 min-h-[44px] w-full rounded-2xl border border-[rgba(17,24,21,0.12)] bg-canvas px-3.5 text-base font-semibold text-ink"
+                className="mt-1 min-h-[44px] w-full rounded-2xl border border-hairline bg-canvas px-3.5 text-base font-semibold text-ink"
               />
             </div>
 
@@ -1250,8 +1250,8 @@ export function OjonProfilePageClient() {
                     onClick={() => updateProfile({ spiceLevel: sp })}
                     className={`min-h-[44px] rounded-xl border text-xs font-bold capitalize touch-manipulation ${
                       profile.spiceLevel === sp
-                        ? "border-emerald-brand bg-mint-soft text-[#065F46]"
-                        : "border-[rgba(17,24,21,0.1)] bg-canvas text-ink"
+                        ? "border-emerald-brand bg-mint-soft text-emerald-badge"
+                        : "border-hairline bg-canvas text-ink"
                     }`}
                   >
                     {sp}
@@ -1279,8 +1279,8 @@ export function OjonProfilePageClient() {
                     }}
                     className={`min-h-[44px] rounded-full border px-3.5 text-xs font-bold touch-manipulation ${
                       active
-                        ? "border-terracotta bg-apricot-soft text-[#9A3412]"
-                        : "border-[rgba(17,24,21,0.1)] bg-canvas text-ink-secondary"
+                        ? "border-terracotta bg-apricot-soft text-terracotta-ink"
+                        : "border-hairline bg-canvas text-ink-secondary"
                     }`}
                   >
                     {item}
@@ -1332,7 +1332,7 @@ export function OjonProfilePageClient() {
           {streakToast ? (
             <p
               role="status"
-              className="rounded-2xl border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3.5 py-2 text-xs font-bold text-[#065F46]"
+              className="rounded-2xl border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3.5 py-2 text-xs font-bold text-emerald-badge"
             >
               {streakToast}
             </p>
@@ -1346,7 +1346,7 @@ export function OjonProfilePageClient() {
             return (
               <div
                 key={meta.id}
-                className="rounded-[20px] border border-[rgba(17,24,21,0.08)] bg-canvas p-4"
+                className="rounded-[20px] border border-hairline bg-canvas p-4"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
@@ -1407,7 +1407,7 @@ export function OjonProfilePageClient() {
                             alt={`${meta.title} ${thumb.date}`}
                             width={36}
                             height={36}
-                            className="h-9 w-9 rounded-xl border border-[rgba(17,24,21,0.1)] object-cover"
+                            className="h-9 w-9 rounded-xl border border-hairline object-cover"
                           />
                         ))}
                       </div>
@@ -1428,10 +1428,10 @@ export function OjonProfilePageClient() {
         description="Steady weekly trend beats overnight crash diets."
       >
         <div className="space-y-4">
-          <div className="rounded-[22px] border border-[rgba(17,24,21,0.08)] bg-canvas p-4">
+          <div className="rounded-[22px] border border-hairline bg-canvas p-4">
             <div className="flex items-center justify-between text-xs font-bold text-ink-secondary">
               <span className="tnum">Min {sparkline.minKg} kg</span>
-              <span className="tnum text-[#065F46]">Current {profile.weightKg} kg</span>
+              <span className="tnum text-emerald-badge">Current {profile.weightKg} kg</span>
               <span className="tnum">Max {sparkline.maxKg} kg</span>
             </div>
 
@@ -1498,7 +1498,7 @@ export function OjonProfilePageClient() {
       >
         {authUser ? (
           <div className="space-y-3">
-            <div className="flex items-center gap-2 rounded-2xl bg-mint-soft p-3.5 text-xs font-bold text-[#065F46]">
+            <div className="flex items-center gap-2 rounded-2xl bg-mint-soft p-3.5 text-xs font-bold text-emerald-badge">
               <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>
                 Connected as {authUser.display_name || "WhatsApp User"}
@@ -1540,7 +1540,7 @@ export function OjonProfilePageClient() {
                 placeholder="017XXXXXXXX…"
                 value={phoneInput}
                 onChange={(e) => setPhoneInput(e.target.value)}
-                className="mt-1 min-h-[44px] w-full rounded-2xl border border-[rgba(17,24,21,0.12)] bg-canvas px-3.5 text-base font-medium text-ink"
+                className="mt-1 min-h-[44px] w-full rounded-2xl border border-hairline bg-canvas px-3.5 text-base font-medium text-ink"
               />
             </div>
             <div>
@@ -1553,7 +1553,7 @@ export function OjonProfilePageClient() {
                 placeholder="e.g. Nusrat…"
                 value={nameInput}
                 onChange={(e) => setNameInput(e.target.value)}
-                className="mt-1 min-h-[44px] w-full rounded-2xl border border-[rgba(17,24,21,0.12)] bg-canvas px-3.5 text-base font-medium text-ink"
+                className="mt-1 min-h-[44px] w-full rounded-2xl border border-hairline bg-canvas px-3.5 text-base font-medium text-ink"
               />
             </div>
             <input
@@ -1566,7 +1566,7 @@ export function OjonProfilePageClient() {
               className="hidden"
             />
             {authError ? (
-              <p role="alert" className="rounded-xl bg-[#FEF2F2] p-2.5 text-xs font-bold text-danger">
+              <p role="alert" className="rounded-xl bg-danger-soft p-2.5 text-xs font-bold text-danger">
                 {authError}
               </p>
             ) : null}

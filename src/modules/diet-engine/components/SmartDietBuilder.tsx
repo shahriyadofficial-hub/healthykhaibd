@@ -420,7 +420,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
       {/* Left Column: 5-Field Apple Editorial Diet Builder Form */}
       <section
         aria-labelledby="smart-builder-heading"
-        className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6 lg:sticky lg:top-20 lg:col-span-5"
+        className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6 lg:sticky lg:top-20 lg:col-span-5"
       >
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -455,7 +455,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
                   type="button"
                   aria-label="Decrease weight by 1 kg"
                   onClick={() => setWeightKg(Math.max(MIN_WEIGHT_KG, profile.weightKg - 1))}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(17,24,21,0.1)] bg-canvas text-ink transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-canvas text-ink transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
                 >
                   <Minus className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -469,7 +469,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
                   type="button"
                   aria-label="Increase weight by 1 kg"
                   onClick={() => setWeightKg(Math.min(MAX_WEIGHT_KG, profile.weightKg + 1))}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(17,24,21,0.1)] bg-canvas text-ink transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-canvas text-ink transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
                 >
                   <Plus className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -515,7 +515,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
                     className={`flex min-h-[48px] flex-col items-start justify-center rounded-[14px] border px-3 py-2 text-left transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                       selected
                         ? "border-emerald-brand bg-mint-soft text-emerald-deep"
-                        : "border-[rgba(17,24,21,0.08)] bg-canvas text-ink hover:border-emerald-brand/35"
+                        : "border-hairline bg-canvas text-ink hover:border-emerald-brand/35"
                     }`}
                   >
                     <span className="text-xs font-bold leading-tight">
@@ -576,7 +576,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
                     className={`tnum flex min-h-[44px] flex-col items-center justify-center rounded-[12px] border px-1.5 py-1.5 text-center transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
                       active
                         ? "border-emerald-brand bg-emerald-brand text-surface"
-                        : "border-[rgba(17,24,21,0.08)] bg-canvas text-ink hover:border-emerald-brand/40"
+                        : "border-hairline bg-canvas text-ink hover:border-emerald-brand/40"
                     }`}
                   >
                     <span className="text-xs font-bold">{preset.label}</span>
@@ -621,7 +621,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
                     className={`flex min-h-[48px] flex-col items-start justify-center rounded-[14px] border px-3 py-2 text-left transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                       selected
                         ? "border-emerald-brand bg-mint-soft text-emerald-deep"
-                        : "border-[rgba(17,24,21,0.08)] bg-canvas text-ink hover:border-emerald-brand/35"
+                        : "border-hairline bg-canvas text-ink hover:border-emerald-brand/35"
                     }`}
                   >
                     <span className="text-xs font-bold leading-tight">
@@ -654,7 +654,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
               data-testid="builder-area-select"
               value={activeAreaSlug}
               onChange={(e) => setAreaSlug(e.target.value)}
-              className="mt-1.5 min-h-[44px] w-full rounded-[14px] border border-[rgba(17,24,21,0.12)] bg-canvas px-3.5 py-2.5 text-sm font-medium text-ink transition-colors focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-emerald-brand/20"
+              className="mt-1.5 min-h-[44px] w-full rounded-[14px] border border-hairline bg-canvas px-3.5 py-2.5 text-sm font-medium text-ink transition-colors focus:border-emerald-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-emerald-brand/20"
             >
               <option value="all">All Dhaka Neighborhoods</option>
               {areas.map((area) => (
@@ -688,7 +688,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
                     className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-semibold transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
                       selected
                         ? "border-emerald-brand bg-emerald-brand text-surface"
-                        : "border-[rgba(17,24,21,0.1)] bg-canvas text-ink hover:border-emerald-brand/40"
+                        : "border-hairline bg-canvas text-ink hover:border-emerald-brand/40"
                     }`}
                   >
                     <span>{pref.label}</span>
@@ -706,7 +706,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
           </div>
 
           {/* Primary Instant Generate + Optional Weekly AI Enhance CTAs */}
-          <div className="space-y-2.5 border-t border-[rgba(17,24,21,0.08)] pt-4">
+          <div className="space-y-2.5 border-t border-hairline pt-4">
             <button
               type="button"
               data-testid="generate-local-plan-btn"
@@ -762,7 +762,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
           ref={blueprintSectionRef}
           aria-labelledby="blueprint-results-heading"
           data-testid="diet-blueprint-card"
-          className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6"
+          className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -787,12 +787,12 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
                 )}
               </span>
 
-              <span className="inline-flex items-center rounded-full border border-[rgba(17,24,21,0.08)] bg-canvas px-3 py-1 text-xs font-semibold text-ink-secondary">
+              <span className="inline-flex items-center rounded-full border border-hairline bg-canvas px-3 py-1 text-xs font-semibold text-ink-secondary">
                 {activeBlueprint.budgetTierLabel}
               </span>
             </div>
 
-            <span className="tnum inline-flex items-center rounded-full bg-apricot-soft px-3 py-1 text-xs font-bold text-[#9A3412]">
+            <span className="tnum inline-flex items-center rounded-full bg-apricot-soft px-3 py-1 text-xs font-bold text-terracotta-ink">
               ~৳{activeBlueprint.totals.estimatedCostBdt} / ৳{activeBlueprint.input.dailyBudgetBdt} day
             </span>
           </div>
@@ -821,7 +821,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
 
           {/* 4-Metric Daily Macro Summary Strip */}
           <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            <div className="rounded-[16px] border border-[rgba(17,24,21,0.08)] bg-canvas p-3">
+            <div className="rounded-[16px] border border-hairline bg-canvas p-3">
               <p className="text-[11px] font-semibold text-ink-muted">Daily Calories</p>
               <p
                 data-testid="blueprint-total-kcal"
@@ -848,7 +848,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
               </p>
             </div>
 
-            <div className="rounded-[16px] border border-[rgba(17,24,21,0.08)] bg-canvas p-3">
+            <div className="rounded-[16px] border border-hairline bg-canvas p-3">
               <p className="text-[11px] font-semibold text-ink-muted">Carbs</p>
               <p className="tnum mt-1 font-display text-xl font-extrabold text-ink">
                 {activeBlueprint.totals.carbsG}g
@@ -859,14 +859,14 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
             </div>
 
             <div className="rounded-[16px] border border-[rgba(234,88,12,0.18)] bg-apricot-soft/75 p-3">
-              <p className="text-[11px] font-semibold text-[#9A3412]">Est. Daily Cost</p>
+              <p className="text-[11px] font-semibold text-terracotta-ink">Est. Daily Cost</p>
               <p
                 data-testid="blueprint-total-cost"
-                className="tnum mt-1 font-display text-xl font-extrabold text-[#9A3412]"
+                className="tnum mt-1 font-display text-xl font-extrabold text-terracotta-ink"
               >
                 ৳{activeBlueprint.totals.estimatedCostBdt}
               </p>
-              <p className="tnum mt-0.5 text-[11px] text-[#9A3412]/80">
+              <p className="tnum mt-0.5 text-[11px] text-terracotta-ink/80">
                 {budgetSavingsBdt > 0
                   ? `৳${budgetSavingsBdt} under cap`
                   : "Fits exact cap"}
@@ -883,7 +883,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
               <li
                 key={meal.id}
                 data-testid={`diet-meal-${meal.id}`}
-                className="rounded-[18px] border border-[rgba(17,24,21,0.08)] bg-canvas/85 p-4 transition-colors hover:border-[rgba(15,118,110,0.22)]"
+                className="rounded-[18px] border border-hairline bg-canvas/85 p-4 transition-colors hover:border-[rgba(15,118,110,0.22)]"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
@@ -905,13 +905,13 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
                   </div>
 
                   <div className="tnum flex flex-wrap items-center gap-1.5 text-xs font-bold">
-                    <span className="rounded-full border border-[rgba(17,24,21,0.08)] bg-surface px-2.5 py-1 text-ink">
+                    <span className="rounded-full border border-hairline bg-surface px-2.5 py-1 text-ink">
                       {meal.kcal} kcal
                     </span>
                     <span className="rounded-full bg-mint-soft px-2.5 py-1 text-emerald-deep">
                       {meal.proteinG}g P
                     </span>
-                    <span className="rounded-full bg-apricot-soft px-2.5 py-1 text-[#9A3412]">
+                    <span className="rounded-full bg-apricot-soft px-2.5 py-1 text-terracotta-ink">
                       ৳{meal.estimatedCostBdt}
                     </span>
                   </div>
@@ -929,7 +929,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
                   ))}
                 </ul>
 
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[rgba(17,24,21,0.06)] pt-2.5 text-xs">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-2.5 text-xs">
                   <p className="bangla-safe text-ink-muted">
                     <span className="font-semibold text-ink-secondary">Dhaka swap: </span>
                     {meal.swapTip}
@@ -943,7 +943,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
           </ol>
 
           {/* Practical Dhaka Tips */}
-          <div className="mt-5 rounded-[18px] border border-[rgba(17,24,21,0.08)] bg-subtle/70 p-4">
+          <div className="mt-5 rounded-[18px] border border-hairline bg-subtle/70 p-4">
             <h3 className="text-xs font-bold text-ink">Dhaka Daily Execution Tips</h3>
             <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-ink-secondary">
               {activeBlueprint.dhakaTips.map((tip) => (
@@ -962,7 +962,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
         {/* 2. Copy prompt Card */}
         <section
           aria-labelledby="master-prompt-heading"
-          className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6"
+          className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6"
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div>
@@ -1010,7 +1010,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
               aria-expanded={showPromptPreview}
               data-testid="toggle-prompt-preview-btn"
               onClick={() => setShowPromptPreview((prev) => !prev)}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[rgba(17,24,21,0.12)] bg-canvas px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand sm:text-sm"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-hairline bg-canvas px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand sm:text-sm"
             >
               <span>{showPromptPreview ? "Hide Prompt Preview" : "Preview Prompt"}</span>
               {showPromptPreview ? (
@@ -1048,7 +1048,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
                 initial="hidden"
                 animate="visible"
                 exit="exit"
-                className="mt-4 overflow-hidden rounded-[16px] border border-[rgba(17,24,21,0.08)] bg-canvas p-4"
+                className="mt-4 overflow-hidden rounded-[16px] border border-hairline bg-canvas p-4"
               >
                 <pre
                   data-testid="master-prompt-preview"
@@ -1065,7 +1065,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
         <section
           aria-labelledby="builder-matched-kitchens-heading"
           data-testid="builder-matched-kitchens"
-          className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6"
+          className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6"
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
@@ -1127,7 +1127,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
               ))}
             </div>
           ) : (
-            <div className="mt-5 rounded-[18px] border border-[rgba(17,24,21,0.08)] bg-canvas p-5 text-sm text-ink-secondary">
+            <div className="mt-5 rounded-[18px] border border-hairline bg-canvas p-5 text-sm text-ink-secondary">
               <p className="bangla-safe">
                 No active kitchens listed for this neighborhood yet. Switch to all Dhaka
                 neighborhoods to preview verified home kitchens.

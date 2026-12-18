@@ -86,7 +86,7 @@ export function DietPageClient({
       {/* Daylight Editorial Header */}
       <section
         style={{ backgroundImage: "var(--grad-hero-mesh)" }}
-        className="border-b border-[rgba(17,24,21,0.08)] pb-6 pt-6 sm:pb-8 sm:pt-10"
+        className="border-b border-hairline pb-6 pt-6 sm:pb-8 sm:pt-10"
       >
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -102,7 +102,7 @@ export function DietPageClient({
             </div>
 
             {/* Live Ojon Context Pill (SSR-safe via useOjonProfile defaults) */}
-            <div className="inline-flex w-fit items-center gap-2.5 self-start rounded-full border border-[rgba(17,24,21,0.08)] bg-surface/90 px-3.5 py-2 text-xs font-semibold text-ink shadow-[0_2px_12px_rgba(17,24,21,0.04)] md:self-auto">
+            <div className="inline-flex w-fit items-center gap-2.5 self-start rounded-full border border-hairline bg-surface/90 px-3.5 py-2 text-xs font-semibold text-ink shadow-[0_2px_12px_rgba(17,24,21,0.04)] md:self-auto">
               <Scale
                 className="h-4 w-4 shrink-0 text-emerald-brand"
                 strokeWidth={1.9}
@@ -120,7 +120,7 @@ export function DietPageClient({
             <div
               role="tablist"
               aria-label="Diet plan modes"
-              className="mt-6 grid grid-cols-3 gap-1 rounded-full border border-[rgba(17,24,21,0.08)] bg-subtle p-1 sm:max-w-xl"
+              className="mt-6 grid grid-cols-3 gap-1 rounded-full border border-hairline bg-subtle p-1 sm:max-w-xl"
             >
               {DIET_TABS.map((tab) => {
                 const isSelected = activeTab === tab.id;
@@ -147,7 +147,7 @@ export function DietPageClient({
                         layoutId="diet-active-tab-pill"
                         transition={SPRING_SNAPPY}
                         aria-hidden="true"
-                        className="absolute inset-0 rounded-full border border-[rgba(17,24,21,0.08)] bg-surface shadow-[0_2px_8px_rgba(17,24,21,0.06)]"
+                        className="absolute inset-0 rounded-full border border-hairline bg-surface shadow-[0_2px_8px_rgba(17,24,21,0.06)]"
                       />
                     ) : null}
                     <Icon
@@ -191,7 +191,7 @@ export function DietPageClient({
             data-testid="diet-panel-builder"
           >
             {builderSlot ?? (
-              <section className="mx-auto max-w-2xl rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-6 sm:p-8">
+              <section className="mx-auto max-w-2xl rounded-[24px] border border-hairline bg-surface p-6 sm:p-8">
                 <span className="inline-flex items-center rounded-full bg-mint-soft px-3 py-1 text-xs font-semibold text-emerald-deep">
                   Zero-Cost Deshi Blueprint
                 </span>
@@ -225,8 +225,8 @@ export function DietPageClient({
             data-testid="diet-panel-coaches"
           >
             {coachesSlot ?? (
-              <section className="mx-auto max-w-2xl rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-6 sm:p-8">
-                <span className="inline-flex items-center rounded-full bg-apricot-soft px-3 py-1 text-xs font-semibold text-[#9A3412]">
+              <section className="mx-auto max-w-2xl rounded-[24px] border border-hairline bg-surface p-6 sm:p-8">
+                <span className="inline-flex items-center rounded-full bg-apricot-soft px-3 py-1 text-xs font-semibold text-terracotta-ink">
                   Vetted Bangladeshi Coaches
                 </span>
                 <h2 className="mt-3 font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">

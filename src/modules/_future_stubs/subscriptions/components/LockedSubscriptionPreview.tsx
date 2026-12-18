@@ -104,23 +104,23 @@ export function LockedSubscriptionPreview() {
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[rgba(17,24,21,0.1)] bg-surface/90 px-4 text-sm font-semibold text-ink-secondary transition-colors hover:bg-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-hairline bg-surface/90 px-4 text-sm font-semibold text-ink-secondary transition-colors hover:bg-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           >
             <ArrowLeft className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             <span>Back to Dhaka Kitchens</span>
           </Link>
 
-          <span className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.28)] bg-apricot-soft px-3.5 py-1 text-xs font-bold text-[#9A3412]">
+          <span className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[rgba(234,88,12,0.28)] bg-apricot-soft px-3.5 py-1 text-xs font-bold text-terracotta-ink">
             <Lock className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
             <span>Coming soon</span>
           </span>
         </div>
 
         {/* Hero Header + Active Phase 1 WhatsApp Demo Card */}
-        <header className="rounded-[28px] border border-[rgba(17,24,21,0.08)] bg-surface p-6 shadow-[0_8px_32px_rgba(17,24,21,0.04)] sm:p-8">
+        <header className="rounded-[28px] border border-hairline bg-surface p-6 shadow-[0_8px_32px_rgba(17,24,21,0.04)] sm:p-8">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
-              <p className="inline-flex items-center gap-2 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3.5 py-1 text-xs font-semibold text-[#065F46]">
+              <p className="inline-flex items-center gap-2 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3.5 py-1 text-xs font-semibold text-emerald-badge">
                 <CalendarDays
                   className="h-3.5 w-3.5 text-emerald-brand"
                   aria-hidden="true"
@@ -143,11 +143,11 @@ export function LockedSubscriptionPreview() {
 
             {/* Mandatory Phase 1 Action Card */}
             <aside className="rounded-[22px] border border-[rgba(234,88,12,0.22)] bg-apricot-soft/75 p-5 lg:col-span-5">
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#9A3412]">
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold text-terracotta-ink">
                 <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Upcoming · Phase 2 Locked, Order Demo via WhatsApp Today</span>
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-[#7C2D12]">
+              <p className="mt-2 text-xs leading-relaxed text-terracotta-ink">
                 Online subscription booking is locked in Phase 1. Pick a kitchen,
                 try their discounted First-Time Demo Box, and arrange weekly/monthly
                 dates directly on WhatsApp.
@@ -163,7 +163,7 @@ export function LockedSubscriptionPreview() {
                 </Link>
                 <Link
                   href="/"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[rgba(17,24,21,0.12)] bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-subtle"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-hairline bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-subtle"
                 >
                   <span>Browse Kitchens</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -178,7 +178,7 @@ export function LockedSubscriptionPreview() {
           {/* Left: Interactive Calendar Customizer */}
           <section
             aria-label="Custom date subscription builder"
-            className="rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6 lg:col-span-8"
+            className="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6 lg:col-span-8"
           >
             {/* 1. Plan Window Toggle */}
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -194,7 +194,7 @@ export function LockedSubscriptionPreview() {
               <div
                 role="group"
                 aria-label="Plan duration"
-                className="inline-flex rounded-full border border-[rgba(17,24,21,0.1)] bg-canvas p-1"
+                className="inline-flex rounded-full border border-hairline bg-canvas p-1"
               >
                 <button
                   type="button"
@@ -232,8 +232,8 @@ export function LockedSubscriptionPreview() {
                     onClick={() => setMealSlot(option.value)}
                     className={`flex min-h-[48px] items-center justify-between rounded-2xl border px-4 py-2.5 text-left transition-colors touch-manipulation ${
                       selected
-                        ? "border-emerald-brand bg-mint-soft text-[#065F46]"
-                        : "border-[rgba(17,24,21,0.08)] bg-canvas text-ink-secondary hover:bg-subtle"
+                        ? "border-emerald-brand bg-mint-soft text-emerald-badge"
+                        : "border-hairline bg-canvas text-ink-secondary hover:bg-subtle"
                     }`}
                   >
                     <span className="text-sm font-bold">{option.label}</span>
@@ -246,7 +246,7 @@ export function LockedSubscriptionPreview() {
             </div>
 
             {/* 2. Recurring Weekdays */}
-            <div className="mt-6 border-t border-[rgba(17,24,21,0.08)] pt-5">
+            <div className="mt-6 border-t border-hairline pt-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-display text-base font-bold text-ink">
                   2. Active Dhaka Weekdays
@@ -266,8 +266,8 @@ export function LockedSubscriptionPreview() {
                       onClick={() => toggleWeekday(day.value)}
                       className={`inline-flex min-h-[44px] min-w-[52px] items-center justify-center rounded-full border px-3.5 text-xs font-bold transition-colors touch-manipulation ${
                         active
-                          ? "border-emerald-brand bg-mint-soft text-[#065F46]"
-                          : "border-[rgba(17,24,21,0.1)] bg-canvas text-ink-secondary hover:bg-subtle"
+                          ? "border-emerald-brand bg-mint-soft text-emerald-badge"
+                          : "border-hairline bg-canvas text-ink-secondary hover:bg-subtle"
                       }`}
                     >
                       {day.label}
@@ -278,7 +278,7 @@ export function LockedSubscriptionPreview() {
             </div>
 
             {/* 3. Tappable Calendar Date Chips (>= 44px touch targets) */}
-            <div className="mt-6 border-t border-[rgba(17,24,21,0.08)] pt-5">
+            <div className="mt-6 border-t border-hairline pt-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="font-display text-base font-bold text-ink">
@@ -294,7 +294,7 @@ export function LockedSubscriptionPreview() {
                   <button
                     type="button"
                     onClick={() => setSkippedDates([])}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[rgba(17,24,21,0.1)] bg-canvas px-3.5 text-xs font-semibold text-ink-secondary hover:bg-subtle hover:text-ink"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-hairline bg-canvas px-3.5 text-xs font-semibold text-ink-secondary hover:bg-subtle hover:text-ink"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Reset skipped</span>
@@ -316,10 +316,10 @@ export function LockedSubscriptionPreview() {
                       aria-pressed={day.isActiveDelivery}
                       className={`flex min-h-[56px] min-w-[44px] flex-col items-center justify-center rounded-2xl border px-2 py-2 text-center transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                         isDisabled
-                          ? "cursor-not-allowed border-[rgba(17,24,21,0.06)] bg-subtle/60 text-ink-muted"
+                          ? "cursor-not-allowed border-hairline bg-subtle/60 text-ink-muted"
                           : day.isSkipped
-                            ? "border-[rgba(234,88,12,0.35)] bg-apricot-soft text-[#9A3412]"
-                            : "border-[rgba(15,118,110,0.28)] bg-mint-soft text-[#065F46] hover:border-emerald-brand"
+                            ? "border-[rgba(234,88,12,0.35)] bg-apricot-soft text-terracotta-ink"
+                            : "border-[rgba(15,118,110,0.28)] bg-mint-soft text-emerald-badge hover:border-emerald-brand"
                       }`}
                     >
                       <span className="text-[11px] font-semibold">
@@ -353,13 +353,13 @@ export function LockedSubscriptionPreview() {
           {/* Right: Live Direct-to-Kitchen Summary Card */}
           <aside
             aria-label="Subscription cost summary"
-            className="space-y-4 rounded-[24px] border border-[rgba(17,24,21,0.08)] bg-surface p-5 sm:p-6 lg:sticky lg:top-24 lg:col-span-4"
+            className="space-y-4 rounded-[24px] border border-hairline bg-surface p-5 sm:p-6 lg:sticky lg:top-24 lg:col-span-4"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold uppercase tracking-wide text-emerald-brand">
                 {plan.planType === "weekly" ? "7-Day Schedule" : "30-Day Schedule"}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-apricot-soft px-2.5 py-0.5 text-[11px] font-bold text-[#9A3412]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-apricot-soft px-2.5 py-0.5 text-[11px] font-bold text-terracotta-ink">
                 <Lock className="h-3 w-3" aria-hidden="true" />
                 Phase 2 Preview
               </span>
@@ -377,7 +377,7 @@ export function LockedSubscriptionPreview() {
               </p>
             </div>
 
-            <dl className="space-y-2.5 border-y border-[rgba(17,24,21,0.08)] py-4 text-sm">
+            <dl className="space-y-2.5 border-y border-hairline py-4 text-sm">
               <div className="flex items-center justify-between">
                 <dt className="text-ink-secondary">Active delivery days</dt>
                 <dd className="tnum font-bold text-ink">
@@ -403,7 +403,7 @@ export function LockedSubscriptionPreview() {
               type="button"
               disabled
               aria-disabled="true"
-              className="inline-flex min-h-[44px] w-full cursor-not-allowed items-center justify-center gap-2 rounded-full border border-[rgba(234,88,12,0.28)] bg-apricot-soft px-4 py-2.5 text-sm font-bold text-[#9A3412]"
+              className="inline-flex min-h-[44px] w-full cursor-not-allowed items-center justify-center gap-2 rounded-full border border-[rgba(234,88,12,0.28)] bg-apricot-soft px-4 py-2.5 text-sm font-bold text-terracotta-ink"
             >
               <Lock className="h-4 w-4" aria-hidden="true" />
               <span>Save Custom Plan (Locked · Phase 2)</span>
