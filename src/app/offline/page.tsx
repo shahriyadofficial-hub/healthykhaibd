@@ -44,7 +44,7 @@ export default function OfflinePage() {
             href="/"
             className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[rgba(17,24,21,0.12)] bg-canvas px-5 py-2.5 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
           >
-            Back to Khujo
+            Back to Khao
           </Link>
         </div>
       </section>

@@ -151,7 +151,7 @@ export function InstallAppCard({ className = "" }: InstallAppCardProps) {
           {deferredPrompt ? (
             <>
               <p className="mt-1 bangla-safe text-xs text-ink-secondary">
-                Home screen-e pin kore rakho — 1 tap-e Khujo, streaks, ar Calorie
+                Home screen-e pin kore rakho — 1 tap-e Khao, streaks, ar Calorie
                 tracker khulbe.
               </p>
               <button

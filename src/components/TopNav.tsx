@@ -65,7 +65,7 @@ export function TopNav({
   const { progress } = useTodayCalorieProgress(targets.kcalTarget);
 
   const slots: readonly TopNavSlot[] = [
-    { id: "khujo", label: "Khujo", href: "/" },
+    { id: "khujo", label: "Khao", href: "/" },
     { id: "diet", label: "Diet Plan", href: "/diet" },
     { id: "calorie", label: "Calorie", href: "/calories" },
     { id: "ojon", label: "My Ojon", href: "/ojon" },

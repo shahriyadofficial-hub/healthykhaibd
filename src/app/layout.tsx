@@ -89,7 +89,15 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${fontDisplay.variable} ${fontCampaign.variable} ${fontSans.variable} ${fontBangla.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var p=location.pathname,s=location.search||"";var force=s.indexOf("intro=1")!==-1;if(p!=="/"&&!force)return;var bot=/bot|crawl|spider|slurp|facebookexternalhit|whatsapp|preview/i.test(navigator.userAgent||"");if(!force&&(navigator.webdriver||bot))return;if(force||!localStorage.getItem("hk_intro_done_v1")){document.documentElement.dataset.intro="1";}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="min-h-dvh bg-canvas font-sans text-ink antialiased">
         <MotionProvider>
           <a

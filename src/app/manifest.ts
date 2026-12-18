@@ -38,8 +38,8 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       {
-        name: "Khujo",
-        short_name: "Khujo",
+        name: "Khao",
+        short_name: "Khao",
         description: "Explore homemade healthy meals across Dhaka",
         url: "/",
         icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],

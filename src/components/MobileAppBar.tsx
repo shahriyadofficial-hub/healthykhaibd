@@ -124,7 +124,7 @@ export function MobileAppBar({
         isOpen={areaSheetOpen}
         onClose={() => setAreaSheetOpen(false)}
         title="Pick Dhaka Neighborhood"
-        description="Khujo dishes, kitchens, ar targets apnar area onujayi filter hobe."
+        description="Khao dishes, kitchens, ar targets apnar area onujayi filter hobe."
       >
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <button
