@@ -220,7 +220,7 @@
   * **Verify:** `npx playwright test` (100% green)
   * **Complexity:** Medium
 
-* \[ \] **T-23: Security Headers, OWASP Audit & GitHub Actions CI Pipeline**
+* \[x\] **T-23: Security Headers, OWASP Audit & GitHub Actions CI Pipeline**
 
   * **Branch:** `feat/T-23-security-and-ci`
   * **Files:** `.github/workflows/ci.yml`, `next.config.ts`, `docs/09-DEPLOYMENT-RUNBOOK.md` (reference)

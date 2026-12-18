@@ -181,3 +181,10 @@
 - **Files Created/Modified:** `package.json`, `package-lock.json`, `playwright.config.ts`, `tests/e2e/discovery-and-reveal.spec.ts`, `tests/e2e/review-wallet-antifraud.spec.ts`, `tests/e2e/diet-and-calories.spec.ts`, `tests/e2e/upcoming-locks-and-ojon.spec.ts`
 - **Key Decisions / Gotchas:** Verified all MVP + security + locked-feature flows end-to-end across `390x844` and `1440x900` against `next start -p 3130`, proving zero contact leaks, `409` duplicate review rejection, concurrent wallet safety, `1080x1920` PNG export, `423` locked upcoming APIs, and `>= 44x44px` mobile touch targets.
 - **Next Unchecked Task:** `T-23`
+
+## [2026-12-18] T-23 — Security Headers, OWASP Audit & GitHub Actions CI Pipeline
+- **Branch:** `feat/T-23-security-and-ci` (merged to `main`)
+- **Status:** Completed & Verified (`test` 152/152, `mobile-390` Playwright 13/13 under CSP, `lint`, `typecheck`, `build`, secret scan green)
+- **Files Created/Modified:** `next.config.ts`, `.github/workflows/ci.yml`, `src/lib/__tests__/security-config.test.ts`
+- **Key Decisions / Gotchas:** Added strict OWASP security headers (`CSP`, `HSTS`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`), scoped Supabase Storage `images.remotePatterns`, and Node 22 GitHub Actions PR/push gate; secret scan clean; `npm audit --omit=dev` shows 0 critical (1 high `zod <4.6.6` advisory noted).
+- **Next Unchecked Task:** `T-24`
