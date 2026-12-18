@@ -3,6 +3,7 @@
  * automatic in-memory sliding-window fallback for local development and tests.
  * Implements the rate-limit matrix in docs/06-SECURITY-ANTIFRAUD.md (§2.2) & docs/03-TRD.md (§4).
  */
+import "server-only";
 import { createHash, randomUUID } from "node:crypto";
 
 /**

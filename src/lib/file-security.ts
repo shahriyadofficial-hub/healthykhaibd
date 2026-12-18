@@ -4,6 +4,7 @@
  * Reusable across verified photo reviews (T-11) and private diet uploads (T-16).
  * Implements docs/06-SECURITY-ANTIFRAUD.md (§3.1) and AGENTS.md (§4.4).
  */
+import "server-only";
 import { createHash } from "node:crypto";
 
 /** Default 3 MB upload limit for meal and receipt photos (docs/06-SECURITY-ANTIFRAUD.md §3.1). */
