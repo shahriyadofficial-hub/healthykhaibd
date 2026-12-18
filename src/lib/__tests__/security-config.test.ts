@@ -60,6 +60,9 @@ describe("next.config.ts OWASP security headers & image allowlist", () => {
     expect(csp).toContain("object-src 'none'");
     expect(csp).toContain("base-uri 'self'");
     expect(csp).toContain("form-action 'self'");
+    expect(csp).toContain("worker-src 'self'");
+    expect(csp).toContain("manifest-src 'self'");
+    expect(csp).toContain("media-src 'self' blob: data:");
     expect(csp).toContain("https://*.supabase.co");
     // html-to-image Story PNG export & client Canvas previews require data: and blob:
     expect(csp).toContain("data:");
@@ -68,6 +71,13 @@ describe("next.config.ts OWASP security headers & image allowlist", () => {
     if (process.env.NODE_ENV !== "development") {
       expect(csp).not.toContain("'unsafe-eval'");
     }
+
+    const swRule = headerRules.find((rule) => rule.source === "/sw.js");
+    expect(swRule).toBeDefined();
+    const swMap = new Map(swRule!.headers.map((h) => [h.key, h.value]));
+    expect(swMap.get("Cache-Control")).toContain("no-cache");
+    expect(swMap.get("Content-Type")).toContain("application/javascript");
+    expect(swMap.get("Service-Worker-Allowed")).toBe("/");
   });
 
   it("restricts Supabase remotePatterns to public storage objects", () => {

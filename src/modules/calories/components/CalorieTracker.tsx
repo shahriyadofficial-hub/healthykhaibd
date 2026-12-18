@@ -611,7 +611,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                 <span className="text-ojon-gradient">Deshi Calorie</span> Lookup
               </h1>
               <p className="mt-2.5 bangla-safe text-sm text-ink-secondary sm:text-base">
-                Bhat, dal, dim, singara ba dudh cha — 1-tap-e log korun ar live Apple Health
+                Bhat, dal, dim, singara ba dudh cha — 1-tap-e log korun ar live Ojon
                 macro ring-e dekhun ajk koto calorie baki ache.
               </p>
             </div>

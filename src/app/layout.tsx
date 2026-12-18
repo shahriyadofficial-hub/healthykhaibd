@@ -14,6 +14,7 @@ import type { ReactNode } from "react";
 
 import { BottomNav } from "@/components/BottomNav";
 import { MotionProvider } from "@/components/MotionProvider";
+import { PwaRegister } from "@/components/PwaRegister";
 import { TopNav } from "@/components/TopNav";
 import "./globals.css";
 
@@ -46,24 +47,37 @@ const fontBangla = Hind_Siliguri({
 });
 
 export const metadata: Metadata = {
+  applicationName: "HealthyKhai",
   title: {
     default: "HealthyKhai (by Ojon) — Dhaka Homemade Healthy Meals",
     template: "%s | HealthyKhai (by Ojon)",
   },
   description:
     "Zero-commission healthy homemade meal marketplace for Dhaka. Discover taste-checked neighborhood kitchens with zero delivery markups.",
+  appleWebApp: {
+    capable: true,
+    title: "HealthyKhai",
+    statusBarStyle: "default",
+  },
+  formatDetection: {
+    telephone: false,
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "48x48" },
       { url: "/icon.png", type: "image/png" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
-    apple: [{ url: "/apple-icon.png", type: "image/png" }],
+    apple: [
+      { url: "/icons/apple-touch-180.png", sizes: "180x180", type: "image/png" },
+    ],
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
   themeColor: "#FAF9F6",
 };
 
@@ -91,6 +105,7 @@ export default function RootLayout({
             {children}
           </div>
           <BottomNav />
+          <PwaRegister />
         </MotionProvider>
       </body>
     </html>

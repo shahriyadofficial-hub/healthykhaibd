@@ -24,6 +24,9 @@ const ContentSecurityPolicy = [
   "img-src 'self' data: blob: https://*.supabase.co https://res.cloudinary.com https://www.facebook.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "connect-src 'self' data: blob: https://*.supabase.co https://us.i.posthog.com https://us-assets.i.posthog.com https://www.facebook.com",
+  "worker-src 'self'",
+  "manifest-src 'self'",
+  "media-src 'self' blob: data:",
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",
@@ -67,6 +70,23 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: securityHeaders,
+      },
+      {
+        source: "/sw.js",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-cache, no-store, must-revalidate",
+          },
+          {
+            key: "Content-Type",
+            value: "application/javascript; charset=utf-8",
+          },
+          {
+            key: "Service-Worker-Allowed",
+            value: "/",
+          },
+        ],
       },
     ];
   },

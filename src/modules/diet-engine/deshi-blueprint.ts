@@ -550,7 +550,7 @@ function selectMealTemplates(
         items: [
           "150g thick Tok Doi",
           "60g boiled Chola + 20g roasted Almonds/Peanuts",
-          "1 seasonal fruit (Peyara / Apple)",
+          "1 seasonal fruit (Peyara / Amra)",
         ],
         baseKcal: 330,
         baseProteinG: 18,

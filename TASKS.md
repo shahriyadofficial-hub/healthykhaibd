@@ -246,3 +246,79 @@
   * **Scope:** Push `001`–`003` migrations to production Supabase (`ap-southeast-1`), create `public-media` & `private-uploads` storage buckets, run live `curl` RLS proof (`kitchen_contacts` = `[]`, `wallet_ledger` POST = `401/403`), delete `[SAMPLE]` kitchen/coach and seed real tasted Dhaka kitchens, promote founder WhatsApp to `role='admin'`, verify Vercel DNS (`healthykhaibd.com`) + Meta Sharing Debugger + PostHog/Pixel + 10-point Dhaka 4G Facebook in-app browser smoke test.
   * **Verify:** Live `curl -I https://healthykhaibd.com` security headers check + live `curl` RLS proof + 10-point Dhaka 4G smoke checklist 100% green
   * **Complexity:** Small
+
+---
+
+## Milestone 6: Mobile-First PWA, Picture-First Khujo, Streaks & Kitchen Studio (`T-26`–`T-34`)
+
+* \[x\] **T-26: PWA Foundation, Mobile Responsiveness Sweep & Third-Party Brand Scrub**
+
+  * **Branch:** `feat/T-26-pwa-foundation`
+  * **Files:** `scripts/generate-pwa-icons.mjs`, `public/icons/*`, `src/app/manifest.ts`, `public/sw.js`, `src/components/PwaRegister.tsx`, `src/app/offline/page.tsx`, `src/components/InstallAppCard.tsx`, `next.config.ts`, `src/app/layout.tsx`, `src/app/globals.css`
+  * **Scope:** Generate 192/512/maskable/180 PWA icons, add Next App Router `manifest.ts`, hand-written `sw.js` (network-first navigations with `/offline` fallback, stale-while-revalidate static assets, never cache `/api/*`, `/admin*`, `/seller*`, `/wallet*`), production-only `PwaRegister`, `InstallAppCard`, CSP/header rules, 360/390 responsiveness sweep, and remove all third-party brand mentions from user-facing UI & metadata.
+  * **Verify:** `npm run lint && npm run typecheck && npm test && npm run build` + Playwright `390x844` / `1440x900`
+  * **Complexity:** Medium
+
+* \[ \] **T-27: App Shell Revamp — Custom Nav Glyphs, MobileAppBar, InsightTicker & RegisterSheet**
+
+  * **Branch:** `feat/T-27-app-shell`
+  * **Files:** `src/components/nav/NavGlyphs.tsx`, `src/components/BottomNav.tsx`, `src/components/TopNav.tsx`, `src/components/MobileAppBar.tsx`, `src/modules/auth/components/RegisterSheet.tsx`, `src/components/NotificationSheet.tsx`
+  * **Scope:** Replace nav tabs with `Khujo`, `Diet Plan`, `Calorie`, `My Ojon`, `Join` (`Account` when signed in) with custom animated SVG glyphs, floating mobile app bar with area selector chip & daily InsightTicker, and clean Eater/Home Kitchen RegisterSheet (no public admin button).
+  * **Verify:** `npm run lint && npm run typecheck && npm test && npm run build` + Playwright `390x844` / `1440x900`
+  * **Complexity:** Medium
+
+* \[ \] **T-28: Sonic Intro Onboarding & Picture-First Khujo Home Feed**
+
+  * **Branch:** `feat/T-28-intro-and-khujo`
+  * **Files:** `public/images/food/*`, `src/lib/sonic-logo.ts`, `src/modules/ojon-profile/components/WeightRuler.tsx`, `src/modules/ojon-profile/components/IntroExperience.tsx`, `src/modules/kitchens/service.ts`, `src/modules/kitchens/components/KhujoHome.tsx`, `src/app/page.tsx`
+  * **Scope:** Generate 12 local Dhaka healthy meal images, build `listPublicDishFeed()` (zero contact leakage), add WebAudio pentatonic sonic logo on tap, build first-visit `IntroExperience` (skip on webdriver/bot, `?intro=1` force, no-flash guard), and replace home hero with picture-first `Dishes | Kitchens` Khujo feed + Calorie peek padding.
+  * **Verify:** `npm run lint && npm run typecheck && npm test && npm run build` + Playwright E2E + screenshots hand-back
+  * **Complexity:** High
+
+* \[ \] **T-29: Ask Ojon AI Prompt Discovery Bar & Route**
+
+  * **Branch:** `feat/T-29-ask-ojon`
+  * **Files:** `src/modules/ojon-profile/ask-service.ts`, `src/app/api/ojon/ask/route.ts`, `src/modules/ojon-profile/components/AskOjonBar.tsx`, `src/modules/ojon-profile/components/AskOjonSheet.tsx`, `src/lib/rate-limit.ts`
+  * **Scope:** Deterministic natural-language Banglish/English food & dish intent parser + optional AI summary rewrite, rate-limited `POST /api/ojon/ask`, and prompt sheet mounted on Khujo and `/calories`.
+  * **Verify:** `npm run lint && npm run typecheck && npm test && npm run build` + Playwright
+  * **Complexity:** Medium
+
+* \[ \] **T-30: Daily/Weekly Streaks, Aura Points & Brutal Habit Nudges**
+
+  * **Branch:** `feat/T-30-streaks-nudges`
+  * **Files:** `src/modules/ojon-profile/streaks.ts`, `src/modules/ojon-profile/streak-store.ts`, `src/modules/calories/nudges.ts`, `src/components/NotificationSheet.tsx`, `src/components/MobileAppBar.tsx`
+  * **Scope:** Add 5 habit streaks (`plate_drop`, `gym_receipt`, `protein_era`, `log_lock_in`, `scale_check`), aura points, local compressed thumbnail history, Gen-Z Banglish non-body-shaming brutal/helpful/hype nudges, and wire live counts into App Bar, BottomNav, NotificationSheet, and CalorieTracker.
+  * **Verify:** `npm run lint && npm run typecheck && npm test && npm run build` + Playwright
+  * **Complexity:** Medium
+
+* \[ \] **T-31: Ojon Profile Progressive Questions & Lifestyle Hub (`/ojon`)**
+
+  * **Branch:** `feat/T-31-ojon-profile`
+  * **Files:** `src/modules/ojon-profile/store.ts`, `src/modules/ojon-profile/calculations.ts`, `src/modules/ojon-profile/components/OjonProfilePageClient.tsx`, `src/app/ojon/page.tsx`
+  * **Scope:** Extend local `OjonProfileState` with optional biometrics/food preferences + Mifflin-St Jeor calculation when provided, rebuild `/ojon` into a clean "my profile" list-row hub with single-question bottom sheets, completeness ring, weight journey SVG sparkline, streaks, wallet link, story card, install card, and sound toggle.
+  * **Verify:** `npm run lint && npm run typecheck && npm test && npm run build` + Playwright
+  * **Complexity:** Medium
+
+* \[ \] **T-32: Calorie Track Revamp — Meal Slots, Quick-Type Parser & Week Strip (`/calories`)**
+
+  * **Branch:** `feat/T-32-calorie-track`
+  * **Files:** `src/modules/calories/meal-parser.ts`, `src/modules/calories/components/CalorieTracker.tsx`
+  * **Scope:** Redesign `/calories` with kcal-left ring + macro bars, 7-day Dhaka mini-ring strip, Breakfast/Lunch/Snacks/Dinner slots, 3-way meal add (natural-text Deshi meal parser, food lookup, Plate Drop snap), and water glasses tracker while preserving guest localStorage and signed-in sync.
+  * **Verify:** `npm run lint && npm run typecheck && npm test && npm run build` + Playwright
+  * **Complexity:** Medium
+
+* \[ \] **T-33: Admin Kitchen Studio (`/admin`) — Media Upload & Inline Menu Editor**
+
+  * **Branch:** `feat/T-33-admin-kitchen-studio`
+  * **Files:** `src/app/api/admin/media/route.ts`, `src/app/api/admin/kitchens/[id]/menu/route.ts`, `src/app/api/admin/kitchens/[id]/menu/[itemId]/route.ts`, `src/modules/admin/components/KitchenStudio.tsx`, `src/modules/admin/components/AdminDashboard.tsx`
+  * **Scope:** Add admin-only `public-media` upload endpoint (magic bytes + EXIF guard), menu item CRUD routes with `admin_audit_logs` + ISR revalidation, hero image updates, and a mobile-usable Kitchen Studio tab inside `/admin`.
+  * **Verify:** `npm run lint && npm run typecheck && npm test && npm run build` + Vitest RBAC/magic-byte tests
+  * **Complexity:** Medium
+
+* \[ \] **T-34: `MVP-UPDATE-1.md` Refresh, Launch Video Storyboard & Final QA**
+
+  * **Branch:** `feat/T-34-docs-mvp-update`
+  * **Files:** `docs/MVP-UPDATE-1.md`, `tests/e2e/pwa-and-shell.spec.ts`, `PROGRESS.md`, `TASKS.md`
+  * **Scope:** Update `docs/MVP-UPDATE-1.md` (§6–§10) with complete feature inventory, route map, post-spec strategies, Phase 2 backlog, and 30s SaaS launch video storyboard; run full unit + E2E verification across `390x844` and `1440x900`.
+  * **Verify:** `npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e`
+  * **Complexity:** Small
