@@ -315,7 +315,7 @@
   * **Verify:** `npm run lint && npm run typecheck && npm test && npm run build` + Vitest RBAC/magic-byte tests
   * **Complexity:** Medium
 
-* \[ \] **T-34: `MVP-UPDATE-1.md` Refresh, Launch Video Storyboard & Final QA**
+* \[x\] **T-34: `MVP-UPDATE-1.md` Refresh, Launch Video Storyboard & Final QA**
 
   * **Branch:** `feat/T-34-docs-mvp-update`
   * **Files:** `docs/MVP-UPDATE-1.md`, `tests/e2e/pwa-and-shell.spec.ts`, `PROGRESS.md`, `TASKS.md`

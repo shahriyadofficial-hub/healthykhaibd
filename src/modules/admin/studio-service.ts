@@ -14,7 +14,7 @@ import {
   inspectAndSanitizeUpload,
 } from "@/lib/file-security";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import type { PublicMenuItemDTO, Tables } from "@/lib/supabase/types";
+import type { PublicMenuItemDTO, Tables, TablesUpdate } from "@/lib/supabase/types";
 import type {
   AdminCreateMenuItemInput,
   AdminUpdateMenuItemInput,
@@ -435,7 +435,7 @@ export async function updateAdminKitchenMenuItem(
 
   try {
     const supabase = createSupabaseAdminClient();
-    const patch: Tables<"menu_items">["Update"] & Record<string, unknown> = {};
+    const patch: TablesUpdate<"menu_items"> = {};
     if (input.name !== undefined) patch.name = input.name;
     if (input.description !== undefined) patch.description = input.description;
     if (input.category !== undefined) patch.category = input.category;

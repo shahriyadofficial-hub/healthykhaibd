@@ -146,7 +146,7 @@ export function IntroExperience() {
       aria-label="Welcome to HealthyKhai"
       data-testid="intro-experience-overlay"
       style={{ backgroundImage: "var(--grad-hero-mesh)" }}
-      className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-canvas px-4 pb-8 pt-safe sm:px-6"
+      className="visible fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-canvas px-4 pb-8 pt-safe sm:px-6"
     >
       {/* Top loader progress bar + Sound toggle + Always-visible Skip */}
       <div className="mx-auto flex w-full max-w-lg flex-col gap-3 pt-4">

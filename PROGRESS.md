@@ -251,3 +251,11 @@
 - **Files Created/Modified:** `src/modules/admin/schemas.ts`, `src/modules/admin/studio-service.ts`, `src/app/api/admin/media/route.ts`, `src/app/api/admin/kitchens/[id]/menu/route.ts`, `src/app/api/admin/kitchens/[id]/menu/[itemId]/route.ts`, `src/modules/admin/components/KitchenStudio.tsx`, `src/modules/admin/components/AdminDashboard.tsx`, `src/modules/admin/__tests__/kitchen-studio.test.ts`, `TASKS.md`
 - **Key Decisions / Gotchas:** Kept public UI free of any admin login/button while giving DB-verified admins a mobile-friendly (`390px`) `Kitchen Studio` tab inside `/admin` backed by `POST /api/admin/media` (`inspectAndSanitizeUpload` magic-byte + EXIF strip into `public-media`) and full menu CRUD with `admin_audit_logs` + ISR revalidation.
 - **Next Unchecked Task:** `T-34`
+
+
+## [2026-12-18] T-34 — `MVP-UPDATE-1.md` Refresh, Developer Guide & Final QA
+- **Branch:** `feat/T-34-docs-mvp-update`
+- **Status:** Completed & Verified (`lint`, `typecheck`, `vitest` 22 files / 177 tests, `next build`, `playwright` 34/34 green)
+- **Files Created/Modified:** `docs/MVP-UPDATE-1.md`, `src/modules/ojon-profile/components/IntroExperience.tsx`, `src/modules/ojon-profile/components/OjonProfilePageClient.tsx`, `src/modules/ojon-profile/ask-service.ts`, `src/modules/admin/studio-service.ts`, `tests/e2e/pwa-and-shell.spec.ts`, `tests/e2e/discovery-and-reveal.spec.ts`, `tests/e2e/diet-and-calories.spec.ts`, `TASKS.md`, `PROGRESS.md`
+- **Key Decisions / Gotchas:** Added `visible` on `intro-experience-overlay` so `html[data-intro="1"] #main-content { visibility: hidden; }` prevents FOUC behind the overlay without hiding the dialog itself. Appended complete §6–§11 (Feature Inventory, Route Map, Strategy & Copy Matrix, 30s SaaS Launch Video Storyboard, and Developer & Founder Guide) to `docs/MVP-UPDATE-1.md`.
+- **Next Unchecked Task:** `T-25` (Manual Founder Launch Smoke & Production Cutover)

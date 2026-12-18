@@ -91,7 +91,9 @@ const ALLERGY_OPTIONS = ["Nuts", "Dairy", "Prawn / Shellfish", "Egg", "Gluten", 
 function sanitizeStoredHabits(raw: unknown): PartialHabitAnswers {
   if (!raw || typeof raw !== "object") return EMPTY_HABITS;
   const c = raw as Record<string, unknown>;
-  const next: PartialHabitAnswers = {};
+  const next: {
+    -readonly [K in keyof PartialHabitAnswers]: PartialHabitAnswers[K];
+  } = {};
 
   if (typeof c.screenTime === "string" && SCREEN_SET.has(c.screenTime)) {
     next.screenTime = c.screenTime as HabitAnswers["screenTime"];
@@ -155,7 +157,7 @@ function getClientHabitsSnapshot(): PartialHabitAnswers {
   return cachedHabits;
 }
 
-function persistHabits(next: PartialHabitAnswers): PartialHabitAnswers {
+function persistHabits(next: unknown): PartialHabitAnswers {
   const sanitized = sanitizeStoredHabits(next);
   cachedHabits = sanitized;
   hasInitializedHabits = true;
@@ -567,7 +569,7 @@ export function OjonProfilePageClient() {
                       data-testid="ojon-archetype-name"
                       className="font-bold text-[#065F46]"
                     >
-                      {scoreResult.archetype.name}
+                      {scoreResult.archetype}
                     </strong>{" "}
                     · Score{" "}
                     <strong
@@ -773,7 +775,7 @@ export function OjonProfilePageClient() {
                   </span>
                   <span className="tnum block text-xs text-ink-secondary">
                     {scoreResult
-                      ? `Score ${scoreResult.score}/100 · ${scoreResult.archetype.name}`
+                      ? `Score ${scoreResult.score}/100 · ${scoreResult.archetype}`
                       : `${answeredHabitCount}/5 habits answered — tap to unlock Ojon Score`}
                   </span>
                 </span>
