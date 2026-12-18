@@ -10,6 +10,7 @@
 
 import { AnimatePresence, m } from "framer-motion";
 import {
+  Camera,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -20,10 +21,13 @@ import {
   Egg,
   Flame,
   HardDrive,
+  Loader2,
+  Minus,
   Moon,
   Plus,
   Search,
   SlidersHorizontal,
+  Sparkles,
   Sun,
   Sunrise,
   Trash2,
@@ -39,6 +43,7 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type ChangeEvent,
 } from "react";
 
 import { MacroRing } from "@/components/MacroRing";
@@ -63,9 +68,13 @@ import {
   getServerLogsSnapshot,
   subscribeToStoredLogs,
   updateStoredLogs,
+  type CalorieMealSlot,
   type LoggedCalorieEntry,
 } from "@/modules/calories/local-log-store";
+import { parseNaturalMealText } from "@/modules/calories/meal-parser";
+import { AskOjonBar } from "@/modules/ojon-profile/components/AskOjonBar";
 import { useOjonProfile } from "@/modules/ojon-profile/store";
+import { checkInPhotoStreak } from "@/modules/ojon-profile/streak-store";
 
 export type { LoggedCalorieEntry };
 
@@ -142,13 +151,53 @@ function formatServingBadge(servings: number): string {
   return Number.isInteger(servings) ? `${servings}x` : `${servings}x`;
 }
 
+const MEAL_SLOTS: ReadonlyArray<{ id: CalorieMealSlot; label: string }> = [
+  { id: "breakfast", label: "Breakfast" },
+  { id: "lunch", label: "Lunch" },
+  { id: "snacks", label: "Snacks" },
+  { id: "dinner", label: "Dinner" },
+];
+
+const WATER_STORAGE_PREFIX = "hk_water_v1:";
+
+function buildLast7DhakaDates(anchorDateStr: string): string[] {
+  const parts = anchorDateStr.split("-").map(Number);
+  if (parts.length !== 3 || parts.some((n) => !Number.isFinite(n))) {
+    return [anchorDateStr];
+  }
+  const baseMs = Date.UTC(parts[0]!, parts[1]! - 1, parts[2]!);
+  const days: string[] = [];
+  for (let offset = 6; offset >= 0; offset -= 1) {
+    const dt = new Date(baseMs - offset * 24 * 60 * 60 * 1000);
+    days.push(dt.toISOString().slice(0, 10));
+  }
+  return days;
+}
+
+function readWaterGlasses(dateStr: string): number {
+  if (typeof window === "undefined") return 0;
+  try {
+    const raw = window.localStorage.getItem(`${WATER_STORAGE_PREFIX}${dateStr}`);
+    const parsed = raw ? Number(raw) : 0;
+    return Number.isFinite(parsed) && parsed >= 0 ? Math.min(20, Math.round(parsed)) : 0;
+  } catch {
+    return 0;
+  }
+}
+
 /**
  * Zero-wall Deshi calorie lookup and daily macro ring workspace.
  */
 export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
   const { profile, targets } = useOjonProfile();
 
-  const [dateKey] = useState<string>(initialDate);
+  const [dateKey, setDateKey] = useState<string>(initialDate);
+  const [activeMealSlot, setActiveMealSlot] = useState<CalorieMealSlot>("lunch");
+  const [quickTypeInput, setQuickTypeInput] = useState("");
+  const [waterGlasses, setWaterGlasses] = useState(0);
+  const [snapBusy, setSnapBusy] = useState(false);
+
+  const weekDates = useMemo(() => buildLast7DhakaDates(initialDate), [initialDate]);
   const subscribeLogs = useCallback(
     (onStoreChange: () => void) => subscribeToStoredLogs(dateKey, onStoreChange),
     [dateKey]
@@ -277,6 +326,21 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
   }, [dateKey, foodById]);
 
   useEffect(() => {
+    queueMicrotask(() => {
+      setWaterGlasses(readWaterGlasses(dateKey));
+      if (typeof window !== "undefined") {
+        const foodParam = new URLSearchParams(window.location.search).get("food");
+        if (foodParam) {
+          const found = foodById.get(foodParam);
+          if (found) {
+            setSearchQuery(found.nameEn);
+          }
+        }
+      }
+    });
+  }, [dateKey, foodById]);
+
+  useEffect(() => {
     return () => {
       if (feedbackTimeoutRef.current) {
         clearTimeout(feedbackTimeoutRef.current);
@@ -299,8 +363,9 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
   }, []);
 
   const handleLogFood = useCallback(
-    (food: DeshiFoodItem, servingOverride?: ServingMultiplier) => {
+    (food: DeshiFoodItem, servingOverride?: number, slotOverride?: CalorieMealSlot) => {
       const servings = servingOverride ?? selectedServing;
+      const slotToSave = slotOverride ?? activeMealSlot;
       const scaled = scaleFoodMacros(food, servings);
       const localId = generateLocalId();
 
@@ -317,6 +382,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
         carbsG: scaled.carbsG,
         fatG: scaled.fatG,
         createdAt: new Date().toISOString(),
+        mealSlot: slotToSave,
       };
 
       updateStoredLogs(dateKey, (prev) => [...prev, nextEntry]);
@@ -380,7 +446,61 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
         })();
       }
     },
-    [authUser, dateKey, selectedServing, showTransientFeedback]
+    [activeMealSlot, authUser, dateKey, selectedServing, showTransientFeedback]
+  );
+
+  const quickParsedMatches = useMemo(
+    () => parseNaturalMealText(quickTypeInput, DESHI_FOODS),
+    [quickTypeInput]
+  );
+
+  const handleConfirmQuickType = useCallback(() => {
+    if (quickParsedMatches.length === 0) return;
+    for (const match of quickParsedMatches) {
+      handleLogFood(match.food, match.servings, activeMealSlot);
+    }
+    setQuickTypeInput("");
+  }, [activeMealSlot, handleLogFood, quickParsedMatches]);
+
+  const handleWaterUpdate = useCallback(
+    (nextVal: number) => {
+      const clamped = Math.max(0, Math.min(20, nextVal));
+      setWaterGlasses(clamped);
+      if (typeof window !== "undefined") {
+        try {
+          window.localStorage.setItem(
+            `${WATER_STORAGE_PREFIX}${dateKey}`,
+            String(clamped)
+          );
+        } catch {
+          // Non-fatal.
+        }
+      }
+    },
+    [dateKey]
+  );
+
+  const handleSnapPlate = useCallback(
+    async (e: ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      e.target.value = "";
+      if (!file) return;
+      setSnapBusy(true);
+      try {
+        const res = await checkInPhotoStreak("plate_drop", file);
+        showTransientFeedback(
+          res.incremented
+            ? `Plate Drop logged (+${res.auraEarned} Aura)! Now tap the foods on your plate.`
+            : "Plate photo updated! Pick your foods below."
+        );
+        searchInputRef.current?.focus();
+      } catch {
+        showTransientFeedback("Photo saved skipped — pick your foods below.");
+      } finally {
+        setSnapBusy(false);
+      }
+    },
+    [showTransientFeedback]
   );
 
   const handleRemoveEntry = useCallback(
@@ -512,14 +632,131 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
               {syncNotice}
             </p>
           )}
+
+          <div className="mt-4">
+            <AskOjonBar compact />
+          </div>
         </div>
       </section>
 
       {/* Main Content Container */}
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pt-6 sm:px-6 sm:pt-8">
-        {/* Live Macro Rings + Today's Plate */}
+        {/* 7-Day Dhaka Week Strip with Mini Rings */}
+        <section
+          aria-label="7-day calorie history strip"
+          data-testid="calorie-week-strip"
+          className="flex items-center justify-between gap-1.5 overflow-x-auto rounded-[22px] border border-[rgba(17,24,21,0.08)] bg-surface p-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {weekDates.map((dStr) => {
+            const dayLogs = dStr === dateKey ? loggedItems : getClientLogsSnapshot(dStr);
+            const dayKcal = dayLogs.reduce((acc, it) => acc + it.caloriesKcal, 0);
+            const ratio =
+              targets.kcalTarget > 0
+                ? Math.max(0, Math.min(1, dayKcal / targets.kcalTarget))
+                : 0;
+            const isSelected = dStr === dateKey;
+            const shortLabel = formatReadableDate(dStr);
+
+            return (
+              <button
+                key={dStr}
+                type="button"
+                onClick={() => setDateKey(dStr)}
+                aria-pressed={isSelected}
+                className={`flex min-h-[56px] min-w-[48px] flex-1 flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-1.5 text-center transition-colors touch-manipulation ${
+                  isSelected
+                    ? "border-emerald-brand bg-mint-soft text-[#065F46]"
+                    : "border-transparent bg-canvas text-ink-secondary hover:bg-subtle"
+                }`}
+              >
+                <span className="text-[10px] font-bold">{shortLabel}</span>
+                <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="9"
+                    fill="none"
+                    stroke="rgba(17,24,21,0.1)"
+                    strokeWidth="2.6"
+                  />
+                  {ratio > 0 ? (
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="9"
+                      fill="none"
+                      stroke="#0F766E"
+                      strokeWidth="2.6"
+                      strokeLinecap="round"
+                      transform="rotate(-90 12 12)"
+                      pathLength={100}
+                      strokeDasharray={`${Math.round(ratio * 100)} 100`}
+                    />
+                  ) : null}
+                </svg>
+              </button>
+            );
+          })}
+        </section>
+
+        {/* Live Macro Rings + Kcal Left + Protein/Carb/Fat Progress Bars + Today's Plate */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-7">
+          <div className="flex min-w-0 flex-col gap-4 lg:col-span-7">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-[rgba(15,118,110,0.18)] bg-surface px-5 py-3.5">
+              <div>
+                <p className="text-xs font-bold text-ink-secondary">Remaining Today</p>
+                <p
+                  data-testid="calorie-kcal-left"
+                  className="tnum font-display text-2xl font-extrabold text-ink sm:text-3xl"
+                >
+                  {Math.max(0, targets.kcalTarget - totals.kcal)} kcal left
+                </p>
+              </div>
+              <div className="grid min-w-[180px] flex-1 grid-cols-3 gap-2">
+                {(
+                  [
+                    {
+                      label: "Protein",
+                      val: totals.protein,
+                      max: targets.proteinTargetG,
+                      bar: "bg-emerald-brand",
+                    },
+                    {
+                      label: "Carbs",
+                      val: totals.carbs,
+                      max: targets.carbsTargetG,
+                      bar: "bg-mint-brand",
+                    },
+                    {
+                      label: "Fat",
+                      val: totals.fat,
+                      max: targets.fatTargetG,
+                      bar: "bg-turmeric",
+                    },
+                  ] as const
+                ).map((mItem) => {
+                  const pct =
+                    mItem.max > 0
+                      ? Math.min(100, Math.round((mItem.val / mItem.max) * 100))
+                      : 0;
+                  return (
+                    <div key={mItem.label} className="min-w-0">
+                      <div className="tnum flex justify-between text-[10px] font-bold text-ink-secondary">
+                        <span>{mItem.label}</span>
+                        <span>{Math.round(mItem.val)}g</span>
+                      </div>
+                      <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-subtle">
+                        <div
+                          className={`h-full rounded-full ${mItem.bar}`}
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
             <MacroRing
               kcal={totals.kcal}
               kcalTarget={targets.kcalTarget}
@@ -639,6 +876,165 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
             </div>
           </section>
         </div>
+
+        {/* Meal Slots (Breakfast / Lunch / Snacks / Dinner) + Water Glasses Tracker */}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          <section
+            aria-label="Meal slots"
+            className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:col-span-8"
+          >
+            {MEAL_SLOTS.map((slot) => {
+              const slotKcal = loggedItems
+                .filter((it) => (it.mealSlot ?? "lunch") === slot.id)
+                .reduce((acc, it) => acc + it.caloriesKcal, 0);
+              const isActiveSlot = activeMealSlot === slot.id;
+              return (
+                <button
+                  key={slot.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveMealSlot(slot.id);
+                    searchInputRef.current?.focus();
+                  }}
+                  aria-pressed={isActiveSlot}
+                  data-testid={`meal-slot-${slot.id}`}
+                  className={`flex min-h-[64px] items-center justify-between gap-2 rounded-[20px] border px-3.5 py-2.5 text-left transition-colors touch-manipulation ${
+                    isActiveSlot
+                      ? "border-emerald-brand bg-mint-soft/75 text-[#065F46]"
+                      : "border-[rgba(17,24,21,0.08)] bg-surface text-ink hover:bg-subtle"
+                  }`}
+                >
+                  <span className="min-w-0">
+                    <span className="block font-display text-xs font-bold">
+                      {slot.label}
+                    </span>
+                    <span className="tnum block text-xs font-semibold text-ink-secondary">
+                      {slotKcal} kcal
+                    </span>
+                  </span>
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface text-emerald-brand shadow-2xs">
+                    <Plus className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </button>
+              );
+            })}
+          </section>
+
+          {/* Water Glasses Tracker */}
+          <section
+            aria-label="Daily water tracker"
+            data-testid="water-tracker-card"
+            className="flex items-center justify-between gap-3 rounded-[20px] border border-[rgba(17,24,21,0.08)] bg-surface px-4 py-3 lg:col-span-4"
+          >
+            <div className="flex items-center gap-2.5">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-mint-soft text-emerald-brand">
+                <Droplets className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="font-display text-xs font-bold text-ink">Water Intake</h3>
+                <p className="tnum text-sm font-extrabold text-[#065F46]">
+                  {waterGlasses} / 8 glasses
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                aria-label="Decrease water by 1 glass"
+                onClick={() => handleWaterUpdate(waterGlasses - 1)}
+                className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[rgba(17,24,21,0.1)] bg-canvas text-ink touch-manipulation"
+              >
+                <Minus className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label="Add 1 glass of water"
+                data-testid="water-add-btn"
+                onClick={() => handleWaterUpdate(waterGlasses + 1)}
+                className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-emerald-brand text-surface touch-manipulation"
+              >
+                <Plus className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </section>
+        </div>
+
+        {/* Quick-Type Natural Meal Parser + Snap Plate Drop */}
+        <section
+          aria-label="Quick type or snap meal logger"
+          className="rounded-[24px] border border-[rgba(15,118,110,0.18)] bg-surface p-4 sm:p-5"
+        >
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="font-display text-base font-bold text-ink">
+                Type or Snap Your Plate ({MEAL_SLOTS.find((s) => s.id === activeMealSlot)?.label})
+              </h2>
+              <p className="bangla-safe text-xs text-ink-secondary">
+                Write naturally like &ldquo;2 atta ruti, 1 dim bhaji, half dudh cha&rdquo; — Ojon matches every item.
+              </p>
+            </div>
+
+            <label className="inline-flex min-h-[44px] w-fit shrink-0 cursor-pointer items-center gap-2 rounded-full border border-[rgba(234,88,12,0.24)] bg-apricot-soft px-4 py-2 text-xs font-bold text-[#9A3412] transition-colors hover:bg-apricot-soft/80">
+              {snapBusy ? (
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              ) : (
+                <Camera className="h-4 w-4" aria-hidden="true" />
+              )}
+              <span>Snap Plate (+10 Aura)</span>
+              <input
+                type="file"
+                accept="image/*"
+                capture="environment"
+                disabled={snapBusy}
+                onChange={(e) => void handleSnapPlate(e)}
+                className="sr-only"
+              />
+            </label>
+          </div>
+
+          <div className="mt-3 flex flex-col gap-2.5 sm:flex-row">
+            <label htmlFor="quick-type-meal-input" className="sr-only">
+              Type your meal items
+            </label>
+            <input
+              id="quick-type-meal-input"
+              data-testid="quick-type-meal-input"
+              type="text"
+              value={quickTypeInput}
+              onChange={(e) => setQuickTypeInput(e.target.value)}
+              placeholder="e.g. 2 atta ruti, 1 dim bhaji, dudh cha…"
+              className="min-h-[44px] min-w-0 flex-1 rounded-full border border-[rgba(17,24,21,0.12)] bg-canvas px-4 text-base font-medium text-ink placeholder:text-ink-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+            />
+            <button
+              type="button"
+              disabled={quickParsedMatches.length === 0}
+              onClick={handleConfirmQuickType}
+              data-testid="quick-type-log-btn"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-emerald-brand px-5 py-2.5 text-xs font-bold text-surface transition-colors hover:bg-emerald-deep disabled:opacity-45 touch-manipulation sm:text-sm"
+            >
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              <span>
+                Log {quickParsedMatches.length > 0 ? `${quickParsedMatches.length} Matched` : "Items"}
+              </span>
+            </button>
+          </div>
+
+          {quickParsedMatches.length > 0 ? (
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              {quickParsedMatches.map((mItem, idx) => (
+                <span
+                  key={`${mItem.food.id}-${idx}`}
+                  className="tnum inline-flex items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3 py-1 text-xs font-bold text-[#065F46]"
+                >
+                  <span>
+                    {mItem.servings}x {mItem.food.nameEn}
+                  </span>
+                  <span>· {mItem.caloriesKcal} kcal</span>
+                </span>
+              ))}
+            </div>
+          ) : null}
+        </section>
 
         {/* Deshi 85+ Food Lookup & 1-Tap Logger */}
         <section

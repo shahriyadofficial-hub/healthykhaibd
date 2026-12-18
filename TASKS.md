@@ -299,7 +299,7 @@
   * **Verify:** `npm run lint && npm run typecheck && npm test && npm run build` + Playwright
   * **Complexity:** Medium
 
-* \[ \] **T-32: Calorie Track Revamp — Meal Slots, Quick-Type Parser & Week Strip (`/calories`)**
+* \[x\] **T-32: Calorie Track Revamp — Meal Slots, Quick-Type Parser & Week Strip (`/calories`)**
 
   * **Branch:** `feat/T-32-calorie-track`
   * **Files:** `src/modules/calories/meal-parser.ts`, `src/modules/calories/components/CalorieTracker.tsx`
