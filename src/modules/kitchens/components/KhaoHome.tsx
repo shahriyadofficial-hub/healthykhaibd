@@ -202,7 +202,6 @@ export function KhaoHome({
               >
                 {targets.kcalTarget} kcal · {targets.proteinTargetG}g protein
               </Link>
-              {" · "}direct kitchen order, ৳0 commission.
             </p>
           </div>
 

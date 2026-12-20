@@ -33,7 +33,7 @@ export function MobileAppBar({
 
   return (
     <>
-      <header className="pt-safe sticky top-0 z-30 bg-canvas/95 md:hidden">
+      <header className="pt-safe sticky top-0 z-30 bg-canvas md:hidden">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-3.5 pb-2 pt-2">
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">

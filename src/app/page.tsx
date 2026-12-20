@@ -5,7 +5,8 @@
  * explicit public projections, zero phone/contact exposure) alongside first-visit
  * `IntroExperience` and the Phase 1 Direct Kitchen Order disclaimer.
  */
-import { DisclaimerBanner } from "@/components/DisclaimerBanner";
+import Link from "next/link";
+
 import { KhaoHome } from "@/modules/kitchens/components/KhaoHome";
 import {
   listActiveAreas,
@@ -35,12 +36,14 @@ export default async function HomePage() {
         askBarSlot={<AskOjonBar />}
       />
 
-      <section
-        aria-label="Direct Kitchen Order Policy"
-        className="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6"
-      >
-        <DisclaimerBanner />
-      </section>
+      <footer className="mx-auto mt-10 flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-hairline px-4 py-6 text-xs font-medium text-ink-muted sm:px-6">
+        <Link href="/list-your-kitchen" className="hover:text-ink">
+          List your kitchen
+        </Link>
+        <Link href="/privacy" className="hover:text-ink">
+          Privacy Policy
+        </Link>
+      </footer>
     </main>
   );
 }
