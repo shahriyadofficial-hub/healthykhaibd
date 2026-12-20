@@ -81,6 +81,7 @@ import {
 import { useOjonProfile } from "../store";
 import { useOjonStreaks } from "../streak-store";
 import { STREAK_METADATA, getEffectiveStreakCount } from "../streaks";
+import { DiningTableGrid } from "./DiningTableGrid";
 import { HabitQuiz } from "./HabitQuiz";
 import { ShareableScoreCard } from "./ShareableScoreCard";
 import { WeightRuler } from "./WeightRuler";
@@ -687,36 +688,16 @@ export function OjonProfilePageClient() {
             </div>
           </div>
 
-          {/* Completeness SVG Ring */}
-          <div className="flex shrink-0 flex-col items-center">
-            <div className="relative flex h-14 w-14 items-center justify-center">
-              <svg viewBox="0 0 44 44" className="h-14 w-14" aria-hidden="true">
-                <circle
-                  cx="22"
-                  cy="22"
-                  r="18"
-                  fill="none"
-                  stroke="var(--border-hairline)"
-                  strokeWidth="4"
-                />
-                <circle
-                  cx="22"
-                  cy="22"
-                  r="18"
-                  fill="none"
-                  stroke="#0F766E"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                  transform="rotate(-90 22 22)"
-                  pathLength={100}
-                  strokeDasharray={`${completenessPct} 100`}
-                />
-              </svg>
-              <span className="tnum absolute text-xs font-extrabold text-ink">
-                {completenessPct}%
-              </span>
-            </div>
-          </div>
+          {/* Top-right Join / Account CTA (moved out of main bottom/top bar) */}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("hk-open-register"))}
+            data-testid="ojon-top-join-btn"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full bg-emerald-brand px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+          >
+            <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{authUser ? "Account" : "Join"}</span>
+          </button>
         </div>
 
         {/* Aura & Streak pills */}
@@ -729,584 +710,91 @@ export function OjonProfilePageClient() {
             <Zap className="h-3.5 w-3.5 text-emerald-brand" aria-hidden="true" />
             <span>{auraPoints} Aura</span>
           </span>
+          <span className="tnum inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-3 py-1 text-xs font-bold text-ink">
+            <span>{completenessPct}% complete</span>
+          </span>
         </div>
       </section>
 
-      {/* ================= PROGRESSIVE BRANCHING CARDS ================= */}
-      <div className="mt-5">
-        {/* Branch 1: Weight & Goal (Calm starting card) */}
-        <section
-          aria-label="Weight and Goal"
-          data-testid="ojon-branch-weight-goal"
-          className="rounded-[26px] border border-hairline bg-surface p-5 shadow-[0_8px_24px_rgba(17,24,21,0.03)] sm:p-6"
-        >
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-3.5">
-              <Image
-                src="/images/mindmap/ojon-bowl.webp"
-                alt="Ceramic emerald-rimmed bowl for Weight and Goal"
-                width={52}
-                height={52}
-                className="h-[52px] w-[52px] shrink-0 rounded-2xl border border-hairline bg-canvas object-cover"
-              />
-              <div className="min-w-0">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-badge">
-                  Step 1
-                </span>
-                <h2 className="font-display text-lg font-extrabold tracking-tight text-ink">
-                  Weight &amp; Goal
-                </h2>
-                <p className="tnum text-xs text-ink-secondary">
-                  {profile.weightKg} kg · {targets.goalMeta.shortLabel} ·{" "}
-                  {targets.kcalTarget} kcal/day
-                </p>
-              </div>
-            </div>
+      {/* ================= DINING TABLE UI ================= */}
+      <DiningTableGrid
+        weightKg={profile.weightKg}
+        goalLabel={targets.goalMeta.shortLabel}
+        areaLabel={
+          DHAKA_AREAS.find((a) => a.slug === profile.areaSlug)?.nameEn ?? "All Dhaka"
+        }
+        completenessPct={completenessPct}
+        topStreak={topStreak}
+        auraPoints={auraPoints}
+        isSignedIn={Boolean(authUser)}
+        soundMuted={soundMuted}
+        onToggleSound={() => {
+          const next = !soundMuted;
+          setSoundMuted(next);
+          setSoundMutedState(next);
+          if (!next) {
+            playSonicLogo();
+          }
+        }}
+        onOpenProfileSheet={(target) => setActiveSheet(target)}
+        onOpenWeightEdit={() => setWeightEditOpen(true)}
+        onOpenStreaksSheet={() => setActiveSheet("streaks")}
+        onOpenJourneySheet={() => setActiveSheet("journey")}
+        onOpenStorySheet={() => setActiveSheet("story")}
+        onOpenInstallSheet={() => setActiveSheet("install")}
+        onOpenSyncSheet={() => setActiveSheet("sync")}
+        onOpenRegister={() => window.dispatchEvent(new Event("hk-open-register"))}
+        onOpenAboutSheet={() => setActiveSheet("about")}
+      />
 
-            {isReturningUser && (
-              <button
-                type="button"
-                onClick={() => setWeightEditOpen((v) => !v)}
-                aria-expanded={weightEditOpen}
-                className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-full border border-hairline bg-canvas px-3.5 text-xs font-bold text-ink transition-colors hover:bg-subtle touch-manipulation"
-              >
-                <span>{weightEditOpen ? "Done" : "Edit"}</span>
-                <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform ${
-                    weightEditOpen ? "rotate-180" : ""
+      {/* Weight & Goal Quick Editor Sheet (opened from Update Profile bowl) */}
+      <GlassSheet
+        isOpen={weightEditOpen}
+        onClose={() => setWeightEditOpen(false)}
+        title="Weight & Goal"
+        description="Slide your weight and pick your goal — targets recalculate live."
+      >
+        <div className="space-y-4">
+          <WeightRuler
+            onWeightCommitted={(nextKg) => logWeight(nextKg)}
+          />
+          <div className="grid grid-cols-2 gap-2">
+            {OJON_GOALS.map((g) => {
+              const active = profile.goal === g.id;
+              return (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => setGoal(g.id)}
+                  className={`min-h-[44px] rounded-2xl border px-3 py-2 text-xs font-bold transition-colors ${
+                    active
+                      ? "border-emerald-brand bg-mint-soft text-emerald-badge"
+                      : "border-hairline bg-surface text-ink hover:bg-subtle"
                   }`}
-                  aria-hidden="true"
-                />
-              </button>
-            )}
-          </div>
-
-          {/* 4-Column Stat Summary (.tnum) */}
-          <dl className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            <div className="rounded-2xl border border-hairline bg-canvas px-3.5 py-2.5">
-              <dt className="text-[11px] font-semibold text-ink-muted">Weight</dt>
-              <dd className="tnum mt-0.5 font-display text-lg font-extrabold text-ink">
-                {profile.weightKg} kg
-              </dd>
-            </div>
-            <div className="rounded-2xl border border-hairline bg-canvas px-3.5 py-2.5">
-              <dt className="text-[11px] font-semibold text-ink-muted">Goal</dt>
-              <dd className="mt-0.5 truncate font-display text-sm font-extrabold text-ink">
-                {targets.goalMeta.shortLabel}
-              </dd>
-            </div>
-            <div className="rounded-2xl border border-hairline bg-canvas px-3.5 py-2.5">
-              <dt className="text-[11px] font-semibold text-ink-muted">Daily Target</dt>
-              <dd className="tnum mt-0.5 font-display text-lg font-extrabold text-ink">
-                {targets.kcalTarget} <span className="text-xs font-semibold">kcal</span>
-              </dd>
-            </div>
-            <div className="rounded-2xl border border-hairline bg-canvas px-3.5 py-2.5">
-              <dt className="text-[11px] font-semibold text-ink-muted">Protein</dt>
-              <dd className="tnum mt-0.5 font-display text-lg font-extrabold text-emerald-badge">
-                {targets.proteinTargetG}g
-              </dd>
-            </div>
-          </dl>
-
-          <AnimatePresence initial={false}>
-            {(!isReturningUser || weightEditOpen) && (
-              <m.div
-                key="weight-goal-controls"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={SPRING_SNAPPY}
-                className="mt-4 space-y-3"
-              >
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setActiveSheet("body")}
-                    data-testid="profile-row-body"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-hairline bg-canvas px-4 text-xs font-bold text-ink transition-colors hover:bg-subtle touch-manipulation"
-                  >
-                    <Scale className="h-4 w-4 text-emerald-brand" aria-hidden="true" />
-                    <span>Adjust Weight</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveSheet("goals")}
-                    data-testid="profile-row-goals"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-hairline bg-canvas px-4 text-xs font-bold text-ink transition-colors hover:bg-subtle touch-manipulation"
-                  >
-                    <SlidersHorizontal
-                      className="h-4 w-4 text-emerald-brand"
-                      aria-hidden="true"
-                    />
-                    <span>Goal &amp; Area</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveSheet("habits")}
-                    data-testid="profile-row-habits"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[rgba(234,88,12,0.22)] bg-apricot-soft px-4 text-xs font-bold text-terracotta-ink transition-colors hover:bg-apricot-soft/80 touch-manipulation"
-                  >
-                    <Sparkles className="h-4 w-4 text-terracotta" aria-hidden="true" />
-                    <span>
-                      {scoreResult
-                        ? `Habits · ${scoreResult.score}/100`
-                        : `5-Tap Habit Check (${answeredHabitCount}/5)`}
-                    </span>
-                  </button>
-                </div>
-
-                {effectiveStage < 2 && (
-                  <m.button
-                    type="button"
-                    whileTap={TAP_SCALE}
-                    onClick={() => advanceStage(2)}
-                    data-testid="ojon-continue-checkin-btn"
-                    className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-emerald-brand px-5 text-sm font-bold text-white transition-colors hover:bg-emerald-deep touch-manipulation"
-                  >
-                    <span>Continue to Daily Check-In</span>
-                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                  </m.button>
-                )}
-              </m.div>
-            )}
-          </AnimatePresence>
-
-          {/* Keep 5-Tap Habit Check accessible even when returning summary is folded */}
-          {isReturningUser && !weightEditOpen && (
-            <div className="mt-3 flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => setActiveSheet("habits")}
-                data-testid="profile-row-habits"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-hairline bg-canvas px-3.5 text-xs font-bold text-ink-secondary transition-colors hover:bg-subtle hover:text-ink touch-manipulation"
-              >
-                <Sparkles className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
-                <span>
-                  {scoreResult
-                    ? `Habit Score ${scoreResult.score}/100`
-                    : "5-Tap Habit Check"}
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveSheet("journey")}
-                data-testid="profile-row-journey"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-hairline bg-canvas px-3.5 text-xs font-bold text-ink-secondary transition-colors hover:bg-subtle hover:text-ink touch-manipulation"
-              >
-                <TrendingUp className="h-3.5 w-3.5 text-emerald-brand" aria-hidden="true" />
-                <span>Weight Journey ({sparkline.count})</span>
-              </button>
-            </div>
-          )}
-        </section>
-
-        {/* Branch 2: Daily Check-In & Streaks */}
-        <AnimatePresence initial={false}>
-          {effectiveStage >= 2 && (
-            <m.div
-              key="branch-daily-checkin"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={SPRING_SNAPPY}
-            >
-              <BranchConnector />
-              <section
-                aria-label="Daily Check-In and Streaks"
-                data-testid="ojon-branch-checkin"
-                className="rounded-[26px] border border-hairline bg-surface p-5 shadow-[0_8px_24px_rgba(17,24,21,0.03)] sm:p-6"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-terracotta-ink">
-                      Step 2
-                    </span>
-                    <h2 className="font-display text-lg font-extrabold tracking-tight text-ink">
-                      Daily Check-In &amp; Streaks
-                    </h2>
-                    <p className="mt-0.5 text-xs text-ink-secondary">
-                      One honest check-in keeps your momentum alive. One rest day freeze per week.
-                    </p>
-                  </div>
-                  <span className="tnum inline-flex items-center gap-1 rounded-full bg-apricot-soft px-3 py-1 text-xs font-bold text-terracotta-ink">
-                    <Flame className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
-                    {topStreak}d
-                  </span>
-                </div>
-
-                <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                  <m.button
-                    type="button"
-                    whileTap={TAP_SCALE}
-                    onClick={handleAteCleanToday}
-                    data-testid="ate-clean-today-btn"
-                    className={`inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-5 text-sm font-bold transition-colors touch-manipulation ${
-                      ateCleanToday
-                        ? "border border-[rgba(15,118,110,0.24)] bg-mint-soft text-emerald-badge"
-                        : "bg-emerald-brand text-white hover:bg-emerald-deep"
-                    }`}
-                  >
-                    <Check className="h-4 w-4" aria-hidden="true" />
-                    <span>{ateCleanToday ? "Ate clean today ✓" : "Ate clean today (+10 Aura)"}</span>
-                  </m.button>
-
-                  <button
-                    type="button"
-                    onClick={() => setActiveSheet("streaks")}
-                    data-testid="profile-row-streaks"
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-hairline bg-canvas px-4 text-xs font-bold text-ink transition-colors hover:bg-subtle touch-manipulation"
-                  >
-                    <Camera className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
-                    <span>Photo Drops</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setActiveSheet(scoreResult ? "story" : "habits")}
-                    data-testid="profile-row-story"
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-hairline bg-canvas px-4 text-xs font-bold text-ink transition-colors hover:bg-subtle touch-manipulation"
-                  >
-                    <HeartHandshake className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
-                    <span>Story Card</span>
-                  </button>
-                </div>
-
-                {cleanCheckToast && (
-                  <p
-                    role="status"
-                    className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-3 py-1 text-xs font-semibold text-emerald-badge"
-                  >
-                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{cleanCheckToast}</span>
-                  </p>
-                )}
-
-                {effectiveStage < 3 && (
-                  <div className="mt-4">
-                    <button
-                      type="button"
-                      onClick={() => advanceStage(3)}
-                      data-testid="ojon-continue-buddy-btn"
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 text-xs font-bold text-emerald-badge hover:bg-mint-soft/70 touch-manipulation"
-                    >
-                      <span>Meet HealthyBuddy</span>
-                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
-                )}
-              </section>
-            </m.div>
-          )}
-        </AnimatePresence>
-
-        {/* Branch 3: HealthyBuddy */}
-        <AnimatePresence initial={false}>
-          {effectiveStage >= 3 && (
-            <m.div
-              key="branch-healthy-buddy"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={SPRING_SNAPPY}
-            >
-              <BranchConnector />
-              <section
-                aria-label="HealthyBuddy"
-                data-testid="ojon-branch-buddy"
-                className="rounded-[26px] border border-hairline bg-surface p-5 shadow-[0_8px_24px_rgba(17,24,21,0.03)] sm:p-6"
-              >
-                <div className="flex items-start gap-3.5">
-                  <Image
-                    src="/images/mindmap/healthy-buddy.webp"
-                    alt="Two friendly ceramic bowls representing HealthyBuddy"
-                    width={52}
-                    height={52}
-                    className="h-[52px] w-[52px] shrink-0 rounded-2xl border border-hairline bg-canvas object-cover"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-badge">
-                        Step 3
-                      </span>
-                      <LockedBadge featureKey="healthyBuddy" variant="inline" label="Coming soon" />
-                    </div>
-                    <h2 className="font-display text-lg font-extrabold tracking-tight text-ink">
-                      HealthyBuddy
-                    </h2>
-                    <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
-                      {UPCOMING_FEATURE_FLAGS.healthyBuddy
-                        ? "Match with people in Dhaka who share your goal. Pick a nickname, share quick cheers, and keep your phone number private."
-                        : "Accountability matching opens after live WhatsApp verification rolls out in Dhaka."}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-4 flex flex-wrap gap-2.5">
-                  {UPCOMING_FEATURE_FLAGS.healthyBuddy ? (
-                    <m.button
-                      type="button"
-                      whileTap={TAP_SCALE}
-                      onClick={() => setBuddySheetOpen(true)}
-                      data-testid="open-healthy-buddy-btn"
-                      className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-emerald-brand px-5 text-sm font-bold text-white transition-colors hover:bg-emerald-deep touch-manipulation"
-                    >
-                      <Users className="h-4 w-4" aria-hidden="true" />
-                      <span>Open HealthyBuddy</span>
-                    </m.button>
-                  ) : (
-                    <span
-                      data-testid="healthy-buddy-locked-pill"
-                      className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-hairline bg-subtle px-5 text-sm font-bold text-ink-secondary opacity-85"
-                    >
-                      <Lock className="h-4 w-4" aria-hidden="true" />
-                      <span>HealthyBuddy Coming Soon</span>
-                    </span>
-                  )}
-                  <Link
-                    href="/calories"
-                    className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-hairline bg-canvas px-4 text-xs font-bold text-ink transition-colors hover:bg-subtle touch-manipulation"
-                  >
-                    <Image
-                      src="/images/mindmap/calorie-dumbbell.webp"
-                      alt=""
-                      width={20}
-                      height={20}
-                      className="h-5 w-5 rounded-md object-cover"
-                    />
-                    <span>Calorie Check</span>
-                  </Link>
-                </div>
-              </section>
-            </m.div>
-          )}
-        </AnimatePresence>
-
-        {/* Branch 4: Locked Preview Chips (Diet Plan & Wallet) + Collapsed More & Settings Drawer */}
-        <div className="mt-5 space-y-3">
-          <div className="grid grid-cols-2 gap-3" aria-label="Upcoming features">
-            <Link
-              href="/diet"
-              title="Coming soon"
-              aria-label="Diet Plan, Coming Soon"
-              data-testid="locked-preview-diet"
-              className="relative flex min-h-[68px] flex-col justify-between overflow-hidden rounded-[22px] border border-hairline bg-surface/70 p-3.5 opacity-85 backdrop-blur-sm transition-opacity hover:opacity-100 touch-manipulation"
-            >
-              <LockedBadge featureKey="dietPlan" variant="inline" label="Coming soon" className="w-fit" />
-              <span className="mt-2 flex items-center gap-2 font-display text-sm font-bold text-ink">
-                <Utensils className="h-4 w-4 text-emerald-brand" aria-hidden="true" />
-                <span>Diet Plan</span>
-              </span>
-            </Link>
-
-            <Link
-              href="/wallet"
-              title="Coming soon"
-              aria-label="Wallet, Coming Soon"
-              data-testid="locked-preview-wallet"
-              className="relative flex min-h-[68px] flex-col justify-between overflow-hidden rounded-[22px] border border-hairline bg-surface/70 p-3.5 opacity-85 backdrop-blur-sm transition-opacity hover:opacity-100 touch-manipulation"
-            >
-              <LockedBadge featureKey="walletRewards" variant="inline" label="Coming soon" className="w-fit" />
-              <span className="mt-2 flex items-center gap-2 font-display text-sm font-bold text-ink">
-                <Wallet className="h-4 w-4 text-emerald-brand" aria-hidden="true" />
-                <span>Wallet</span>
-              </span>
-            </Link>
-          </div>
-
-          {/* Collapsed More & Settings Drawer */}
-          <section
-            aria-label="More and Settings"
-            className="overflow-hidden rounded-[24px] border border-hairline bg-surface"
-          >
-            <button
-              type="button"
-              onClick={() => setMoreOpen((open) => !open)}
-              aria-expanded={moreOpen}
-              data-testid="ojon-more-settings-toggle"
-              className="flex min-h-[56px] w-full items-center justify-between gap-3 px-5 py-3 text-left transition-colors hover:bg-subtle/60 touch-manipulation"
-            >
-              <span className="font-display text-sm font-bold text-ink">
-                More &amp; Settings
-              </span>
-              <ChevronDown
-                className={`h-4 w-4 text-ink-muted transition-transform ${
-                  moreOpen ? "rotate-180" : ""
-                }`}
-                aria-hidden="true"
-              />
-            </button>
-
-            <AnimatePresence initial={false}>
-              {moreOpen && (
-                <m.div
-                  key="more-settings-body"
-                  initial={{ opacity: 0, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={SPRING_SNAPPY}
-                  className="border-t border-hairline"
                 >
-                  <div className="divide-y divide-hairline">
-                    <button
-                      type="button"
-                      onClick={() => setActiveSheet("about")}
-                      data-testid="profile-row-about"
-                      className="flex min-h-[54px] w-full items-center justify-between gap-3 px-5 py-3 text-left transition-colors hover:bg-subtle/60 touch-manipulation"
-                    >
-                      <span className="flex items-center gap-3">
-                        <Info className="h-4 w-4 shrink-0 text-emerald-brand" aria-hidden="true" />
-                        <span>
-                          <span className="block text-sm font-bold text-ink">About Ojon</span>
-                          <span className="block text-xs text-ink-secondary">
-                            How targets and device privacy work
-                          </span>
-                        </span>
-                      </span>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setActiveSheet("food")}
-                      data-testid="profile-row-food"
-                      className="flex min-h-[54px] w-full items-center justify-between gap-3 px-5 py-3 text-left transition-colors hover:bg-subtle/60 touch-manipulation"
-                    >
-                      <span className="flex items-center gap-3">
-                        <Utensils
-                          className="h-4 w-4 shrink-0 text-emerald-brand"
-                          aria-hidden="true"
-                        />
-                        <span>
-                          <span className="block text-sm font-bold text-ink">
-                            Food Preferences
-                          </span>
-                          <span className="tnum block text-xs text-ink-secondary">
-                            {profile.dietPreference
-                              ? profile.dietPreference.toUpperCase()
-                              : "Any style"}
-                            {profile.budgetPerMealBdt ? ` · ৳${profile.budgetPerMealBdt}/meal` : ""}
-                          </span>
-                        </span>
-                      </span>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setActiveSheet("journey")}
-                      data-testid="more-row-journey"
-                      className="flex min-h-[54px] w-full items-center justify-between gap-3 px-5 py-3 text-left transition-colors hover:bg-subtle/60 touch-manipulation"
-                    >
-                      <span className="flex items-center gap-3">
-                        <TrendingUp
-                          className="h-4 w-4 shrink-0 text-emerald-brand"
-                          aria-hidden="true"
-                        />
-                        <span>
-                          <span className="block text-sm font-bold text-ink">
-                            Weight Journey
-                          </span>
-                          <span className="tnum block text-xs text-ink-secondary">
-                            {sparkline.count} check-in{sparkline.count === 1 ? "" : "s"} logged
-                          </span>
-                        </span>
-                      </span>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setActiveSheet("sync")}
-                      data-testid="profile-row-sync"
-                      className="flex min-h-[54px] w-full items-center justify-between gap-3 px-5 py-3 text-left transition-colors hover:bg-subtle/60 touch-manipulation"
-                    >
-                      <span className="flex items-center gap-3">
-                        <Cloud className="h-4 w-4 shrink-0 text-emerald-brand" aria-hidden="true" />
-                        <span>
-                          <span className="block text-sm font-bold text-ink">Cloud Sync</span>
-                          <span className="block text-xs text-ink-secondary">
-                            {authUser
-                              ? `Connected as ${authUser.display_name || "Verified Eater"}`
-                              : "Optional WhatsApp backup across devices"}
-                          </span>
-                        </span>
-                      </span>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const next = !soundMuted;
-                        setSoundMutedState(next);
-                        setSoundMuted(next);
-                        if (!next) playSonicLogo();
-                      }}
-                      data-testid="profile-row-sound"
-                      className="flex min-h-[54px] w-full items-center justify-between gap-3 px-5 py-3 text-left transition-colors hover:bg-subtle/60 touch-manipulation"
-                    >
-                      <span className="flex items-center gap-3">
-                        {soundMuted ? (
-                          <VolumeX className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
-                        ) : (
-                          <Volume2
-                            className="h-4 w-4 shrink-0 text-emerald-brand"
-                            aria-hidden="true"
-                          />
-                        )}
-                        <span className="block text-sm font-bold text-ink">Sound Effects</span>
-                      </span>
-                      <span className="rounded-full bg-subtle px-3 py-1 text-xs font-bold text-ink">
-                        {soundMuted ? "Off" : "On"}
-                      </span>
-                    </button>
-
-                    <Link
-                      href="/?intro=1"
-                      data-testid="profile-row-replay-intro"
-                      className="flex min-h-[54px] w-full items-center justify-between gap-3 px-5 py-3 text-left transition-colors hover:bg-subtle/60 touch-manipulation"
-                    >
-                      <span className="flex items-center gap-3">
-                        <Play className="h-4 w-4 shrink-0 text-emerald-brand" aria-hidden="true" />
-                        <span className="block text-sm font-bold text-ink">Replay Intro</span>
-                      </span>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
-                    </Link>
-
-                    <Link
-                      href="/list-your-kitchen"
-                      data-testid="profile-row-kitchen"
-                      className="flex min-h-[54px] w-full items-center justify-between gap-3 px-5 py-3 text-left transition-colors hover:bg-subtle/60 touch-manipulation"
-                    >
-                      <span className="flex items-center gap-3">
-                        <ChefHat
-                          className="h-4 w-4 shrink-0 text-terracotta-ink"
-                          aria-hidden="true"
-                        />
-                        <span>
-                          <span className="block text-sm font-bold text-ink">
-                            Open a Home Kitchen
-                          </span>
-                          <span className="block text-xs text-ink-secondary">
-                            Sell healthy homemade meals in your Dhaka neighborhood
-                          </span>
-                        </span>
-                      </span>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
-                    </Link>
-                  </div>
-
-                  {/* Right-time PWA Install Hint inside More & Settings */}
-                  <div className="border-t border-hairline p-4">
-                    <InstallAppCard />
-                  </div>
-                </m.div>
-              )}
-            </AnimatePresence>
-          </section>
+                  {g.shortLabel}
+                </button>
+              );
+            })}
+          </div>
+          <div className="rounded-2xl border border-hairline bg-canvas p-3 text-center">
+            <p className="tnum text-xs font-semibold text-ink-secondary">
+              Daily target: <strong className="text-ink">{targets.kcalTarget} kcal</strong> ·{" "}
+              <strong className="text-emerald-badge">{targets.proteinTargetG}g protein</strong>
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              logWeight(profile.weightKg);
+              setWeightEditOpen(false);
+            }}
+            className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-emerald-brand px-6 text-sm font-bold text-white hover:bg-emerald-deep"
+          >
+            Save Weight &amp; Goal
+          </button>
         </div>
-      </div>
+      </GlassSheet>
 
       {/* HealthyBuddy Sheet */}
       <HealthyBuddySheet

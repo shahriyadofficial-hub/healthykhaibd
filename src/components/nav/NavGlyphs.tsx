@@ -195,6 +195,41 @@ export function OjonGlyph({ active = false, className = "h-5 w-5" }: NavGlyphPro
 }
 
 /**
+ * Adda: Two cozy cha/chat bubbles that tilt subtly toward each other when active.
+ */
+export function AddaGlyph({ active = false, className = "h-5 w-5" }: NavGlyphProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.85}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <m.g
+        initial={false}
+        animate={{ y: active ? -1 : 0, rotate: active ? -4 : 0 }}
+        style={{ transformOrigin: "9px 10px" }}
+        transition={SPRING_SNAPPY}
+      >
+        <path d="M4.5 9.5c0-2.5 2.4-4.5 5.4-4.5s5.4 2 5.4 4.5-2.4 4.5-5.4 4.5c-.8 0-1.6-.15-2.3-.4L4.8 15l.7-2.6c-.65-.8-1-1.8-1-2.9Z" />
+      </m.g>
+      <m.g
+        initial={false}
+        animate={{ y: active ? 1 : 0, rotate: active ? 4 : 0 }}
+        style={{ transformOrigin: "15.5px 15px" }}
+        transition={SPRING_SNAPPY}
+      >
+        <path d="M19.5 14c0 2-1.8 3.6-4.1 3.6-.65 0-1.25-.12-1.8-.34l-2.1 1.04.5-1.95c-.55-.6-.85-1.4-.85-2.35 0-2 1.8-3.6 4.1-3.6 2.3 0 4.25 1.6 4.25 3.6Z" />
+      </m.g>
+    </svg>
+  );
+}
+
+/**
  * Join / Account: Stamped pass ticket that tilts subtly when active.
  */
 export function JoinGlyph({ active = false, className = "h-5 w-5" }: NavGlyphProps) {

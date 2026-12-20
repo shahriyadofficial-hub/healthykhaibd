@@ -1,7 +1,8 @@
 /**
  * Desktop frosted-glass navigation bar (`TopNav`) for HealthyKhai (by Ojon).
- * Renders the centered 5-item segmented pill (`Khujo`, `Diet Plan`, `Calorie`,
- * `My Ojon`, `Join`/`Account`) with custom SVG glyphs and notification bell.
+ * Renders the centered 3-item segmented pill (`Khao`, `Adda`, `My Ojon`)
+ * with custom SVG glyphs, theme toggle, and notification bell.
+ * Join / Account, Diet Plan, Calorie Track, and Wallet now live inside `My Ojon`.
  */
 "use client";
 
@@ -10,35 +11,29 @@ import { Bell, Flame } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { LockedBadge } from "@/components/LockedBadge";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import {
-  CalorieGlyph,
-  DietGlyph,
-  JoinGlyph,
+  AddaGlyph,
   KhujoGlyph,
   OjonGlyph,
 } from "@/components/nav/NavGlyphs";
 import { SPRING_SNAPPY } from "@/lib/motion";
-import { useTodayCalorieProgress } from "@/modules/calories/local-log-store";
-import { useOjonProfile } from "@/modules/ojon-profile/store";
 
 export interface TopNavProps {
   readonly isSignedIn?: boolean;
   readonly isRegisterOpen?: boolean;
-  readonly onOpenRegister: () => void;
+  readonly onOpenRegister?: () => void;
   readonly onOpenNotifications: () => void;
   readonly streakCount?: number;
   readonly hasUnreadNudges?: boolean;
 }
 
-type NavTabId = "khujo" | "diet" | "calorie" | "ojon" | "join";
+type NavTabId = "khao" | "adda" | "ojon";
 
 interface TopNavSlot {
   readonly id: NavTabId;
   readonly label: string;
-  readonly href?: string;
-  readonly locked?: boolean;
+  readonly href: string;
 }
 
 function isLinkActive(pathname: string, href: string): boolean {
@@ -49,6 +44,18 @@ function isLinkActive(pathname: string, href: string): boolean {
       pathname.startsWith("/kitchen/")
     );
   }
+  if (href === "/ojon") {
+    return (
+      pathname === "/ojon" ||
+      pathname.startsWith("/ojon/") ||
+      pathname === "/diet" ||
+      pathname.startsWith("/diet/") ||
+      pathname === "/calories" ||
+      pathname.startsWith("/calories/") ||
+      pathname === "/wallet" ||
+      pathname.startsWith("/wallet/")
+    );
+  }
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -56,43 +63,27 @@ function isLinkActive(pathname: string, href: string): boolean {
  * Sticky frosted desktop navigation bar (`hidden md:flex`).
  */
 export function TopNav({
-  isSignedIn = false,
   isRegisterOpen = false,
-  onOpenRegister,
   onOpenNotifications,
   streakCount = 0,
   hasUnreadNudges = true,
 }: TopNavProps) {
   const pathname = usePathname() ?? "/";
-  const { targets } = useOjonProfile();
-  const { progress } = useTodayCalorieProgress(targets.kcalTarget);
 
   const slots: readonly TopNavSlot[] = [
-    { id: "khujo", label: "Khao", href: "/" },
-    { id: "diet", label: "Diet Plan", href: "/diet", locked: true },
-    { id: "calorie", label: "Calorie", href: "/calories" },
+    { id: "khao", label: "Khao", href: "/" },
+    { id: "adda", label: "Adda", href: "/adda" },
     { id: "ojon", label: "My Ojon", href: "/ojon" },
-    { id: "join", label: isSignedIn ? "Account" : "Join" },
   ];
 
   const renderGlyph = (id: NavTabId, active: boolean) => {
     switch (id) {
-      case "khujo":
+      case "khao":
         return <KhujoGlyph active={active} className="h-4 w-4 shrink-0" />;
-      case "diet":
-        return <DietGlyph active={active} className="h-4 w-4 shrink-0" />;
-      case "calorie":
-        return (
-          <CalorieGlyph
-            active={active}
-            progress={progress}
-            className="h-4 w-4 shrink-0"
-          />
-        );
+      case "adda":
+        return <AddaGlyph active={active} className="h-4 w-4 shrink-0" />;
       case "ojon":
         return <OjonGlyph active={active} className="h-4 w-4 shrink-0" />;
-      case "join":
-        return <JoinGlyph active={active} className="h-4 w-4 shrink-0" />;
     }
   };
 
@@ -127,12 +118,35 @@ export function TopNav({
             className="flex items-center gap-1 rounded-full border border-hairline bg-subtle/80 p-1"
           >
             {slots.map((slot) => {
-              const active = slot.href
-                ? !isRegisterOpen && isLinkActive(pathname, slot.href)
-                : isRegisterOpen;
+              const active = !isRegisterOpen && isLinkActive(pathname, slot.href);
 
-              const inner = (
-                <>
+              const linkTitle =
+                slot.id === "khao"
+                  ? "Browse Dhaka home kitchens"
+                  : slot.id === "adda"
+                    ? "Anonymous health adda & HealthBuddy"
+                    : "Dining table: profile, diet, calories, wallet & streaks";
+              const linkAriaLabel =
+                slot.id === "khao"
+                  ? "Khao, browse Dhaka home kitchens"
+                  : slot.id === "adda"
+                    ? "Adda, chat with health-minded strangers"
+                    : "My Ojon, profile, diet plan, calorie track, wallet and streaks";
+
+              return (
+                <Link
+                  key={slot.id}
+                  href={slot.href}
+                  prefetch={false}
+                  title={linkTitle}
+                  aria-label={linkAriaLabel}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative inline-flex min-h-[38px] items-center justify-center rounded-full px-5 text-sm transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
+                    active
+                      ? "font-bold text-emerald-badge"
+                      : "font-semibold text-ink-secondary hover:text-ink"
+                  }`}
+                >
                   {active ? (
                     <m.span
                       layoutId="top-nav-pill"
@@ -144,59 +158,6 @@ export function TopNav({
                     {renderGlyph(slot.id, active)}
                     <span>{slot.label}</span>
                   </span>
-                  {slot.locked ? (
-                    <LockedBadge featureKey="dietPlan" variant="corner" className="-right-1 -top-1.5" />
-                  ) : null}
-                </>
-              );
-
-              const sharedClass = `relative inline-flex min-h-[38px] items-center justify-center rounded-full px-3.5 text-sm transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
-                active
-                  ? "font-bold text-emerald-badge"
-                  : "font-semibold text-ink-secondary hover:text-ink"
-              }`;
-
-              if (!slot.href) {
-                return (
-                  <button
-                    key={slot.id}
-                    type="button"
-                    onClick={onOpenRegister}
-                    aria-expanded={isRegisterOpen}
-                    data-testid="desktop-nav-join-btn"
-                    className={sharedClass}
-                  >
-                    {inner}
-                  </button>
-                );
-              }
-
-              const linkTitle = slot.locked
-                ? "Coming soon"
-                : slot.id === "khujo"
-                  ? "Browse Dhaka home kitchens"
-                  : slot.id === "ojon"
-                    ? "Weight, streaks and daily habits"
-                    : undefined;
-              const linkAriaLabel = slot.locked
-                ? `${slot.label} (coming soon)`
-                : slot.id === "khujo"
-                  ? "Khao, browse Dhaka home kitchens"
-                  : slot.id === "ojon"
-                    ? "My Ojon, weight, streaks and daily habits"
-                    : undefined;
-
-              return (
-                <Link
-                  key={slot.id}
-                  href={slot.href}
-                  prefetch={false}
-                  title={linkTitle}
-                  aria-label={linkAriaLabel}
-                  aria-current={active ? "page" : undefined}
-                  className={sharedClass}
-                >
-                  {inner}
                 </Link>
               );
             })}

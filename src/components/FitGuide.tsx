@@ -29,22 +29,27 @@ const ROUTE_TIPS: ReadonlyArray<{
   {
     prefix: "/ojon",
     routeKey: "ojon",
-    tip: "Set your weight first, I'll handle the math.",
+    tip: "Tap any bowl on your table to peek inside or update your profile!",
+  },
+  {
+    prefix: "/adda",
+    routeKey: "adda",
+    tip: "No login, no history — just warm Dhaka health adda. Answer a couple questions to match!",
   },
   {
     prefix: "/calories",
     routeKey: "calories",
-    tip: "One honest meal log beats a perfect plan you never use.",
+    tip: "Preview mode! Look around — one honest meal log beats a perfect plan.",
   },
   {
     prefix: "/diet",
     routeKey: "diet",
-    tip: "Still cooking this one! Check back soon.",
+    tip: "Preview mode! Here's a taste of how your Deshi diet plan will look soon.",
   },
   {
     prefix: "/wallet",
     routeKey: "wallet",
-    tip: "Still cooking this one! Check back soon.",
+    tip: "Still cooking this bowl! Reviews and rewards unlock soon.",
   },
   {
     prefix: "/list-your-kitchen",

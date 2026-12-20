@@ -79,10 +79,15 @@ export function AppShellChrome({ children }: AppShellChromeProps) {
     const handleAuthChanged = () => {
       void loadAuth();
     };
+    const handleOpenRegister = () => {
+      setRegisterOpen(true);
+    };
     window.addEventListener("hk-auth-changed", handleAuthChanged);
+    window.addEventListener("hk-open-register", handleOpenRegister);
     return () => {
       active = false;
       window.removeEventListener("hk-auth-changed", handleAuthChanged);
+      window.removeEventListener("hk-open-register", handleOpenRegister);
     };
   }, []);
 
