@@ -47,6 +47,14 @@ export type BatchPrepStatus = "scheduled" | "prepping" | "dispatched" | "complet
 export type SubscriptionPlanType = "weekly" | "monthly";
 export type SubscriptionMealSlot = "lunch" | "dinner" | "both";
 export type SubscriptionStatus = "upcoming_preview" | "paused" | "active" | "cancelled";
+export type BuddyAvatarId =
+  | "bowl"
+  | "dumbbell"
+  | "tea_cup"
+  | "boiled_egg"
+  | "running_shoe";
+export type BuddyConnectionStatus = "pending" | "accepted" | "declined" | "blocked";
+export type BuddyMessageType = "text" | "cheer";
 
 /**
  * Structured response from `public.reveal_contact_and_log` SECURITY DEFINER RPC.
@@ -1171,6 +1179,234 @@ export type Database = {
           },
         ];
       };
+      buddy_profiles: {
+        Row: {
+          user_id: string;
+          handle: string;
+          avatar_id: BuddyAvatarId;
+          goal_type: OjonGoalType;
+          weight_zone: string;
+          area_slug: string | null;
+          bio_short: string | null;
+          streak_count: number;
+          ojon_score: number | null;
+          is_discoverable: boolean;
+          updated_at: string;
+        };
+        Insert: {
+          user_id: string;
+          handle: string;
+          avatar_id: BuddyAvatarId;
+          goal_type: OjonGoalType;
+          weight_zone: string;
+          area_slug?: string | null;
+          bio_short?: string | null;
+          streak_count?: number;
+          ojon_score?: number | null;
+          is_discoverable?: boolean;
+          updated_at?: string;
+        };
+        Update: {
+          user_id?: string;
+          handle?: string;
+          avatar_id?: BuddyAvatarId;
+          goal_type?: OjonGoalType;
+          weight_zone?: string;
+          area_slug?: string | null;
+          bio_short?: string | null;
+          streak_count?: number;
+          ojon_score?: number | null;
+          is_discoverable?: boolean;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "buddy_profiles_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: true;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "buddy_profiles_area_slug_fkey";
+            columns: ["area_slug"];
+            isOneToOne: false;
+            referencedRelation: "areas";
+            referencedColumns: ["slug"];
+          },
+        ];
+      };
+      buddy_connections: {
+        Row: {
+          id: string;
+          requester_id: string;
+          addressee_id: string;
+          status: BuddyConnectionStatus;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          requester_id: string;
+          addressee_id: string;
+          status: BuddyConnectionStatus;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          requester_id?: string;
+          addressee_id?: string;
+          status?: BuddyConnectionStatus;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "buddy_connections_requester_id_fkey";
+            columns: ["requester_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "buddy_connections_addressee_id_fkey";
+            columns: ["addressee_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      buddy_messages: {
+        Row: {
+          id: string;
+          sender_id: string;
+          receiver_id: string;
+          message_type: BuddyMessageType;
+          body: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          sender_id: string;
+          receiver_id: string;
+          message_type: BuddyMessageType;
+          body: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          sender_id?: string;
+          receiver_id?: string;
+          message_type?: BuddyMessageType;
+          body?: string;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "buddy_messages_sender_id_fkey";
+            columns: ["sender_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "buddy_messages_receiver_id_fkey";
+            columns: ["receiver_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      buddy_reports: {
+        Row: {
+          id: string;
+          reporter_id: string;
+          reported_user_id: string;
+          reason: string;
+          details: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          reporter_id: string;
+          reported_user_id: string;
+          reason: string;
+          details?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          reporter_id?: string;
+          reported_user_id?: string;
+          reason?: string;
+          details?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "buddy_reports_reporter_id_fkey";
+            columns: ["reporter_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "buddy_reports_reported_user_id_fkey";
+            columns: ["reported_user_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      kitchen_reports: {
+        Row: {
+          id: string;
+          kitchen_id: string;
+          reporter_user_id: string | null;
+          reason: string;
+          details: string | null;
+          ip_hash: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          kitchen_id: string;
+          reporter_user_id?: string | null;
+          reason: string;
+          details?: string | null;
+          ip_hash?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          kitchen_id?: string;
+          reporter_user_id?: string | null;
+          reason?: string;
+          details?: string | null;
+          ip_hash?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "kitchen_reports_kitchen_id_fkey";
+            columns: ["kitchen_id"];
+            isOneToOne: false;
+            referencedRelation: "kitchens";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "kitchen_reports_reporter_user_id_fkey";
+            columns: ["reporter_user_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Views: {
       [_ in never]: never;
@@ -1338,3 +1574,23 @@ export type PublicUserDTO = Pick<
   Tables<"users">,
   "id" | "display_name" | "area_slug" | "role"
 >;
+
+/**
+ * Safe pseudonymous HealthyBuddy projection (zero PII: no phone, real name, or exact weight).
+ */
+export interface PublicBuddyDTO {
+  user_id: string;
+  handle: string;
+  avatar_id: BuddyAvatarId;
+  goal_type: OjonGoalType;
+  weight_zone: string;
+  area_slug: string | null;
+  bio_short: string | null;
+  streak_count: number;
+  ojon_score: number | null;
+  match_score: number;
+  match_reasons: string[];
+  connection_status: BuddyConnectionStatus | null;
+  connection_id: string | null;
+  is_incoming_request: boolean;
+}

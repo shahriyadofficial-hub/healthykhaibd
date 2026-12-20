@@ -157,7 +157,7 @@ export function MacroRing({
                     cy={CENTER}
                     r={radius}
                     fill="none"
-                    stroke="rgba(17, 24, 21, 0.07)"
+                    stroke="var(--border-hairline)"
                     strokeWidth={RING_STROKE_WIDTH}
                   />
                   <m.circle

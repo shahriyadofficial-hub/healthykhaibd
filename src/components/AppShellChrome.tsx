@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { BottomNav } from "@/components/BottomNav";
+import { FitGuide, isFitGuideRoute } from "@/components/FitGuide";
 import { MobileAppBar } from "@/components/MobileAppBar";
 import { NotificationSheet } from "@/components/NotificationSheet";
 import { TopNav } from "@/components/TopNav";
@@ -26,6 +27,8 @@ export interface AppShellChromeProps {
 export function AppShellChrome({ children }: AppShellChromeProps) {
   const pathname = usePathname() ?? "/";
   const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+  const isKitchenDetailRoute = pathname.startsWith("/kitchen/");
+  const showFitGuide = isFitGuideRoute(pathname);
 
   const [authUser, setAuthUser] = useState<PublicUserDTO | null>(null);
   const [registerOpen, setRegisterOpen] = useState(false);
@@ -115,7 +118,9 @@ export function AppShellChrome({ children }: AppShellChromeProps) {
         {children}
       </div>
 
-      {!isAdminRoute ? (
+      {showFitGuide ? <FitGuide /> : null}
+
+      {!isAdminRoute && !isKitchenDetailRoute ? (
         <BottomNav
           isSignedIn={isSignedIn}
           isRegisterOpen={registerOpen}

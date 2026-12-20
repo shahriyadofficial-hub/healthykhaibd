@@ -116,7 +116,18 @@ test.describe("Discovery, Ojon Slider, Zero-Leak Proof & WhatsApp Reveal", () =>
       await expect(mobileNav).toBeHidden();
     }
 
-    // 3. Picture-first Khao dish grid is visible by default + Kitchens toggle works
+    // 3. Kitchens-first Khao view is visible by default (no Fit Guide on /) + All Dishes toggle works
+    await expect(
+      page.getByTestId("khao-tab-kitchens")
+    ).toHaveAttribute("aria-selected", "true");
+    await expect(
+      page.locator('img[src*="fit-guide.webp"]')
+    ).toHaveCount(0);
+    await expect(
+      page.locator("a[href='/kitchen/sample-fit-tiffin-mirpur']").first()
+    ).toBeVisible();
+
+    await page.getByTestId("khao-tab-dishes").click();
     await expect(page.getByTestId("khao-dishes-grid")).toBeVisible();
     await expect(
       page.getByTestId("dish-card-sample-fit-tiffin-mirpur").first()
@@ -163,7 +174,7 @@ test.describe("Discovery, Ojon Slider, Zero-Leak Proof & WhatsApp Reveal", () =>
       .first();
     await expect(kitchenLink).toBeVisible();
 
-    await page.getByTestId("diet-pill-high_protein").click();
+    await page.getByTestId("craving-chip-high_protein").click();
     await expect(kitchenLink).toBeVisible();
 
     expect(consoleErrors).toEqual([]);

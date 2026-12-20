@@ -25,9 +25,12 @@ import {
   KitchenHeroMedia,
   MaskedWhatsAppCta,
   MenuSection,
+  ReportKitchenButton,
 } from "@/modules/kitchens/components/MenuSection";
 import { ReviewFeed } from "@/modules/kitchens/components/ReviewFeed";
 import {
+  formatCheckedBadge,
+  getKitchenUnlockCount,
   getPublicKitchenDetailBySlug,
   listActiveAreas,
   listPublicKitchenSlugs,
@@ -44,7 +47,6 @@ const DIET_TAG_LABELS: Readonly<Record<string, string>> = {
   budget_student: "Budget Clean",
   balanced_deshi: "Balanced Deshi",
   keto_friendly: "Low Carb",
-  diabetic_friendly: "Diabetic Friendly",
 };
 
 const SLOT_LABELS: Readonly<Record<string, string>> = {
@@ -318,6 +320,8 @@ export default async function KitchenDetailPage({
   }
 
   const { kitchen, menuItems, reviews } = detail;
+  const unlockCount = await getKitchenUnlockCount(kitchen.id);
+  const checkedBadgeLabel = formatCheckedBadge(kitchen.verification_tier);
   const resolvedAreas = resolveKitchenAreas(kitchen.area_slugs, areas);
   const primaryArea = resolvedAreas[0];
   const demoOfferLabel =
@@ -475,6 +479,23 @@ export default async function KitchenDetailPage({
                   />
                   <span>{formatDeliverySlots(kitchen.delivery_slots)}</span>
                 </span>
+                {checkedBadgeLabel ? (
+                  <span
+                    data-testid="kitchen-checked-badge"
+                    className="inline-flex items-center gap-1 rounded-full bg-mint-soft px-2.5 py-0.5 text-xs font-bold text-emerald-badge"
+                  >
+                    <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{checkedBadgeLabel}</span>
+                  </span>
+                ) : null}
+                {unlockCount > 0 ? (
+                  <span
+                    data-testid="kitchen-unlock-count"
+                    className="tnum inline-flex items-center gap-1 rounded-full border border-hairline bg-surface/90 px-2.5 py-0.5 text-xs font-semibold text-ink-secondary"
+                  >
+                    {unlockCount} {unlockCount === 1 ? "unlock" : "unlocks"}
+                  </span>
+                ) : null}
               </div>
 
               {/* Diet Tags */}
@@ -569,6 +590,12 @@ export default async function KitchenDetailPage({
 
             {/* Mandatory Phase 1 Direct Kitchen Order Disclaimer */}
             <DisclaimerBanner />
+
+            {/* Consumer trust report action (U11) */}
+            <ReportKitchenButton
+              kitchenId={kitchen.id}
+              kitchenName={kitchen.name}
+            />
           </div>
 
           {/* Right Sticky Column (T-10 Handoff Slot: Masked WhatsApp CTA) */}

@@ -120,6 +120,30 @@ export const RATE_LIMIT_PRESETS = {
     limit: 30,
     windowMs: 24 * 60 * 60 * 1000,
   },
+  /** /api/admin/** — 60 req / min / admin userId */
+  adminOps: {
+    prefix: "hk:rl:admin:ops",
+    limit: 60,
+    windowMs: 60 * 1000,
+  },
+  /** /api/webhooks/** — 120 req / min / IP hash */
+  webhookInbound: {
+    prefix: "hk:rl:webhook:inbound",
+    limit: 120,
+    windowMs: 60 * 1000,
+  },
+  /** POST /api/buddy/messages — 15 req / hr / user */
+  buddyWrite: {
+    prefix: "hk:rl:buddy:write",
+    limit: 15,
+    windowMs: 60 * 60 * 1000,
+  },
+  /** POST /api/buddy/connections — 10 req / day / user */
+  buddyRequest: {
+    prefix: "hk:rl:buddy:request",
+    limit: 10,
+    windowMs: 24 * 60 * 60 * 1000,
+  },
 } as const satisfies Record<string, RateLimitRule>;
 
 /**

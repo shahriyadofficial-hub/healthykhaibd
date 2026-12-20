@@ -136,9 +136,7 @@ test.describe("Ojon Story PNG, Co-Op Ad Ledger, Locked Phase 2 & Admin Gate", ()
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth
     );
     expect(sellerOverflow).toBe(false);
-    await expect(
-      page.getByText(/Upcoming · Phase 2.*Locked/i).first()
-    ).toBeVisible();
+    await expect(page.getByText(/Coming soon/i).first()).toBeVisible();
 
     // 2. UI checks for /subscriptions
     await page.goto("/subscriptions");
@@ -146,9 +144,7 @@ test.describe("Ojon Story PNG, Co-Op Ad Ledger, Locked Phase 2 & Admin Gate", ()
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth
     );
     expect(subsOverflow).toBe(false);
-    await expect(
-      page.getByText(/Upcoming · Phase 2.*Locked/i).first()
-    ).toBeVisible();
+    await expect(page.getByText(/Coming soon/i).first()).toBeVisible();
 
     // 3. Backend lock checks -> 423 FEATURE_LOCKED_UPCOMING
     for (const endpoint of [

@@ -68,7 +68,7 @@ export default async function AdminPage() {
           <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
             <Link
               href="/"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-emerald-brand px-5 py-2.5 text-sm font-semibold text-surface transition-opacity hover:opacity-95"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-emerald-brand px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-95"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>Back to Explore</span>
@@ -96,7 +96,7 @@ export default async function AdminPage() {
           </p>
           <Link
             href="/"
-            className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-5 text-sm font-semibold text-surface"
+            className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-5 text-sm font-semibold text-white"
           >
             Return to Explore
           </Link>

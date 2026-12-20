@@ -575,7 +575,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
                     onClick={() => setDailyBudgetBdt(preset.amount)}
                     className={`tnum flex min-h-[44px] flex-col items-center justify-center rounded-[12px] border px-1.5 py-1.5 text-center transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
                       active
-                        ? "border-emerald-brand bg-emerald-brand text-surface"
+                        ? "border-emerald-brand bg-emerald-brand text-white"
                         : "border-hairline bg-canvas text-ink hover:border-emerald-brand/40"
                     }`}
                   >
@@ -687,7 +687,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
                     onClick={() => setDietaryPreference(pref.id)}
                     className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-semibold transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
                       selected
-                        ? "border-emerald-brand bg-emerald-brand text-surface"
+                        ? "border-emerald-brand bg-emerald-brand text-white"
                         : "border-hairline bg-canvas text-ink hover:border-emerald-brand/40"
                     }`}
                   >
@@ -712,7 +712,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
               data-testid="generate-local-plan-btn"
               disabled={isGeneratingLocal || isEnhancingAi}
               onClick={handleGenerateLocalClick}
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-emerald-brand px-5 py-3 text-sm font-bold text-surface transition-colors duration-150 hover:bg-emerald-deep disabled:opacity-65 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-emerald-brand px-5 py-3 text-sm font-bold text-white transition-colors duration-150 hover:bg-emerald-deep disabled:opacity-65 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             >
               {isGeneratingLocal ? (
                 <>
@@ -770,7 +770,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
                 data-testid="blueprint-source-badge"
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
                   activeSource === "ai_generated"
-                    ? "border border-[rgba(15,118,110,0.3)] bg-emerald-brand text-surface"
+                    ? "border border-[rgba(15,118,110,0.3)] bg-emerald-brand text-white"
                     : "bg-mint-soft text-emerald-deep"
                 }`}
               >
@@ -990,7 +990,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
               type="button"
               data-testid="copy-master-prompt-btn"
               onClick={handleCopyPrompt}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-surface transition-colors duration-150 hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#111815] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface dark:bg-emerald-brand"
             >
               {copiedPrompt ? (
                 <>
@@ -1135,7 +1135,7 @@ export function SmartDietBuilder({ kitchens, areas }: SmartDietBuilderProps) {
               <button
                 type="button"
                 onClick={() => setAreaSlug("all")}
-                className="mt-3 inline-flex min-h-[44px] items-center rounded-full border border-[rgba(15,118,110,0.28)] bg-mint-soft px-4 py-2 text-xs font-semibold text-emerald-deep transition-colors hover:bg-emerald-brand hover:text-surface touch-manipulation"
+                className="mt-3 inline-flex min-h-[44px] items-center rounded-full border border-[rgba(15,118,110,0.28)] bg-mint-soft px-4 py-2 text-xs font-semibold text-emerald-deep transition-colors hover:bg-emerald-brand hover:text-white touch-manipulation"
               >
                 Show All Dhaka Neighborhoods
               </button>

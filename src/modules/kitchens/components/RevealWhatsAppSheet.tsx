@@ -612,19 +612,29 @@ export function RevealWhatsAppSheet({
             exit="exit"
             className="space-y-4 py-4"
           >
-            <div className="flex flex-col items-center justify-center rounded-[20px] border border-hairline bg-canvas px-5 py-8 text-center">
-              <Loader2
-                className="h-7 w-7 animate-spin text-emerald-brand"
-                strokeWidth={2}
-                aria-hidden="true"
-              />
-              <p className="mt-3 font-display text-base font-bold text-ink">
+            <div
+              role="status"
+              aria-live="polite"
+              aria-label={
+                effectiveStep === "unlocking"
+                  ? "Unlocking WhatsApp contact"
+                  : "Checking session"
+              }
+              className="space-y-3.5 rounded-[20px] border border-hairline bg-canvas p-5"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <div className="h-3.5 w-28 animate-pulse rounded-full bg-subtle" />
+                <div className="h-5 w-16 animate-pulse rounded-full bg-mint-soft/80" />
+              </div>
+              <div className="h-7 w-48 animate-pulse rounded-xl bg-subtle" />
+              <div className="space-y-2 pt-1">
+                <div className="h-11 w-full animate-pulse rounded-full bg-subtle" />
+                <div className="h-10 w-full animate-pulse rounded-full bg-subtle/70" />
+              </div>
+              <p className="text-center text-xs font-medium text-ink-secondary">
                 {effectiveStep === "unlocking"
-                  ? "Unlocking WhatsApp & Demo Code..."
-                  : "Checking your HealthyKhai session..."}
-              </p>
-              <p className="mt-1 bangla-safe text-xs text-ink-secondary">
-                Ek second, direct contact ar unique Demo Code ready hocche.
+                  ? "Preparing direct contact & Demo Code…"
+                  : "Checking your session…"}
               </p>
             </div>
           </m.div>
@@ -729,8 +739,7 @@ export function RevealWhatsAppSheet({
               </div>
 
               {/* Hidden anti-bot honeypot field — never visible or focusable to real visitors */}
-              <div className="sr-only" aria-hidden="true">
-                <label htmlFor={honeypotInputId}>Company Website</label>
+              <div className="hidden" aria-hidden="true">
                 <input
                   id={honeypotInputId}
                   name="company_website"

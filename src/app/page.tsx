@@ -25,7 +25,7 @@ export default async function HomePage() {
   ]);
 
   return (
-    <main id="main-content" className="min-h-dvh bg-canvas">
+    <main id="main-content" className="min-h-dvh">
       <IntroExperience />
 
       <KhaoHome

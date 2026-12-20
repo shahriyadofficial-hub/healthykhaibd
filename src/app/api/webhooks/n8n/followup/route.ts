@@ -6,6 +6,12 @@
  */
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import {
+  checkRateLimit,
+  getClientIpHash,
+  RATE_LIMIT_PRESETS,
+  rateLimitHeaders,
+} from "@/lib/rate-limit";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { verifyWebhookSecret } from "@/modules/auth/service";
 
@@ -46,6 +52,23 @@ function getOfflineFollowupStore(): Map<string, string> {
  * WhatsApp review knock from n8n, authenticating `X-HK-Webhook-Secret` in constant time.
  */
 export async function POST(request: Request): Promise<NextResponse> {
+  const rateLimit = await checkRateLimit(
+    RATE_LIMIT_PRESETS.webhookInbound,
+    getClientIpHash(request)
+  );
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: "RATE_LIMITED",
+          message: "Too many webhook requests. Please retry shortly.",
+        },
+      },
+      { status: 429, headers: { ...NO_STORE_HEADERS, ...rateLimitHeaders(rateLimit) } }
+    );
+  }
+
   const configuredSecret = process.env.WEBHOOK_SHARED_SECRET?.trim();
 
   // Fail closed with 503 on Vercel production if WEBHOOK_SHARED_SECRET is unset.

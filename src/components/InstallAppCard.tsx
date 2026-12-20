@@ -158,7 +158,7 @@ export function InstallAppCard({ className = "" }: InstallAppCardProps) {
                 type="button"
                 disabled={installState === "prompting"}
                 onClick={handleInstallClick}
-                className="mt-3 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-emerald-brand px-4 py-2 text-xs font-semibold text-surface transition-colors duration-150 hover:bg-emerald-deep disabled:opacity-60 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="mt-3 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-emerald-brand px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-emerald-deep disabled:opacity-60 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>Install HealthyKhai</span>

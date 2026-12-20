@@ -35,6 +35,7 @@ import {
   X,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   useCallback,
@@ -577,14 +578,23 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
       >
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
-              <h1 className="font-display text-3xl font-extrabold leading-[1.1] tracking-[-0.03em] text-ink sm:text-4xl">
-                <span className="text-ojon-gradient">Deshi Calorie</span> Lookup
-              </h1>
-              <p className="mt-2.5 bangla-safe text-sm text-ink-secondary sm:text-base">
-                Bhat, dal, dim, singara ba dudh cha, 1-tap-e log korun ar live Ojon
-                macro ring-e dekhun ajk koto calorie baki ache.
-              </p>
+            <div className="flex max-w-2xl items-start gap-3.5">
+              <Image
+                src="/images/mindmap/calorie-dumbbell.webp"
+                alt="Matte emerald dumbbell with teal ring for Calorie Check"
+                width={52}
+                height={52}
+                className="mt-0.5 hidden h-[52px] w-[52px] shrink-0 rounded-2xl border border-hairline bg-surface object-cover sm:block"
+              />
+              <div>
+                <h1 className="font-display text-3xl font-extrabold leading-[1.1] tracking-[-0.03em] text-ink sm:text-4xl">
+                  <span className="text-ojon-gradient">Calorie</span> Check
+                </h1>
+                <p className="mt-2 bangla-safe text-sm text-ink-secondary sm:text-base">
+                  Log everyday Deshi meals in one tap and see how your day adds up against your
+                  Ojon target.
+                </p>
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -617,7 +627,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                 ) : (
                   <>
                     <HardDrive className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                    <span>Saved on device · Zero login</span>
+                    <span>Saved on device · No login needed</span>
                   </>
                 )}
               </span>
@@ -676,7 +686,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                     cy="12"
                     r="9"
                     fill="none"
-                    stroke="rgba(17,24,21,0.1)"
+                    stroke="var(--border-hairline)"
                     strokeWidth="2.6"
                   />
                   {ratio > 0 ? (
@@ -699,64 +709,9 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
           })}
         </section>
 
-        {/* Live Macro Rings + Kcal Left + Protein/Carb/Fat Progress Bars + Today's Plate */}
+        {/* Live Macro Rings + Today's Logged Plate (Calm initial state; macro breakdown unfolds after first log) */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           <div className="flex min-w-0 flex-col gap-4 lg:col-span-7">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-[rgba(15,118,110,0.18)] bg-surface px-5 py-3.5">
-              <div>
-                <p className="text-xs font-bold text-ink-secondary">Remaining Today</p>
-                <p
-                  data-testid="calorie-kcal-left"
-                  className="tnum font-display text-2xl font-extrabold text-ink sm:text-3xl"
-                >
-                  {Math.max(0, targets.kcalTarget - totals.kcal)} kcal left
-                </p>
-              </div>
-              <div className="grid min-w-[180px] flex-1 grid-cols-3 gap-2">
-                {(
-                  [
-                    {
-                      label: "Protein",
-                      val: totals.protein,
-                      max: targets.proteinTargetG,
-                      bar: "bg-emerald-brand",
-                    },
-                    {
-                      label: "Carbs",
-                      val: totals.carbs,
-                      max: targets.carbsTargetG,
-                      bar: "bg-mint-brand",
-                    },
-                    {
-                      label: "Fat",
-                      val: totals.fat,
-                      max: targets.fatTargetG,
-                      bar: "bg-turmeric",
-                    },
-                  ] as const
-                ).map((mItem) => {
-                  const pct =
-                    mItem.max > 0
-                      ? Math.min(100, Math.round((mItem.val / mItem.max) * 100))
-                      : 0;
-                  return (
-                    <div key={mItem.label} className="min-w-0">
-                      <div className="tnum flex justify-between text-[10px] font-bold text-ink-secondary">
-                        <span>{mItem.label}</span>
-                        <span>{Math.round(mItem.val)}g</span>
-                      </div>
-                      <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-subtle">
-                        <div
-                          className={`h-full rounded-full ${mItem.bar}`}
-                          style={{ width: `${pct}%` }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
             <MacroRing
               kcal={totals.kcal}
               kcalTarget={targets.kcalTarget}
@@ -877,6 +832,118 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
           </section>
         </div>
 
+        {/* Progressive Expansion: Macro Breakdown & Gentle Feedback (unfolds after first logged meal) */}
+        <AnimatePresence initial={false}>
+          {loggedItems.length > 0 && (
+            <m.div
+              key="calorie-macro-expansion"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={SPRING_SNAPPY}
+              data-testid="calorie-macro-breakdown"
+            >
+              <div aria-hidden="true" className="flex justify-center pb-1">
+                <svg
+                  width="64"
+                  height="26"
+                  viewBox="0 0 64 26"
+                  fill="none"
+                  className="overflow-visible text-emerald-brand/45"
+                >
+                  <m.path
+                    d="M32 2 C32 10, 20 12, 32 24"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeDasharray="4 4"
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0, opacity: 0.2 }}
+                    animate={{ pathLength: 1, opacity: 1 }}
+                    transition={{ duration: 0.5, ease: EASE_OUT_APPLE }}
+                  />
+                </svg>
+              </div>
+
+              <section
+                aria-label="Macro Breakdown and Feedback"
+                className="rounded-[24px] border border-[rgba(15,118,110,0.2)] bg-surface p-5 sm:p-6"
+              >
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <p className="text-xs font-bold text-ink-secondary">Remaining Today</p>
+                    <p
+                      data-testid="calorie-kcal-left"
+                      className="tnum font-display text-2xl font-extrabold text-ink sm:text-3xl"
+                    >
+                      {Math.max(0, targets.kcalTarget - totals.kcal)} kcal left
+                    </p>
+                  </div>
+
+                  <p className="max-w-md rounded-2xl border border-hairline bg-mint-soft/55 px-4 py-2.5 text-xs font-semibold leading-relaxed text-emerald-badge">
+                    {totals.kcal > targets.kcalTarget
+                      ? "Slightly over today's target. No stress, just balance it with lighter dinner or a short walk."
+                      : targets.proteinTargetG > 0 && totals.protein >= targets.proteinTargetG * 0.5
+                        ? "Strong protein pace today. Keep sipping water through the evening."
+                        : "Nice start! Adding dal, boiled egg, or grilled chicken next will lift your protein."}
+                  </p>
+                </div>
+
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {(
+                    [
+                      {
+                        label: "Protein",
+                        val: totals.protein,
+                        max: targets.proteinTargetG,
+                        bar: "bg-emerald-brand",
+                      },
+                      {
+                        label: "Carbs",
+                        val: totals.carbs,
+                        max: targets.carbsTargetG,
+                        bar: "bg-mint-brand",
+                      },
+                      {
+                        label: "Fat",
+                        val: totals.fat,
+                        max: targets.fatTargetG,
+                        bar: "bg-turmeric",
+                      },
+                    ] as const
+                  ).map((mItem) => {
+                    const pct =
+                      mItem.max > 0
+                        ? Math.min(100, Math.round((mItem.val / mItem.max) * 100))
+                        : 0;
+                    return (
+                      <div
+                        key={mItem.label}
+                        className="rounded-2xl border border-hairline bg-canvas px-4 py-3"
+                      >
+                        <div className="tnum flex items-baseline justify-between text-xs font-bold text-ink-secondary">
+                          <span>{mItem.label}</span>
+                          <span className="text-ink">
+                            {Math.round(mItem.val)}g{" "}
+                            <span className="font-medium text-ink-muted">/ {mItem.max}g</span>
+                          </span>
+                        </div>
+                        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-subtle">
+                          <m.div
+                            className={`h-full rounded-full ${mItem.bar}`}
+                            initial={{ width: 0 }}
+                            animate={{ width: `${pct}%` }}
+                            transition={{ duration: 0.4, ease: EASE_OUT_APPLE }}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            </m.div>
+          )}
+        </AnimatePresence>
+
         {/* Meal Slots (Breakfast / Lunch / Snacks / Dinner) + Water Glasses Tracker */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           <section
@@ -951,7 +1018,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                 aria-label="Add 1 glass of water"
                 data-testid="water-add-btn"
                 onClick={() => handleWaterUpdate(waterGlasses + 1)}
-                className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-emerald-brand text-surface touch-manipulation"
+                className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-emerald-brand text-white touch-manipulation"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -1010,7 +1077,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
               disabled={quickParsedMatches.length === 0}
               onClick={handleConfirmQuickType}
               data-testid="quick-type-log-btn"
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-emerald-brand px-5 py-2.5 text-xs font-bold text-surface transition-colors hover:bg-emerald-deep disabled:opacity-45 touch-manipulation sm:text-sm"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-emerald-brand px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-emerald-deep disabled:opacity-45 touch-manipulation sm:text-sm"
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               <span>
@@ -1072,7 +1139,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                       aria-pressed={isActive}
                       onClick={() => setSelectedServing(multiplier)}
                       className={`tnum relative inline-flex min-h-[44px] min-w-[48px] items-center justify-center rounded-full px-3 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
-                        isActive ? "text-surface" : "text-ink-secondary hover:text-ink"
+                        isActive ? "text-white" : "text-ink-secondary hover:text-ink"
                       }`}
                     >
                       {isActive && (
@@ -1140,9 +1207,9 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                 aria-selected={selectedCategory === "all"}
                 onClick={() => setSelectedCategory("all")}
                 className={`tnum inline-flex min-h-[44px] shrink-0 items-center rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
-                  selectedCategory === "all"
-                    ? "border-emerald-brand bg-emerald-brand text-surface"
-                    : "border-hairline bg-canvas text-ink-secondary hover:border-emerald-brand/40 hover:text-ink"
+                    selectedCategory === "all"
+                      ? "border-emerald-brand bg-emerald-brand text-white"
+                      : "border-hairline bg-canvas text-ink-secondary hover:border-emerald-brand/40 hover:text-ink"
                 }`}
               >
                 All ({DESHI_FOODS.length})
@@ -1159,7 +1226,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                     onClick={() => setSelectedCategory(category.id)}
                     className={`inline-flex min-h-[44px] shrink-0 items-center rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
                       isSelected
-                        ? "border-emerald-brand bg-emerald-brand text-surface"
+                        ? "border-emerald-brand bg-emerald-brand text-white"
                         : "border-hairline bg-canvas text-ink-secondary hover:border-emerald-brand/40 hover:text-ink"
                     }`}
                   >
@@ -1247,8 +1314,8 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                           aria-label={`Add ${food.nameEn} (${formatServingBadge(selectedServing)})`}
                           className={`inline-flex min-h-[44px] min-w-[84px] shrink-0 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
                             isJustAdded
-                              ? "bg-emerald-deep text-surface"
-                              : "bg-emerald-brand text-surface hover:bg-emerald-deep"
+                              ? "bg-emerald-deep text-white"
+                              : "bg-emerald-brand text-white hover:bg-emerald-deep"
                           }`}
                         >
                           {isJustAdded ? (
@@ -1331,7 +1398,7 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                 Dhaka Health Insights
               </h2>
               <p className="mt-1 bangla-safe text-sm text-ink-secondary">
-                No guilt, no body-shaming, practical Dhaka swap math je-ta protidin kaje lage.
+                Practical Dhaka food swaps you can actually use every day.
               </p>
             </div>
 

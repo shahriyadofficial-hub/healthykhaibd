@@ -2162,7 +2162,7 @@ export async function exportWeeklyLeadsReport(
 
   if (format === "whatsapp") {
     const lines = [
-      `HealthyKhai Weekly WhatsApp Leads (Last ${safeDays} days)`,
+      `HealthyKhai Weekly WhatsApp Leads (Last ${safeDays} ${safeDays === 1 ? "day" : "days"})`,
       `Total Reveals: ${totalReveals}`,
       "",
       ...rows.map(

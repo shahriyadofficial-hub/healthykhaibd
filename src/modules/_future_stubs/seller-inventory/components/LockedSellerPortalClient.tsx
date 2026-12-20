@@ -92,7 +92,7 @@ const SCENARIO_BATCHES: Readonly<Record<InventoryScenarioId, readonly InventoryB
       id: "batch-lunch-demo",
       batchDate: "2027-01-03",
       deliverySlot: "lunch",
-      deliveryWindowLabel: "12:30 PM, 1:30 PM (Mirpur & Kazipara)",
+      deliveryWindowLabel: "12:30–1:30 PM (Mirpur & Kazipara)",
       maxBoxes: 35,
       ordersCount: 24,
       prepStatus: "prepping",
@@ -102,7 +102,7 @@ const SCENARIO_BATCHES: Readonly<Record<InventoryScenarioId, readonly InventoryB
       id: "batch-dinner-demo",
       batchDate: "2027-01-03",
       deliverySlot: "dinner",
-      deliveryWindowLabel: "7:30 PM, 8:30 PM (Mirpur 10 & DOHS)",
+      deliveryWindowLabel: "7:30–8:30 PM (Mirpur 10 & DOHS)",
       maxBoxes: 25,
       ordersCount: 16,
       prepStatus: "scheduled",
@@ -114,7 +114,7 @@ const SCENARIO_BATCHES: Readonly<Record<InventoryScenarioId, readonly InventoryB
       id: "batch-lunch-peak",
       batchDate: "2027-01-04",
       deliverySlot: "lunch",
-      deliveryWindowLabel: "12:30 PM, 1:30 PM (Mirpur & Kazipara)",
+      deliveryWindowLabel: "12:30–1:30 PM (Mirpur & Kazipara)",
       maxBoxes: 45,
       ordersCount: 41,
       prepStatus: "prepping",
@@ -124,7 +124,7 @@ const SCENARIO_BATCHES: Readonly<Record<InventoryScenarioId, readonly InventoryB
       id: "batch-dinner-peak",
       batchDate: "2027-01-04",
       deliverySlot: "dinner",
-      deliveryWindowLabel: "7:30 PM, 8:30 PM (Mirpur 10 & DOHS)",
+      deliveryWindowLabel: "7:30–8:30 PM (Mirpur 10 & DOHS)",
       maxBoxes: 35,
       ordersCount: 29,
       prepStatus: "scheduled",
@@ -257,7 +257,7 @@ export function LockedSellerPortalClient() {
               <Link
                 href="/list-your-kitchen"
                 style={{ backgroundImage: "var(--grad-vitality)" }}
-                className="mt-3.5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold text-surface transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                className="mt-3.5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold text-white transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
               >
                 <span>Open /list-your-kitchen Form</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -278,7 +278,7 @@ export function LockedSellerPortalClient() {
               onClick={() => setActiveTab("profile")}
               className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                 activeTab === "profile"
-                  ? "border-emerald-brand bg-emerald-brand text-surface"
+                  ? "border-emerald-brand bg-emerald-brand text-white"
                   : "border-hairline bg-canvas text-ink-secondary hover:bg-subtle hover:text-ink"
               }`}
             >
@@ -293,7 +293,7 @@ export function LockedSellerPortalClient() {
               onClick={() => setActiveTab("inventory")}
               className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                 activeTab === "inventory"
-                  ? "border-emerald-brand bg-emerald-brand text-surface"
+                  ? "border-emerald-brand bg-emerald-brand text-white"
                   : "border-hairline bg-canvas text-ink-secondary hover:bg-subtle hover:text-ink"
               }`}
             >
@@ -354,7 +354,7 @@ export function LockedSellerPortalClient() {
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link
                   href="/list-your-kitchen"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-emerald-brand px-5 py-2.5 text-sm font-semibold text-surface transition-opacity hover:opacity-95"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-emerald-brand px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-95"
                 >
                   <span>Apply via /list-your-kitchen</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -482,7 +482,7 @@ export function LockedSellerPortalClient() {
                     onClick={() => setScenario("standard")}
                     className={`min-h-[44px] rounded-full border px-4 text-xs font-semibold transition-colors touch-manipulation ${
                       scenario === "standard"
-                        ? "border-emerald-brand bg-emerald-brand text-surface"
+                        ? "border-emerald-brand bg-emerald-brand text-white"
                         : "border-hairline bg-canvas text-ink-secondary hover:bg-subtle"
                     }`}
                   >
@@ -493,7 +493,7 @@ export function LockedSellerPortalClient() {
                     onClick={() => setScenario("peak")}
                     className={`min-h-[44px] rounded-full border px-4 text-xs font-semibold transition-colors touch-manipulation ${
                       scenario === "peak"
-                        ? "border-emerald-brand bg-emerald-brand text-surface"
+                        ? "border-emerald-brand bg-emerald-brand text-white"
                         : "border-hairline bg-canvas text-ink-secondary hover:bg-subtle"
                     }`}
                   >

@@ -5,10 +5,10 @@
 "use client";
 
 import { LazyMotion, domMax, m } from "framer-motion";
-import { Lock } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { LockedBadge } from "@/components/LockedBadge";
 import {
   CalorieGlyph,
   DietGlyph,
@@ -115,6 +115,10 @@ export function BottomNav({
                   />
                 ) : null}
 
+                {slot.locked ? (
+                  <LockedBadge featureKey="dietPlan" variant="corner" />
+                ) : null}
+
                 <m.span
                   initial={false}
                   animate={{ y: active ? -2 : 0 }}
@@ -138,9 +142,6 @@ export function BottomNav({
                   }`}
                 >
                   {slot.label}
-                  {slot.locked ? (
-                    <Lock aria-hidden="true" className="ml-0.5 inline h-2.5 w-2.5 opacity-60" />
-                  ) : null}
                 </span>
               </>
             );
@@ -164,11 +165,28 @@ export function BottomNav({
               );
             }
 
+            const linkTitle = slot.locked
+              ? "Coming soon"
+              : slot.id === "khujo"
+                ? "Browse Dhaka home kitchens"
+                : slot.id === "ojon"
+                  ? "Weight, streaks and daily habits"
+                  : undefined;
+            const linkAriaLabel = slot.locked
+              ? `${slot.label} (coming soon)`
+              : slot.id === "khujo"
+                ? "Khao, browse Dhaka home kitchens"
+                : slot.id === "ojon"
+                  ? "My Ojon, weight, streaks and daily habits"
+                  : undefined;
+
             return (
               <Link
                 key={slot.id}
                 href={slot.href}
                 prefetch={false}
+                title={linkTitle}
+                aria-label={linkAriaLabel}
                 aria-current={active ? "page" : undefined}
                 className={sharedClass}
               >

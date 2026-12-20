@@ -18,6 +18,7 @@ export const UPCOMING_FEATURE_FLAGS = {
   sellerSelfPortal: false,
   walletRewards: false,
   dietPlan: false,
+  healthyBuddy: false,
 } as const;
 
 export type UpcomingFeatureKey = keyof typeof UPCOMING_FEATURE_FLAGS;
@@ -72,6 +73,14 @@ export const UPCOMING_FEATURE_METADATA: Readonly<
     previewRoute: "/diet",
     lockedMessage:
       "Diet Plan is coming soon. For now, use Calorie and Ask Ojon to check your meals.",
+  },
+  healthyBuddy: {
+    key: "healthyBuddy",
+    title: "HealthyBuddy Accountability Partners",
+    phase: "Phase 2",
+    previewRoute: "/ojon",
+    lockedMessage:
+      "HealthyBuddy opens after live WhatsApp verification rolls out in Dhaka.",
   },
 };
 

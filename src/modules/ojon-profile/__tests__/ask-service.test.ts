@@ -10,7 +10,7 @@ import { POST as postAskOjon } from "@/app/api/ojon/ask/route";
 import { resetInMemoryRateLimiter } from "@/lib/rate-limit";
 import deshiFoodsRaw from "@/modules/calories/deshi-foods.json";
 import type { DeshiFoodItem } from "@/modules/calories/insights-data";
-import { listPublicDishFeed } from "@/modules/kitchens/service";
+import { listPublicDishFeed, type PublicDishDTO } from "@/modules/kitchens/service";
 import { answerAsk, parseAskIntent } from "@/modules/ojon-profile/ask-service";
 
 const DESHI_FOODS = deshiFoodsRaw as readonly DeshiFoodItem[];
@@ -40,6 +40,68 @@ describe("Ask Ojon intent parser & deterministic responder", () => {
     expect(res.kind).toBe("food_facts");
     expect(res.foods.length).toBeGreaterThan(0);
     expect(res.foods[0]?.multiplier).toBe(2);
+  });
+
+  it("ranks exact phrase 'bhuna khichuri' ahead of single-token 'bhuna' matches (U5)", async () => {
+    const dishes = await listPublicDishFeed();
+    const intent = parseAskIntent("protein in bhuna khichuri");
+    expect(intent.isNutritionQuery).toBe(true);
+
+    const res = answerAsk(intent, dishes, DESHI_FOODS);
+    expect(res.kind).toBe("food_facts");
+    expect(res.foods.length).toBeGreaterThan(0);
+    expect(res.foods[0]?.id).toBe("bhuna-khichuri");
+    expect(res.foods[0]?.nameEn).toMatch(/Bhuna Khichuri/i);
+  });
+
+  it("strictly enforces <= ৳130 budget filter without returning pricier dishes (U7)", async () => {
+    const mockDishes: PublicDishDTO[] = [
+      {
+        id: "cheap-dish",
+        kitchen_id: "k1",
+        kitchen_slug: "budget-k",
+        kitchen_name: "Budget Kitchen",
+        area_slugs: ["mirpur-10"],
+        name: "Budget Egg Rice",
+        category: "daily",
+        price_bdt: 120,
+        calories_est: 420,
+        protein_g_est: 18,
+        diet_tags: ["budget_student"],
+        image_url: null,
+        resolved_image_url: "/img.webp",
+        description: null,
+        is_available: true,
+      },
+      {
+        id: "expensive-dish",
+        kitchen_id: "k2",
+        kitchen_slug: "pricey-k",
+        kitchen_name: "Pricey Kitchen",
+        area_slugs: ["mirpur-10"],
+        name: "Chicken Bowl",
+        category: "daily",
+        price_bdt: 155,
+        calories_est: 500,
+        protein_g_est: 30,
+        diet_tags: ["high_protein"],
+        image_url: null,
+        resolved_image_url: "/img.webp",
+        description: null,
+        is_available: true,
+      },
+    ];
+
+    const intent = parseAskIntent("lunch under ৳130 in Mirpur");
+    expect(intent.maxBudgetBdt).toBe(130);
+    const res = answerAsk(intent, mockDishes, DESHI_FOODS);
+    expect(res.dishes.every((d) => d.price_bdt <= 130)).toBe(true);
+    expect(res.dishes.some((d) => d.id === "expensive-dish")).toBe(false);
+
+    // When zero dishes fit <= ৳100, strictly return zero over-budget dishes.
+    const strictIntent = parseAskIntent("lunch under ৳100 in Mirpur");
+    const strictRes = answerAsk(strictIntent, mockDishes, DESHI_FOODS);
+    expect(strictRes.dishes.every((d) => d.price_bdt <= 100)).toBe(true);
   });
 
   it("POST /api/ojon/ask validates input with Zod, falls back cleanly without GEMINI_API_KEY, and enforces 30/day rate limit", async () => {

@@ -7,7 +7,9 @@
 import { Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { DHAKA_AREAS } from "@/modules/ojon-profile/calculations";
 import { AskOjonSheet } from "@/modules/ojon-profile/components/AskOjonSheet";
+import { useOjonProfile } from "@/modules/ojon-profile/store";
 
 const ROTATING_EXAMPLES = [
   "Ask Ojon: high protein lunch under ৳200 in Mirpur…",
@@ -21,8 +23,14 @@ export interface AskOjonBarProps {
 }
 
 export function AskOjonBar({ compact = false }: AskOjonBarProps) {
+  const { profile } = useOjonProfile();
   const [sheetOpen, setSheetOpen] = useState(false);
   const [exampleIdx, setExampleIdx] = useState(0);
+
+  const activeAreaLabel =
+    profile.areaSlug !== "all"
+      ? DHAKA_AREAS.find((a) => a.slug === profile.areaSlug)?.nameEn ?? null
+      : null;
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -46,10 +54,12 @@ export function AskOjonBar({ compact = false }: AskOjonBarProps) {
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
           <span className="truncate text-xs font-medium text-ink-secondary sm:text-sm">
-            {ROTATING_EXAMPLES[exampleIdx]}
+            {activeAreaLabel
+              ? `Ask Ojon (${activeAreaLabel}): lunch under ৳200 or calories…`
+              : ROTATING_EXAMPLES[exampleIdx]}
           </span>
         </span>
-        <span className="shrink-0 rounded-full bg-emerald-brand px-3 py-1 text-xs font-bold text-surface transition-colors group-hover:bg-emerald-deep">
+        <span className="shrink-0 rounded-full bg-emerald-brand px-3 py-1 text-xs font-bold text-white transition-colors group-hover:bg-emerald-deep">
           Ask
         </span>
       </button>

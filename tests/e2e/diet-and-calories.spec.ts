@@ -21,8 +21,9 @@ function uniqueTestIp(seed: string): string {
 }
 
 test.describe("3-Mode Diet Plan Tab & Deshi Calorie Tracker", () => {
-  test("/diet 3 tabs work cleanly with zero coach contact leakage before reveal", async ({
+  test("/diet renders LockedFeatureNotice cleanly with HTTP 423 API guard and zero coach contact leakage", async ({
     page,
+    request,
   }, testInfo) => {
     const consoleErrors: string[] = [];
     const pageErrors: string[] = [];
@@ -66,66 +67,34 @@ test.describe("3-Mode Diet Plan Tab & Deshi Calorie Tracker", () => {
     );
     expect(overflow).toBe(false);
 
-    // --- Tab 1: Upload Plan (instant zero-wall meal tag matching) ---
-    await page.getByTestId("diet-tab-upload").click();
-    await page.getByTestId("diet-tag-budget_student").click();
-    await page.getByTestId("diet-tag-low_carb").click();
-    await expect(page.getByText(/Matched Kitchens for Your Plan/i)).toBeVisible();
+    // Phase 1 launch: /diet renders intentional LockedFeatureNotice with zero coach leakage
+    await expect(page.getByText(/Coming soon/i).first()).toBeVisible();
     await expect(
-      page.getByText(/Fit Tiffin Mirpur/i).first()
+      page.getByText(/Diet Plan Builder & Coaches/i).first()
     ).toBeVisible();
 
-    // --- Tab 2: Build Free Plan (Deshi Blueprint + AI graceful fallback) ---
-    await page.getByTestId("diet-tab-builder").click();
-    await expect(page.getByTestId("diet-panel-builder")).toBeVisible();
-
-    await page.getByTestId("builder-budget-220").click();
-    await expect(page.getByTestId("builder-budget-readout")).toHaveText(
-      "৳220/day"
-    );
-
-    await page.getByTestId("generate-local-plan-btn").click();
-    await expect(page.getByTestId("blueprint-source-badge")).toContainText(
-      /Instant Local Deshi Blueprint/i
-    );
-    await expect(page.getByTestId("diet-meal-breakfast")).toBeVisible();
-    await expect(page.getByTestId("diet-meal-lunch")).toBeVisible();
-    await expect(page.getByTestId("diet-meal-dinner")).toBeVisible();
-    await expect(page.getByTestId("copy-master-prompt-btn")).toBeVisible();
-
-    // Optional Gemini Flash button gracefully falls back to local_blueprint when GEMINI_API_KEY is unset
-    const aiPromise = page.waitForResponse(
-      (res) =>
-        res.url().includes("/api/diet/generate") &&
-        res.request().method() === "POST"
-    );
-    await page.getByTestId("enhance-ai-plan-btn").click();
-    const aiRes = await aiPromise;
-    expect(aiRes.status()).toBe(200);
-    await expect(page.getByTestId("ai-fallback-banner")).toBeVisible();
-
-    // --- Tab 3: Expert Coaches (zero pre-reveal phone leak + RevealWhatsAppSheet) ---
-    await page.getByTestId("diet-tab-coaches").click();
-    await expect(page.getByTestId("coach-directory")).toBeVisible();
-
-    const htmlBeforeReveal = await page.content();
-    expect(htmlBeforeReveal).not.toContain("coach_contacts");
+    const html = await page.content();
+    expect(html).not.toContain("coach_contacts");
     for (const secret of SEEDED_COACH_NUMBERS) {
-      expect(htmlBeforeReveal).not.toContain(secret);
+      expect(html).not.toContain(secret);
     }
     expect(leakedResponses).toEqual([]);
 
-    const connectBtn = page
-      .getByRole("button", { name: /Connect on WhatsApp/i })
-      .first();
-    await expect(connectBtn).toBeVisible();
-    await connectBtn.click();
+    // Backend API guard returns 423 FEATURE_LOCKED_UPCOMING
+    const dietApiRes = await request.post("/api/diet/generate", { data: {} });
+    expect(dietApiRes.status()).toBe(423);
+    const dietApiBody = (await dietApiRes.json()) as {
+      ok: boolean;
+      error?: string;
+    };
+    expect(dietApiBody.ok).toBe(false);
+    expect(dietApiBody.error).toBe("FEATURE_LOCKED_UPCOMING");
 
-    const sheetDialog = page.getByRole("dialog");
-    await expect(sheetDialog).toBeVisible();
-    await expect(
-      sheetDialog.getByLabel(/Bangladeshi WhatsApp Number/i)
-    ).toBeVisible();
+    // Fit Guide is visible on /calories and /ojon
+    await page.goto("/calories");
+    await expect(page.locator('img[src*="fit-guide.webp"]').first()).toBeVisible();
+    await page.goto("/ojon");
+    await expect(page.locator('img[src*="fit-guide.webp"]').first()).toBeVisible();
 
     expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);

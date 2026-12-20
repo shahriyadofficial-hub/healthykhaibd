@@ -105,9 +105,9 @@ export const HEALTH_INSIGHTS: readonly CalorieHealthInsight[] = [
     tag: "Tong Cha Reality",
     titleBn: "দিনে ৩ কাপ দুধ চা = প্রায় ১ প্লেট ভাতের ক্যালরি",
     bodyBn:
-      "Dhaka adda-y 1 cup chini-shoho dudh cha ~115 kcal. Dine 3–4 cup khele 400+ liquid calorie chole ashe, kintu khida kome na! Bikel-er 2 cup cha-ke ada-lebu rong cha korlei shohoj win.",
+      "Dhaka adda-y 1 cup chini-shoho dudh cha ~115 kcal. Dine 3–4 cup khele 345–460 liquid calorie chole ashe, kintu khida kome na! Bikel-er 2 cup cha-ke ada-lebu rong cha (5 kcal/cup) korlei shohoj win.",
     swapHighlight: "Swap: 2 cups Dudh Cha -> Chini-chara Rong / Lebu Cha",
-    kcalImpactLabel: "-210 kcal / day",
+    kcalImpactLabel: "-220 kcal / day",
     iconKey: "coffee",
     tone: "turmeric",
   },
@@ -116,9 +116,9 @@ export const HEALTH_INSIGHTS: readonly CalorieHealthInsight[] = [
     tag: "Student Budget Protein",
     titleBn: "হোস্টেল বাজেটে ৮০ টাকার মধ্যেই ২৩ গ্রাম প্রোটিন",
     bodyBn:
-      "Clean protein mane expensive whey ba salmon noy. 2-ta shiddho dim (~৳28) + 1 cup ghono dal + 1 bowl shiddho chola milei prai 28–30g protein pawa jay, mess ar university budget-ei possible.",
-    swapHighlight: "Combo: 2 Boiled Eggs + 1 cup Dal + Boiled Chola",
-    kcalImpactLabel: "+28g protein",
+      "Clean protein mane expensive whey ba salmon noy. 2-ta shiddho dim (~12.6g protein) + 1 cup ghono dal (~10.5g protein) milei 23g protein pawa jay, mess ar university budget-ei possible.",
+    swapHighlight: "Combo: 2 Boiled Eggs + 1 cup Ghono Dal",
+    kcalImpactLabel: "+23g protein",
     iconKey: "egg",
     tone: "emerald",
   },
@@ -162,7 +162,7 @@ export const HEALTH_INSIGHTS: readonly CalorieHealthInsight[] = [
     bodyBn:
       "Hotel-er 2-ta porota + teler dal-bhaji sokal 9-tar agei ~710 kcal diye dey. Tar bodole 2-ta atta ruti + 2-ta shiddho dim khele 366 kcal-ei pet bhora thake ar dupurer sleepiness kome.",
     swapHighlight: "Swap: Hotel Paratha Nasta -> 2 Atta Ruti + 2 Eggs",
-    kcalImpactLabel: "-340 kcal / morning",
+    kcalImpactLabel: "-344 kcal / morning",
     iconKey: "sunrise",
     tone: "terracotta",
   },
@@ -173,16 +173,16 @@ export const HEALTH_INSIGHTS: readonly CalorieHealthInsight[] = [
     bodyBn:
       "Office ba varsity-r bikel-e 2-ta singara mane prai 490 kcal ar deep-fried oil. Tar bodole 1-ta peyara + 1 bowl chola-shosha ba jhalmuri (chanachur kom) nile crunch-o thakbe, protein-o barbe.",
     swapHighlight: "Swap: 2 Singara -> Chola Salad + 1 Peyara",
-    kcalImpactLabel: "-200 kcal + fiber",
+    kcalImpactLabel: "-198 kcal + fiber",
     iconKey: "flame",
     tone: "turmeric",
   },
   {
     id: "post-gym-deshi-protein",
     tag: "Gym Recovery",
-    titleBn: "জিমের পর দামি সাপ্লিমেন্ট ছাড়াই ৩৫ গ্রাম প্রোটিন",
+    titleBn: "জিমের পর দামি সাপ্লিমেন্ট ছাড়াই ৩২ গ্রাম প্রোটিন",
     bodyBn:
-      "Workout-er 1–2 ghontar moddhe 100g grilled chicken breast (31g protein) + 1-ta kola ba 2-ta shiddho dim khele muscle recovery super fast hoy, daily homemade meal box-ei target hit kora easy.",
+      "Workout-er 1–2 ghontar moddhe 100g grilled chicken breast (31g protein) + 1-ta kola (1.2g protein) khele muscle recovery super fast hoy, daily homemade meal box-ei target hit kora easy.",
     swapHighlight: "Post-Gym: 100g Grilled Chicken + 1 Kola",
     kcalImpactLabel: "+32g lean protein",
     iconKey: "dumbbell",

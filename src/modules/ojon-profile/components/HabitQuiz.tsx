@@ -252,7 +252,7 @@ export function HabitQuiz({
                 </div>
 
                 {/* Transform-only scaleX bar to stay 60fps on budget Android devices */}
-                <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[rgba(17,24,21,0.08)]">
+                <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-subtle">
                   <div
                     className={`h-full w-full origin-left rounded-full transition-transform duration-300 ${barColor}`}
                     style={{ transform: `scaleX(${ratio})` }}
@@ -337,7 +337,7 @@ export function HabitQuiz({
                       ? "w-6 bg-emerald-brand"
                       : isAnswered
                         ? "w-2.5 bg-mint-brand"
-                        : "w-2.5 bg-[rgba(17,24,21,0.14)]"
+                        : "w-2.5 bg-ink/15"
                   }`}
                 />
               </button>
@@ -394,7 +394,7 @@ export function HabitQuiz({
                     aria-hidden="true"
                     className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border ${
                       isSelected
-                        ? "border-emerald-brand bg-emerald-brand text-surface"
+                        ? "border-emerald-brand bg-emerald-brand text-white"
                         : "border-hairline bg-surface text-transparent"
                     }`}
                   >
@@ -423,7 +423,7 @@ export function HabitQuiz({
           <button
             type="button"
             onClick={() => setIsEditingQuiz(false)}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-5 text-sm font-semibold text-surface transition-colors hover:bg-emerald-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-5 text-sm font-semibold text-white transition-colors hover:bg-emerald-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
           >
             View My Score ({scoreResult?.score}/100)
           </button>

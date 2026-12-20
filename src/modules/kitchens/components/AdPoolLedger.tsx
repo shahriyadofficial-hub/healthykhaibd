@@ -367,7 +367,7 @@ function AdPoolCycleCard({
               href={safeProofUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.22)] bg-mint-soft px-4 text-xs font-semibold text-emerald-deep transition-colors hover:bg-emerald-brand hover:text-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.22)] bg-mint-soft px-4 text-xs font-semibold text-emerald-deep transition-colors hover:bg-emerald-brand hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             >
               <FileCheck2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
               <span>Verified Meta Proof</span>
@@ -395,7 +395,7 @@ function AdPoolCycleCard({
       ) : null}
 
       {/* Cycle Summary Metrics */}
-      <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-[rgba(17,24,21,0.07)] pt-4 sm:grid-cols-4">
+      <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-hairline pt-4 sm:grid-cols-4">
         <div className="rounded-2xl bg-canvas px-3.5 py-3">
           <dt className="text-[11px] font-medium text-ink-muted">Pool Spend</dt>
           <dd className="tnum mt-1 font-display text-lg font-extrabold text-ink">
@@ -436,7 +436,7 @@ function AdPoolCycleCard({
           type="button"
           onClick={onToggleExpand}
           aria-expanded={isExpanded}
-          className="inline-flex min-h-[44px] w-full items-center justify-between gap-3 rounded-2xl border border-[rgba(17,24,21,0.09)] bg-canvas px-4 text-left text-sm font-semibold text-ink transition-colors hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+          className="inline-flex min-h-[44px] w-full items-center justify-between gap-3 rounded-2xl border border-hairline bg-canvas px-4 text-left text-sm font-semibold text-ink transition-colors hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
         >
           <span>
             Per-kitchen contribution &amp; lead split ({kitchenCount}{" "}
@@ -463,7 +463,7 @@ function AdPoolCycleCard({
                 Per-kitchen breakdown has not been itemized for this cycle yet.
               </p>
             ) : (
-              <div className="divide-y divide-[rgba(17,24,21,0.07)]">
+              <div className="divide-y divide-hairline">
                 {/* Desktop Column Header */}
                 <div className="hidden grid-cols-12 gap-3 px-4 py-2.5 text-[11px] font-semibold text-ink-muted sm:grid">
                   <span className="col-span-5">Kitchen Partner</span>
@@ -616,7 +616,7 @@ export function AdPoolLedger({ cycles }: AdPoolLedgerProps) {
                 onClick={() => setSelectedCluster(cluster.id)}
                 className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-4 text-sm font-semibold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                   isSelected
-                    ? "border border-emerald-brand bg-emerald-brand text-surface"
+                    ? "border border-emerald-brand bg-emerald-brand text-white"
                     : "border border-hairline bg-canvas text-ink-secondary hover:bg-subtle hover:text-ink"
                 }`}
               >
@@ -697,7 +697,7 @@ export function AdPoolLedger({ cycles }: AdPoolLedgerProps) {
               <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <Link
                   href="/list-your-kitchen"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-emerald-brand px-5 text-sm font-semibold text-surface transition-colors hover:bg-emerald-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-emerald-brand px-5 text-sm font-semibold text-white transition-colors hover:bg-emerald-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 >
                   <span>Join a Dhaka Kitchen Cluster</span>
                   <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
@@ -742,7 +742,7 @@ export function AdPoolLedger({ cycles }: AdPoolLedgerProps) {
             <button
               type="button"
               onClick={() => setSelectedCluster("all")}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-5 text-sm font-semibold text-surface transition-colors hover:bg-emerald-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-5 text-sm font-semibold text-white transition-colors hover:bg-emerald-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             >
               Show All Clusters
             </button>
@@ -786,7 +786,7 @@ export function AdPoolLedger({ cycles }: AdPoolLedgerProps) {
 
           <Link
             href="/list-your-kitchen"
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-emerald-brand px-5 text-sm font-semibold text-surface transition-colors hover:bg-emerald-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-emerald-brand px-5 text-sm font-semibold text-white transition-colors hover:bg-emerald-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
             <span>List Your Kitchen</span>
             <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />

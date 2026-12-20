@@ -36,7 +36,7 @@ export function LockedFeatureNotice({
       <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{message}</p>
       <Link
         href={backHref}
-        className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-6 text-sm font-bold text-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+        className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-6 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
       >
         {backLabel}
       </Link>

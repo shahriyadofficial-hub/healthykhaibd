@@ -99,8 +99,15 @@ test.describe("Verified Photo Reviews, Wallet Anti-Fraud & Kitchen Onboarding", 
     });
     expect(unauthReview.status()).toBe(401);
 
+    // Phase 1 launch: wallet endpoints are intentionally feature-locked with HTTP 423
     const unauthWallet = await request.get("/api/wallet");
-    expect(unauthWallet.status()).toBe(401);
+    expect(unauthWallet.status()).toBe(423);
+    const walletLockBody = (await unauthWallet.json()) as {
+      ok: boolean;
+      error?: string;
+    };
+    expect(walletLockBody.ok).toBe(false);
+    expect(walletLockBody.error).toBe("FEATURE_LOCKED_UPCOMING");
 
     const unauthRedeem = await request.post("/api/wallet/redeem", {
       data: {
@@ -110,7 +117,13 @@ test.describe("Verified Photo Reviews, Wallet Anti-Fraud & Kitchen Onboarding", 
         payoutNumber: "+8801711223344",
       },
     });
-    expect(unauthRedeem.status()).toBe(401);
+    expect(unauthRedeem.status()).toBe(423);
+    const redeemLockBody = (await unauthRedeem.json()) as {
+      ok: boolean;
+      error?: string;
+    };
+    expect(redeemLockBody.ok).toBe(false);
+    expect(redeemLockBody.error).toBe("FEATURE_LOCKED_UPCOMING");
 
     const unauthAdminKitchens = await request.get("/api/admin/kitchens");
     expect(unauthAdminKitchens.status()).toBe(401);
@@ -230,20 +243,17 @@ test.describe("Verified Photo Reviews, Wallet Anti-Fraud & Kitchen Onboarding", 
     expect(dupBody.error?.code).toBe("DUPLICATE_PHOTO");
     await expect(page.getByTestId("review-form-error")).toBeVisible();
 
-    // 5. Navigate to /wallet (same authenticated session) and verify Pending ৳10 + ledger UI
+    // 5. Navigate to /wallet and verify intentional LockedFeatureNotice renders cleanly
     await page.goto("/wallet");
     const walletOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth
     );
     expect(walletOverflow).toBe(false);
 
-    await expect(page.getByTestId("wallet-available-bdt")).toHaveText("৳0");
-    await expect(page.getByTestId("wallet-pending-bdt")).toHaveText("৳10");
+    await expect(page.getByText(/Coming soon/i).first()).toBeVisible();
     await expect(
-      page.getByRole("progressbar", { name: /100/i })
+      page.getByText(/HealthyWallet Rewards & Payouts/i).first()
     ).toBeVisible();
-    await expect(page.getByTestId("wallet-tab-voucher")).toBeVisible();
-    await expect(page.getByTestId("wallet-tab-cashout")).toBeVisible();
 
     expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);
@@ -313,11 +323,12 @@ test.describe("Verified Photo Reviews, Wallet Anti-Fraud & Kitchen Onboarding", 
       }),
     ]);
 
-    expect([resA.status(), resB.status()]).toEqual([409, 409]);
-    const bodyA = (await resA.json()) as { error?: { code?: string } };
-    const bodyB = (await resB.json()) as { error?: { code?: string } };
-    expect(bodyA.error?.code).toBe("INSUFFICIENT_BALANCE");
-    expect(bodyB.error?.code).toBe("INSUFFICIENT_BALANCE");
+    // Phase 1 launch: /api/wallet/redeem is intentionally feature-locked with HTTP 423
+    expect([resA.status(), resB.status()]).toEqual([423, 423]);
+    const bodyA = (await resA.json()) as { ok: boolean; error?: string };
+    const bodyB = (await resB.json()) as { ok: boolean; error?: string };
+    expect(bodyA.error).toBe("FEATURE_LOCKED_UPCOMING");
+    expect(bodyB.error).toBe("FEATURE_LOCKED_UPCOMING");
   });
 
   test("/wallet signed-out state and /list-your-kitchen onboarding flow work cleanly", async ({
@@ -347,14 +358,16 @@ test.describe("Verified Photo Reviews, Wallet Anti-Fraud & Kitchen Onboarding", 
       ),
     });
 
-    // 1. Signed-out /wallet renders prompt cleanly with zero overflow
+    // 1. Signed-out /wallet renders intentional LockedFeatureNotice cleanly with zero overflow
     await page.goto("/wallet");
     const walletOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth
     );
     expect(walletOverflow).toBe(false);
-    await expect(page.getByText(/HealthyWallet/i).first()).toBeVisible();
-    await expect(page.getByTestId("wallet-signin-submit")).toBeVisible();
+    await expect(page.getByText(/Coming soon/i).first()).toBeVisible();
+    await expect(
+      page.getByText(/HealthyWallet Rewards & Payouts/i).first()
+    ).toBeVisible();
 
     // 2. /list-your-kitchen full onboarding submission
     await page.goto("/list-your-kitchen");

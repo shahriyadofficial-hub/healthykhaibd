@@ -27,7 +27,6 @@ const DIET_TAG_LABELS: Readonly<Record<string, string>> = {
   budget_student: "Budget Clean",
   balanced_deshi: "Balanced Deshi",
   keto_friendly: "Low Carb",
-  diabetic_friendly: "Diabetic Friendly",
 };
 
 const SLOT_LABELS: Readonly<Record<string, string>> = {

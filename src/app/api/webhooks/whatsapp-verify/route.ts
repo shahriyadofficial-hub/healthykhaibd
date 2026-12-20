@@ -5,6 +5,12 @@
  * Implements docs/03-TRD.md (§3–§4) and docs/06-SECURITY-ANTIFRAUD.md (§4.2).
  */
 import { NextResponse } from "next/server";
+import {
+  checkRateLimit,
+  getClientIpHash,
+  RATE_LIMIT_PRESETS,
+  rateLimitHeaders,
+} from "@/lib/rate-limit";
 import { whatsappWebhookSchema } from "@/modules/auth/schemas";
 import {
   verifyInboundWhatsappNonce,
@@ -15,6 +21,23 @@ import {
  * Confirms an inbound `VERIFY HK-XXXXXX` message from a carrier-verified WhatsApp sender.
  */
 export async function POST(request: Request): Promise<NextResponse> {
+  const rateLimit = await checkRateLimit(
+    RATE_LIMIT_PRESETS.webhookInbound,
+    getClientIpHash(request)
+  );
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: "RATE_LIMITED",
+          message: "Too many webhook requests. Please retry shortly.",
+        },
+      },
+      { status: 429, headers: rateLimitHeaders(rateLimit) }
+    );
+  }
+
   const providedSecret = request.headers.get("x-hk-webhook-secret");
   if (!verifyWebhookSecret(providedSecret)) {
     return NextResponse.json(

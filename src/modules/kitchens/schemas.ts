@@ -317,6 +317,14 @@ export const kitchenApplySchema = z
         .max(280, "Order instructions must be 280 characters or fewer.")
         .optional()
     ),
+    allergens_note: z.preprocess(
+      emptyStringToUndefined,
+      z
+        .string()
+        .trim()
+        .max(200, "Allergen note must be 200 characters or fewer.")
+        .optional()
+    ),
     agreementAccepted: z.literal(true, {
       errorMap: () => ({
         message:
@@ -416,3 +424,40 @@ export interface OfflineKitchenDraftRecord {
     readonly is_available: true;
   }>;
 }
+
+/**
+ * Canonical reason enum for public kitchen reporting (`POST /api/kitchens/[id]/report`).
+ * Matches the CHECK constraint in `supabase/migrations/009_kitchen_reports_and_trust.sql`.
+ */
+export const KITCHEN_REPORT_REASONS = [
+  "wrong_price",
+  "unreachable",
+  "hygiene_concern",
+  "misleading_menu",
+  "spam_or_fake",
+  "other",
+] as const;
+
+export type KitchenReportReason = (typeof KITCHEN_REPORT_REASONS)[number];
+
+/**
+ * Request body schema for `POST /api/kitchens/[id]/report` (U11).
+ */
+export const kitchenReportSchema = z.object({
+  reason: z.enum(KITCHEN_REPORT_REASONS, {
+    errorMap: () => ({ message: "Please select a valid report reason." }),
+  }),
+  details: z.preprocess(
+    emptyStringToUndefined,
+    z
+      .string()
+      .trim()
+      .max(500, "Details must be 500 characters or fewer.")
+      .optional()
+  ),
+  company_website: z.string().max(500).optional(),
+  website: z.string().max(500).optional(),
+  company: z.string().max(500).optional(),
+});
+
+export type KitchenReportInput = z.infer<typeof kitchenReportSchema>;

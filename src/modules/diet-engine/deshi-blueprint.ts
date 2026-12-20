@@ -169,7 +169,7 @@ export const DIETARY_PREFERENCE_OPTIONS: readonly DietaryPreferenceMeta[] = [
   { id: "regular", label: "Regular Deshi", labelBn: "সব খাবার" },
   { id: "no_beef", label: "No Beef", labelBn: "গরু ছাড়া" },
   { id: "vegetarian", label: "Vegetarian", labelBn: "নিরামিষ" },
-  { id: "diabetic_low_gi", label: "Diabetic / Low-GI", labelBn: "লো-জিআই" },
+  { id: "diabetic_low_gi", label: "Low Carb", labelBn: "কম শর্করা" },
 ] as const;
 
 /**
@@ -292,7 +292,7 @@ const DIETARY_LABELS: Readonly<Record<DietaryPreference, string>> = {
   regular: "Regular Deshi",
   no_beef: "No Beef (Poultry, Fish & Egg)",
   vegetarian: "Vegetarian (Dal, Paneer, Chola & Shak-Shobji)",
-  diabetic_low_gi: "Diabetic / Low-GI (Controlled Carbs)",
+  diabetic_low_gi: "Low Carb (Controlled Carbs)",
 };
 
 const SLOT_META: Readonly<
@@ -304,25 +304,25 @@ const SLOT_META: Readonly<
   breakfast: {
     slotLabel: "Breakfast",
     slotLabelBn: "সকালের নাস্তা",
-    timeWindow: "7:30, 9:00 AM",
+    timeWindow: "7:30–9:00 AM",
     kcalShare: 0.24,
   },
   lunch: {
     slotLabel: "Lunch",
     slotLabelBn: "দুপুরের খাবার",
-    timeWindow: "1:00, 2:30 PM",
+    timeWindow: "1:00–2:30 PM",
     kcalShare: 0.36,
   },
   snack: {
     slotLabel: "Afternoon Snack",
     slotLabelBn: "বিকালের নাস্তা",
-    timeWindow: "5:00, 6:00 PM",
+    timeWindow: "5:00–6:00 PM",
     kcalShare: 0.14,
   },
   dinner: {
     slotLabel: "Dinner",
     slotLabelBn: "রাতের খাবার",
-    timeWindow: "8:00, 9:30 PM",
+    timeWindow: "8:00–9:30 PM",
     kcalShare: 0.26,
   },
 };
@@ -737,7 +737,7 @@ function selectMealTemplates(
         baseCarbsG: 52,
         baseFatG: 20,
         baseCostBdt: 220,
-        swapTip: "Dhaka diabetic-friendly kitchen box order korle oil-measurement consistent thake.",
+        swapTip: "Dhaka low-oil kitchen box order korle oil-measurement consistent thake.",
       },
       {
         id: "snack",

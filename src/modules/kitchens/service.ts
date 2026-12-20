@@ -1152,3 +1152,35 @@ export async function listPublicDishFeed(): Promise<PublicDishDTO[]> {
     return fetchPublicDishFeedRaw();
   }
 }
+
+/**
+ * Returns the aggregate number of WhatsApp unlocks for a given kitchen (zero PII).
+ * Safe to render publicly as a social-proof trust signal (U11).
+ */
+export async function getKitchenUnlockCount(kitchenId: string): Promise<number> {
+  try {
+    const admin = createSupabaseAdminClient();
+    const { count, error } = await admin
+      .from("lead_reveals")
+      .select("id", { count: "exact", head: true })
+      .eq("target_type", "kitchen")
+      .eq("target_id", kitchenId);
+
+    if (error || typeof count !== "number") return 0;
+    return count;
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * Formats a concise dated verification badge label for checked/verified kitchens (U11).
+ */
+export function formatCheckedBadge(
+  tier: PublicKitchenDTO["verification_tier"],
+  checkedMonth = "Dec 2026"
+): string | null {
+  if (tier === "verified_partner") return `Verified · ${checkedMonth}`;
+  if (tier === "tasted") return `Checked · ${checkedMonth}`;
+  return null;
+}

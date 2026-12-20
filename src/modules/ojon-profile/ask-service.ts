@@ -3,6 +3,8 @@
  * builder for `Ask Ojon` (`T-29`). Parses budget (`under 200`, `৳২০০`), Dhaka area,
  * meal slot, diet tags, and Deshi calorie/protein questions with zero PII exposure.
  */
+import "server-only";
+
 import { z } from "zod";
 
 import { toAsciiDigits } from "@/lib/bd-phone";
@@ -195,14 +197,42 @@ export function answerAsk(
   foods: readonly DeshiFoodItem[],
   fallbackAreaSlug?: string
 ): AskOjonResult {
-  // 1. Try matching Deshi food macro queries first when user asks about calories/macros
-  const matchedFoodsRaw =
-    intent.foodQuery.length >= 2
-      ? intent.foodQuery
-          .split(/\s*(?:\+|,|ba)\s*|\s+/)
-          .filter((token) => token.length >= 2)
-          .flatMap((token) => filterDeshiFoods(foods, token, "all").slice(0, 2))
-      : [];
+  // 1. Try matching Deshi food macro queries first when user asks about calories/macros.
+  // Score full-phrase matches above partial token overlaps so "bhuna khichuri" ranks
+  // Bhuna Khichuri ahead of Chicken Bhuna.
+  const matchedFoodsRaw = (() => {
+    const rawQuery = intent.foodQuery.trim();
+    if (rawQuery.length < 2) return [];
+
+    const segments = rawQuery
+      .split(/\s*(?:\+|,|\/|\bba\b)\s*/i)
+      .map((s) => s.trim())
+      .filter((s) => s.length >= 2);
+
+    const results: DeshiFoodItem[] = [];
+    for (const seg of segments.length > 0 ? segments : [rawQuery]) {
+      const phraseHits = filterDeshiFoods(foods, seg, "all");
+      if (phraseHits.length > 0) {
+        results.push(...phraseHits.slice(0, 3));
+        continue;
+      }
+      // Fall back to individual token matching only if the full phrase matched nothing.
+      const tokens = seg.split(/\s+/).filter((t) => t.length >= 2);
+      const tokenScore = new Map<string, { item: DeshiFoodItem; hits: number }>();
+      for (const token of tokens) {
+        for (const hit of filterDeshiFoods(foods, token, "all").slice(0, 5)) {
+          const prev = tokenScore.get(hit.id);
+          tokenScore.set(hit.id, { item: hit, hits: (prev?.hits ?? 0) + 1 });
+        }
+      }
+      const ranked = [...tokenScore.values()]
+        .sort((a, b) => b.hits - a.hits)
+        .slice(0, 3)
+        .map((entry) => entry.item);
+      results.push(...ranked);
+    }
+    return results;
+  })();
 
   const uniqueFoods: DeshiFoodItem[] = [];
   const seenFoodIds = new Set<string>();
@@ -259,10 +289,8 @@ export function answerAsk(
 
   if (intent.maxBudgetBdt !== null) {
     const budget = intent.maxBudgetBdt;
-    const budgetFiltered = candidateDishes.filter((d) => d.price_bdt <= budget);
-    if (budgetFiltered.length > 0) {
-      candidateDishes = budgetFiltered;
-    }
+    // Strictly enforce the user's max budget ceiling so <= ৳130 never returns ৳155 dishes.
+    candidateDishes = candidateDishes.filter((d) => d.price_bdt <= budget);
   }
 
   if (intent.dietTags.length > 0) {
@@ -312,13 +340,13 @@ export function answerAsk(
     const areaMeta = targetArea
       ? DHAKA_AREAS.find((a) => a.slug === targetArea)
       : null;
-    const areaPhrase = areaMeta ? `${areaMeta.nameEn}-er kache` : "Dhaka-r";
+    const areaPhrase = areaMeta ? `near ${areaMeta.nameEn}` : "across Dhaka";
     const budgetPhrase =
       intent.maxBudgetBdt !== null ? ` under ৳${intent.maxBudgetBdt}` : "";
 
     return {
       kind: "dishes",
-      answer: `${areaPhrase} top homemade plates${budgetPhrase} lock in korechi, zero commission, direct kitchen WhatsApp-e order korun, W!`,
+      answer: `Found homemade plates ${areaPhrase}${budgetPhrase}. Message the kitchen directly on WhatsApp to order.`,
       dishes: topDishes,
       foods: [],
     };
@@ -327,8 +355,10 @@ export function answerAsk(
   return {
     kind: "tip",
     answer:
-      "Plate-e 1 cup bhat + double protein (dim/mach/chicken) + shosha rakhlei Dhaka routine-e steady fat loss hoy, niche popular Deshi macros ba kitchens check korun!",
-    dishes: dishes.slice(0, 4),
+      intent.maxBudgetBdt !== null
+        ? `No dishes found under ৳${intent.maxBudgetBdt} right now. Try increasing your budget slightly or check everyday Deshi food macros below.`
+        : "Plate-e 1 cup bhat + double protein (dim/mach/chicken) + shosha rakhlei Dhaka routine-e steady fat loss hoy, niche popular Deshi macros ba kitchens check korun!",
+    dishes: intent.maxBudgetBdt !== null ? [] : dishes.slice(0, 4),
     foods: uniqueFoods.slice(0, 3).map((food) => ({
       id: food.id,
       nameEn: food.nameEn,

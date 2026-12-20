@@ -212,6 +212,7 @@ export function KitchenApplyForm() {
   const [fbPageUrl, setFbPageUrl] = useState("");
   const [instagramUrl, setInstagramUrl] = useState("");
   const [orderInstructions, setOrderInstructions] = useState("");
+  const [allergensNote, setAllergensNote] = useState("");
   const [agreementAccepted, setAgreementAccepted] = useState(false);
 
   // Hidden bot honeypot — never shown to human visitors
@@ -306,6 +307,7 @@ export function KitchenApplyForm() {
     setFbPageUrl("");
     setInstagramUrl("");
     setOrderInstructions("");
+    setAllergensNote("");
     setAgreementAccepted(false);
     setHoneypot("");
     setFormError(null);
@@ -345,6 +347,7 @@ export function KitchenApplyForm() {
       fbPageUrl: fbPageUrl.trim() || undefined,
       instagramUrl: instagramUrl.trim() || undefined,
       orderInstructions: orderInstructions.trim() || undefined,
+      allergens_note: allergensNote.trim() || undefined,
       agreementAccepted,
       company_website: honeypot,
     };
@@ -542,10 +545,7 @@ export function KitchenApplyForm() {
           className="space-y-6"
         >
           {/* Hidden bot honeypot — visually & keyboard inaccessible to real kitchen owners */}
-          <div className="sr-only" aria-hidden="true">
-            <label htmlFor={`${formIdPrefix}-company-website`}>
-              Company Website
-            </label>
+          <div className="hidden" aria-hidden="true">
             <input
               id={`${formIdPrefix}-company-website`}
               name="company_website"
@@ -1289,6 +1289,26 @@ export function KitchenApplyForm() {
                   value={orderInstructions}
                   onChange={(e) => setOrderInstructions(e.target.value)}
                   placeholder="e.g. Confirm lunch box on WhatsApp before 10:30 AM. COD or bKash accepted."
+                  className={INPUT_CLASS}
+                />
+              </div>
+
+              {/* Optional Allergens / Ingredients Warning (U12) */}
+              <div className="mt-4">
+                <label
+                  htmlFor={`${formIdPrefix}-allergens-note`}
+                  className="mb-1.5 block text-sm font-semibold text-ink"
+                >
+                  Allergens / Ingredients Warning (optional)
+                </label>
+                <input
+                  id={`${formIdPrefix}-allergens-note`}
+                  name="allergens_note"
+                  type="text"
+                  maxLength={200}
+                  value={allergensNote}
+                  onChange={(e) => setAllergensNote(e.target.value)}
+                  placeholder="e.g. Contains nuts, dairy, prawn, or gluten"
                   className={INPUT_CLASS}
                 />
               </div>

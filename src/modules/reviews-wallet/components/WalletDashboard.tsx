@@ -872,8 +872,7 @@ export function WalletDashboard({
                   </div>
 
                   {/* Hidden anti-bot honeypot field (docs/06 §2.2) */}
-                  <div className="sr-only" aria-hidden="true">
-                    <label htmlFor={honeypotId}>Company Website</label>
+                  <div className="hidden" aria-hidden="true">
                     <input
                       id={honeypotId}
                       name="company_website"

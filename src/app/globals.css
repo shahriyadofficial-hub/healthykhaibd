@@ -4,7 +4,7 @@
  */
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:is(.dark, .dark *));
 
 @theme inline {
   /* Typography — distinct next/font variables prevent CSS custom property cycles on :root */
@@ -71,6 +71,11 @@
   --hk-warn-ink: #92400E;
 
   --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-sheet: rgba(255, 255, 255, 0.94);
+  --bg-app-gradient:
+    radial-gradient(ellipse 80% 55% at 12% 0%, rgba(16, 185, 129, 0.09) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 45% at 92% 10%, rgba(234, 88, 12, 0.07) 0%, transparent 55%),
+    linear-gradient(180deg, #FAF9F6 0%, #F4F7F4 52%, #FAF7F2 100%);
   --border-hairline: rgba(17, 24, 21, 0.08);
   --grad-ojon-text: linear-gradient(135deg, #064E3B 0%, #0F766E 48%, #EA580C 100%);
   --grad-vitality: linear-gradient(135deg, #0F766E 0%, #059669 100%);
@@ -104,6 +109,11 @@ html.dark {
   --hk-warn-ink: #FCD34D;
 
   --bg-glass: rgba(24, 32, 28, 0.84);
+  --bg-sheet: rgba(24, 32, 28, 0.95);
+  --bg-app-gradient:
+    radial-gradient(ellipse 80% 55% at 12% 0%, rgba(16, 185, 129, 0.13) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 45% at 92% 12%, rgba(234, 88, 12, 0.09) 0%, transparent 55%),
+    linear-gradient(180deg, #101512 0%, #121A16 52%, #131614 100%);
   --border-hairline: rgba(255, 255, 255, 0.10);
   --grad-ojon-text: linear-gradient(135deg, #6EE7B7 0%, #2DD4BF 52%, #FB923C 100%);
   --grad-vitality: linear-gradient(135deg, #0F766E 0%, #10B981 100%);
@@ -122,6 +132,8 @@ html {
 
 body {
   background-color: var(--hk-canvas);
+  background-image: var(--bg-app-gradient);
+  background-attachment: fixed;
   color: var(--hk-ink);
   font-family: var(--font-sans);
   font-size: 1rem;

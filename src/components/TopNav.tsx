@@ -6,10 +6,11 @@
 "use client";
 
 import { LazyMotion, domMax, m } from "framer-motion";
-import { Bell, Flame, Lock } from "lucide-react";
+import { Bell, Flame } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { LockedBadge } from "@/components/LockedBadge";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import {
   CalorieGlyph,
@@ -106,20 +107,16 @@ export function TopNav({
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/brand/healthykhai-logo-horizontal.png"
-              alt="HealthyKhai"
-              width={144}
-              height={31}
-              className="h-7 w-auto object-contain dark:hidden"
+              src="/brand/healthykhai-symbol.png"
+              alt=""
+              width={28}
+              height={28}
+              className="h-7 w-7 shrink-0 object-contain"
             />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/healthykhai-logo-horizontal-white.png"
-              alt="HealthyKhai"
-              width={144}
-              height={31}
-              className="hidden h-7 w-auto object-contain dark:block"
-            />
+            <span className="font-display text-lg font-extrabold tracking-tight">
+              <span className="text-ink">Healthy</span>
+              <span className="text-emerald-badge">Khai</span>
+            </span>
             <span className="rounded-full border border-hairline bg-subtle px-2.5 py-0.5 text-xs font-semibold text-ink-secondary">
               by Ojon
             </span>
@@ -146,10 +143,10 @@ export function TopNav({
                   <span className="relative z-10 flex items-center gap-1.5">
                     {renderGlyph(slot.id, active)}
                     <span>{slot.label}</span>
-                    {slot.locked ? (
-                    <Lock aria-hidden="true" className="ml-0.5 inline h-2.5 w-2.5 opacity-60" />
-                  ) : null}
                   </span>
+                  {slot.locked ? (
+                    <LockedBadge featureKey="dietPlan" variant="corner" className="-right-1 -top-1.5" />
+                  ) : null}
                 </>
               );
 
@@ -174,11 +171,28 @@ export function TopNav({
                 );
               }
 
+              const linkTitle = slot.locked
+                ? "Coming soon"
+                : slot.id === "khujo"
+                  ? "Browse Dhaka home kitchens"
+                  : slot.id === "ojon"
+                    ? "Weight, streaks and daily habits"
+                    : undefined;
+              const linkAriaLabel = slot.locked
+                ? `${slot.label} (coming soon)`
+                : slot.id === "khujo"
+                  ? "Khao, browse Dhaka home kitchens"
+                  : slot.id === "ojon"
+                    ? "My Ojon, weight, streaks and daily habits"
+                    : undefined;
+
               return (
                 <Link
                   key={slot.id}
                   href={slot.href}
                   prefetch={false}
+                  title={linkTitle}
+                  aria-label={linkAriaLabel}
                   aria-current={active ? "page" : undefined}
                   className={sharedClass}
                 >

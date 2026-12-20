@@ -192,13 +192,13 @@ export function RegisterSheet({
       description={
         authUser
           ? "Apnar WhatsApp-verified account active ache, kitchen contacts ar reviews ready."
-          : "Pick how you want to roll in Dhaka, zero spam, zero commission."
+          : "Choose how you want to join HealthyKhai in Dhaka."
       }
     >
       {authUser ? (
         <div className="space-y-4">
           <div className="flex items-center gap-3 rounded-[20px] border border-[rgba(15,118,110,0.2)] bg-mint-soft/75 p-4">
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-brand text-surface">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-brand text-white">
               <UserCheck className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">
@@ -339,15 +339,16 @@ export function RegisterSheet({
               </div>
 
               {/* Honeypot field for bot filtering */}
-              <input
-                type="text"
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden="true"
-                value={honeypotInput}
-                onChange={(e) => setHoneypotInput(e.target.value)}
-                className="hidden"
-              />
+              <div className="hidden" aria-hidden="true">
+                <input
+                  name="company_website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypotInput}
+                  onChange={(e) => setHoneypotInput(e.target.value)}
+                />
+              </div>
 
               {errorMessage ? (
                 <p
@@ -369,7 +370,7 @@ export function RegisterSheet({
                       href={pendingState.waVerifyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-emerald-brand px-4 py-2 text-xs font-semibold text-surface hover:bg-emerald-deep"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-emerald-brand px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-deep"
                     >
                       <MessageCircle className="h-4 w-4" aria-hidden="true" />
                       <span>Open WhatsApp to Verify</span>
@@ -382,7 +383,7 @@ export function RegisterSheet({
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-emerald-brand px-5 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-emerald-deep disabled:opacity-60 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-emerald-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-deep disabled:opacity-60 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
               >
                 {submitting ? (
                   <>

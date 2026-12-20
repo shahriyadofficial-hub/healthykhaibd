@@ -1,8 +1,7 @@
 /**
- * First-visit full-screen onboarding sequence (`IntroExperience`) with WebAudio
- * sonic chime, reusable `WeightRuler`, Goal & Dhaka Area selectors, and ~1.3s
- * macro loader transition into `Khao`.
- * Skips automatically for automated crawlers / `navigator.webdriver` unless `?intro=1`.
+ * Optional full-screen onboarding sequence (`IntroExperience`) with WebAudio
+ * sonic chime, reusable `WeightRuler`, Goal & all 19 Dhaka Area selectors.
+ * Never auto-opens blocking `/`; launches only via `?intro=1` or explicit trigger.
  */
 "use client";
 
@@ -15,7 +14,6 @@ import { isSoundMuted, playSonicLogo, setSoundMuted } from "@/lib/sonic-logo";
 import type { OjonGoalType } from "@/lib/supabase/types";
 import {
   DHAKA_AREAS,
-  FEATURED_AREA_SLUGS,
   OJON_GOALS,
 } from "@/modules/ojon-profile/calculations";
 import { WeightRuler } from "@/modules/ojon-profile/components/WeightRuler";
@@ -39,27 +37,10 @@ const STEP_VARIANTS = {
   },
 };
 
-const POPULAR_AREAS = FEATURED_AREA_SLUGS.map((slug) =>
-  DHAKA_AREAS.find((a) => a.slug === slug)
-).filter((a): a is NonNullable<typeof a> => Boolean(a));
-
 function shouldOpenIntro(): boolean {
   if (typeof window === "undefined") return false;
   const search = window.location.search || "";
-  const force = new URLSearchParams(search).get("intro") === "1";
-  if (force) return true;
-
-  const ua = navigator.userAgent || "";
-  const isBot = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|preview/i.test(ua);
-  if (navigator.webdriver || isBot) {
-    return false;
-  }
-
-  try {
-    return window.localStorage.getItem(INTRO_DONE_STORAGE_KEY) !== "1";
-  } catch {
-    return false;
-  }
+  return new URLSearchParams(search).get("intro") === "1";
 }
 
 export function IntroExperience() {
@@ -98,14 +79,6 @@ export function IntroExperience() {
     }
     setIsOpen(false);
   }, []);
-
-  useEffect(() => {
-    if (!isOpen || step !== 4) return;
-    const timer = window.setTimeout(() => {
-      finishIntro();
-    }, 1350);
-    return () => window.clearTimeout(timer);
-  }, [finishIntro, isOpen, step]);
 
   const handleToggleMute = useCallback(() => {
     const next = !muted;
@@ -146,7 +119,7 @@ export function IntroExperience() {
       aria-label="Welcome to HealthyKhai"
       data-testid="intro-experience-overlay"
       style={{ backgroundImage: "var(--grad-hero-mesh)" }}
-      className="visible fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-canvas px-4 pb-8 pt-safe sm:px-6"
+      className="visible fixed inset-0 z-50 flex flex-col justify-between overflow-x-hidden overflow-y-auto bg-canvas px-4 pb-8 pt-safe sm:px-6"
     >
       {/* Top loader progress bar + Sound toggle + Always-visible Skip */}
       <div className="mx-auto flex w-full max-w-lg flex-col gap-3 pt-4">
@@ -341,7 +314,7 @@ export function IntroExperience() {
                 >
                   All Dhaka
                 </button>
-                {POPULAR_AREAS.map((area) => {
+                {DHAKA_AREAS.map((area) => {
                   const active = profile.areaSlug === area.slug;
                   return (
                     <button
@@ -387,8 +360,17 @@ export function IntroExperience() {
                 protein
               </h2>
               <p className="mt-2 bangla-safe text-sm text-ink-secondary">
-                {profile.weightKg} kg · {targets.goalMeta.shortLabel} locked in. Let&rsquo;s eat clean, W!
+                {profile.weightKg} kg · {targets.goalMeta.shortLabel} saved. Ready when you are.
               </p>
+              <button
+                type="button"
+                onClick={finishIntro}
+                data-testid="intro-finish-btn"
+                className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-emerald-brand px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+              >
+                <span>Explore Kitchens</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
             </m.section>
           ) : null}
         </AnimatePresence>

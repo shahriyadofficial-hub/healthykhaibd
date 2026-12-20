@@ -4,7 +4,7 @@
  */
 "use client";
 
-import { Bell, ChevronDown, Flame, MapPin, Sparkles } from "lucide-react";
+import { ChevronDown, MapPin, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -23,9 +23,6 @@ export interface MobileAppBarProps {
 
 export function MobileAppBar({
   onOpenNotifications,
-  streakCount = 0,
-  auraPoints = 0,
-  hasUnreadNudges = true,
 }: MobileAppBarProps) {
   const { profile, setAreaSlug } = useOjonProfile();
   const [areaSheetOpen, setAreaSheetOpen] = useState(false);
@@ -70,34 +67,15 @@ export function MobileAppBar({
             </div>
 
             <div className="flex shrink-0 items-center gap-1.5">
-              <Link
-                href="/ojon"
-                aria-label={`Streak ${streakCount} days and ${auraPoints} aura points`}
-                className="tnum inline-flex min-h-[44px] items-center gap-1 rounded-full border border-[rgba(234,88,12,0.2)] bg-apricot-soft px-2.5 py-1 text-xs font-bold text-terracotta-ink touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
-              >
-                <Flame className="h-3.5 w-3.5 shrink-0 text-terracotta" aria-hidden="true" />
-                <span>{streakCount}d</span>
-                <span aria-hidden="true">·</span>
-                <span>{auraPoints}</span>
-              </Link>
-
               <ThemeToggle />
 
-              <button
-                type="button"
-                onClick={onOpenNotifications}
-                aria-label="Open insights and nudges"
-                data-testid="mobile-bell-btn"
-                className="relative inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-surface text-ink transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+              <Link
+                href="/ojon"
+                aria-label="Open My Ojon profile and habits"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
-                <Bell className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
-                {hasUnreadNudges ? (
-                  <span
-                    aria-hidden="true"
-                    className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-terracotta ring-2 ring-surface"
-                  />
-                ) : null}
-              </button>
+                My Ojon
+              </Link>
             </div>
           </div>
 
@@ -127,7 +105,7 @@ export function MobileAppBar({
         isOpen={areaSheetOpen}
         onClose={() => setAreaSheetOpen(false)}
         title="Pick Dhaka Neighborhood"
-        description="Khao dishes, kitchens, ar targets apnar area onujayi filter hobe."
+        description="Kitchens and meals filter automatically to your selected area."
       >
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <button

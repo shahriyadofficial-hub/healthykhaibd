@@ -142,12 +142,12 @@ export function GlassSheet({
             exit="exit"
             className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-6"
           >
-            {/* Tinted deep-forest scrim (never pure #000000) */}
+            {/* Tinted scrim adapted for Light and Dark modes (never harsh pure white sheet) */}
             <m.div
               variants={BACKDROP_FADE}
               onClick={onClose}
               aria-hidden="true"
-              className="fixed inset-0 bg-[rgba(17,24,21,0.38)] backdrop-blur-[4px]"
+              className="fixed inset-0 bg-black/45 backdrop-blur-[4px] dark:bg-black/60"
             />
 
             <m.section
@@ -164,7 +164,7 @@ export function GlassSheet({
               dragElastic={{ top: 0.04, bottom: 0.55 }}
               dragSnapToOrigin
               onDragEnd={handleDragEnd}
-              className={`relative z-10 flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[28px] border border-hairline bg-[rgba(255,255,255,0.92)] shadow-[0_16px_48px_rgba(17,24,21,0.12)] backdrop-blur-2xl overscroll-contain md:rounded-[28px] ${maxWidthClassName}`}
+              className={`relative z-10 flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[28px] border border-hairline bg-[var(--bg-sheet)] shadow-[0_16px_48px_rgba(17,24,21,0.16)] backdrop-blur-2xl overscroll-contain md:rounded-[28px] ${maxWidthClassName}`}
             >
               {/* Drag handle hit area (>= 44px touch target) */}
               <div
@@ -172,7 +172,7 @@ export function GlassSheet({
                 className="flex min-h-[44px] w-full shrink-0 cursor-grab touch-none items-center justify-center pt-2 active:cursor-grabbing md:hidden"
                 aria-hidden="true"
               >
-                <span className="h-1.5 w-11 rounded-full bg-[rgba(17,24,21,0.18)]" />
+                <span className="h-1.5 w-11 rounded-full bg-ink/20" />
               </div>
 
               <div

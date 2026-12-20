@@ -53,13 +53,14 @@ describe("Phase 2 Upcoming Flows (Locked Behind Feature Flags)", () => {
     process.env = { ...originalEnv };
   });
 
-  it("keeps all 5 upcoming feature flags strictly locked (false) by default", () => {
+  it("keeps all 6 upcoming feature flags strictly locked (false) by default", () => {
     expect(UPCOMING_FEATURE_FLAGS).toEqual({
       sellerInventory: false,
       customSubscriptions: false,
       sellerSelfPortal: false,
       walletRewards: false,
       dietPlan: false,
+      healthyBuddy: false,
     });
 
     expect(isFeatureEnabled("sellerInventory")).toBe(false);
@@ -67,6 +68,7 @@ describe("Phase 2 Upcoming Flows (Locked Behind Feature Flags)", () => {
     expect(isFeatureEnabled("sellerSelfPortal")).toBe(false);
     expect(isFeatureEnabled("walletRewards")).toBe(false);
     expect(isFeatureEnabled("dietPlan")).toBe(false);
+    expect(isFeatureEnabled("healthyBuddy")).toBe(false);
 
     // Even if staging override env var is present, production never unlocks defaults.
     process.env.VERCEL_ENV = "production";

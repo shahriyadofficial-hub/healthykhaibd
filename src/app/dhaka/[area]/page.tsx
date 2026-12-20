@@ -443,7 +443,7 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
                 <div className="mt-4 flex flex-wrap gap-2 border-t border-hairline pt-4">
                   <Link
                     href="/#main-content"
-                    className="inline-flex min-h-[44px] min-w-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-emerald-brand px-4 py-2 text-xs font-semibold text-surface transition-colors duration-150 hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    className="inline-flex min-h-[44px] min-w-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-emerald-brand px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                   >
                     <span>Match My Ojon Target</span>
                     <ArrowRight
@@ -485,7 +485,7 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
                     aria-current={isCurrent ? "page" : undefined}
                     className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
                       isCurrent
-                        ? "border-emerald-brand bg-emerald-brand text-surface"
+                        ? "border-emerald-brand bg-emerald-brand text-white"
                         : "border-hairline bg-surface text-ink hover:border-[rgba(15,118,110,0.28)] hover:bg-mint-soft hover:text-emerald-deep"
                     }`}
                   >
@@ -493,7 +493,7 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
                     <span
                       lang="bn"
                       className={`bangla-safe text-[11px] font-medium ${
-                        isCurrent ? "text-surface/85" : "text-ink-muted"
+                        isCurrent ? "text-white/85" : "text-ink-muted"
                       }`}
                     >
                       {nearby.name_bn}

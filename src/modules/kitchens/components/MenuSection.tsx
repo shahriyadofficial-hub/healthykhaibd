@@ -329,7 +329,7 @@ export function MenuSection({
         aria-label="Menu categories"
         className="mt-5 flex flex-wrap gap-2"
       >
-        {MENU_TABS.map((tab) => {
+        {MENU_TABS.filter((tab) => tab.key === "all" || categoryCounts[tab.key] > 0).map((tab) => {
           const isActive = activeTab === tab.key;
           const count = categoryCounts[tab.key];
 
@@ -342,7 +342,7 @@ export function MenuSection({
               onClick={() => setActiveTab(tab.key)}
               className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                 isActive
-                  ? "border-emerald-brand bg-emerald-brand text-surface"
+                  ? "border-emerald-brand bg-emerald-brand text-white"
                   : "border-hairline bg-canvas text-ink-secondary hover:border-[rgba(15,118,110,0.28)] hover:bg-mint-soft hover:text-emerald-deep"
               }`}
             >
@@ -350,7 +350,7 @@ export function MenuSection({
               <span
                 className={`tnum rounded-full px-1.5 py-0.5 text-xs font-bold ${
                   isActive
-                    ? "bg-surface/20 text-surface"
+                    ? "bg-white/20 text-white"
                     : "bg-subtle text-ink-secondary"
                 }`}
               >
@@ -445,8 +445,8 @@ export function MenuSection({
                       onClick={() => handleSelectItem(item)}
                       className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                         isSelected
-                          ? "bg-emerald-deep text-surface"
-                          : "border border-[rgba(15,118,110,0.28)] bg-surface text-emerald-deep hover:bg-emerald-brand hover:text-surface"
+                          ? "bg-emerald-deep text-white"
+                          : "border border-[rgba(15,118,110,0.28)] bg-surface text-emerald-deep hover:bg-emerald-brand hover:text-white"
                       }`}
                     >
                       {isSelected ? (
@@ -714,7 +714,7 @@ export function MaskedWhatsAppCta({
             onClick={handleOpenRevealPreview}
             data-testid="mobile-unlock-whatsapp-cta"
             style={{ backgroundImage: "var(--grad-vitality)" }}
-            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-surface transition-opacity duration-150 hover:opacity-95 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-white transition-opacity duration-150 hover:opacity-95 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           >
             <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
             <span>Unlock WhatsApp</span>
@@ -739,5 +739,144 @@ export function MaskedWhatsAppCta({
         highlightPriceBdt={highlightPrice}
       />
     </>
+  );
+}
+
+const REPORT_REASON_OPTIONS: ReadonlyArray<{ value: string; label: string }> = [
+  { value: "wrong_price", label: "Wrong price or offer" },
+  { value: "unreachable", label: "Kitchen unreachable" },
+  { value: "hygiene_concern", label: "Hygiene or food concern" },
+  { value: "misleading_menu", label: "Misleading menu info" },
+  { value: "spam_or_fake", label: "Spam or fake listing" },
+  { value: "other", label: "Other issue" },
+];
+
+export interface ReportKitchenButtonProps {
+  readonly kitchenId: string;
+  readonly kitchenName: string;
+}
+
+/**
+ * Compact `"Report Kitchen"` action and inline confirmation modal (U11).
+ * Submits strictly to `POST /api/kitchens/[id]/report` with zero PII leakage.
+ */
+export function ReportKitchenButton({
+  kitchenId,
+  kitchenName,
+}: ReportKitchenButtonProps) {
+  const [open, setOpen] = useState(false);
+  const [reason, setReason] = useState("wrong_price");
+  const [details, setDetails] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setSubmitting(true);
+    setErrorMsg(null);
+    try {
+      const response = await fetch(`/api/kitchens/${encodeURIComponent(kitchenId)}/report`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          reason,
+          details: details.trim() || undefined,
+        }),
+      });
+      const json = (await response.json().catch(() => null)) as
+        | { ok?: boolean; error?: { message?: string } }
+        | null;
+      if (!response.ok || !json?.ok) {
+        setErrorMsg(json?.error?.message ?? "Could not submit report. Please try again.");
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setErrorMsg("Network error. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="pt-2">
+      {!open ? (
+        <button
+          type="button"
+          onClick={() => {
+            setOpen(true);
+            setSubmitted(false);
+            setErrorMsg(null);
+          }}
+          data-testid="report-kitchen-btn"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-hairline bg-surface px-4 text-xs font-semibold text-ink-muted transition-colors hover:border-danger/40 hover:text-danger"
+        >
+          <span>Report kitchen issue</span>
+        </button>
+      ) : (
+        <div className="rounded-[20px] border border-hairline bg-surface p-4">
+          {submitted ? (
+            <div className="space-y-2">
+              <p className="text-sm font-bold text-emerald-badge">
+                Thanks for reporting. Our team will review {kitchenName}.
+              </p>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="inline-flex min-h-[44px] items-center rounded-full border border-hairline bg-canvas px-4 text-xs font-semibold text-ink"
+              >
+                Close
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-sm font-bold text-ink">Report {kitchenName}</p>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  className="min-h-[44px] px-2 text-xs font-semibold text-ink-muted hover:text-ink"
+                >
+                  Cancel
+                </button>
+              </div>
+              <select
+                value={reason}
+                onChange={(e) => setReason(e.target.value)}
+                aria-label="Report reason"
+                className="min-h-[44px] w-full rounded-xl border border-hairline bg-canvas px-3 text-sm text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+              >
+                {REPORT_REASON_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+              <textarea
+                value={details}
+                onChange={(e) => setDetails(e.target.value)}
+                maxLength={500}
+                rows={2}
+                placeholder="Optional note (what looked wrong?)"
+                className="w-full rounded-xl border border-hairline bg-canvas px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+              />
+              {errorMsg ? (
+                <p role="alert" className="text-xs font-medium text-danger">
+                  {errorMsg}
+                </p>
+              ) : null}
+              <button
+                type="submit"
+                disabled={submitting}
+                className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-5 text-xs font-bold text-white transition-colors hover:bg-emerald-deep disabled:opacity-60"
+              >
+                {submitting ? "Sending…" : "Submit report"}
+              </button>
+            </form>
+          )}
+        </div>
+      )}
+    </div>
   );
 }

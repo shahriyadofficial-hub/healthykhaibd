@@ -736,7 +736,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                     onClick={() => toggleMealTag(tag.id)}
                     className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-3.5 py-2 text-left text-xs font-semibold transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                       isSelected
-                        ? "border-emerald-brand bg-emerald-brand text-surface"
+                        ? "border-emerald-brand bg-emerald-brand text-white"
                         : disabled
                           ? "cursor-not-allowed border-hairline bg-subtle text-ink-muted opacity-60"
                           : "border-hairline bg-canvas text-ink hover:border-emerald-brand/40 hover:bg-mint-soft/50"
@@ -841,7 +841,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                   transition={SPRING_APPLE}
                   className="flex items-start gap-3"
                 >
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-brand text-surface">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-brand text-white">
                     <CheckCircle2 className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
                   </span>
                   <div className="min-w-0 flex-1">
@@ -1078,7 +1078,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                                 href={pendingInbound.waVerifyUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-emerald-brand px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-emerald-deep"
+                                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-emerald-brand px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-deep"
                               >
                                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                                 <span>Open WhatsApp</span>
@@ -1132,7 +1132,6 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                         <form onSubmit={handleInlineAuthSubmit} className="mt-3.5 space-y-3">
                           {/* Hidden bot honeypot */}
                           <div className="hidden" aria-hidden="true">
-                            <label htmlFor={honeypotInputId}>Company website</label>
                             <input
                               id={honeypotInputId}
                               name="company_website"
@@ -1202,7 +1201,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                             type="submit"
                             disabled={submittingAuth || isUploading}
                             data-testid="diet-auth-submit"
-                            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-emerald-brand px-4 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-emerald-deep disabled:opacity-60 touch-manipulation"
+                            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-emerald-brand px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-deep disabled:opacity-60 touch-manipulation"
                           >
                             {submittingAuth ? (
                               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -1238,7 +1237,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                     disabled={!preparedFile || isCompressing || isUploading}
                     onClick={handleSavePlanClick}
                     data-testid="diet-save-cloud-btn"
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-emerald-brand px-5 py-3 text-sm font-semibold text-surface transition-colors duration-150 hover:bg-emerald-deep disabled:cursor-not-allowed disabled:bg-subtle disabled:text-ink-muted touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-emerald-brand px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-emerald-deep disabled:cursor-not-allowed disabled:bg-subtle disabled:text-ink-muted touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                   >
                     {isUploading ? (
                       <>
@@ -1325,7 +1324,7 @@ export function UploadDietTab({ kitchens, areas }: UploadDietTabProps) {
                   {/* Transparent match reasons header strip */}
                   <div className="mb-2 flex flex-wrap items-center gap-1.5 px-1">
                     {isSavedMatch ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-brand px-2.5 py-0.5 text-[11px] font-bold text-surface">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-brand px-2.5 py-0.5 text-[11px] font-bold text-white">
                         <Check className="h-3 w-3" strokeWidth={2.25} aria-hidden="true" />
                         <span>Saved Plan Match</span>
                       </span>

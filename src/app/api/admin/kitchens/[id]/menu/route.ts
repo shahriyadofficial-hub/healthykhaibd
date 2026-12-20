@@ -4,6 +4,11 @@
 import { NextResponse } from "next/server";
 
 import {
+  checkRateLimit,
+  RATE_LIMIT_PRESETS,
+  rateLimitHeaders,
+} from "@/lib/rate-limit";
+import {
   adminCreateMenuItemSchema,
   adminIdParamSchema,
 } from "@/modules/admin/schemas";
@@ -28,6 +33,14 @@ export async function GET(
   const auth = await requireAdminSession(request);
   if (!auth.ok) {
     return adminAuthErrorResponse(auth);
+  }
+
+  const rateLimit = await checkRateLimit(RATE_LIMIT_PRESETS.adminOps, auth.admin.id);
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { ok: false, error: { code: "RATE_LIMITED", message: "Too many admin requests. Please slow down." } },
+      { status: 429, headers: { ...ADMIN_NO_STORE_HEADERS, ...rateLimitHeaders(rateLimit) } }
+    );
   }
 
   const rawParams = await context.params;
@@ -63,6 +76,14 @@ export async function POST(
   const auth = await requireAdminSession(request);
   if (!auth.ok) {
     return adminAuthErrorResponse(auth);
+  }
+
+  const rateLimit = await checkRateLimit(RATE_LIMIT_PRESETS.adminOps, auth.admin.id);
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { ok: false, error: { code: "RATE_LIMITED", message: "Too many admin requests. Please slow down." } },
+      { status: 429, headers: { ...ADMIN_NO_STORE_HEADERS, ...rateLimitHeaders(rateLimit) } }
+    );
   }
 
   const rawParams = await context.params;
