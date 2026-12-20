@@ -2,13 +2,14 @@
  * Ephemeral Dhaka health/food/fitness stranger chat (`Adda`).
  * Inspired by `twostrangers.bd`:
  * - Zero login required, zero persisted chat history (in-memory only).
- * - Top-right `Find HealthBuddy` button.
- * - Gradual 1-question-at-a-time profile builder OR "Update full profile at once".
- * - Real-time health profile percentage match with shared reasons.
- * - Unlimited chat -> Become Buddy -> Mutual Opt-in Health Goal Share.
+ * - Uses Supabase Realtime Presence (`adda:lobby`) + Broadcast (`adda:room:${roomId}`).
+ * - Deterministic lexicographically-smaller `peerId` tie-breaking prevents double pairing.
+ * - Falls back gracefully to `ADDA_STRANGER_POOL` if nobody is waiting after ~9s.
+ * - Top-right `Find HealthBuddy` button, gradual 1-by-1 questions OR full profile at once.
  */
 "use client";
 
+import type { RealtimeChannel } from "@supabase/supabase-js";
 import { AnimatePresence, m } from "framer-motion";
 import {
   CheckCircle2,
@@ -23,29 +24,69 @@ import {
   Target,
   UserPlus,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 
 import { GlassSheet } from "@/components/GlassSheet";
 import { SPRING_SNAPPY, TAP_SCALE } from "@/lib/motion";
+import { getRealtimeBrowserClient } from "@/lib/supabase/client";
 import { containsBdPhonePattern, containsUrlPattern } from "@/modules/buddy/schemas";
 import { useOjonProfile } from "@/modules/ojon-profile/store";
 import {
   ADDA_PROFILE_STORAGE_KEY,
   ADDA_QUESTIONS,
+  computeMatchScore,
   getOptionLabel,
   getProfileCompleteness,
   pickBestStranger,
   type AddaProfile,
   type AddaQuestionKey,
+  type AddaStranger,
   type MatchResult,
 } from "../profile-matcher";
 
 type AddaStage = "lobby" | "question" | "matching" | "chat";
+type RoomMode = "live" | "preview";
 
 interface EphemeralMessage {
   readonly id: string;
   readonly sender: "me" | "stranger" | "system";
   readonly text: string;
+}
+
+interface LobbyPresencePayload {
+  readonly peerId: string;
+  readonly codename: string;
+  readonly addaProfile: AddaProfile;
+  readonly status: "waiting" | "paired";
+}
+
+interface MatchInvitePayload {
+  readonly targetPeerId: string;
+  readonly fromPeerId: string;
+  readonly roomId: string;
+  readonly peerCodename: string;
+  readonly peerBio: string;
+  readonly scorePercent: number;
+  readonly sharedReasons: readonly string[];
+}
+
+interface BroadcastChatPayload {
+  readonly id: string;
+  readonly senderId: string;
+  readonly text: string;
+  readonly ts: number;
+}
+
+interface BroadcastGoalPayload {
+  readonly senderId: string;
+  readonly summary: string;
+}
+
+function generateEphemeralCodename(): string {
+  const prefixes = ["RongCha", "FitBhat", "CholaVibe", "LemonH2O", "DalPower", "WalkDhaka"];
+  const prefix = prefixes[Math.floor(Math.random() * prefixes.length)] ?? "DhakaFit";
+  const suffix = Math.floor(100 + Math.random() * 900);
+  return `${prefix}_${suffix}`;
 }
 
 function readLocalAddaProfile(): AddaProfile {
@@ -84,24 +125,85 @@ export function AddaClient() {
   const [activeQuestionKey, setActiveQuestionKey] = useState<AddaQuestionKey>("goal");
   const [fullProfileOpen, setFullProfileOpen] = useState(false);
 
-  // Ephemeral session-only state (never saved to localStorage or server).
+  // Ephemeral session-only state (never persisted anywhere).
+  const [roomMode, setRoomMode] = useState<RoomMode>("preview");
+  const [waitingFallbackReady, setWaitingFallbackReady] = useState(false);
+  const [peerConnected, setPeerConnected] = useState(true);
   const [match, setMatch] = useState<MatchResult | null>(null);
   const [messages, setMessages] = useState<EphemeralMessage[]>([]);
   const [draft, setDraft] = useState("");
   const [warning, setWarning] = useState<string | null>(null);
   const [isBuddy, setIsBuddy] = useState(false);
+  const [myBuddyOffer, setMyBuddyOffer] = useState(false);
+  const [peerBuddyOffer, setPeerBuddyOffer] = useState(false);
   const [myGoalShared, setMyGoalShared] = useState(false);
   const [peerGoalShared, setPeerGoalShared] = useState(false);
+  const [peerGoalSummary, setPeerGoalSummary] = useState<string | null>(null);
   const [reportedToast, setReportedToast] = useState(false);
 
+  const peerIdRef = useRef<string>("");
+  const codenameRef = useRef<string>("");
+  const lobbyChannelRef = useRef<RealtimeChannel | null>(null);
+  const roomChannelRef = useRef<RealtimeChannel | null>(null);
+  const waitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pairedRef = useRef(false);
   const replyCursorRef = useRef(0);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  const cleanupChannels = useCallback((notifyLeft: boolean) => {
+    if (waitTimerRef.current) {
+      clearTimeout(waitTimerRef.current);
+      waitTimerRef.current = null;
+    }
+
+    const supabase = getRealtimeBrowserClient();
+    const roomChannel = roomChannelRef.current;
+    if (roomChannel) {
+      if (notifyLeft && peerIdRef.current) {
+        void roomChannel.send({
+          type: "broadcast",
+          event: "peer_left",
+          payload: { senderId: peerIdRef.current },
+        });
+      }
+      if (supabase) {
+        void supabase.removeChannel(roomChannel);
+      }
+      roomChannelRef.current = null;
+    }
+
+    const lobbyChannel = lobbyChannelRef.current;
+    if (lobbyChannel) {
+      if (supabase) {
+        void supabase.removeChannel(lobbyChannel);
+      }
+      lobbyChannelRef.current = null;
+    }
+  }, []);
 
   useEffect(() => {
     queueMicrotask(() => {
       setAddaProfile(readLocalAddaProfile());
     });
-  }, []);
+    if (!peerIdRef.current) {
+      peerIdRef.current =
+        typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+          ? crypto.randomUUID()
+          : `peer-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    }
+    if (!codenameRef.current) {
+      codenameRef.current = generateEphemeralCodename();
+    }
+
+    const onBeforeUnload = () => {
+      cleanupChannels(true);
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => {
+      window.removeEventListener("beforeunload", onBeforeUnload);
+      cleanupChannels(true);
+    };
+  }, [cleanupChannels]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -119,29 +221,36 @@ export function AddaClient() {
     return next;
   };
 
-  const resetEphemeralChat = () => {
+  const resetEphemeralChat = useCallback(() => {
     setMessages([]);
     setDraft("");
     setWarning(null);
     setIsBuddy(false);
+    setMyBuddyOffer(false);
+    setPeerBuddyOffer(false);
     setMyGoalShared(false);
     setPeerGoalShared(false);
+    setPeerGoalSummary(null);
     setReportedToast(false);
+    setPeerConnected(true);
+    setWaitingFallbackReady(false);
+    pairedRef.current = false;
     replyCursorRef.current = 0;
-  };
+  }, []);
 
-  const startMatch = (profileSnapshot: AddaProfile, excludeId?: string) => {
-    resetEphemeralChat();
-    setStage("matching");
-
-    window.setTimeout(() => {
+  const enterPreviewMatch = useCallback(
+    (profileSnapshot: AddaProfile, excludeId?: string) => {
+      cleanupChannels(false);
+      resetEphemeralChat();
+      setRoomMode("preview");
       const result = pickBestStranger(profileSnapshot, excludeId);
       setMatch(result);
+      setPeerGoalSummary(result.stranger.goalSummary);
       setMessages([
         {
-          id: "sys-start",
+          id: "sys-start-preview",
           sender: "system",
-          text: `Matched (${result.scorePercent}%). Ephemeral session — leaving clears this chat completely.`,
+          text: `Preview match (${result.scorePercent}%). Ephemeral session — leaving clears this chat completely.`,
         },
         {
           id: `stranger-open-${result.stranger.id}`,
@@ -150,8 +259,297 @@ export function AddaClient() {
         },
       ]);
       setStage("chat");
-    }, 650);
-  };
+    },
+    [cleanupChannels, resetEphemeralChat]
+  );
+
+  const joinLiveRoom = useCallback(
+    (
+      roomId: string,
+      peerCodename: string,
+      peerBio: string,
+      scorePercent: number,
+      sharedReasons: readonly string[]
+    ) => {
+      const supabase = getRealtimeBrowserClient();
+      if (!supabase) return;
+
+      pairedRef.current = true;
+      if (waitTimerRef.current) {
+        clearTimeout(waitTimerRef.current);
+        waitTimerRef.current = null;
+      }
+
+      if (lobbyChannelRef.current) {
+        void supabase.removeChannel(lobbyChannelRef.current);
+        lobbyChannelRef.current = null;
+      }
+
+      const syntheticStranger: AddaStranger = {
+        id: `live-${roomId}`,
+        codename: peerCodename,
+        badge: "Live Dhaka Match",
+        bio: peerBio,
+        profile: {
+          goal: addaProfile.goal ?? "clean_eating",
+          foodVibe: addaProfile.foodVibe ?? "deshi_home",
+          workoutStyle: addaProfile.workoutStyle ?? "morning_walk",
+          chaiHabit: addaProfile.chaiHabit ?? "no_sugar_cha",
+          areaZone: addaProfile.areaZone ?? "anywhere_dhaka",
+        },
+        goalSummary: "",
+        opener: "",
+        replyHints: [],
+      };
+
+      resetEphemeralChat();
+      setRoomMode("live");
+      setMatch({
+        stranger: syntheticStranger,
+        scorePercent,
+        sharedReasons,
+      });
+      setMessages([
+        {
+          id: `sys-live-${roomId}`,
+          sender: "system",
+          text: `Live match (${scorePercent}%). Zero history stored — leaving wipes this room.`,
+        },
+      ]);
+      setStage("chat");
+
+      const roomChannel = supabase.channel(`adda:room:${roomId}`, {
+        config: { broadcast: { self: false } },
+      });
+
+      roomChannel
+        .on("broadcast", { event: "chat_msg" }, ({ payload }) => {
+          const data = payload as Partial<BroadcastChatPayload>;
+          if (!data || typeof data.text !== "string" || data.senderId === peerIdRef.current) {
+            return;
+          }
+          // Enforce phone & URL guards on receive as well as send.
+          if (containsBdPhonePattern(data.text) || containsUrlPattern(data.text)) {
+            return;
+          }
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: typeof data.id === "string" ? data.id : `rx-${Date.now()}`,
+              sender: "stranger",
+              text: data.text!.slice(0, 600),
+            },
+          ]);
+        })
+        .on("broadcast", { event: "buddy_offer" }, ({ payload }) => {
+          const data = payload as { senderId?: string };
+          if (data?.senderId === peerIdRef.current) return;
+          setPeerBuddyOffer(true);
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: `sys-peer-buddy-${Date.now()}`,
+              sender: "system",
+              text: `${peerCodename} wants to be Buddies! Tap "Be Buddy" to accept.`,
+            },
+          ]);
+        })
+        .on("broadcast", { event: "goal_share_offer" }, ({ payload }) => {
+          const data = payload as Partial<BroadcastGoalPayload>;
+          if (!data || data.senderId === peerIdRef.current || typeof data.summary !== "string") {
+            return;
+          }
+          if (containsBdPhonePattern(data.summary) || containsUrlPattern(data.summary)) {
+            return;
+          }
+          setPeerGoalSummary(data.summary.slice(0, 180));
+          setPeerGoalShared(true);
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: `sys-peer-goal-${Date.now()}`,
+              sender: "system",
+              text: `${peerCodename} opted in to share their health goal.`,
+            },
+          ]);
+        })
+        .on("broadcast", { event: "peer_left" }, ({ payload }) => {
+          const data = payload as { senderId?: string };
+          if (data?.senderId === peerIdRef.current) return;
+          setPeerConnected(false);
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: `sys-left-${Date.now()}`,
+              sender: "system",
+              text: `${peerCodename} left the chat. Tap "Next" to meet someone new.`,
+            },
+          ]);
+        })
+        .subscribe();
+
+      roomChannelRef.current = roomChannel;
+    },
+    [addaProfile, resetEphemeralChat]
+  );
+
+  // Flip `isBuddy` only after BOTH peers send `buddy_offer` in live mode.
+  useEffect(() => {
+    if (roomMode === "live" && myBuddyOffer && peerBuddyOffer && !isBuddy) {
+      queueMicrotask(() => {
+        setIsBuddy(true);
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `sys-buddy-live-${Date.now()}`,
+            sender: "system",
+            text: `You're now Buddies! Both can opt in to share health goals.`,
+          },
+        ]);
+      });
+    }
+  }, [roomMode, myBuddyOffer, peerBuddyOffer, isBuddy]);
+
+  const startMatch = useCallback(
+    (profileSnapshot: AddaProfile, excludeId?: string) => {
+      cleanupChannels(true);
+      resetEphemeralChat();
+      setStage("matching");
+
+      const supabase = getRealtimeBrowserClient();
+      if (!supabase) {
+        window.setTimeout(() => {
+          enterPreviewMatch(profileSnapshot, excludeId);
+        }, 600);
+        return;
+      }
+
+      const myPeerId = peerIdRef.current;
+      const myCodename = codenameRef.current;
+
+      const lobbyChannel = supabase.channel("adda:lobby", {
+        config: {
+          presence: { key: myPeerId },
+          broadcast: { self: false },
+        },
+      });
+
+      lobbyChannel
+        .on("broadcast", { event: "match_invite" }, ({ payload }) => {
+          if (pairedRef.current) return;
+          const inv = payload as Partial<MatchInvitePayload>;
+          if (inv?.targetPeerId !== myPeerId || !inv.roomId || !inv.peerCodename) {
+            return;
+          }
+          joinLiveRoom(
+            inv.roomId,
+            inv.peerCodename,
+            inv.peerBio ?? "Live Dhaka health, food & fitness enthusiast.",
+            typeof inv.scorePercent === "number" ? inv.scorePercent : 72,
+            Array.isArray(inv.sharedReasons) ? inv.sharedReasons : ["Dhaka Health Adda"]
+          );
+        })
+        .on("presence", { event: "sync" }, () => {
+          if (pairedRef.current) return;
+          const state = lobbyChannel.presenceState<LobbyPresencePayload>();
+          const waitingPeers: LobbyPresencePayload[] = [];
+          for (const entries of Object.values(state)) {
+            const first = entries?.[0];
+            if (
+              first &&
+              first.peerId &&
+              first.peerId !== myPeerId &&
+              first.status === "waiting"
+            ) {
+              waitingPeers.push(first);
+            }
+          }
+          if (waitingPeers.length === 0) return;
+
+          // Score waiting peers using computeMatchScore().
+          let bestPeer: LobbyPresencePayload | null = null;
+          let bestScore = -1;
+          let bestReasons: readonly string[] = ["Dhaka Health Adda"];
+
+          for (const peer of waitingPeers) {
+            const tempStranger: AddaStranger = {
+              id: peer.peerId,
+              codename: peer.codename,
+              badge: "Live Match",
+              bio: "Dhaka health, food & fitness enthusiast.",
+              profile: {
+                goal: peer.addaProfile?.goal ?? "clean_eating",
+                foodVibe: peer.addaProfile?.foodVibe ?? "deshi_home",
+                workoutStyle: peer.addaProfile?.workoutStyle ?? "morning_walk",
+                chaiHabit: peer.addaProfile?.chaiHabit ?? "no_sugar_cha",
+                areaZone: peer.addaProfile?.areaZone ?? "anywhere_dhaka",
+              },
+              goalSummary: "",
+              opener: "",
+              replyHints: [],
+            };
+            const scored = computeMatchScore(profileSnapshot, tempStranger);
+            if (scored.scorePercent > bestScore) {
+              bestScore = scored.scorePercent;
+              bestPeer = peer;
+              bestReasons = scored.sharedReasons;
+            }
+          }
+
+          if (!bestPeer) return;
+
+          // Deterministic tie-breaking: lexicographically smaller peerId initiates room invite.
+          if (myPeerId < bestPeer.peerId) {
+            const roomId =
+              typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+                ? crypto.randomUUID()
+                : `rm-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+            void lobbyChannel.send({
+              type: "broadcast",
+              event: "match_invite",
+              payload: {
+                targetPeerId: bestPeer.peerId,
+                fromPeerId: myPeerId,
+                roomId,
+                peerCodename: myCodename,
+                peerBio: "Dhaka health, food & fitness enthusiast.",
+                scorePercent: bestScore,
+                sharedReasons: bestReasons,
+              } satisfies MatchInvitePayload,
+            });
+
+            joinLiveRoom(
+              roomId,
+              bestPeer.codename,
+              "Dhaka health, food & fitness enthusiast.",
+              bestScore,
+              bestReasons
+            );
+          }
+        })
+        .subscribe((status) => {
+          if (status === "SUBSCRIBED") {
+            void lobbyChannel.track({
+              peerId: myPeerId,
+              codename: myCodename,
+              addaProfile: profileSnapshot,
+              status: "waiting",
+            } satisfies LobbyPresencePayload);
+          }
+        });
+
+      lobbyChannelRef.current = lobbyChannel;
+
+      // Show clean fallback option after 9s if no real peer is waiting.
+      waitTimerRef.current = setTimeout(() => {
+        if (!pairedRef.current) {
+          setWaitingFallbackReady(true);
+        }
+      }, 9000);
+    },
+    [cleanupChannels, enterPreviewMatch, joinLiveRoom, resetEphemeralChat]
+  );
 
   const handleFindHealthBuddy = () => {
     if (completeness.answered === 0) {
@@ -165,7 +563,6 @@ export function AddaClient() {
   const handleAnswerGradual = (key: AddaQuestionKey, value: string) => {
     const next = updateAnswer(key, value);
     const nextStatus = getProfileCompleteness(next);
-    // Gradually ask 1 more question if fewer than 2 answered, otherwise match right away!
     if (nextStatus.answered < 2 && nextStatus.nextMissingKey) {
       setActiveQuestionKey(nextStatus.nextMissingKey);
       return;
@@ -176,7 +573,7 @@ export function AddaClient() {
   const handleSendMessage = (e: FormEvent) => {
     e.preventDefault();
     const trimmed = draft.trim();
-    if (!trimmed || !match) return;
+    if (!trimmed || !match || !peerConnected) return;
 
     if (containsBdPhonePattern(trimmed)) {
       setWarning("For your safety, please don't share phone numbers in anonymous Adda.");
@@ -188,15 +585,25 @@ export function AddaClient() {
     }
 
     setWarning(null);
-    const userMsg: EphemeralMessage = {
-      id: `me-${Date.now()}`,
-      sender: "me",
-      text: trimmed,
-    };
-    setMessages((prev) => [...prev, userMsg]);
+    const msgId = `me-${Date.now()}`;
+    setMessages((prev) => [...prev, { id: msgId, sender: "me", text: trimmed }]);
     setDraft("");
 
-    // Natural ephemeral demo reply from the matched health stranger.
+    if (roomMode === "live" && roomChannelRef.current) {
+      void roomChannelRef.current.send({
+        type: "broadcast",
+        event: "chat_msg",
+        payload: {
+          id: msgId,
+          senderId: peerIdRef.current,
+          text: trimmed.slice(0, 600),
+          ts: Date.now(),
+        } satisfies BroadcastChatPayload,
+      });
+      return;
+    }
+
+    // Preview fallback mode reply.
     const hints = match.stranger.replyHints;
     const replyText = hints[replyCursorRef.current % hints.length]!;
     replyCursorRef.current += 1;
@@ -215,6 +622,27 @@ export function AddaClient() {
 
   const handleBecomeBuddy = () => {
     if (!match || isBuddy) return;
+
+    if (roomMode === "live" && roomChannelRef.current) {
+      setMyBuddyOffer(true);
+      void roomChannelRef.current.send({
+        type: "broadcast",
+        event: "buddy_offer",
+        payload: { senderId: peerIdRef.current },
+      });
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `sys-buddy-offer-${Date.now()}`,
+          sender: "system",
+          text: peerBuddyOffer
+            ? "Buddy request accepted!"
+            : `Sent buddy request to ${match.stranger.codename}...`,
+        },
+      ]);
+      return;
+    }
+
     setIsBuddy(true);
     setMessages((prev) => [
       ...prev,
@@ -229,6 +657,31 @@ export function AddaClient() {
   const handleShareGoal = () => {
     if (!match || !isBuddy || myGoalShared) return;
     setMyGoalShared(true);
+
+    const mySummary = `${targets.goalMeta.shortLabel} · ${targets.kcalTarget} kcal / ${targets.proteinTargetG}g P`;
+
+    if (roomMode === "live" && roomChannelRef.current) {
+      void roomChannelRef.current.send({
+        type: "broadcast",
+        event: "goal_share_offer",
+        payload: {
+          senderId: peerIdRef.current,
+          summary: mySummary,
+        } satisfies BroadcastGoalPayload,
+      });
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `sys-goal-req-${Date.now()}`,
+          sender: "system",
+          text: peerGoalShared
+            ? "Shared Health Goals unlocked below!"
+            : `You offered to share your health goal. Waiting for ${match.stranger.codename}...`,
+        },
+      ]);
+      return;
+    }
+
     setMessages((prev) => [
       ...prev,
       {
@@ -252,6 +705,16 @@ export function AddaClient() {
 
   const handleReport = () => {
     setReportedToast(true);
+    void fetch("/api/adda/report", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        reason: "user_report",
+        peerRef: match?.stranger.id,
+      }),
+    }).catch(() => {
+      // Non-blocking report cooldown.
+    });
     window.setTimeout(() => {
       startMatch(addaProfile, match?.stranger.id);
     }, 900);
@@ -321,7 +784,6 @@ export function AddaClient() {
                 <strong className="text-ink">both</strong> agree.
               </p>
 
-              {/* Profile match readiness meter */}
               <div className="mx-auto mt-5 max-w-md rounded-2xl border border-hairline bg-surface/90 p-3.5 text-left">
                 <div className="flex items-center justify-between text-xs font-bold">
                   <span className="text-ink">Match Profile Ready</span>
@@ -336,7 +798,7 @@ export function AddaClient() {
                   />
                 </div>
                 <p className="mt-2 text-[11px] text-ink-secondary">
-                  Preview matching uses ephemeral demo strangers while live Dhaka rooms roll out.
+                  Live ephemeral room powered by Realtime Presence &amp; Broadcast. Zero messages saved.
                 </p>
               </div>
 
@@ -471,11 +933,46 @@ export function AddaClient() {
               <Sparkles className="h-7 w-7" aria-hidden="true" />
             </span>
             <h2 className="mt-4 font-display text-xl font-extrabold text-ink">
-              Finding your Dhaka HealthBuddy…
+              {waitingFallbackReady
+                ? "No one in the lobby right now"
+                : "Finding your Dhaka HealthBuddy…"}
             </h2>
-            <p className="mt-1 text-xs font-medium text-ink-secondary">
-              Calculating health profile match % · zero history stored
+            <p className="mt-1 max-w-sm text-xs font-medium text-ink-secondary">
+              {waitingFallbackReady
+                ? "Keep waiting for a live stranger, or jump in with a preview stranger right now."
+                : "Matching via live ephemeral lobby · zero chat history stored."}
             </p>
+
+            {waitingFallbackReady ? (
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => enterPreviewMatch(addaProfile, match?.stranger.id)}
+                  data-testid="adda-preview-fallback-btn"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-5 text-xs font-bold text-white hover:bg-emerald-deep"
+                >
+                  Chat with Preview Stranger
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setWaitingFallbackReady(false)}
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-hairline bg-surface px-4 text-xs font-bold text-ink hover:bg-subtle"
+                >
+                  Keep Waiting
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  cleanupChannels(false);
+                  setStage("lobby");
+                }}
+                className="mt-5 text-xs font-bold text-ink-secondary hover:text-ink"
+              >
+                Cancel
+              </button>
+            )}
           </m.section>
         ) : null}
 
@@ -489,7 +986,6 @@ export function AddaClient() {
             data-testid="adda-chat-room"
             className="overflow-hidden rounded-[28px] border border-hairline bg-surface shadow-[0_12px_34px_rgba(17,24,21,0.06)]"
           >
-            {/* Match header with % compatibility */}
             <div className="border-b border-hairline bg-canvas/90 p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -502,6 +998,9 @@ export function AddaClient() {
                       className="tnum inline-flex items-center gap-1 rounded-full bg-emerald-brand px-2.5 py-0.5 text-[11px] font-extrabold text-white"
                     >
                       {match.scorePercent}% Match
+                    </span>
+                    <span className="rounded-full bg-subtle px-2 py-0.5 text-[10px] font-bold text-ink-secondary">
+                      {roomMode === "live" ? "Live" : "Preview"}
                     </span>
                   </div>
                   <p className="mt-0.5 text-xs text-ink-secondary">{match.stranger.bio}</p>
@@ -538,17 +1037,23 @@ export function AddaClient() {
                 </div>
               </div>
 
-              {/* Mutual Buddy & Goal Share action strip */}
               <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-hairline pt-3">
                 {!isBuddy ? (
                   <button
                     type="button"
                     onClick={handleBecomeBuddy}
                     data-testid="adda-be-buddy-btn"
-                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-emerald-tint px-3.5 text-xs font-bold text-emerald-badge hover:bg-emerald-brand hover:text-white"
+                    disabled={myBuddyOffer && roomMode === "live"}
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-emerald-tint px-3.5 text-xs font-bold text-emerald-badge hover:bg-emerald-brand hover:text-white disabled:opacity-60"
                   >
                     <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Be Buddy</span>
+                    <span>
+                      {myBuddyOffer && roomMode === "live"
+                        ? "Waiting for Buddy…"
+                        : peerBuddyOffer
+                          ? "Accept Buddy"
+                          : "Be Buddy"}
+                    </span>
                   </button>
                 ) : (
                   <span className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-mint-soft px-3.5 text-xs font-bold text-emerald-badge">
@@ -581,7 +1086,6 @@ export function AddaClient() {
               </div>
             </div>
 
-            {/* Shared Health Goals Card (only after BOTH opt in) */}
             {myGoalShared && peerGoalShared ? (
               <div
                 data-testid="adda-shared-goals-card"
@@ -593,7 +1097,9 @@ export function AddaClient() {
                   </p>
                   <p className="mt-1 text-xs font-bold text-ink">
                     {targets.goalMeta.shortLabel} ·{" "}
-                    <span className="tnum">{targets.kcalTarget} kcal / {targets.proteinTargetG}g P</span>
+                    <span className="tnum">
+                      {targets.kcalTarget} kcal / {targets.proteinTargetG}g P
+                    </span>
                   </p>
                   <p className="mt-0.5 text-[11px] text-ink-secondary">
                     {getOptionLabel("foodVibe", addaProfile.foodVibe)} ·{" "}
@@ -605,7 +1111,7 @@ export function AddaClient() {
                     {match.stranger.codename}
                   </p>
                   <p className="mt-1 text-xs font-bold text-ink">
-                    {match.stranger.goalSummary}
+                    {peerGoalSummary || match.stranger.goalSummary || "Focused on healthy consistency"}
                   </p>
                   <p className="mt-0.5 flex items-center gap-1 text-[11px] font-semibold text-emerald-badge">
                     <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
@@ -615,7 +1121,6 @@ export function AddaClient() {
               </div>
             ) : null}
 
-            {/* Messages scroll area */}
             <div className="flex max-h-[380px] min-h-[260px] flex-col gap-2.5 overflow-y-auto p-4">
               {reportedToast ? (
                 <p className="rounded-xl bg-danger-soft px-3 py-2 text-center text-xs font-bold text-danger">
@@ -656,7 +1161,6 @@ export function AddaClient() {
               </p>
             ) : null}
 
-            {/* Input bar */}
             <form
               onSubmit={handleSendMessage}
               className="flex items-center gap-2 border-t border-hairline bg-canvas/70 p-3"
@@ -664,14 +1168,17 @@ export function AddaClient() {
               <input
                 type="text"
                 value={draft}
+                disabled={!peerConnected}
                 onChange={(e) => setDraft(e.target.value)}
-                placeholder="Say hi, share what you ate today…"
+                placeholder={
+                  peerConnected ? "Say hi, share what you ate today…" : "Stranger left the chat"
+                }
                 aria-label="Message"
-                className="min-h-[44px] flex-1 rounded-full border border-hairline bg-surface px-4 text-sm text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:outline-none"
+                className="min-h-[44px] flex-1 rounded-full border border-hairline bg-surface px-4 text-sm text-ink placeholder:text-ink-muted focus:border-emerald-brand focus:outline-none disabled:opacity-60"
               />
               <button
                 type="submit"
-                disabled={!draft.trim()}
+                disabled={!draft.trim() || !peerConnected}
                 aria-label="Send message"
                 className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-brand text-white transition-colors hover:bg-emerald-deep disabled:opacity-40"
               >

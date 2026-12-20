@@ -6,36 +6,15 @@
  */
 "use client";
 
-import { AnimatePresence, m } from "framer-motion";
 import {
   Camera,
-  Check,
   CheckCircle2,
-  ChefHat,
-  ChevronDown,
-  ChevronRight,
-  Cloud,
   ExternalLink,
   Flame,
-  HeartHandshake,
-  Info,
   Loader2,
-  Lock,
   MessageCircle,
-  Play,
-  Scale,
-  SlidersHorizontal,
-  Sparkles,
-  TrendingUp,
-  Users,
-  Utensils,
-  Volume2,
-  VolumeX,
-  Wallet,
   Zap,
 } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
 import {
   useCallback,
   useEffect,
@@ -49,17 +28,13 @@ import {
 
 import { GlassSheet } from "@/components/GlassSheet";
 import { InstallAppCard } from "@/components/InstallAppCard";
-import { LockedBadge } from "@/components/LockedBadge";
 import { identifyAnonymousUser } from "@/lib/analytics";
-import { UPCOMING_FEATURE_FLAGS } from "@/lib/feature-flags";
-import { EASE_OUT_APPLE, SPRING_SNAPPY, TAP_SCALE } from "@/lib/motion";
 import { isSoundMuted, playSonicLogo, setSoundMuted } from "@/lib/sonic-logo";
 import type { Json, OjonGoalType, PublicUserDTO } from "@/lib/supabase/types";
 import { HealthyBuddySheet } from "@/modules/buddy/components/HealthyBuddySheet";
 import { getDhakaDateString } from "@/modules/calories/insights-data";
 import {
   CHA_CUPS_VALUES,
-  HABIT_QUESTIONS,
   PUSHUPS_VALUES,
   SCREEN_TIME_VALUES,
   SLEEP_HOURS_VALUES,
@@ -87,7 +62,6 @@ import { ShareableScoreCard } from "./ShareableScoreCard";
 import { WeightRuler } from "./WeightRuler";
 
 const HABITS_STORAGE_KEY = "hk_ojon_habits_v1";
-const STAGE_STORAGE_KEY = "hk_ojon_branch_stage_v1";
 const EMPTY_HABITS: PartialHabitAnswers = Object.freeze({});
 
 const SCREEN_SET = new Set<string>(SCREEN_TIME_VALUES);
@@ -211,44 +185,6 @@ type ActiveSheetId =
   | "install"
   | "sync";
 
-/**
- * Subtle curved dashed connector linking one progressive branch card to the next.
- * Animates `pathLength` from 0 -> 1 on mount for smooth visual hierarchy.
- */
-function BranchConnector() {
-  return (
-    <div aria-hidden="true" className="flex justify-center py-1">
-      <svg
-        width="64"
-        height="34"
-        viewBox="0 0 64 34"
-        fill="none"
-        className="overflow-visible text-emerald-brand/45"
-      >
-        <m.path
-          d="M32 2 C32 14, 18 14, 32 32"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeDasharray="4 4"
-          strokeLinecap="round"
-          initial={{ pathLength: 0, opacity: 0.2 }}
-          animate={{ pathLength: 1, opacity: 1 }}
-          transition={{ duration: 0.55, ease: EASE_OUT_APPLE }}
-        />
-        <m.circle
-          cx="32"
-          cy="32"
-          r="2.5"
-          fill="currentColor"
-          initial={{ scale: 0, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: 0.35, ...SPRING_SNAPPY }}
-        />
-      </svg>
-    </div>
-  );
-}
-
 export function OjonProfilePageClient() {
   const { profile, targets, setGoal, setAreaSlug, updateProfile } = useOjonProfile();
   const {
@@ -256,7 +192,6 @@ export function OjonProfilePageClient() {
     topStreak,
     auraPoints,
     weightLog,
-    checkIn,
     checkInPhoto,
     logWeight,
   } = useOjonStreaks();
@@ -270,10 +205,7 @@ export function OjonProfilePageClient() {
   const [activeSheet, setActiveSheet] = useState<ActiveSheetId>(null);
   const [buddySheetOpen, setBuddySheetOpen] = useState(false);
   const [soundMuted, setSoundMutedState] = useState(false);
-  const [unlockedStage, setUnlockedStage] = useState<1 | 2 | 3>(1);
   const [weightEditOpen, setWeightEditOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
-  const [cleanCheckToast, setCleanCheckToast] = useState<string | null>(null);
 
   const [authUser, setAuthUser] = useState<PublicUserDTO | null>(null);
   const [syncNotice, setSyncNotice] = useState<string | null>(null);
@@ -294,31 +226,10 @@ export function OjonProfilePageClient() {
   useEffect(() => {
     queueMicrotask(() => {
       setSoundMutedState(isSoundMuted());
-      try {
-        const storedStage = window.localStorage.getItem(STAGE_STORAGE_KEY);
-        if (storedStage === "2") setUnlockedStage(2);
-        else if (storedStage === "3") setUnlockedStage(3);
-      } catch {
-        // Non-fatal.
-      }
     });
     return () => {
       if (pollTimerRef.current) clearInterval(pollTimerRef.current);
     };
-  }, []);
-
-  const advanceStage = useCallback((nextStage: 1 | 2 | 3) => {
-    setUnlockedStage((prev) => {
-      const target = Math.max(prev, nextStage) as 1 | 2 | 3;
-      if (typeof window !== "undefined") {
-        try {
-          window.localStorage.setItem(STAGE_STORAGE_KEY, String(target));
-        } catch {
-          // Non-fatal.
-        }
-      }
-      return target;
-    });
   }, []);
 
   const scoreResult = useMemo(() => {
@@ -588,28 +499,6 @@ export function OjonProfilePageClient() {
   const resolvedName = profile.displayName || authUser?.display_name || "Guest";
   const avatarInitial = resolvedName.charAt(0).toUpperCase();
   const todayDhaka = getDhakaDateString();
-  const answeredHabitCount = HABIT_QUESTIONS.filter((q) => Boolean(habits[q.id])).length;
-  const ateCleanToday = streaks.items.plate_drop.lastDate === todayDhaka;
-  const isReturningUser =
-    weightLog.length > 0 ||
-    topStreak > 0 ||
-    Boolean(scoreResult) ||
-    profile.areaSlug !== "all" ||
-    Boolean(authUser);
-  const effectiveStage: 1 | 2 | 3 = isReturningUser
-    ? Math.max(unlockedStage, 3) as 1 | 2 | 3
-    : unlockedStage;
-
-  const handleAteCleanToday = useCallback(() => {
-    const res = checkIn("plate_drop");
-    if (res.incremented) {
-      setCleanCheckToast(`Nice work! +${res.auraEarned} Aura added for today.`);
-    } else {
-      setCleanCheckToast("Already checked in for today.");
-    }
-    advanceStage(3);
-  }, [advanceStage, checkIn]);
-
   // Weight Journey SVG sparkline coordinates
   const sparkline = useMemo(() => {
     const pts =

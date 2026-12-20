@@ -41,8 +41,9 @@ test.describe("Ojon Story PNG, Co-Op Ad Ledger, Locked Phase 2 & Admin Gate", ()
     );
     expect(overflow).toBe(false);
 
-    // Open Lifestyle Habits sheet from Ojon Profile hub and complete all 5 habit cards
-    await page.getByTestId("profile-row-habits").click();
+    // Open Update Profile dish box on the Dining Table, then open 5-Tap Habit Quiz
+    await page.getByTestId("dining-dish-profile").click();
+    await page.getByRole("button", { name: "5-Tap Habit Quiz" }).click();
     const quizSection = page.locator("section[aria-label='Ojon Habit Check Quiz']");
     await expect(quizSection).toBeVisible();
     for (let step = 0; step < 5; step++) {

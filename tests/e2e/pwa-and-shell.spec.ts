@@ -11,6 +11,7 @@ const PUBLIC_ROUTES = [
   "/kitchen/sample-fit-tiffin-mirpur",
   "/diet",
   "/calories",
+  "/adda",
   "/ojon",
   "/wallet",
   "/list-your-kitchen",
@@ -108,7 +109,7 @@ test.describe("PWA Foundation, Overflow Sweep & Brand Scrub", () => {
     }
   });
 
-  test("navigation shell displays 5 tabs (Khao/Diet Plan/Calorie/My Ojon/Join) and RegisterSheet has Eater + Home Kitchen with no admin", async ({
+  test("navigation shell displays 3 tabs (Khao/Adda/My Ojon) and RegisterSheet opens from top-right Join in My Ojon with Eater + Home Kitchen and no admin", async ({
     page,
   }, testInfo) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
@@ -119,12 +120,13 @@ test.describe("PWA Foundation, Overflow Sweep & Brand Scrub", () => {
     });
     await expect(nav).toBeVisible();
 
-    for (const label of ["Khao", "Diet Plan", "Calorie", "My Ojon", "Join"]) {
+    for (const label of ["Khao", "Adda", "My Ojon"]) {
       await expect(nav.getByText(label, { exact: true })).toBeVisible();
     }
 
-    // Open RegisterSheet via Join button
-    await nav.getByText("Join", { exact: true }).click();
+    // Open RegisterSheet via top-right Join button inside My Ojon
+    await page.goto("/ojon", { waitUntil: "domcontentloaded" });
+    await page.getByTestId("ojon-top-join-btn").click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     await expect(dialog.getByText("Eater", { exact: true })).toBeVisible();
