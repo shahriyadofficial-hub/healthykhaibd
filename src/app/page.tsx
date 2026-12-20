@@ -37,9 +37,17 @@ export default async function HomePage() {
       />
 
       <footer className="mx-auto mt-10 flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-hairline px-4 py-6 text-xs font-medium text-ink-muted sm:px-6">
-        <Link href="/list-your-kitchen" className="hover:text-ink">
-          List your kitchen
-        </Link>
+        <span className="font-phunky font-semibold text-ink-secondary">
+          Healthy Khai
+        </span>
+        <a
+          href="https://www.facebook.com/healthykhaibd"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-ink"
+        >
+          Facebook
+        </a>
         <Link href="/privacy" className="hover:text-ink">
           Privacy Policy
         </Link>
