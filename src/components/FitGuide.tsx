@@ -1,16 +1,15 @@
 /**
  * Compact, collapsible Fit Guide corner companion for non-discovery routes.
- * Implements docs/MVP-EVOLUTION-PLAN.md §2.D using the matte-ceramic bowl mascot
- * with strict route gating so discovery (/, /dhaka/*, /kitchen/*) and /admin* stay uncluttered.
+ * Uses opaque warm surface styling, zero frosted blur, and clean punctuation.
  */
 "use client";
 
 import { AnimatePresence, m } from "framer-motion";
-import { X } from "lucide-react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useSyncExternalStore } from "react";
 
+import { CloseIcon } from "@/components/icons";
 import { EASE_OUT_APPLE, SPRING_SNAPPY } from "@/lib/motion";
 
 export interface FitGuideConfig {
@@ -29,37 +28,37 @@ const ROUTE_TIPS: ReadonlyArray<{
   {
     prefix: "/ojon",
     routeKey: "ojon",
-    tip: "Tap any bowl on your table to peek inside or update your profile!",
+    tip: "Tap any bowl on your table to peek inside or update your profile",
   },
   {
     prefix: "/adda",
     routeKey: "adda",
-    tip: "No login, no history — just warm Dhaka health adda. Answer a couple questions to match!",
+    tip: "No login, no history, just warm Dhaka health adda",
   },
   {
     prefix: "/calories",
     routeKey: "calories",
-    tip: "Preview mode! Look around — one honest meal log beats a perfect plan.",
+    tip: "Preview mode: one honest meal log beats a perfect plan",
   },
   {
     prefix: "/diet",
     routeKey: "diet",
-    tip: "Preview mode! Here's a taste of how your Deshi diet plan will look soon.",
+    tip: "Preview mode: a taste of how your Deshi diet plan will look soon",
   },
   {
     prefix: "/wallet",
     routeKey: "wallet",
-    tip: "Still cooking this bowl! Reviews and rewards unlock soon.",
+    tip: "Still cooking this bowl. Reviews and rewards unlock soon",
   },
   {
     prefix: "/list-your-kitchen",
     routeKey: "list-your-kitchen",
-    tip: "Real homemade food wins hearts. Keep the menu simple.",
+    tip: "Real homemade food wins hearts. Keep the menu simple",
   },
   {
     prefix: "/offline",
     routeKey: "offline",
-    tip: "Looks like the internet took a chai break. Try again in a sec.",
+    tip: "Looks like the internet took a chai break. Try again in a sec",
   },
 ];
 
@@ -71,11 +70,6 @@ function isBlockedRoute(pathname: string): boolean {
   return false;
 }
 
-/**
- * Resolves the Fit Guide tip config for an allowed non-discovery route.
- * Returns `null` on discovery pages (`/`, `/dhaka/*`, `/kitchen/*`), `/admin*`,
- * and any route outside the explicit allowlist.
- */
 export function getFitGuideTip(pathname: string | null | undefined): FitGuideConfig | null {
   if (!pathname) return null;
   const normalized = pathname.endsWith("/") && pathname.length > 1
@@ -93,9 +87,6 @@ export function getFitGuideTip(pathname: string | null | undefined): FitGuideCon
   return null;
 }
 
-/**
- * Convenience predicate for shell chrome route gating.
- */
 export function isFitGuideRoute(pathname: string | null | undefined): boolean {
   return getFitGuideTip(pathname) !== null;
 }
@@ -134,10 +125,6 @@ function writeDismissed(storageKey: string, dismissed: boolean): void {
   }
 }
 
-/**
- * Floating corner Fit Guide mascot with a collapsible, per-route persistent tip bubble.
- * Performs a defensive route check internally even when gated by `AppShellChrome`.
- */
 export function FitGuide() {
   const pathname = usePathname();
   const config = getFitGuideTip(pathname);
@@ -146,13 +133,13 @@ export function FitGuide() {
   const isClient = useSyncExternalStore(
     subscribeStorage,
     () => true,
-    () => false,
+    () => false
   );
 
   const isDismissed = useSyncExternalStore(
     subscribeStorage,
     () => readDismissed(storageKey),
-    () => false,
+    () => false
   );
 
   const handleDismiss = useCallback(() => {
@@ -167,7 +154,6 @@ export function FitGuide() {
     }
   }, [storageKey]);
 
-  // Defensive gate: never render on discovery/admin routes or before client hydration.
   if (!config || !isClient) {
     return null;
   }
@@ -176,7 +162,7 @@ export function FitGuide() {
     <aside
       aria-label="Fit Guide"
       data-testid="fit-guide"
-      className="pointer-events-none fixed right-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-30 flex items-end justify-end md:right-6 md:bottom-6"
+      className="pointer-events-none fixed right-3 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-30 flex items-end justify-end md:right-6 md:bottom-6"
     >
       <AnimatePresence mode="wait" initial={false}>
         {isDismissed ? (
@@ -187,11 +173,11 @@ export function FitGuide() {
             aria-label="Show Fit Guide tip"
             aria-expanded={false}
             data-testid="fit-guide-toggle"
-            initial={{ opacity: 0, scale: 0.88, y: 8 }}
+            initial={{ opacity: 0, scale: 0.92, y: 6 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.88, y: 8 }}
+            exit={{ opacity: 0, scale: 0.92, y: 6 }}
             transition={SPRING_SNAPPY}
-            className="pointer-events-auto relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-hairline bg-surface/95 shadow-[0_8px_24px_rgba(17,24,21,0.12)] backdrop-blur-md transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+            className="pointer-events-auto relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-[12px] border border-hairline bg-surface transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
           >
             <Image
               src="/images/guide/fit-guide.webp"
@@ -206,13 +192,13 @@ export function FitGuide() {
             key={`expanded-${config.routeKey}`}
             role="status"
             aria-live="polite"
-            initial={{ opacity: 0, scale: 0.94, y: 12 }}
+            initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: 10 }}
-            transition={{ duration: 0.24, ease: EASE_OUT_APPLE }}
-            className="pointer-events-auto flex max-w-[min(19.5rem,calc(100vw-1.5rem))] items-center gap-2.5 rounded-2xl border border-hairline bg-surface/95 py-2 pl-2 pr-1 shadow-[0_12px_32px_rgba(17,24,21,0.14)] backdrop-blur-md"
+            exit={{ opacity: 0, scale: 0.96, y: 6 }}
+            transition={{ duration: 0.2, ease: EASE_OUT_APPLE }}
+            className="pointer-events-auto flex max-w-[min(19.5rem,calc(100vw-1.5rem))] items-center gap-2.5 rounded-[14px] border border-hairline bg-surface py-2 pl-2 pr-1"
           >
-            <div className="h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-hairline bg-[#FAF9F6]">
+            <div className="h-11 w-11 shrink-0 overflow-hidden rounded-[10px] border border-hairline bg-canvas">
               <Image
                 src="/images/guide/fit-guide.webp"
                 alt="Fit Guide mascot"
@@ -223,7 +209,7 @@ export function FitGuide() {
             </div>
 
             <div className="min-w-0 flex-1 py-0.5">
-              <p className="text-[11px] font-semibold tracking-wide text-emerald-badge">
+              <p className="font-display text-xs font-semibold text-emerald-badge">
                 Fit Guide
               </p>
               <p className="mt-0.5 text-[12.5px] leading-snug text-ink">
@@ -237,9 +223,9 @@ export function FitGuide() {
               aria-label="Dismiss Fit Guide tip"
               aria-expanded={true}
               data-testid="fit-guide-dismiss"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-subtle hover:text-ink active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] text-ink-muted transition-colors hover:bg-subtle hover:text-ink active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
             >
-              <X className="h-4 w-4" aria-hidden="true" />
+              <CloseIcon size={16} />
             </button>
           </m.div>
         )}

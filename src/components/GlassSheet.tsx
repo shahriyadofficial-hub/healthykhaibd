@@ -1,6 +1,7 @@
 /**
- * Reusable frosted-glass drag-to-dismiss mobile bottom sheet and centered desktop modal.
- * Implements dialog accessibility, escape dismissal, and Apple sheet physics from docs/01-BRANDING-DESIGN.md (§5.2, §6).
+ * Reusable opaque drag-to-dismiss mobile bottom sheet and centered desktop modal.
+ * Keeps the `GlassSheet` export name for backward compatibility across modules while
+ * replacing frosted blur blocks with crisp, warm solid surfaces and hairline borders.
  */
 "use client";
 
@@ -12,7 +13,6 @@ import {
   useDragControls,
   type PanInfo,
 } from "framer-motion";
-import { X } from "lucide-react";
 import {
   useEffect,
   useId,
@@ -22,15 +22,16 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 
+import { CloseIcon } from "@/components/icons";
 import { BACKDROP_FADE, EASE_OUT_APPLE, SPRING_SHEET } from "@/lib/motion";
 
 const SHEET_PANEL_VARIANTS = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 36 },
   visible: { opacity: 1, y: 0, transition: SPRING_SHEET },
   exit: {
     opacity: 0,
-    y: 36,
-    transition: { duration: 0.18, ease: EASE_OUT_APPLE },
+    y: 30,
+    transition: { duration: 0.16, ease: EASE_OUT_APPLE },
   },
 };
 
@@ -51,9 +52,6 @@ export interface GlassSheetProps {
 
 const emptySubscribe = () => () => {};
 
-/**
- * Hydration-safe client mount detector so portals never run during SSR.
- */
 function useIsMounted(): boolean {
   return useSyncExternalStore(
     emptySubscribe,
@@ -62,9 +60,6 @@ function useIsMounted(): boolean {
   );
 }
 
-/**
- * Frosted glass bottom sheet on mobile (`< 768px`) that adapts into a centered dialog on desktop.
- */
 export function GlassSheet({
   isOpen,
   onClose,
@@ -81,12 +76,10 @@ export function GlassSheet({
   const onCloseRef = useRef(onClose);
   const dragControls = useDragControls();
 
-  // Keep latest onClose callback in a ref so inline parent handlers never re-trigger focus steal on re-render.
   useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
 
-  // Handle Escape dismissal, body scroll lock, and accessible focus return.
   useEffect(() => {
     if (!isOpen) return;
 
@@ -131,7 +124,6 @@ export function GlassSheet({
   if (!isMounted) return null;
 
   return createPortal(
-    // Scope domMax inside the portal so drag-to-dismiss gestures function under root strict LazyMotion.
     <LazyMotion features={domMax} strict>
       <AnimatePresence>
         {isOpen ? (
@@ -142,12 +134,12 @@ export function GlassSheet({
             exit="exit"
             className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-6"
           >
-            {/* Tinted scrim adapted for Light and Dark modes (never harsh pure white sheet) */}
+            {/* Plain dark scrim (no blur smear) */}
             <m.div
               variants={BACKDROP_FADE}
               onClick={onClose}
               aria-hidden="true"
-              className="fixed inset-0 bg-black/45 backdrop-blur-[4px] dark:bg-black/60"
+              className="fixed inset-0 bg-[#141210]/60 dark:bg-black/75"
             />
 
             <m.section
@@ -157,22 +149,20 @@ export function GlassSheet({
               aria-describedby={description ? descriptionId : undefined}
               variants={SHEET_PANEL_VARIANTS}
               drag="y"
-              // Restrict drag initiation to the top handle/header so inner scrollable content remains effortless to scroll.
               dragListener={false}
               dragControls={dragControls}
               dragConstraints={{ top: 0, bottom: 0 }}
               dragElastic={{ top: 0.04, bottom: 0.55 }}
               dragSnapToOrigin
               onDragEnd={handleDragEnd}
-              className={`relative z-10 flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[28px] border border-hairline bg-[var(--bg-sheet)] shadow-[0_16px_48px_rgba(17,24,21,0.16)] backdrop-blur-2xl overscroll-contain md:rounded-[28px] ${maxWidthClassName}`}
+              className={`relative z-10 flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[20px] border border-hairline bg-[var(--bg-sheet)] overscroll-contain md:rounded-[20px] ${maxWidthClassName}`}
             >
-              {/* Drag handle hit area (>= 44px touch target) */}
               <div
                 onPointerDown={(event) => dragControls.start(event)}
                 className="flex min-h-[44px] w-full shrink-0 cursor-grab touch-none items-center justify-center pt-2 active:cursor-grabbing md:hidden"
                 aria-hidden="true"
               >
-                <span className="h-1.5 w-11 rounded-full bg-ink/20" />
+                <span className="h-1 w-10 rounded-full bg-ink/25" />
               </div>
 
               <div
@@ -182,7 +172,7 @@ export function GlassSheet({
                 <div className="min-w-0 flex-1">
                   <h2
                     id={titleId}
-                    className="font-display text-xl font-bold tracking-tight text-ink text-balance"
+                    className="font-display text-xl font-semibold tracking-tight text-ink text-balance"
                   >
                     {title}
                   </h2>
@@ -201,9 +191,9 @@ export function GlassSheet({
                   type="button"
                   onClick={onClose}
                   aria-label="Close sheet"
-                  className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-hairline bg-subtle text-ink-secondary transition-colors duration-150 hover:bg-canvas hover:text-ink touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                  className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[10px] border border-hairline bg-canvas text-ink-secondary transition-colors duration-150 hover:bg-subtle hover:text-ink touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 >
-                  <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                  <CloseIcon size={18} />
                 </button>
               </div>
 

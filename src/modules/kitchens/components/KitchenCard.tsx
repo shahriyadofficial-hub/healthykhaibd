@@ -198,7 +198,7 @@ export function KitchenCard({
         y: { duration: 0.32, ease: EASE_OUT_APPLE, delay: staggerDelay },
       }}
       data-testid={`kitchen-card-${kitchen.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-hairline bg-surface transition-colors duration-200 hover:border-[rgba(15,118,110,0.24)]"
+      className="group flex h-full flex-col overflow-hidden rounded-[14px] border border-hairline bg-surface transition-colors duration-150 hover:border-emerald-brand/40"
     >
       {/* Top 16:10 food photography container — fixed aspect prevents CLS on Dhaka 4G */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-subtle">
@@ -211,43 +211,43 @@ export function KitchenCard({
             loading="lazy"
             decoding="async"
             onError={() => setImageError(true)}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            className="h-full w-full object-cover"
           />
         ) : (
           <EditorialMealPlaceholder kitchenName={kitchen.name} />
         )}
 
-        {/* Top-left frosted verification badge */}
+        {/* Top-left opaque verification badge */}
         <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
           {isVerifiedPartner ? (
-            <span className="surface-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-emerald-badge">
+            <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-hairline bg-surface px-2.5 py-1 text-xs font-semibold text-emerald-badge">
               <ShieldCheck
                 className="h-3.5 w-3.5 text-emerald-brand"
-                strokeWidth={1.9}
+                strokeWidth={1.75}
                 aria-hidden="true"
               />
               <span>Verified Partner</span>
             </span>
           ) : isTasted ? (
-            <span className="surface-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-emerald-badge">
+            <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-hairline bg-surface px-2.5 py-1 text-xs font-semibold text-emerald-badge">
               <BadgeCheck
                 className="h-3.5 w-3.5 text-emerald-brand"
-                strokeWidth={1.9}
+                strokeWidth={1.75}
                 aria-hidden="true"
               />
               <span>Kitchen Checked</span>
             </span>
           ) : (
-            <span className="surface-glass inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold text-ink">
+            <span className="inline-flex items-center rounded-[6px] border border-hairline bg-surface px-2.5 py-1 text-xs font-semibold text-ink">
               Dhaka Home Kitchen
             </span>
           )}
         </div>
 
-        {/* Bottom-left Demo Offer pill (Warm Apricot / Terracotta AA) */}
+        {/* Bottom-left Demo Offer badge */}
         {hasDemoOffer && demoLabel ? (
           <div className="pointer-events-none absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)]">
-            <span className="tnum inline-flex items-center truncate rounded-full border border-[rgba(234,88,12,0.24)] bg-apricot-soft/95 px-3 py-1 text-xs font-bold text-terracotta-ink backdrop-blur-sm">
+            <span className="tnum inline-flex items-center truncate rounded-[6px] border border-hairline bg-apricot-soft px-2.5 py-1 text-xs font-semibold text-terracotta-ink">
               {demoLabel}
             </span>
           </div>

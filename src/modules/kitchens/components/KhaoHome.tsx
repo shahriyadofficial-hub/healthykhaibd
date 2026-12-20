@@ -191,7 +191,7 @@ export function KhaoHome({
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+            <h1 className="font-phunky text-2xl font-bold text-ink sm:text-[32px] sm:leading-tight">
               Fresh Homemade Plates
             </h1>
             <p className="mt-0.5 bangla-safe text-xs text-ink-secondary sm:text-sm">
@@ -199,7 +199,7 @@ export function KhaoHome({
               <span className="tnum font-semibold text-emerald-badge">
                 {targets.kcalTarget} kcal / {targets.proteinTargetG}g protein
               </span>
-              . Pick a kitchen or meal to order directly.
+              . Direct kitchen order, ৳0 commission.
             </p>
           </div>
 
@@ -210,7 +210,7 @@ export function KhaoHome({
             </label>
             <div className="relative flex items-center">
               <MapPin
-                className="pointer-events-none absolute left-3.5 h-4 w-4 text-emerald-brand"
+                className="pointer-events-none absolute left-3 h-4 w-4 text-emerald-brand"
                 aria-hidden="true"
               />
               <select
@@ -218,7 +218,7 @@ export function KhaoHome({
                 data-testid="khao-desktop-area-select"
                 value={profile.areaSlug}
                 onChange={(e) => setAreaSlug(e.target.value)}
-                className="min-h-[44px] rounded-full border border-[rgba(15,118,110,0.22)] bg-surface pl-9 pr-8 text-xs font-bold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="min-h-[44px] rounded-[10px] border border-hairline bg-surface pl-9 pr-8 text-xs font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
                 <option value="all">All Dhaka</option>
                 {DHAKA_AREAS.map((area) => (
@@ -232,44 +232,13 @@ export function KhaoHome({
         </div>
 
         {askBarSlot ? <div>{askBarSlot}</div> : null}
-
-        {/* Compact 3-step trust strip (U11) */}
-        <ol
-          aria-label="How HealthyKhai works"
-          className="flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-2xl border border-hairline bg-surface/80 px-3.5 py-2 text-[11px] font-medium text-ink-secondary sm:text-xs"
-        >
-          <li className="inline-flex items-center gap-1.5">
-            <span className="tnum inline-flex h-4 w-4 items-center justify-center rounded-full bg-mint-soft text-[10px] font-bold text-emerald-badge">
-              1
-            </span>
-            <span>Pick area &amp; kitchen</span>
-          </li>
-          <li aria-hidden="true" className="hidden text-ink-muted sm:inline">
-            →
-          </li>
-          <li className="inline-flex items-center gap-1.5">
-            <span className="tnum inline-flex h-4 w-4 items-center justify-center rounded-full bg-mint-soft text-[10px] font-bold text-emerald-badge">
-              2
-            </span>
-            <span>Unlock WhatsApp</span>
-          </li>
-          <li aria-hidden="true" className="hidden text-ink-muted sm:inline">
-            →
-          </li>
-          <li className="inline-flex items-center gap-1.5">
-            <span className="tnum inline-flex h-4 w-4 items-center justify-center rounded-full bg-mint-soft text-[10px] font-bold text-emerald-badge">
-              3
-            </span>
-            <span>Order &amp; pay kitchen directly</span>
-          </li>
-        </ol>
       </div>
 
       {/* Cravings Photo Chips Rail (>= 44px touch targets) */}
       <div
         role="group"
         aria-label="Filter dishes by dietary craving"
-        className="mt-4 flex gap-2.5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="mt-4 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {CRAVING_CHIPS.map((chip) => {
           const active = craving === chip.id;
@@ -280,9 +249,9 @@ export function KhaoHome({
               onClick={() => setCraving(chip.id)}
               aria-pressed={active}
               data-testid={`craving-chip-${chip.id}`}
-              className={`inline-flex min-h-[48px] shrink-0 items-center gap-2.5 rounded-full border p-1.5 pr-4 text-xs font-bold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
+              className={`inline-flex min-h-[46px] shrink-0 items-center gap-2.5 rounded-[10px] border p-1 pr-3.5 text-xs font-semibold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
                 active
-                  ? "border-emerald-brand bg-emerald-brand text-white shadow-xs"
+                  ? "border-emerald-brand bg-emerald-brand text-white"
                   : "border-hairline bg-surface text-ink hover:bg-subtle"
               }`}
             >
@@ -290,9 +259,9 @@ export function KhaoHome({
               <img
                 src={chip.thumbUrl}
                 alt=""
-                width={36}
-                height={36}
-                className="h-9 w-9 shrink-0 rounded-full object-cover"
+                width={34}
+                height={34}
+                className="h-8.5 w-8.5 shrink-0 rounded-[7px] object-cover"
               />
               <span>{chip.label}</span>
             </button>
@@ -301,11 +270,11 @@ export function KhaoHome({
       </div>
 
       {/* Segmented Control: Kitchens (default) | All Dishes */}
-      <div className="mt-4 flex items-center justify-between gap-3">
+      <div className="mt-3 flex items-center justify-between gap-3">
         <div
           role="tablist"
           aria-label="Khao view mode"
-          className="inline-flex rounded-full border border-hairline bg-subtle p-1"
+          className="inline-flex rounded-[10px] border border-hairline bg-subtle p-1"
         >
           <button
             type="button"
@@ -313,9 +282,9 @@ export function KhaoHome({
             aria-selected={viewMode === "kitchens"}
             data-testid="khao-tab-kitchens"
             onClick={() => setViewMode("kitchens")}
-            className={`inline-flex min-h-[44px] min-w-[108px] items-center justify-center gap-1.5 rounded-full px-4 text-xs font-bold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand sm:text-sm ${
+            className={`inline-flex min-h-[40px] min-w-[104px] items-center justify-center gap-1.5 rounded-[7px] px-3.5 text-xs font-semibold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand sm:text-sm ${
               viewMode === "kitchens"
-                ? "bg-surface text-emerald-badge shadow-xs"
+                ? "bg-surface text-emerald-badge border border-hairline"
                 : "text-ink-secondary hover:text-ink"
             }`}
           >
@@ -329,9 +298,9 @@ export function KhaoHome({
             aria-selected={viewMode === "dishes"}
             data-testid="khao-tab-dishes"
             onClick={() => setViewMode("dishes")}
-            className={`inline-flex min-h-[44px] min-w-[108px] items-center justify-center gap-1.5 rounded-full px-4 text-xs font-bold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand sm:text-sm ${
+            className={`inline-flex min-h-[40px] min-w-[104px] items-center justify-center gap-1.5 rounded-[7px] px-3.5 text-xs font-semibold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand sm:text-sm ${
               viewMode === "dishes"
-                ? "bg-surface text-emerald-badge shadow-xs"
+                ? "bg-surface text-emerald-badge border border-hairline"
                 : "text-ink-secondary hover:text-ink"
             }`}
           >
@@ -342,7 +311,7 @@ export function KhaoHome({
 
         <Link
           href="/ojon"
-          className="tnum inline-flex min-h-[44px] items-center rounded-full border border-hairline bg-surface px-3.5 py-2 text-xs font-semibold text-ink-secondary transition-colors hover:border-emerald-brand/40 hover:text-ink"
+          className="tnum inline-flex min-h-[44px] items-center rounded-[10px] border border-hairline bg-surface px-3.5 py-2 text-xs font-semibold text-ink-secondary transition-colors hover:border-emerald-brand/40 hover:text-ink"
         >
           {profile.weightKg} kg · {targets.goalMeta.shortLabel}
         </Link>
@@ -360,7 +329,7 @@ export function KhaoHome({
               <article
                 key={kitchen.id}
                 data-testid={`kitchen-feed-card-${kitchen.slug}`}
-                className="overflow-hidden rounded-[24px] border border-hairline bg-surface"
+                className="overflow-hidden rounded-[14px] border border-hairline bg-surface"
               >
                 {/* Kitchen Header Row */}
                 <Link
@@ -368,7 +337,7 @@ export function KhaoHome({
                   prefetch={false}
                   className="group flex items-center gap-3.5 p-4 transition-colors hover:bg-subtle/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-brand sm:p-5"
                 >
-                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-hairline bg-subtle sm:h-[72px] sm:w-[72px]">
+                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[10px] border border-hairline bg-subtle sm:h-[72px] sm:w-[72px]">
                     {kitchen.hero_image_url ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img
@@ -377,7 +346,7 @@ export function KhaoHome({
                         width={144}
                         height={144}
                         loading={kitchenIdx < 2 ? "eager" : "lazy"}
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                        className="h-full w-full object-cover"
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center text-emerald-brand">
@@ -388,10 +357,10 @@ export function KhaoHome({
 
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="truncate font-display text-base font-extrabold tracking-tight text-ink sm:text-lg">
+                      <h2 className="font-phunky truncate text-base font-bold text-ink sm:text-lg">
                         {kitchen.name}
                       </h2>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-mint-soft px-2 py-0.5 text-[10px] font-bold text-emerald-badge">
+                      <span className="inline-flex items-center gap-1 rounded-[6px] border border-hairline bg-mint-soft px-2 py-0.5 text-[10px] font-semibold text-emerald-badge">
                         <BadgeCheck className="h-3 w-3" aria-hidden="true" />
                         <span>{VERIFICATION_LABELS[kitchen.verification_tier]}</span>
                       </span>
@@ -403,7 +372,7 @@ export function KhaoHome({
                       </p>
                     ) : null}
 
-                    <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-ink-muted">
+                    <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-ink-muted">
                       <span className="tnum inline-flex items-center gap-1 text-ink">
                         <Star
                           className="h-3.5 w-3.5 fill-amber-400 text-amber-400"
@@ -415,14 +384,14 @@ export function KhaoHome({
                       </span>
                       <span className="tnum">From ৳{kitchen.min_meal_price}</span>
                       {kitchen.demo_price !== null ? (
-                        <span className="tnum rounded-full bg-terracotta/12 px-2 py-0.5 text-[11px] font-bold text-terracotta">
+                        <span className="tnum rounded-[6px] bg-apricot-soft px-2 py-0.5 text-[11px] font-semibold text-terracotta-ink">
                           Trial ৳{kitchen.demo_price}
                         </span>
                       ) : null}
                     </div>
                   </div>
 
-                  <span className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-full border border-hairline bg-canvas px-3 text-xs font-bold text-ink transition-colors group-hover:border-emerald-brand/40 group-hover:text-emerald-badge">
+                  <span className="inline-flex min-h-[42px] shrink-0 items-center gap-1 rounded-[10px] border border-hairline bg-canvas px-3 text-xs font-semibold text-ink transition-colors group-hover:border-emerald-brand/40 group-hover:text-emerald-badge">
                     <span className="hidden sm:inline">View menu</span>
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </span>
@@ -438,7 +407,7 @@ export function KhaoHome({
                           href={`/kitchen/${dish.kitchen_slug}#menu-${dish.id}`}
                           prefetch={false}
                           data-testid={`dish-card-${dish.kitchen_slug}`}
-                          className="group flex flex-col overflow-hidden rounded-[18px] border border-hairline bg-canvas transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                          className="group flex flex-col overflow-hidden rounded-[12px] border border-hairline bg-canvas transition-colors hover:border-emerald-brand/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
                         >
                           <div className="relative aspect-[4/3] w-full overflow-hidden bg-subtle">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -448,10 +417,10 @@ export function KhaoHome({
                               width={480}
                               height={360}
                               loading={kitchenIdx === 0 && dishIdx < 2 ? "eager" : "lazy"}
-                              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                              className="h-full w-full object-cover"
                             />
                             {dish.calories_est !== null ? (
-                              <span className="tnum surface-glass absolute left-2 top-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold text-ink">
+                              <span className="tnum absolute left-2 top-2 inline-flex items-center gap-1 rounded-[6px] border border-hairline bg-surface px-2 py-0.5 text-[10px] font-semibold text-ink">
                                 <Flame
                                   className="h-3 w-3 text-terracotta"
                                   aria-hidden="true"
@@ -460,18 +429,18 @@ export function KhaoHome({
                               </span>
                             ) : null}
 
-                            <span className="tnum absolute bottom-2 right-2 rounded-full bg-[#111815]/85 px-2.5 py-0.5 text-xs font-extrabold text-white backdrop-blur-xs">
+                            <span className="tnum absolute bottom-2 right-2 rounded-[6px] bg-ink px-2 py-0.5 text-xs font-semibold text-canvas">
                               ৳{dish.price_bdt}
                             </span>
                           </div>
 
                           <div className="flex flex-1 flex-col justify-between gap-1 p-2.5">
-                            <h3 className="line-clamp-2 font-display text-xs font-bold leading-snug text-ink sm:text-sm">
+                            <h3 className="line-clamp-2 font-display text-xs font-semibold leading-snug text-ink sm:text-sm">
                               {dish.name}
                             </h3>
-                            <p className="tnum text-[11px] font-semibold text-ink-muted">
+                            <p className="tnum text-[11px] font-medium text-ink-muted">
                               {dish.protein_g_est !== null
-                                ? `${dish.protein_g_est}g protein · Direct order`
+                                ? `${dish.protein_g_est}g protein · Direct`
                                 : "Direct order"}
                             </p>
                           </div>
@@ -548,7 +517,7 @@ export function KhaoHome({
                   href={`/kitchen/${dish.kitchen_slug}#menu-${dish.id}`}
                   prefetch={false}
                   data-testid={`dish-card-${dish.kitchen_slug}`}
-                  className="group flex flex-col overflow-hidden rounded-[22px] border border-hairline bg-surface transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                  className="group flex flex-col overflow-hidden rounded-[12px] border border-hairline bg-surface transition-colors hover:border-emerald-brand/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
                 >
                   <div className="relative aspect-square w-full overflow-hidden bg-subtle">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -558,10 +527,10 @@ export function KhaoHome({
                       width={540}
                       height={540}
                       loading={idx < 4 ? "eager" : "lazy"}
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      className="h-full w-full object-cover"
                     />
                     {dish.calories_est !== null ? (
-                      <span className="tnum surface-glass absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold text-ink">
+                      <span className="tnum absolute left-2 top-2 inline-flex items-center gap-1 rounded-[6px] border border-hairline bg-surface px-2 py-0.5 text-[11px] font-semibold text-ink">
                         <Flame
                           className="h-3 w-3 text-terracotta"
                           aria-hidden="true"
@@ -570,24 +539,24 @@ export function KhaoHome({
                       </span>
                     ) : null}
 
-                    <span className="tnum absolute bottom-2.5 right-2.5 rounded-full bg-[#111815]/85 px-2.5 py-1 text-xs font-extrabold text-white backdrop-blur-xs">
+                    <span className="tnum absolute bottom-2 right-2 rounded-[6px] bg-ink px-2.5 py-0.5 text-xs font-semibold text-canvas">
                       ৳{dish.price_bdt}
                     </span>
                   </div>
 
                   <div className="flex flex-1 flex-col justify-between gap-1.5 p-3">
                     <div>
-                      <h2 className="line-clamp-2 font-display text-sm font-bold leading-snug text-ink">
+                      <h2 className="line-clamp-2 font-display text-sm font-semibold leading-snug text-ink">
                         {dish.name}
                       </h2>
-                      <p className="mt-0.5 truncate text-[11px] font-semibold text-emerald-badge">
+                      <p className="mt-0.5 truncate text-[11px] font-medium text-emerald-badge">
                         {dish.kitchen_name}
                       </p>
                     </div>
 
-                    <p className="tnum text-[11px] font-semibold text-ink-muted">
+                    <p className="tnum text-[11px] font-medium text-ink-muted">
                       {dish.protein_g_est !== null
-                        ? `${dish.protein_g_est}g protein · Direct order`
+                        ? `${dish.protein_g_est}g protein · Direct`
                         : "Direct order"}
                     </p>
                   </div>

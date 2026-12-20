@@ -567,7 +567,7 @@ export function LockedSellerPortalClient() {
                         className="rounded-[18px] border border-hairline bg-canvas p-4"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-xs font-bold uppercase tracking-wide text-emerald-brand">
+                          <span className="text-xs font-semibold text-emerald-brand">
                             {slot.deliverySlot} · {slot.batchDate}
                           </span>
                           <span
@@ -592,7 +592,7 @@ export function LockedSellerPortalClient() {
 
                         <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-subtle">
                           <div
-                            className="h-full rounded-full bg-emerald-brand transition-all duration-300"
+                            className="h-full rounded-full bg-emerald-brand transition-colors duration-300"
                             style={{ width: `${slot.fillPercent}%` }}
                           />
                         </div>

@@ -793,7 +793,7 @@ export function AddaClient() {
                 </div>
                 <div className="mt-2 h-2 overflow-hidden rounded-full bg-subtle">
                   <div
-                    className="h-full rounded-full bg-emerald-brand transition-all duration-300"
+                    className="h-full rounded-full bg-emerald-brand transition-[width] duration-300"
                     style={{ width: `${completeness.percent}%` }}
                   />
                 </div>
@@ -851,7 +851,7 @@ export function AddaClient() {
                 {ADDA_QUESTIONS.map((q) => (
                   <span
                     key={q.key}
-                    className={`h-2 rounded-full transition-all ${
+                    className={`h-2 rounded-full transition-colors ${
                       addaProfile[q.key]
                         ? "w-6 bg-emerald-brand"
                         : q.key === currentQuestion.key
@@ -929,13 +929,13 @@ export function AddaClient() {
             exit={{ opacity: 0 }}
             className="flex min-h-[260px] flex-col items-center justify-center rounded-[28px] border border-hairline bg-surface p-8 text-center"
           >
-            <span className="inline-flex h-14 w-14 animate-pulse items-center justify-center rounded-full bg-mint-soft text-emerald-brand">
-              <Sparkles className="h-7 w-7" aria-hidden="true" />
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-[12px] border border-hairline bg-mint-soft text-emerald-brand">
+              <HeartHandshake className="h-6 w-6" aria-hidden="true" />
             </span>
-            <h2 className="mt-4 font-display text-xl font-extrabold text-ink">
+            <h2 className="font-phunky mt-4 text-xl font-bold text-ink">
               {waitingFallbackReady
                 ? "No one in the lobby right now"
-                : "Finding your Dhaka HealthBuddy…"}
+                : "Finding your Dhaka HealthBuddy"}
             </h2>
             <p className="mt-1 max-w-sm text-xs font-medium text-ink-secondary">
               {waitingFallbackReady
@@ -1092,7 +1092,7 @@ export function AddaClient() {
                 className="mx-4 mt-3 grid grid-cols-1 gap-2.5 rounded-2xl border border-[rgba(15,118,110,0.22)] bg-mint-soft/70 p-3.5 sm:grid-cols-2"
               >
                 <div className="rounded-xl bg-surface p-3">
-                  <p className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-badge">
+                  <p className="text-[11px] font-semibold text-emerald-badge">
                     Your Goal
                   </p>
                   <p className="mt-1 text-xs font-bold text-ink">
@@ -1107,7 +1107,7 @@ export function AddaClient() {
                   </p>
                 </div>
                 <div className="rounded-xl bg-surface p-3">
-                  <p className="text-[10px] font-extrabold uppercase tracking-wider text-terracotta-ink">
+                  <p className="text-[11px] font-semibold text-terracotta-ink">
                     {match.stranger.codename}
                   </p>
                   <p className="mt-1 text-xs font-bold text-ink">

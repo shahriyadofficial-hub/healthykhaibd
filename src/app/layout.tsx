@@ -1,14 +1,13 @@
 /**
  * Root App Router layout for HealthyKhai (by Ojon).
- * Loads Plus Jakarta Sans, DM Sans, and Hind Siliguri via next/font/google and wraps
- * the application in the LazyMotion + MotionConfig client boundary (docs/01-BRANDING-DESIGN.md §4.2, §5.1).
+ * Loads Bricolage Grotesque (playful chunky display), DM Sans (UI body), and
+ * Hind Siliguri (Bangla) via next/font/google to keep fonts fast on Dhaka 4G.
  */
 import type { Metadata, Viewport } from "next";
 import {
   Bricolage_Grotesque,
   DM_Sans,
   Hind_Siliguri,
-  Plus_Jakarta_Sans,
 } from "next/font/google";
 import type { ReactNode } from "react";
 
@@ -18,16 +17,9 @@ import { PwaRegister } from "@/components/PwaRegister";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
 
-const fontDisplay = Plus_Jakarta_Sans({
+const fontDisplay = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const fontCampaign = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["700", "800"],
+  weight: ["500", "600", "700", "800"],
   variable: "--font-bricolage",
   display: "swap",
 });
@@ -78,7 +70,10 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#FAF9F6",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F2ECE1" },
+    { media: "(prefers-color-scheme: dark)", color: "#141210" },
+  ],
 };
 
 export default function RootLayout({
@@ -89,7 +84,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fontDisplay.variable} ${fontCampaign.variable} ${fontSans.variable} ${fontBangla.variable}`}
+      className={`${fontDisplay.variable} ${fontSans.variable} ${fontBangla.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -104,7 +99,7 @@ export default function RootLayout({
           <MotionProvider>
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-full focus:bg-emerald-brand focus:px-4 focus:text-sm focus:font-semibold focus:text-white focus:outline-none focus:ring-2 focus:ring-emerald-deep"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-[10px] focus:bg-emerald-brand focus:px-4 focus:text-sm focus:font-semibold focus:text-white focus:outline-none focus:ring-2 focus:ring-emerald-deep"
             >
               Skip to main content
             </a>

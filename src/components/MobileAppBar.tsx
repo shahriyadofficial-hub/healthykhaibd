@@ -1,15 +1,15 @@
 /**
- * Mobile sticky top app bar (`MobileAppBar`) with Dhaka area selector chip,
- * streak/aura preview pill, notifications bell, and 1-line daily `InsightTicker`.
+ * Mobile sticky top app bar (`MobileAppBar`) with opaque parchment/cast-iron surface,
+ * crisp bottom hairline, Dhaka area selector, theme toggle, and 1-line daily swap ticker.
  */
 "use client";
 
-import { ChevronDown, MapPin, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
 import { GlassSheet } from "@/components/GlassSheet";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { ChevronDownIcon, PinIcon } from "@/components/icons";
 import { getDailyInsight } from "@/modules/calories/insights-data";
 import { DHAKA_AREAS } from "@/modules/ojon-profile/calculations";
 import { useOjonProfile } from "@/modules/ojon-profile/store";
@@ -33,22 +33,22 @@ export function MobileAppBar({
 
   return (
     <>
-      <header className="surface-glass pt-safe sticky top-0 z-30 border-x-0 border-t-0 md:hidden">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-1.5 px-3 pb-2 pt-2">
+      <header className="pt-safe sticky top-0 z-30 border-b border-hairline bg-surface md:hidden">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-3 pb-2.5 pt-2">
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">
               <Link
                 href="/"
                 translate="no"
                 aria-label="HealthyKhai Home"
-                className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-2xl bg-surface/90 border border-hairline touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[10px] border border-hairline bg-canvas touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/brand/healthykhai-symbol.png"
                   alt="HealthyKhai"
-                  width={26}
-                  height={26}
+                  width={24}
+                  height={24}
                   className="h-6 w-6 object-contain"
                 />
               </Link>
@@ -58,11 +58,11 @@ export function MobileAppBar({
                 onClick={() => setAreaSheetOpen(true)}
                 aria-label={`Selected area: ${areaLabel}. Change neighborhood`}
                 data-testid="mobile-area-chip"
-                className="inline-flex min-h-[44px] min-w-0 items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3 py-1.5 text-xs font-bold text-emerald-badge transition-colors hover:bg-emerald-brand hover:text-white touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="inline-flex min-h-[44px] min-w-0 items-center gap-1.5 rounded-[10px] border border-hairline bg-mint-soft px-3 py-1.5 text-xs font-semibold text-emerald-badge transition-colors hover:bg-emerald-brand hover:text-white touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
-                <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span className="max-w-[116px] truncate">{areaLabel}</span>
-                <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <PinIcon size={15} className="shrink-0" />
+                <span className="max-w-[118px] truncate">{areaLabel}</span>
+                <ChevronDownIcon size={15} className="shrink-0" />
               </button>
             </div>
 
@@ -72,29 +72,30 @@ export function MobileAppBar({
               <Link
                 href="/ojon"
                 aria-label="Open My Ojon profile and habits"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-emerald-brand px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
                 My Ojon
               </Link>
             </div>
           </div>
 
-          {/* InsightTicker: 1-tap open NotificationSheet */}
           <button
             type="button"
             onClick={onOpenNotifications}
             data-testid="insight-ticker-btn"
-            className="flex min-h-[44px] w-full items-center gap-2 rounded-2xl border border-hairline bg-surface/85 px-3 py-1.5 text-left transition-colors hover:bg-surface touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+            className="flex min-h-[44px] w-full items-center gap-2 rounded-[10px] border border-hairline bg-canvas px-3 py-1.5 text-left transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
           >
-            <Sparkles
-              className="h-3.5 w-3.5 shrink-0 text-emerald-brand"
+            <span
               aria-hidden="true"
+              className="h-2 w-2 shrink-0 rounded-full bg-emerald-brand"
             />
-            <span className="min-w-0 flex-1 truncate text-xs font-medium text-ink-secondary">
-              <strong className="font-bold text-emerald-badge">{insight.tag}:</strong>{" "}
+            <span className="min-w-0 flex-1 truncate text-xs font-normal text-ink-secondary">
+              <strong className="font-semibold text-emerald-badge">
+                {insight.tag}:
+              </strong>{" "}
               {insight.swapHighlight}
             </span>
-            <span className="tnum shrink-0 text-[11px] font-bold text-terracotta-ink">
+            <span className="tnum shrink-0 text-[11px] font-semibold text-terracotta-ink">
               {insight.kcalImpactLabel}
             </span>
           </button>
@@ -114,7 +115,7 @@ export function MobileAppBar({
               setAreaSlug("all");
               setAreaSheetOpen(false);
             }}
-            className={`flex min-h-[44px] items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left text-sm font-semibold touch-manipulation ${
+            className={`flex min-h-[44px] items-center justify-between rounded-[10px] border px-3.5 py-2.5 text-left text-sm font-medium touch-manipulation ${
               profile.areaSlug === "all"
                 ? "border-emerald-brand bg-mint-soft text-emerald-badge"
                 : "border-hairline bg-canvas text-ink hover:bg-subtle"
@@ -135,7 +136,7 @@ export function MobileAppBar({
                   setAreaSlug(area.slug);
                   setAreaSheetOpen(false);
                 }}
-                className={`flex min-h-[44px] items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left text-sm font-semibold touch-manipulation ${
+                className={`flex min-h-[44px] items-center justify-between rounded-[10px] border px-3.5 py-2.5 text-left text-sm font-medium touch-manipulation ${
                   active
                     ? "border-emerald-brand bg-mint-soft text-emerald-badge"
                     : "border-hairline bg-canvas text-ink hover:bg-subtle"

@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Diet Plan Preview — HealthyKhai (by Ojon)",
+  title: "Diet Plan Preview | HealthyKhai (by Ojon)",
   robots: { index: false, follow: true },
 };
 

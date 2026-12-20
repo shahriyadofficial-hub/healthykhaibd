@@ -356,7 +356,7 @@ export function LockedSubscriptionPreview() {
             className="space-y-4 rounded-[24px] border border-hairline bg-surface p-5 sm:p-6 lg:sticky lg:top-24 lg:col-span-4"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold uppercase tracking-wide text-emerald-brand">
+              <span className="text-xs font-semibold text-emerald-brand">
                 {plan.planType === "weekly" ? "7-Day Schedule" : "30-Day Schedule"}
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-apricot-soft px-2.5 py-0.5 text-[11px] font-bold text-terracotta-ink">

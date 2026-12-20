@@ -1,15 +1,18 @@
 /**
- * Global design tokens, Tailwind v4 @theme definitions, Light & Dark mode variables,
- * and utility classes (docs/01-BRANDING-DESIGN.md §3-§4).
+ * Global design tokens, Tailwind v4 @theme definitions, Light (Toasted Parchment)
+ * & Dark (Cast-Iron Espresso) palettes, and tactile utility classes.
+ * Balanced anti-slop direction: opaque warm editorial surfaces, crisp hairline
+ * edges instead of frosted glass blocks, zero radial neon glows, and Bricolage
+ * Grotesque display typography for playful Dhaka character.
  */
 @import "tailwindcss";
 
 @custom-variant dark (&:is(.dark, .dark *));
 
 @theme inline {
-  /* Typography — distinct next/font variables prevent CSS custom property cycles on :root */
-  --font-display: var(--font-jakarta), var(--font-hind-siliguri), system-ui, sans-serif;
-  --font-campaign: var(--font-bricolage), var(--font-jakarta), var(--font-hind-siliguri), system-ui, sans-serif;
+  /* Typography: Bricolage Grotesque (chunky-phunky display) + DM Sans (UI) + Hind Siliguri (Bangla) */
+  --font-display: var(--font-bricolage), var(--font-hind-siliguri), system-ui, sans-serif;
+  --font-campaign: var(--font-bricolage), var(--font-hind-siliguri), system-ui, sans-serif;
   --font-sans: var(--font-dm-sans), var(--font-hind-siliguri), system-ui, sans-serif;
   --font-bangla: var(--font-hind-siliguri), system-ui, sans-serif;
 
@@ -38,88 +41,75 @@
   --color-warn-ink: var(--hk-warn-ink);
   --color-hairline: var(--border-hairline);
 
-  /* Radii (Apple Squircle-Inspired Soft Geometry) */
-  --radius-card: 1.5rem;   /* 24px */
-  --radius-sheet: 1.75rem; /* 28px */
+  /* Balanced Tactile Radii (Nested scale instead of rounded-full everywhere) */
+  --radius-control: 0.625rem; /* 10px */
+  --radius-card: 0.875rem;    /* 14px */
+  --radius-sheet: 1.25rem;    /* 20px */
   --radius-pill: 9999px;
 }
 
 :root {
   color-scheme: light;
-  --hk-canvas: #FAF9F6;
-  --hk-surface: #FFFFFF;
-  --hk-subtle: #F2F1EC;
-  --hk-ink: #111815;
-  /* 7.0:1+ on Warm Alabaster (#FAF9F6) */
-  --hk-ink-secondary: #4B5953;
-  /* 4.61:1 on Pure White (#FFFFFF) */
-  --hk-ink-muted: #6B7872;
+  /* Toasted Parchment light mode: warm, physical, printed-menu feel (not generic AI off-white) */
+  --hk-canvas: #F2ECE1;
+  --hk-surface: #FFFDF9;
+  --hk-subtle: #E8E0D1;
+  --hk-ink: #1C1814;
+  --hk-ink-secondary: #51483E;
+  --hk-ink-muted: #706559;
 
-  --hk-emerald-brand: #0F766E;
-  --hk-emerald-deep: #064E3B;
-  --hk-emerald-badge: #065F46;
-  --hk-mint-brand: #10B981;
-  --hk-mint-soft: #ECFDF5;
-  --hk-terracotta: #EA580C;
-  --hk-terracotta-ink: #9A3412;
-  --hk-turmeric: #D97706;
-  --hk-apricot-soft: #FFF7ED;
-  --hk-danger: #DC2626;
-  --hk-danger-soft: #FEF2F2;
-  --hk-danger-ink: #991B1B;
-  --hk-warn-soft: #FEF3C7;
-  --hk-warn-ink: #92400E;
+  /* Matte Curry-Leaf Emerald & Roasted Terracotta */
+  --hk-emerald-brand: #0F6B5C;
+  --hk-emerald-deep: #094D42;
+  --hk-emerald-badge: #0B5D4F;
+  --hk-mint-brand: #188B76;
+  --hk-mint-soft: #E3F0EC;
+  --hk-terracotta: #C84B19;
+  --hk-terracotta-ink: #8E320D;
+  --hk-turmeric: #B4690E;
+  --hk-apricot-soft: #F9E9DE;
+  --hk-danger: #B91C1C;
+  --hk-danger-soft: #FBEAEA;
+  --hk-danger-ink: #881B1B;
+  --hk-warn-soft: #FBF0D9;
+  --hk-warn-ink: #7C4A03;
 
-  --bg-glass: rgba(255, 255, 255, 0.78);
-  --bg-sheet: rgba(255, 255, 255, 0.94);
-  --bg-app-gradient:
-    radial-gradient(ellipse 80% 55% at 12% 0%, rgba(16, 185, 129, 0.09) 0%, transparent 60%),
-    radial-gradient(ellipse 65% 45% at 92% 10%, rgba(234, 88, 12, 0.07) 0%, transparent 55%),
-    linear-gradient(180deg, #FAF9F6 0%, #F4F7F4 52%, #FAF7F2 100%);
-  --border-hairline: rgba(17, 24, 21, 0.08);
-  --grad-ojon-text: linear-gradient(135deg, #064E3B 0%, #0F766E 48%, #EA580C 100%);
-  --grad-vitality: linear-gradient(135deg, #0F766E 0%, #059669 100%);
-  --grad-hero-mesh:
-    radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.10) 0%, transparent 45%),
-    radial-gradient(circle at 88% 18%, rgba(234, 88, 12, 0.08) 0%, transparent 42%);
+  --bg-glass: #FFFDF9;
+  --bg-sheet: #FFFDF9;
+  --border-hairline: rgba(28, 24, 20, 0.14);
+  --border-strong: rgba(28, 24, 20, 0.24);
 }
 
 html.dark {
   color-scheme: dark;
-  --hk-canvas: #101512;
-  --hk-surface: #18201C;
-  --hk-subtle: #222B26;
-  --hk-ink: #F3F6F4;
-  --hk-ink-secondary: #B2C0B9;
-  --hk-ink-muted: #8A9A92;
+  /* Cast-Iron & Roasted Espresso dark mode: warm, matte, grounded (zero neon green glows) */
+  --hk-canvas: #141210;
+  --hk-surface: #1D1A17;
+  --hk-subtle: #282420;
+  --hk-ink: #F4EFE6;
+  --hk-ink-secondary: #C2B9AC;
+  --hk-ink-muted: #968D80;
 
-  --hk-emerald-brand: #0F766E;
-  --hk-emerald-deep: #0D9488;
-  --hk-emerald-badge: #6EE7B7;
-  --hk-mint-brand: #34D399;
-  --hk-mint-soft: rgba(16, 185, 129, 0.14);
-  --hk-terracotta: #EA580C;
-  --hk-terracotta-ink: #FDBA74;
-  --hk-turmeric: #FBBF24;
-  --hk-apricot-soft: rgba(234, 88, 12, 0.15);
-  --hk-danger: #F87171;
-  --hk-danger-soft: rgba(248, 113, 113, 0.14);
-  --hk-danger-ink: #FCA5A5;
-  --hk-warn-soft: rgba(251, 191, 36, 0.14);
-  --hk-warn-ink: #FCD34D;
+  /* Muted botanical & spice accents balanced for warm charcoal */
+  --hk-emerald-brand: #1E7F6F;
+  --hk-emerald-deep: #156256;
+  --hk-emerald-badge: #77CBB9;
+  --hk-mint-brand: #4BB09B;
+  --hk-mint-soft: #1B2C28;
+  --hk-terracotta: #D9602E;
+  --hk-terracotta-ink: #F5AD8A;
+  --hk-turmeric: #E2A13F;
+  --hk-apricot-soft: #2E1F18;
+  --hk-danger: #E56B6F;
+  --hk-danger-soft: #311D1E;
+  --hk-danger-ink: #F4A5A8;
+  --hk-warn-soft: #2F2616;
+  --hk-warn-ink: #F2CE85;
 
-  --bg-glass: rgba(24, 32, 28, 0.84);
-  --bg-sheet: rgba(24, 32, 28, 0.95);
-  --bg-app-gradient:
-    radial-gradient(ellipse 80% 55% at 12% 0%, rgba(16, 185, 129, 0.13) 0%, transparent 60%),
-    radial-gradient(ellipse 65% 45% at 92% 12%, rgba(234, 88, 12, 0.09) 0%, transparent 55%),
-    linear-gradient(180deg, #101512 0%, #121A16 52%, #131614 100%);
-  --border-hairline: rgba(255, 255, 255, 0.10);
-  --grad-ojon-text: linear-gradient(135deg, #6EE7B7 0%, #2DD4BF 52%, #FB923C 100%);
-  --grad-vitality: linear-gradient(135deg, #0F766E 0%, #10B981 100%);
-  --grad-hero-mesh:
-    radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
-    radial-gradient(circle at 88% 18%, rgba(234, 88, 12, 0.10) 0%, transparent 42%);
+  --bg-glass: #1D1A17;
+  --bg-sheet: #1D1A17;
+  --border-hairline: rgba(244, 239, 230, 0.13);
+  --border-strong: rgba(244, 239, 230, 0.22);
 }
 
 html {
@@ -132,14 +122,18 @@ html {
 
 body {
   background-color: var(--hk-canvas);
-  background-image: var(--bg-app-gradient);
-  background-attachment: fixed;
   color: var(--hk-ink);
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle tactile paper grain on light mode only (very low opacity, compositor-safe) */
+html:not(.dark) body {
+  background-image: radial-gradient(rgba(28, 24, 20, 0.032) 0.5px, transparent 0.5px);
+  background-size: 16px 16px;
 }
 
 button,
@@ -165,20 +159,21 @@ a,
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-/* Signature display gradient text — reserve strictly for hero headlines & score numbers */
+/* Display accent text: solid grounded brand ink (replaces multi-hue AI gradient text) */
 .text-ojon-gradient {
-  background-image: var(--grad-ojon-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--hk-emerald-badge);
 }
 
-/* Apple-style frosted glass surface */
+/* Solid tactile surface (replaces frosted AI glass blur blocks for crisp edges in Light & Dark) */
 .surface-glass {
-  background: var(--bg-glass);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  backdrop-filter: blur(20px) saturate(160%);
+  background-color: var(--bg-glass);
   border: 1px solid var(--border-hairline);
+}
+
+/* Playful chunky-phunky display helper for brand wordmark & hero moments */
+.font-phunky {
+  font-family: var(--font-bricolage), var(--font-hind-siliguri), system-ui, sans-serif;
+  letter-spacing: -0.025em;
 }
 
 /* Enforce tabular numbers on sliders, prices, and nutrition readouts */
@@ -200,25 +195,25 @@ html[data-intro="1"] #main-content {
 
 /* Dark-mode safety net for any legacy hardcoded light-mode utility colors */
 html.dark .text-\[\#065F46\] {
-  color: #6EE7B7 !important;
+  color: #77CBB9 !important;
 }
 html.dark .text-\[\#9A3412\] {
-  color: #FDBA74 !important;
+  color: #F5AD8A !important;
 }
 html.dark .text-\[\#7C2D12\] {
-  color: #FED7AA !important;
+  color: #FAD0BA !important;
 }
 html.dark .text-\[\#111815\] {
-  color: #F3F6F4 !important;
+  color: #F4EFE6 !important;
 }
 html.dark .border-\[rgba\(17\,24\,21\,0\.08\)\],
 html.dark .border-\[rgba\(17\,24\,21\,0\.06\)\],
 html.dark .border-\[rgba\(17\,24\,21\,0\.1\)\],
 html.dark .border-\[rgba\(17\,24\,21\,0\.12\)\] {
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(244, 239, 230, 0.13) !important;
 }
 html.dark .bg-emerald-brand.text-surface,
 html.dark .bg-emerald-deep.text-surface,
 html.dark .bg-terracotta.text-surface {
-  color: #FFFFFF !important;
+  color: #FFFDF9 !important;
 }

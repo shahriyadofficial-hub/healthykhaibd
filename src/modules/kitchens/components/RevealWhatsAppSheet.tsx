@@ -620,21 +620,15 @@ export function RevealWhatsAppSheet({
                   ? "Unlocking WhatsApp contact"
                   : "Checking session"
               }
-              className="space-y-3.5 rounded-[20px] border border-hairline bg-canvas p-5"
+              className="rounded-[12px] border border-hairline bg-canvas p-5 text-center"
             >
-              <div className="flex items-center justify-between gap-3">
-                <div className="h-3.5 w-28 animate-pulse rounded-full bg-subtle" />
-                <div className="h-5 w-16 animate-pulse rounded-full bg-mint-soft/80" />
-              </div>
-              <div className="h-7 w-48 animate-pulse rounded-xl bg-subtle" />
-              <div className="space-y-2 pt-1">
-                <div className="h-11 w-full animate-pulse rounded-full bg-subtle" />
-                <div className="h-10 w-full animate-pulse rounded-full bg-subtle/70" />
-              </div>
-              <p className="text-center text-xs font-medium text-ink-secondary">
+              <p className="font-display text-sm font-semibold text-ink">
                 {effectiveStep === "unlocking"
-                  ? "Preparing direct contact & Demo Code…"
-                  : "Checking your session…"}
+                  ? "Preparing direct contact and demo code"
+                  : "Checking your session"}
+              </p>
+              <p className="mt-1 text-xs text-ink-secondary">
+                Hang on a moment.
               </p>
             </div>
           </m.div>
