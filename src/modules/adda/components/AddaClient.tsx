@@ -728,16 +728,16 @@ export function AddaClient() {
       {/* ================= TOP BAR WITH `FIND HEALTHBUDDY` CORNER CTA ================= */}
       <header className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[26px] border border-hairline bg-surface p-4 shadow-[0_6px_22px_rgba(17,24,21,0.04)] sm:px-5">
         <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <h1 className="font-display text-2xl font-extrabold tracking-tight text-ink">
+          <div className="flex items-center gap-2.5">
+            <h1 className="font-phunky text-3xl font-semibold text-ink">
               Adda
             </h1>
-            <span className="inline-flex items-center gap-1 rounded-full bg-mint-soft px-2.5 py-0.5 text-[10px] font-bold text-emerald-badge">
+            <span className="inline-flex items-center gap-1 rounded-full bg-mint-soft px-2.5 py-0.5 text-[11px] font-semibold text-emerald-badge">
               <EyeOff className="h-3 w-3" aria-hidden="true" />
               <span>No History</span>
             </span>
           </div>
-          <p className="mt-0.5 text-xs font-medium text-ink-secondary">
+          <p className="mt-0.5 text-xs text-ink-secondary sm:text-sm">
             Zero-login Dhaka chat · health, food &amp; fitness strangers
           </p>
         </div>
@@ -748,44 +748,42 @@ export function AddaClient() {
           transition={SPRING_SNAPPY}
           onClick={handleFindHealthBuddy}
           data-testid="adda-find-buddy-btn"
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-emerald-brand px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand sm:px-5 sm:text-sm"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-emerald-brand px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand sm:text-sm"
         >
-          <Sparkles className="h-4 w-4" aria-hidden="true" />
           <span>Find HealthBuddy</span>
         </m.button>
       </header>
 
       <AnimatePresence mode="wait">
-        {/* ================= LOBBY VIEW ================= */}
+        {/* ================= OPEN-CANVAS LOBBY VIEW ================= */}
         {stage === "lobby" ? (
           <m.section
             key="lobby"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            style={{ backgroundImage: "var(--grad-hero-mesh)" }}
-            className="rounded-[28px] border border-hairline bg-surface p-5 shadow-[0_10px_30px_rgba(17,24,21,0.05)] sm:p-7"
+            transition={{ duration: 0.22 }}
+            className="py-6 sm:py-10"
           >
             <div className="mx-auto max-w-xl text-center">
-              <p className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(15,118,110,0.2)] bg-surface/90 px-3 py-1 text-xs font-bold text-emerald-badge">
-                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-badge">
+                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                 <span>No Login · No Chat History · Ephemeral Match</span>
               </p>
 
-              <h2 className="mt-4 font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+              <h2 className="font-phunky mt-4 text-[28px] font-semibold leading-tight text-ink sm:text-[36px]">
                 Talk food, protein &amp; Dhaka life with someone on your wavelength.
               </h2>
 
-              <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+              <p className="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
                 Answer just a question or two to unlock your{" "}
-                <strong className="text-ink">Health Profile % Match</strong>. Chat as long as
+                <strong className="font-semibold text-ink">Health Profile % Match</strong>. Chat as long as
                 you want, become Buddies, and share goals only when{" "}
-                <strong className="text-ink">both</strong> agree.
+                <strong className="font-semibold text-ink">both</strong> agree.
               </p>
 
-              <div className="mx-auto mt-5 max-w-md rounded-2xl border border-hairline bg-surface/90 p-3.5 text-left">
-                <div className="flex items-center justify-between text-xs font-bold">
+              <div className="mx-auto mt-7 max-w-md border-t border-hairline pt-5 text-left">
+                <div className="flex items-center justify-between text-xs font-semibold">
                   <span className="text-ink">Match Profile Ready</span>
                   <span className="tnum text-emerald-badge">
                     {completeness.answered}/{completeness.total} ({completeness.percent}%)
@@ -797,8 +795,8 @@ export function AddaClient() {
                     style={{ width: `${completeness.percent}%` }}
                   />
                 </div>
-                <p className="mt-2 text-[11px] text-ink-secondary">
-                  Live ephemeral room powered by Realtime Presence &amp; Broadcast. Zero messages saved.
+                <p className="mt-2 text-xs text-ink-muted">
+                  Live ephemeral room powered by Realtime Presence. Zero messages saved.
                 </p>
               </div>
 

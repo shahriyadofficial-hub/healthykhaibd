@@ -281,35 +281,23 @@ export function DiningTableGrid({
   };
 
   return (
-    <section aria-label="My Ojon Dining Table" data-testid="ojon-dining-table" className="mt-5">
-      <div className="mb-3 flex items-center justify-between px-1">
+    <section aria-label="My Ojon Dining Table" data-testid="ojon-dining-table" className="mt-6">
+      <div className="mb-5 flex items-baseline justify-between px-0.5">
         <div className="flex items-center gap-2">
           <UtensilsCrossed className="h-4 w-4 text-emerald-brand" aria-hidden="true" />
-          <h2 className="font-display text-base font-extrabold tracking-tight text-ink">
+          <h2 className="font-phunky text-xl font-semibold text-ink">
             Your Dining Table
           </h2>
         </div>
-        <span className="text-xs font-medium text-ink-secondary">
+        <span className="text-xs font-medium text-ink-muted">
           Tap any bowl to open
         </span>
       </div>
 
-      {/* Warm tabletop container with subtle linen runner */}
-      <div
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse at 50% 0%, rgba(16,185,129,0.08), transparent 62%), radial-gradient(ellipse at 50% 100%, rgba(234,88,12,0.06), transparent 60%)",
-        }}
-        className="relative overflow-hidden rounded-[32px] border border-hairline bg-surface p-4 shadow-[0_14px_38px_rgba(17,24,21,0.06)] sm:p-6"
-      >
-        {/* Decorative linen table runner */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-10 inset-y-4 rounded-[28px] border border-dashed border-hairline/70 opacity-60 sm:inset-x-20"
-        />
-
-        {/* Table Centerpiece: Update Profile Plate */}
-        <div className="relative z-10 flex justify-center pb-4 pt-1">
+      {/* Open-canvas circular bowls (zero outer or inner square boxes) */}
+      <div>
+        {/* Centerpiece: Update Profile Bowl */}
+        <div className="flex justify-center pb-6 pt-1">
           {dishes
             .filter((d) => d.id === "profile")
             .map((dish) => (
@@ -317,21 +305,23 @@ export function DiningTableGrid({
                 key={dish.id}
                 type="button"
                 whileTap={TAP_SCALE}
-                whileHover={{ y: -3 }}
+                whileHover={{ y: -2 }}
                 transition={SPRING_SNAPPY}
                 onClick={() => setOpenDishId(dish.id)}
                 data-testid={`dining-dish-${dish.id}`}
-                className="group relative flex min-h-[132px] w-full max-w-[290px] flex-col items-center justify-center gap-2 rounded-[28px] border border-[rgba(15,118,110,0.2)] bg-canvas/95 px-5 py-4 text-center shadow-[0_10px_28px_rgba(15,118,110,0.08)] transition-colors hover:border-emerald-brand/50 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="group relative flex flex-col items-center justify-center gap-2.5 text-center touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
-                <span className="tnum absolute right-3 top-3 rounded-full bg-emerald-brand px-2.5 py-0.5 text-[10px] font-extrabold text-white">
-                  {dish.badge}
-                </span>
-                {renderDishArtwork(dish, "sm")}
+                <div className="relative">
+                  {renderDishArtwork(dish, "sm")}
+                  <span className="tnum absolute -right-1 -top-1 rounded-full bg-emerald-brand px-2 py-0.5 text-[10px] font-semibold text-white">
+                    {dish.badge}
+                  </span>
+                </div>
                 <div>
-                  <p className="font-display text-base font-extrabold tracking-tight text-ink">
+                  <p className="font-phunky text-lg font-semibold text-ink group-hover:text-emerald-badge">
                     {dish.name}
                   </p>
-                  <p className="bangla-safe text-[11px] font-semibold text-emerald-badge">
+                  <p className="bangla-safe text-xs font-medium text-emerald-badge">
                     {dish.banglaLabel} · {dish.subtitle}
                   </p>
                 </div>
@@ -339,8 +329,8 @@ export function DiningTableGrid({
             ))}
         </div>
 
-        {/* Surrounding Bowls Grid */}
-        <div className="relative z-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+        {/* Surrounding Open-Canvas Bowls Grid */}
+        <div className="grid grid-cols-3 gap-x-3 gap-y-6 sm:gap-x-6 sm:gap-y-7">
           {dishes
             .filter((d) => d.id !== "profile")
             .map((dish) => (
@@ -352,46 +342,44 @@ export function DiningTableGrid({
                 transition={SPRING_SNAPPY}
                 onClick={() => setOpenDishId(dish.id)}
                 data-testid={`dining-dish-${dish.id}`}
-                className="group relative flex min-h-[144px] flex-col items-center justify-center gap-2 rounded-[24px] border border-hairline bg-canvas/90 px-3 py-3.5 text-center shadow-[0_6px_18px_rgba(17,24,21,0.04)] transition-colors hover:border-emerald-brand/40 hover:bg-canvas touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="group relative flex flex-col items-center justify-start gap-2 text-center touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
-                {dish.badge ? (
-                  <span
-                    className={`tnum absolute right-2.5 top-2.5 inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[10px] font-bold leading-none ${
-                      dish.locked
-                        ? "border border-[rgba(234,88,12,0.22)] bg-apricot-soft text-terracotta-ink"
-                        : dish.id === "streaks"
+                <div className="relative">
+                  {renderDishArtwork(dish, "sm")}
+                  {dish.badge && !dish.locked ? (
+                    <span
+                      className={`tnum absolute -right-1 -top-1 inline-flex items-center rounded-full px-1.5 py-0.5 text-[9px] font-semibold leading-none ${
+                        dish.id === "streaks"
                           ? "bg-terracotta text-white"
                           : "bg-mint-soft text-emerald-badge"
-                    }`}
-                  >
-                    {dish.locked ? <Lock className="h-2.5 w-2.5" aria-hidden="true" /> : null}
-                    <span>{dish.badge}</span>
-                  </span>
-                ) : null}
-
-                {renderDishArtwork(dish, "sm")}
+                      }`}
+                    >
+                      {dish.badge}
+                    </span>
+                  ) : null}
+                </div>
 
                 <div className="min-w-0">
-                  <p className="truncate font-display text-sm font-extrabold tracking-tight text-ink">
+                  <p className="font-display text-xs font-semibold text-ink group-hover:text-emerald-badge sm:text-sm">
                     {dish.name}
                   </p>
-                  <p className="mt-0.5 truncate text-[11px] font-medium text-ink-secondary">
-                    {dish.subtitle}
+                  <p className="mt-0.5 text-[11px] text-ink-muted">
+                    {dish.locked ? "Preview" : dish.subtitle}
                   </p>
                 </div>
               </m.button>
             ))}
         </div>
 
-        {/* Subtle bottom coaster CTA for Adda */}
-        <div className="relative z-10 mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-hairline bg-subtle/75 px-3.5 py-2.5">
+        {/* Clean open hairline link strip for Adda */}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-4">
           <div className="flex min-w-0 items-center gap-2.5">
             <Image
               src="/images/mindmap/healthy-buddy.webp"
               alt=""
               width={32}
               height={32}
-              className="h-8 w-8 shrink-0 rounded-full border border-hairline object-cover"
+              className="h-8 w-8 shrink-0 rounded-full object-cover"
             />
             <p className="min-w-0 truncate text-xs font-semibold text-ink">
               Want a Dhaka HealthBuddy? Try anonymous Adda

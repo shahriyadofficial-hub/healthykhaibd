@@ -11,6 +11,7 @@ import {
 } from "next/font/google";
 import type { ReactNode } from "react";
 
+import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { AppShellChrome } from "@/components/AppShellChrome";
 import { MotionProvider } from "@/components/MotionProvider";
 import { PwaRegister } from "@/components/PwaRegister";
@@ -103,6 +104,7 @@ export default function RootLayout({
             >
               Skip to main content
             </a>
+            <AmbientBackdrop />
             <AppShellChrome>{children}</AppShellChrome>
             <PwaRegister />
           </MotionProvider>
