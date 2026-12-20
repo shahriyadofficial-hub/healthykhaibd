@@ -83,7 +83,7 @@ export function BottomNav({
         <nav
           aria-label="Mobile primary navigation"
           style={{ boxShadow: "var(--shadow-dock)" }}
-          className="pointer-events-auto mx-auto flex h-16 max-w-sm items-center justify-between gap-1.5 rounded-full border border-hairline bg-surface/95 px-2"
+          className="pointer-events-auto mx-auto flex h-16 max-w-sm items-center justify-between gap-1.5 rounded-full border border-hairline bg-surface px-2"
         >
           {slots.map((slot) => {
             const active = !isRegisterOpen && isRouteActive(pathname, slot.href);

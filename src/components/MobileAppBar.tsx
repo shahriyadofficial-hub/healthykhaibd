@@ -1,6 +1,7 @@
 /**
- * Mobile sticky top app bar (`MobileAppBar`) with soft borderless capsule controls,
- * Dhaka area selector sheet, theme toggle, and 1-line daily swap ticker.
+ * Mobile sticky top app bar (`MobileAppBar`) — clean single row.
+ * Right controls in order: Theme toggle, Notification bell (opens daily insights,
+ * notifications, and streaks), and My Ojon.
  */
 "use client";
 
@@ -9,8 +10,7 @@ import { useState } from "react";
 
 import { GlassSheet } from "@/components/GlassSheet";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { ChevronDownIcon, PinIcon } from "@/components/icons";
-import { getDailyInsight } from "@/modules/calories/insights-data";
+import { BellIcon, ChevronDownIcon, PinIcon } from "@/components/icons";
 import { DHAKA_AREAS } from "@/modules/ojon-profile/calculations";
 import { useOjonProfile } from "@/modules/ojon-profile/store";
 
@@ -23,82 +23,76 @@ export interface MobileAppBarProps {
 
 export function MobileAppBar({
   onOpenNotifications,
+  hasUnreadNudges = true,
 }: MobileAppBarProps) {
   const { profile, setAreaSlug } = useOjonProfile();
   const [areaSheetOpen, setAreaSheetOpen] = useState(false);
 
   const selectedArea = DHAKA_AREAS.find((a) => a.slug === profile.areaSlug);
   const areaLabel = selectedArea ? selectedArea.nameEn : "All Dhaka";
-  const insight = getDailyInsight();
 
   return (
     <>
       <header className="pt-safe sticky top-0 z-30 bg-canvas md:hidden">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-3.5 pb-2 pt-2">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-2">
-              <Link
-                href="/"
-                translate="no"
-                aria-label="HealthyKhai Home"
-                className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full bg-surface touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/brand/healthykhai-symbol.png"
-                  alt="HealthyKhai"
-                  width={24}
-                  height={24}
-                  className="h-6 w-6 object-contain"
-                />
-              </Link>
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-3.5 py-2.5">
+          <div className="flex min-w-0 items-center gap-2">
+            <Link
+              href="/"
+              translate="no"
+              aria-label="HealthyKhai Home"
+              className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full bg-surface touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/healthykhai-symbol.png"
+                alt="HealthyKhai"
+                width={24}
+                height={24}
+                className="h-6 w-6 object-contain"
+              />
+            </Link>
 
-              <button
-                type="button"
-                onClick={() => setAreaSheetOpen(true)}
-                aria-label={`Selected area: ${areaLabel}. Change neighborhood`}
-                data-testid="mobile-area-chip"
-                className="inline-flex min-h-[44px] min-w-0 items-center gap-1.5 rounded-full bg-mint-soft px-3.5 py-1.5 text-xs font-semibold text-emerald-badge transition-colors hover:bg-emerald-brand hover:text-white touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
-              >
-                <PinIcon size={15} className="shrink-0" />
-                <span className="max-w-[118px] truncate">{areaLabel}</span>
-                <ChevronDownIcon size={15} className="shrink-0" />
-              </button>
-            </div>
-
-            <div className="flex shrink-0 items-center gap-1.5">
-              <ThemeToggle />
-
-              <Link
-                href="/ojon"
-                aria-label="Open My Ojon profile and habits"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
-              >
-                My Ojon
-              </Link>
-            </div>
+            <button
+              type="button"
+              onClick={() => setAreaSheetOpen(true)}
+              aria-label={`Selected area: ${areaLabel}. Change neighborhood`}
+              data-testid="mobile-area-chip"
+              className="inline-flex min-h-[44px] min-w-0 items-center gap-1.5 rounded-full bg-mint-soft px-3.5 py-1.5 text-xs font-semibold text-emerald-badge transition-colors hover:bg-emerald-brand hover:text-white touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+            >
+              <PinIcon size={15} className="shrink-0" />
+              <span className="max-w-[104px] truncate">{areaLabel}</span>
+              <ChevronDownIcon size={15} className="shrink-0" />
+            </button>
           </div>
 
-          <button
-            type="button"
-            onClick={onOpenNotifications}
-            data-testid="insight-ticker-btn"
-            className="flex min-h-[42px] w-full items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-left transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
-          >
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 shrink-0 rounded-full bg-emerald-brand"
-            />
-            <span className="min-w-0 flex-1 truncate text-xs font-normal text-ink-secondary">
-              <strong className="font-semibold text-emerald-badge">
-                {insight.tag}:
-              </strong>{" "}
-              {insight.swapHighlight}
-            </span>
-            <span className="tnum shrink-0 text-[11px] font-semibold text-terracotta-ink">
-              {insight.kcalImpactLabel}
-            </span>
-          </button>
+          {/* Right action order: Theme toggle → Notification bell → My Ojon */}
+          <div className="flex shrink-0 items-center gap-1.5">
+            <ThemeToggle />
+
+            <button
+              type="button"
+              onClick={onOpenNotifications}
+              aria-label="Open daily insights, notifications, and streaks"
+              data-testid="mobile-notifications-btn"
+              className="relative inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-surface text-ink transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+            >
+              <BellIcon size={18} />
+              {hasUnreadNudges ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-terracotta ring-2 ring-surface"
+                />
+              ) : null}
+            </button>
+
+            <Link
+              href="/ojon"
+              aria-label="Open My Ojon profile and habits"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+            >
+              My Ojon
+            </Link>
+          </div>
         </div>
       </header>
 
