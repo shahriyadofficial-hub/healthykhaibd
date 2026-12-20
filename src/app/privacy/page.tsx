@@ -77,13 +77,13 @@ export default function PrivacyPage() {
         <span>Back to Khao</span>
       </Link>
 
-      <header className="mt-4 rounded-[16px] border border-hairline bg-surface p-6 sm:p-8">
-        <div className="inline-flex items-center gap-2 rounded-[8px] border border-hairline bg-mint-soft px-3 py-1 text-xs font-semibold text-emerald-badge">
+      <header className="card-organic mt-4 rounded-3xl p-6 sm:p-8">
+        <div className="inline-flex items-center gap-2 rounded-full bg-mint-soft px-3.5 py-1 text-xs font-semibold text-emerald-badge">
           <ShieldIcon size={14} />
           <span>Data handling notice</span>
         </div>
 
-        <h1 className="font-phunky mt-4 text-3xl font-bold text-ink sm:text-4xl">
+        <h1 className="font-phunky mt-4 text-3xl font-semibold text-ink sm:text-4xl">
           Privacy Policy
         </h1>
 
@@ -104,7 +104,7 @@ export default function PrivacyPage() {
           <section
             key={section.id}
             aria-labelledby={`privacy-${section.id}`}
-            className="rounded-[14px] border border-hairline bg-surface p-5 sm:p-6"
+            className="card-organic rounded-3xl p-5 sm:p-6"
           >
             <h2
               id={`privacy-${section.id}`}

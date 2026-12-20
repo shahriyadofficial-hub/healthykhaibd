@@ -177,7 +177,7 @@ export function FitGuide() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: 6 }}
             transition={SPRING_SNAPPY}
-            className="pointer-events-auto relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-[12px] border border-hairline bg-surface transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+            className="pointer-events-auto relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-surface shadow-md transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
           >
             <Image
               src="/images/guide/fit-guide.webp"
@@ -196,9 +196,9 @@ export function FitGuide() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 6 }}
             transition={{ duration: 0.2, ease: EASE_OUT_APPLE }}
-            className="pointer-events-auto flex max-w-[min(19.5rem,calc(100vw-1.5rem))] items-center gap-2.5 rounded-[14px] border border-hairline bg-surface py-2 pl-2 pr-1"
+            className="pointer-events-auto flex max-w-[min(19.5rem,calc(100vw-1.5rem))] items-center gap-2.5 rounded-3xl bg-surface py-2 pl-2 pr-1.5 shadow-md"
           >
-            <div className="h-11 w-11 shrink-0 overflow-hidden rounded-[10px] border border-hairline bg-canvas">
+            <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full bg-canvas">
               <Image
                 src="/images/guide/fit-guide.webp"
                 alt="Fit Guide mascot"
@@ -223,7 +223,7 @@ export function FitGuide() {
               aria-label="Dismiss Fit Guide tip"
               aria-expanded={true}
               data-testid="fit-guide-dismiss"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] text-ink-muted transition-colors hover:bg-subtle hover:text-ink active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-subtle hover:text-ink active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
             >
               <CloseIcon size={16} />
             </button>

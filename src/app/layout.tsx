@@ -1,12 +1,12 @@
 /**
  * Root App Router layout for HealthyKhai (by Ojon).
- * Loads Bricolage Grotesque (playful chunky display), DM Sans (UI body), and
- * Hind Siliguri (Bangla) via next/font/google to keep fonts fast on Dhaka 4G.
+ * Loads Fraunces (warm organic health & food serif), DM Sans (UI body), and
+ * Hind Siliguri (Bangla) via next/font/google.
  */
 import type { Metadata, Viewport } from "next";
 import {
-  Bricolage_Grotesque,
   DM_Sans,
+  Fraunces,
   Hind_Siliguri,
 } from "next/font/google";
 import type { ReactNode } from "react";
@@ -17,10 +17,10 @@ import { PwaRegister } from "@/components/PwaRegister";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
 
-const fontDisplay = Bricolage_Grotesque({
+const fontDisplay = Fraunces({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-bricolage",
+  weight: ["500", "600", "700"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
@@ -71,8 +71,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F2ECE1" },
-    { media: "(prefers-color-scheme: dark)", color: "#141210" },
+    { media: "(prefers-color-scheme: light)", color: "#F6F4EF" },
+    { media: "(prefers-color-scheme: dark)", color: "#121513" },
   ],
 };
 
@@ -99,7 +99,7 @@ export default function RootLayout({
           <MotionProvider>
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-[10px] focus:bg-emerald-brand focus:px-4 focus:text-sm focus:font-semibold focus:text-white focus:outline-none focus:ring-2 focus:ring-emerald-deep"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-full focus:bg-emerald-brand focus:px-5 focus:text-sm focus:font-semibold focus:text-white focus:outline-none focus:ring-2 focus:ring-emerald-deep"
             >
               Skip to main content
             </a>

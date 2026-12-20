@@ -1,6 +1,6 @@
 /**
- * Mobile sticky top app bar (`MobileAppBar`) with opaque parchment/cast-iron surface,
- * crisp bottom hairline, Dhaka area selector, theme toggle, and 1-line daily swap ticker.
+ * Mobile sticky top app bar (`MobileAppBar`) with soft borderless capsule controls,
+ * Dhaka area selector sheet, theme toggle, and 1-line daily swap ticker.
  */
 "use client";
 
@@ -33,15 +33,15 @@ export function MobileAppBar({
 
   return (
     <>
-      <header className="pt-safe sticky top-0 z-30 border-b border-hairline bg-surface md:hidden">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-3 pb-2.5 pt-2">
+      <header className="pt-safe sticky top-0 z-30 bg-canvas/95 md:hidden">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-3.5 pb-2 pt-2">
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">
               <Link
                 href="/"
                 translate="no"
                 aria-label="HealthyKhai Home"
-                className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[10px] border border-hairline bg-canvas touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full bg-surface touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -58,7 +58,7 @@ export function MobileAppBar({
                 onClick={() => setAreaSheetOpen(true)}
                 aria-label={`Selected area: ${areaLabel}. Change neighborhood`}
                 data-testid="mobile-area-chip"
-                className="inline-flex min-h-[44px] min-w-0 items-center gap-1.5 rounded-[10px] border border-hairline bg-mint-soft px-3 py-1.5 text-xs font-semibold text-emerald-badge transition-colors hover:bg-emerald-brand hover:text-white touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="inline-flex min-h-[44px] min-w-0 items-center gap-1.5 rounded-full bg-mint-soft px-3.5 py-1.5 text-xs font-semibold text-emerald-badge transition-colors hover:bg-emerald-brand hover:text-white touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
                 <PinIcon size={15} className="shrink-0" />
                 <span className="max-w-[118px] truncate">{areaLabel}</span>
@@ -72,7 +72,7 @@ export function MobileAppBar({
               <Link
                 href="/ojon"
                 aria-label="Open My Ojon profile and habits"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-emerald-brand px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
                 My Ojon
               </Link>
@@ -83,7 +83,7 @@ export function MobileAppBar({
             type="button"
             onClick={onOpenNotifications}
             data-testid="insight-ticker-btn"
-            className="flex min-h-[44px] w-full items-center gap-2 rounded-[10px] border border-hairline bg-canvas px-3 py-1.5 text-left transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+            className="flex min-h-[42px] w-full items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-left transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
           >
             <span
               aria-hidden="true"
@@ -115,10 +115,10 @@ export function MobileAppBar({
               setAreaSlug("all");
               setAreaSheetOpen(false);
             }}
-            className={`flex min-h-[44px] items-center justify-between rounded-[10px] border px-3.5 py-2.5 text-left text-sm font-medium touch-manipulation ${
+            className={`flex min-h-[44px] items-center justify-between rounded-full px-4 py-2.5 text-left text-sm font-medium transition-colors touch-manipulation ${
               profile.areaSlug === "all"
-                ? "border-emerald-brand bg-mint-soft text-emerald-badge"
-                : "border-hairline bg-canvas text-ink hover:bg-subtle"
+                ? "bg-mint-soft text-emerald-badge"
+                : "bg-canvas text-ink hover:bg-subtle"
             }`}
           >
             <span>All Dhaka</span>
@@ -136,10 +136,10 @@ export function MobileAppBar({
                   setAreaSlug(area.slug);
                   setAreaSheetOpen(false);
                 }}
-                className={`flex min-h-[44px] items-center justify-between rounded-[10px] border px-3.5 py-2.5 text-left text-sm font-medium touch-manipulation ${
+                className={`flex min-h-[44px] items-center justify-between rounded-full px-4 py-2.5 text-left text-sm font-medium transition-colors touch-manipulation ${
                   active
-                    ? "border-emerald-brand bg-mint-soft text-emerald-badge"
-                    : "border-hairline bg-canvas text-ink hover:bg-subtle"
+                    ? "bg-mint-soft text-emerald-badge"
+                    : "bg-canvas text-ink hover:bg-subtle"
                 }`}
               >
                 <span>{area.nameEn}</span>

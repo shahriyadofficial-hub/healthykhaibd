@@ -198,7 +198,7 @@ export function KitchenCard({
         y: { duration: 0.32, ease: EASE_OUT_APPLE, delay: staggerDelay },
       }}
       data-testid={`kitchen-card-${kitchen.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-[14px] border border-hairline bg-surface transition-colors duration-150 hover:border-emerald-brand/40"
+      className="card-organic group flex h-full flex-col overflow-hidden rounded-3xl transition-transform duration-200 hover:-translate-y-0.5"
     >
       {/* Top 16:10 food photography container — fixed aspect prevents CLS on Dhaka 4G */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-subtle">
@@ -217,10 +217,10 @@ export function KitchenCard({
           <EditorialMealPlaceholder kitchenName={kitchen.name} />
         )}
 
-        {/* Top-left opaque verification badge */}
+        {/* Top-left verification badge */}
         <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
           {isVerifiedPartner ? (
-            <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-hairline bg-surface px-2.5 py-1 text-xs font-semibold text-emerald-badge">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface/95 px-3 py-1 text-xs font-semibold text-emerald-badge shadow-xs">
               <ShieldCheck
                 className="h-3.5 w-3.5 text-emerald-brand"
                 strokeWidth={1.75}
@@ -229,7 +229,7 @@ export function KitchenCard({
               <span>Verified Partner</span>
             </span>
           ) : isTasted ? (
-            <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-hairline bg-surface px-2.5 py-1 text-xs font-semibold text-emerald-badge">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface/95 px-3 py-1 text-xs font-semibold text-emerald-badge shadow-xs">
               <BadgeCheck
                 className="h-3.5 w-3.5 text-emerald-brand"
                 strokeWidth={1.75}
@@ -238,7 +238,7 @@ export function KitchenCard({
               <span>Kitchen Checked</span>
             </span>
           ) : (
-            <span className="inline-flex items-center rounded-[6px] border border-hairline bg-surface px-2.5 py-1 text-xs font-semibold text-ink">
+            <span className="inline-flex items-center rounded-full bg-surface/95 px-3 py-1 text-xs font-semibold text-ink shadow-xs">
               Dhaka Home Kitchen
             </span>
           )}
@@ -247,7 +247,7 @@ export function KitchenCard({
         {/* Bottom-left Demo Offer badge */}
         {hasDemoOffer && demoLabel ? (
           <div className="pointer-events-none absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)]">
-            <span className="tnum inline-flex items-center truncate rounded-[6px] border border-hairline bg-apricot-soft px-2.5 py-1 text-xs font-semibold text-terracotta-ink">
+            <span className="tnum inline-flex items-center truncate rounded-full bg-apricot-soft px-3 py-1 text-xs font-semibold text-terracotta-ink shadow-xs">
               {demoLabel}
             </span>
           </div>

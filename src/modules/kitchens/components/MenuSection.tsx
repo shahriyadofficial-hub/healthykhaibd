@@ -199,7 +199,7 @@ export function KitchenHeroMedia({
       {/* Bottom-left Demo Offer pill (Warm Apricot / Terracotta) */}
       {demoOfferLabel ? (
         <div className="pointer-events-none absolute bottom-3.5 left-3.5 max-w-[calc(100%-1.75rem)]">
-          <span className="tnum inline-flex items-center truncate rounded-[6px] border border-hairline bg-apricot-soft px-3 py-1 text-xs font-semibold text-terracotta-ink sm:text-sm">
+          <span className="tnum inline-flex items-center truncate rounded-full bg-apricot-soft px-3.5 py-1.5 text-xs font-semibold text-terracotta-ink shadow-xs sm:text-sm">
             {demoOfferLabel}
           </span>
         </div>

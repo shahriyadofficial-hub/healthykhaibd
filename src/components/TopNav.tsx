@@ -1,7 +1,7 @@
 /**
- * Desktop opaque navigation bar (`TopNav`) for HealthyKhai (by Ojon).
- * Uses warm toasted-parchment / cast-iron surface separation with crisp hairline edges
- * (no frosted glass blur blocks), Bricolage Grotesque playful wordmark, and custom SVG icons.
+ * Desktop navigation bar (`TopNav`) for HealthyKhai (by Ojon).
+ * Pairs the warm Fraunces wordmark with a smooth capsule navigation pill,
+ * spring active indicator, and borderless calm utility controls.
  */
 "use client";
 
@@ -85,33 +85,31 @@ export function TopNav({
 
   return (
     <LazyMotion features={domMax} strict>
-      <header className="sticky top-0 z-40 hidden w-full border-b border-hairline bg-surface md:flex">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-6">
+      <header className="sticky top-0 z-40 hidden w-full bg-canvas/95 md:flex">
+        <div className="mx-auto flex h-[68px] w-full max-w-6xl items-center justify-between gap-4 px-6">
           <Link
             href="/"
             translate="no"
-            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center gap-2.5 rounded-[10px] px-1.5 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center gap-2.5 rounded-full px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/brand/healthykhai-symbol.png"
               alt=""
-              width={28}
-              height={28}
-              className="h-7 w-7 shrink-0 object-contain"
+              width={30}
+              height={30}
+              className="h-7.5 w-7.5 shrink-0 object-contain"
             />
-            <span className="font-phunky text-[21px] font-bold leading-none">
+            <span className="font-phunky text-[22px] font-semibold leading-none">
               <span className="text-ink">Healthy</span>
               <span className="text-emerald-badge">Khai</span>
-            </span>
-            <span className="rounded-[6px] border border-hairline bg-subtle px-2 py-0.5 text-[11px] font-medium text-ink-secondary">
-              by Ojon
             </span>
           </Link>
 
           <nav
             aria-label="Desktop primary navigation"
-            className="flex items-center gap-1 rounded-[12px] border border-hairline bg-canvas p-1"
+            style={{ boxShadow: "var(--shadow-soft)" }}
+            className="flex items-center gap-1 rounded-full bg-surface p-1"
           >
             {slots.map((slot) => {
               const active = !isRegisterOpen && isLinkActive(pathname, slot.href);
@@ -137,7 +135,7 @@ export function TopNav({
                   title={linkTitle}
                   aria-label={linkAriaLabel}
                   aria-current={active ? "page" : undefined}
-                  className={`relative inline-flex min-h-[38px] items-center justify-center rounded-[8px] px-4 text-sm transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
+                  className={`relative inline-flex min-h-[40px] items-center justify-center rounded-full px-5 text-sm transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
                     active
                       ? "font-semibold text-emerald-badge"
                       : "font-medium text-ink-secondary hover:text-ink"
@@ -147,7 +145,7 @@ export function TopNav({
                     <m.span
                       layoutId="top-nav-pill"
                       transition={SPRING_SNAPPY}
-                      className="absolute inset-0 rounded-[8px] border border-hairline bg-surface"
+                      className="absolute inset-0 rounded-full bg-mint-soft"
                     />
                   ) : null}
                   <span className="relative z-10 flex items-center gap-2">
@@ -163,7 +161,7 @@ export function TopNav({
             {streakCount > 0 ? (
               <Link
                 href="/ojon"
-                className="tnum inline-flex min-h-[40px] items-center gap-1.5 rounded-[10px] border border-hairline bg-apricot-soft px-3 py-1.5 text-xs font-semibold text-terracotta-ink"
+                className="tnum inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-apricot-soft px-3.5 py-1.5 text-xs font-semibold text-terracotta-ink transition-colors hover:opacity-90"
               >
                 <FlameIcon size={15} className="text-terracotta" />
                 <span>{streakCount}d</span>
@@ -176,13 +174,13 @@ export function TopNav({
               type="button"
               onClick={onOpenNotifications}
               aria-label="Open insights and nudges"
-              className="relative inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] border border-hairline bg-canvas text-ink transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+              className="relative inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-surface text-ink transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
             >
               <BellIcon size={18} />
               {hasUnreadNudges ? (
                 <span
                   aria-hidden="true"
-                  className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-terracotta ring-2 ring-canvas"
+                  className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-terracotta ring-2 ring-surface"
                 />
               ) : null}
             </button>

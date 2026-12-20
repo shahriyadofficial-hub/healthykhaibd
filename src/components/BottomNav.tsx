@@ -1,7 +1,7 @@
 /**
- * Opaque mobile bottom navigation dock (`Khao`, `Adda`, `My Ojon`).
- * Uses warm surface separation and crisp top hairline instead of frosted glass
- * floating bubbles, keeping focus firmly on food photography and content.
+ * Floating organic capsule bottom navigation dock (`Khao`, `Adda`, `My Ojon`).
+ * Restores the floating pill dock with smooth `layoutId` spring indicator,
+ * subtle lift shadow, and custom SVG glyphs.
  */
 "use client";
 
@@ -79,10 +79,11 @@ export function BottomNav({
 
   return (
     <LazyMotion features={domMax} strict>
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-hairline bg-surface pb-safe md:hidden">
+      <div className="pointer-events-none fixed inset-x-3 bottom-3 z-40 pb-safe md:hidden">
         <nav
           aria-label="Mobile primary navigation"
-          className="mx-auto flex h-16 max-w-md items-center justify-between gap-1.5 px-3"
+          style={{ boxShadow: "var(--shadow-dock)" }}
+          className="pointer-events-auto mx-auto flex h-16 max-w-sm items-center justify-between gap-1.5 rounded-full border border-hairline bg-surface/95 px-2"
         >
           {slots.map((slot) => {
             const active = !isRegisterOpen && isRouteActive(pathname, slot.href);
@@ -108,7 +109,7 @@ export function BottomNav({
                 title={linkTitle}
                 aria-label={linkAriaLabel}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex min-h-[44px] min-w-[44px] flex-1 flex-col items-center justify-center gap-1 rounded-[10px] px-2 py-1.5 text-[11px] transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
+                className={`relative flex min-h-[44px] min-w-[44px] flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1.5 text-[11px] transition-colors duration-150 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                   active ? "text-emerald-badge" : "text-ink-secondary hover:text-ink"
                 }`}
               >
@@ -116,21 +117,26 @@ export function BottomNav({
                   <m.span
                     layoutId="bottom-nav-jelly"
                     transition={SPRING_SNAPPY}
-                    className="absolute inset-0 rounded-[10px] border border-hairline bg-mint-soft"
+                    className="absolute inset-0 rounded-full bg-mint-soft"
                   />
                 ) : null}
 
-                <span className="relative z-10 flex items-center justify-center">
+                <m.span
+                  initial={false}
+                  animate={{ y: active ? -1.5 : 0 }}
+                  transition={SPRING_SNAPPY}
+                  className="relative z-10 flex items-center justify-center"
+                >
                   {renderGlyph(slot.id, active)}
                   {slot.id === "ojon" && streakCount > 0 ? (
                     <span
                       aria-label={`${streakCount} day streak`}
-                      className="tnum absolute -right-2.5 -top-1.5 rounded-[5px] bg-terracotta px-1 text-[9px] font-semibold leading-tight text-white"
+                      className="tnum absolute -right-2.5 -top-1.5 rounded-full bg-terracotta px-1.5 text-[9px] font-semibold leading-tight text-white"
                     >
                       {streakCount}
                     </span>
                   ) : null}
-                </span>
+                </m.span>
 
                 <span
                   className={`relative z-10 leading-none ${

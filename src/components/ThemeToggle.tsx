@@ -1,5 +1,5 @@
 /**
- * Accessible 44x44px Light/Dark mode toggle button (`ThemeToggle`) for `TopNav` and `MobileAppBar`.
+ * Accessible 44x44px Light/Dark mode toggle button (`ThemeToggle`).
  */
 "use client";
 
@@ -21,7 +21,7 @@ export function ThemeToggle({ className = "" }: ThemeToggleProps) {
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
       data-testid="theme-toggle-btn"
-      className={`inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] border border-hairline bg-canvas text-ink transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${className}`}
+      className={`inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-surface text-ink transition-colors hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${className}`}
     >
       {isDark ? (
         <SunIcon size={18} className="text-turmeric" />

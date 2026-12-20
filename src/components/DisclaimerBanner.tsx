@@ -1,16 +1,12 @@
 /**
- * Explicit Phase 1 Direct Kitchen Order disclaimer banner.
- * Enforces the zero-commission, zero-delivery, direct-payment boundary from AGENTS.md (§1.1)
- * and includes a link to HealthyKhai's product-specific `/privacy` page.
+ * Explicit Phase 1 Direct Kitchen Order disclaimer banner with soft organic shape.
  */
 import Link from "next/link";
 
 import { ShieldIcon } from "@/components/icons";
 
 export interface DisclaimerBannerProps {
-  /** Visual density: `default` for full sections/pages, `compact` inside bottom sheets. */
   variant?: "default" | "compact";
-  /** Optional extra container classes. */
   className?: string;
 }
 
@@ -23,20 +19,20 @@ export function DisclaimerBanner({
   return (
     <aside
       aria-label="Direct Kitchen Order Disclaimer"
-      className={`rounded-[14px] border border-hairline bg-apricot-soft ${
-        isCompact ? "px-3.5 py-3" : "px-4 py-4 sm:px-5"
+      className={`rounded-3xl bg-apricot-soft ${
+        isCompact ? "px-4 py-3.5" : "px-5 py-5 sm:px-6"
       } ${className}`}
     >
       <div className="flex items-start gap-3">
         <span
           aria-hidden="true"
-          className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] border border-hairline bg-surface text-terracotta"
+          className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface text-terracotta"
         >
-          <ShieldIcon size={16} />
+          <ShieldIcon size={17} />
         </span>
 
         <div className="min-w-0 flex-1">
-          <p className="font-display text-sm font-semibold text-terracotta-ink">
+          <p className="font-phunky text-sm font-semibold text-terracotta-ink">
             Direct Kitchen Order · ৳0 Commission
           </p>
           <p

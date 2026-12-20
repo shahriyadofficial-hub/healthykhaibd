@@ -1,7 +1,5 @@
 /**
- * Reusable opaque drag-to-dismiss mobile bottom sheet and centered desktop modal.
- * Keeps the `GlassSheet` export name for backward compatibility across modules while
- * replacing frosted blur blocks with crisp, warm solid surfaces and hairline borders.
+ * Soft organic drag-to-dismiss mobile bottom sheet and centered desktop modal.
  */
 "use client";
 
@@ -26,27 +24,21 @@ import { CloseIcon } from "@/components/icons";
 import { BACKDROP_FADE, EASE_OUT_APPLE, SPRING_SHEET } from "@/lib/motion";
 
 const SHEET_PANEL_VARIANTS = {
-  hidden: { opacity: 0, y: 36 },
+  hidden: { opacity: 0, y: 40 },
   visible: { opacity: 1, y: 0, transition: SPRING_SHEET },
   exit: {
     opacity: 0,
-    y: 30,
-    transition: { duration: 0.16, ease: EASE_OUT_APPLE },
+    y: 34,
+    transition: { duration: 0.18, ease: EASE_OUT_APPLE },
   },
 };
 
 export interface GlassSheetProps {
-  /** Controls whether the sheet/modal is mounted and visible. */
   isOpen: boolean;
-  /** Called when the user presses Escape, taps the backdrop, clicks close, or drags past threshold. */
   onClose: () => void;
-  /** Visible dialog heading linked via aria-labelledby. */
   title: string;
-  /** Optional supporting copy linked via aria-describedby. */
   description?: string;
-  /** Inner sheet body content. */
   children: ReactNode;
-  /** Optional Tailwind max-width override for desktop presentation (defaults to max-w-lg). */
   maxWidthClassName?: string;
 }
 
@@ -134,12 +126,11 @@ export function GlassSheet({
             exit="exit"
             className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-6"
           >
-            {/* Plain dark scrim (no blur smear) */}
             <m.div
               variants={BACKDROP_FADE}
               onClick={onClose}
               aria-hidden="true"
-              className="fixed inset-0 bg-[#141210]/60 dark:bg-black/75"
+              className="fixed inset-0 bg-[#121513]/55 dark:bg-black/70"
             />
 
             <m.section
@@ -155,14 +146,15 @@ export function GlassSheet({
               dragElastic={{ top: 0.04, bottom: 0.55 }}
               dragSnapToOrigin
               onDragEnd={handleDragEnd}
-              className={`relative z-10 flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[20px] border border-hairline bg-[var(--bg-sheet)] overscroll-contain md:rounded-[20px] ${maxWidthClassName}`}
+              style={{ boxShadow: "var(--shadow-dock)" }}
+              className={`relative z-10 flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[28px] bg-[var(--bg-sheet)] overscroll-contain md:rounded-[28px] ${maxWidthClassName}`}
             >
               <div
                 onPointerDown={(event) => dragControls.start(event)}
                 className="flex min-h-[44px] w-full shrink-0 cursor-grab touch-none items-center justify-center pt-2 active:cursor-grabbing md:hidden"
                 aria-hidden="true"
               >
-                <span className="h-1 w-10 rounded-full bg-ink/25" />
+                <span className="h-1.5 w-11 rounded-full bg-ink/18" />
               </div>
 
               <div
@@ -172,7 +164,7 @@ export function GlassSheet({
                 <div className="min-w-0 flex-1">
                   <h2
                     id={titleId}
-                    className="font-display text-xl font-semibold tracking-tight text-ink text-balance"
+                    className="font-phunky text-xl font-semibold text-ink text-balance"
                   >
                     {title}
                   </h2>
@@ -191,7 +183,7 @@ export function GlassSheet({
                   type="button"
                   onClick={onClose}
                   aria-label="Close sheet"
-                  className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[10px] border border-hairline bg-canvas text-ink-secondary transition-colors duration-150 hover:bg-subtle hover:text-ink touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                  className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full bg-canvas text-ink-secondary transition-colors duration-150 hover:bg-subtle hover:text-ink touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
                 >
                   <CloseIcon size={18} />
                 </button>
