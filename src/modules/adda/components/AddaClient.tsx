@@ -18,7 +18,6 @@ import {
   HeartHandshake,
   RefreshCw,
   Send,
-  ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   Target,
@@ -725,8 +724,8 @@ export function AddaClient() {
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
-      {/* ================= TOP BAR WITH `FIND HEALTHBUDDY` CORNER CTA ================= */}
-      <header className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[26px] border border-hairline bg-surface p-4 shadow-[0_6px_22px_rgba(17,24,21,0.04)] sm:px-5">
+      {/* ================= OPEN HEADER ================= */}
+      <header className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4">
         <div className="min-w-0">
           <div className="flex items-center gap-2.5">
             <h1 className="font-phunky text-3xl font-semibold text-ink">
@@ -734,11 +733,11 @@ export function AddaClient() {
             </h1>
             <span className="inline-flex items-center gap-1 rounded-full bg-mint-soft px-2.5 py-0.5 text-[11px] font-semibold text-emerald-badge">
               <EyeOff className="h-3 w-3" aria-hidden="true" />
-              <span>No History</span>
+              <span>Private</span>
             </span>
           </div>
           <p className="mt-0.5 text-xs text-ink-secondary sm:text-sm">
-            Zero-login Dhaka chat · health, food &amp; fitness strangers
+            Anonymous chat with Dhaka locals who care about eating well
           </p>
         </div>
 
@@ -750,7 +749,7 @@ export function AddaClient() {
           data-testid="adda-find-buddy-btn"
           className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-emerald-brand px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand sm:text-sm"
         >
-          <span>Find HealthBuddy</span>
+          <span>Find a buddy</span>
         </m.button>
       </header>
 
@@ -766,20 +765,13 @@ export function AddaClient() {
             className="py-6 sm:py-10"
           >
             <div className="mx-auto max-w-xl text-center">
-              <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-badge">
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                <span>No Login · No Chat History · Ephemeral Match</span>
-              </p>
-
-              <h2 className="font-phunky mt-4 text-[28px] font-semibold leading-tight text-ink sm:text-[36px]">
-                Talk food, protein &amp; Dhaka life with someone on your wavelength.
+              <h2 className="font-phunky text-[28px] font-semibold leading-tight text-ink sm:text-[36px]">
+                Chat with someone in Dhaka who gets the healthy grind
               </h2>
 
               <p className="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
-                Answer just a question or two to unlock your{" "}
-                <strong className="font-semibold text-ink">Health Profile % Match</strong>. Chat as long as
-                you want, become Buddies, and share goals only when{" "}
-                <strong className="font-semibold text-ink">both</strong> agree.
+                Pick a couple of quick answers to see how closely you match.
+                Nothing is saved when you leave the room.
               </p>
 
               <div className="mx-auto mt-7 max-w-md border-t border-hairline pt-5 text-left">
@@ -796,7 +788,7 @@ export function AddaClient() {
                   />
                 </div>
                 <p className="mt-2 text-xs text-ink-muted">
-                  Live ephemeral room powered by Realtime Presence. Zero messages saved.
+                  Messages disappear when you close this chat.
                 </p>
               </div>
 
