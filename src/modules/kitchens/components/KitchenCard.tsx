@@ -198,10 +198,10 @@ export function KitchenCard({
         y: { duration: 0.32, ease: EASE_OUT_APPLE, delay: staggerDelay },
       }}
       data-testid={`kitchen-card-${kitchen.slug}`}
-      className="card-organic group flex h-full flex-col overflow-hidden rounded-3xl transition-transform duration-200 hover:-translate-y-0.5"
+      className="group flex h-full flex-col transition-transform duration-200 hover:-translate-y-0.5"
     >
-      {/* Top 16:10 food photography container — fixed aspect prevents CLS on Dhaka 4G */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-subtle">
+      {/* Top 16:10 food photography container — open-canvas Swiggy/Zomato style */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-subtle">
         {showImage && imageSrc ? (
           // Standard img handles both local SVG placeholders and remote Supabase/Cloudinary WebP cleanly.
           // eslint-disable-next-line @next/next/no-img-element
@@ -217,57 +217,58 @@ export function KitchenCard({
           <EditorialMealPlaceholder kitchenName={kitchen.name} />
         )}
 
-        {/* Top-left verification badge */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/65 to-transparent"
+        />
+
+        {/* Top-left subtle verification label */}
         <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
           {isVerifiedPartner ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface/95 px-3 py-1 text-xs font-semibold text-emerald-badge shadow-xs">
+            <span className="inline-flex items-center gap-1 rounded-full bg-surface/95 px-2.5 py-1 text-[11px] font-semibold text-emerald-badge shadow-xs">
               <ShieldCheck
                 className="h-3.5 w-3.5 text-emerald-brand"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
-              <span>Verified Partner</span>
+              <span>Verified</span>
             </span>
           ) : isTasted ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface/95 px-3 py-1 text-xs font-semibold text-emerald-badge shadow-xs">
+            <span className="inline-flex items-center gap-1 rounded-full bg-surface/95 px-2.5 py-1 text-[11px] font-semibold text-emerald-badge shadow-xs">
               <BadgeCheck
                 className="h-3.5 w-3.5 text-emerald-brand"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
-              <span>Kitchen Checked</span>
+              <span>Checked</span>
             </span>
-          ) : (
-            <span className="inline-flex items-center rounded-full bg-surface/95 px-3 py-1 text-xs font-semibold text-ink shadow-xs">
-              Dhaka Home Kitchen
-            </span>
-          )}
+          ) : null}
         </div>
 
-        {/* Bottom-left Demo Offer badge */}
+        {/* Bottom-left Demo Offer overlay on photo scrim */}
         {hasDemoOffer && demoLabel ? (
-          <div className="pointer-events-none absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)]">
-            <span className="tnum inline-flex items-center truncate rounded-full bg-apricot-soft px-3 py-1 text-xs font-semibold text-terracotta-ink shadow-xs">
+          <div className="pointer-events-none absolute bottom-2.5 left-3 max-w-[calc(100%-1.5rem)]">
+            <span className="tnum inline-flex items-center truncate text-xs font-bold text-white">
               {demoLabel}
             </span>
           </div>
         ) : null}
       </div>
 
-      {/* Editorial card body */}
-      <div className="flex flex-1 flex-col p-5">
+      {/* Naked open-canvas body directly below photo */}
+      <div className="flex flex-1 flex-col px-0.5 pt-3">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-lg font-bold leading-snug tracking-tight text-ink">
+          <h3 className="font-phunky text-lg font-semibold leading-snug text-ink group-hover:text-emerald-badge">
             {kitchen.name}
           </h3>
 
           {kitchen.review_count > 0 ? (
             <span
-              className="tnum inline-flex shrink-0 items-center gap-1 rounded-full bg-subtle px-2.5 py-1 text-xs font-bold text-ink"
+              className="tnum inline-flex shrink-0 items-center gap-1 rounded-full bg-mint-soft px-2 py-0.5 text-xs font-semibold text-emerald-badge"
               aria-label={`Rated ${kitchen.avg_rating.toFixed(1)} out of 5 from ${kitchen.review_count} reviews`}
             >
               <Star
-                className="h-3.5 w-3.5 fill-turmeric text-turmeric"
+                className="h-3 w-3 fill-emerald-brand text-emerald-brand"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />

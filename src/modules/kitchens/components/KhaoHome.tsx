@@ -1,8 +1,8 @@
 /**
- * Kitchens-first `Khao` discovery home feed (`KhaoHome`).
- * Defaults to active home kitchens with their real orderable meals listed directly
- * below each kitchen card (Foodpanda/Foodie clarity). Switching to `All Dishes`
- * shows only real orderable kitchen dishes with an honest empty state.
+ * Open-canvas `Khao` discovery home feed inspired by Swiggy, Zomato, and Foodpanda BD.
+ * Eliminates nested wireframe card boxes: sections sit directly on the open canvas with
+ * generous whitespace, borderless circular "What's on your mind?" craving thumbnails,
+ * a horizontal swipeable dish shelf, and flat kitchen rows with inline swipeable plates.
  */
 "use client";
 
@@ -28,7 +28,6 @@ export interface KhaoHomeProps {
   readonly initialDishes: readonly PublicDishDTO[];
   readonly initialKitchens: readonly PublicKitchenDTO[];
   readonly areas: readonly PublicAreaDTO[];
-  /** Optional `AskOjonBar` slot mounted above the cravings rail (wired in T-29). */
   readonly askBarSlot?: ReactNode;
 }
 
@@ -81,7 +80,7 @@ const VERIFICATION_LABELS: Record<PublicKitchenDTO["verification_tier"], string>
   listed: "Listed",
 };
 
-const INLINE_MEAL_LIMIT = 4;
+const INLINE_MEAL_LIMIT = 8;
 
 export function KhaoHome({
   initialDishes,
@@ -109,7 +108,6 @@ export function KhaoHome({
         ? activeAreaMeta.nameEn
         : "All Dhaka";
 
-  // Pre-group real orderable dishes by parent kitchen_id for O(1) lookup in Kitchens view.
   const dishesByKitchenId = useMemo(() => {
     const grouped = new Map<string, PublicDishDTO[]>();
     for (const dish of initialDishes) {
@@ -185,25 +183,29 @@ export function KhaoHome({
   const hasActiveFilter =
     craving !== "all" || profile.areaSlug !== DEFAULT_AREA_SLUG;
 
+  const spotlightDishes = filteredDishes.slice(0, 8);
+
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 pt-4 sm:px-6 sm:pt-6">
-      {/* Compact Header + Desktop Area Selector + AskOjon Slot */}
+    <div className="mx-auto w-full max-w-6xl px-4 pt-3 sm:px-6 sm:pt-6">
+      {/* Open-canvas greeting + desktop area selector */}
       <div className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="font-phunky text-[28px] font-semibold leading-tight text-ink sm:text-[36px]">
-              Fresh Homemade Plates
+            <h1 className="font-phunky text-[28px] font-semibold leading-tight text-ink sm:text-[38px]">
+              What&rsquo;s cooking in {activeAreaName}?
             </h1>
             <p className="mt-1 bangla-safe text-xs text-ink-secondary sm:text-sm">
-              {activeAreaName} · tuned for{" "}
-              <span className="tnum font-semibold text-emerald-badge">
-                {targets.kcalTarget} kcal / {targets.proteinTargetG}g protein
-              </span>
-              . Direct kitchen order, ৳0 commission.
+              Tuned for{" "}
+              <Link
+                href="/ojon"
+                className="tnum font-semibold text-emerald-badge underline decoration-emerald-brand/30 underline-offset-2 hover:decoration-emerald-brand"
+              >
+                {targets.kcalTarget} kcal · {targets.proteinTargetG}g protein
+              </Link>
+              {" · "}direct kitchen order, ৳0 commission.
             </p>
           </div>
 
-          {/* Desktop neighborhood quick selector (Mobile uses MobileAppBar chip) */}
           <div className="hidden items-center gap-2 md:flex">
             <label htmlFor="khao-desktop-area" className="sr-only">
               Dhaka neighborhood
@@ -218,7 +220,7 @@ export function KhaoHome({
                 data-testid="khao-desktop-area-select"
                 value={profile.areaSlug}
                 onChange={(e) => setAreaSlug(e.target.value)}
-                className="min-h-[44px] rounded-full bg-surface pl-10 pr-8 text-xs font-semibold text-ink shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                className="min-h-[44px] rounded-full bg-surface pl-10 pr-8 text-xs font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
                 <option value="all">All Dhaka</option>
                 {DHAKA_AREAS.map((area) => (
@@ -231,50 +233,131 @@ export function KhaoHome({
           </div>
         </div>
 
-        {askBarSlot ? <div>{askBarSlot}</div> : null}
+        {askBarSlot ? <div className="mt-1">{askBarSlot}</div> : null}
       </div>
 
-      {/* Cravings Photo Chips Rail (>= 44px touch targets) */}
-      <div
-        role="group"
-        aria-label="Filter dishes by dietary craving"
-        className="mt-5 flex gap-2.5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {CRAVING_CHIPS.map((chip) => {
-          const active = craving === chip.id;
-          return (
+      {/* Swiggy-style circular "What's on your mind?" craving rail (zero box borders) */}
+      <section aria-label="Filter dishes by dietary craving" className="mt-6">
+        <div
+          role="group"
+          aria-label="Dietary cravings"
+          className="flex gap-5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-7"
+        >
+          {CRAVING_CHIPS.map((chip) => {
+            const active = craving === chip.id;
+            return (
+              <button
+                key={chip.id}
+                type="button"
+                onClick={() => setCraving(chip.id)}
+                aria-pressed={active}
+                data-testid={`craving-chip-${chip.id}`}
+                className="group flex shrink-0 flex-col items-center gap-2 focus-visible:outline-none"
+              >
+                <span
+                  className={`relative block h-[72px] w-[72px] overflow-hidden rounded-full bg-subtle transition-transform duration-200 group-active:scale-95 sm:h-[84px] sm:w-[84px] ${
+                    active
+                      ? "ring-2 ring-emerald-brand ring-offset-2 ring-offset-canvas"
+                      : ""
+                  }`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={chip.thumbUrl}
+                    alt=""
+                    width={96}
+                    height={96}
+                    className="h-full w-full object-cover"
+                  />
+                </span>
+                <span
+                  className={`text-xs transition-colors sm:text-[13px] ${
+                    active
+                      ? "font-semibold text-emerald-badge"
+                      : "font-medium text-ink-secondary group-hover:text-ink"
+                  }`}
+                >
+                  {chip.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Open-canvas horizontal swipeable dish spotlight (Foodpanda / Swiggy flow) */}
+      {viewMode === "kitchens" && spotlightDishes.length > 0 ? (
+        <section
+          aria-label="Popular plates near you"
+          className="mt-7"
+        >
+          <div className="mb-3.5 flex items-baseline justify-between gap-3">
+            <h2 className="font-phunky text-xl font-semibold text-ink sm:text-2xl">
+              Top plates right now
+            </h2>
             <button
-              key={chip.id}
               type="button"
-              onClick={() => setCraving(chip.id)}
-              aria-pressed={active}
-              data-testid={`craving-chip-${chip.id}`}
-              className={`inline-flex min-h-[48px] shrink-0 items-center gap-2.5 rounded-full p-1.5 pr-4 text-xs font-semibold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand ${
-                active
-                  ? "bg-emerald-brand text-white"
-                  : "bg-surface text-ink hover:bg-subtle"
-              }`}
+              onClick={() => setViewMode("dishes")}
+              className="text-xs font-semibold text-emerald-badge hover:underline"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={chip.thumbUrl}
-                alt=""
-                width={36}
-                height={36}
-                className="h-9 w-9 shrink-0 rounded-full object-cover"
-              />
-              <span>{chip.label}</span>
+              See all
             </button>
-          );
-        })}
-      </div>
+          </div>
 
-      {/* Segmented Control: Kitchens (default) | All Dishes */}
-      <div className="mt-4 flex items-center justify-between gap-3">
+          <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {spotlightDishes.map((dish, idx) => (
+              <Link
+                key={`spot-${dish.id}`}
+                href={`/kitchen/${dish.kitchen_slug}#menu-${dish.id}`}
+                prefetch={false}
+                className="group w-[200px] shrink-0 snap-start sm:w-[228px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-subtle">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={dish.resolved_image_url}
+                    alt={dish.name}
+                    width={456}
+                    height={342}
+                    loading={idx < 3 ? "eager" : "lazy"}
+                    className="h-full w-full object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/65 to-transparent"
+                  />
+                  <span className="tnum absolute bottom-2 left-3 text-sm font-bold text-white">
+                    ৳{dish.price_bdt}
+                  </span>
+                  {dish.calories_est !== null ? (
+                    <span className="tnum absolute bottom-2 right-3 text-[11px] font-medium text-white/95">
+                      {dish.calories_est} kcal
+                    </span>
+                  ) : null}
+                </div>
+
+                {/* Naked typography directly on open canvas — zero nested card box */}
+                <div className="mt-2.5 px-0.5">
+                  <h3 className="line-clamp-1 font-display text-[15px] font-semibold text-ink group-hover:text-emerald-badge">
+                    {dish.name}
+                  </h3>
+                  <p className="mt-0.5 truncate text-xs text-ink-secondary">
+                    {dish.kitchen_name}
+                    {dish.protein_g_est !== null ? ` · ${dish.protein_g_est}g P` : ""}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {/* Minimal underline view tabs (Swiggy/Zomato style, not bulky segmented pills) */}
+      <div className="mt-8 flex items-center justify-between gap-4 border-b border-hairline">
         <div
           role="tablist"
           aria-label="Khao view mode"
-          className="inline-flex rounded-full bg-subtle p-1"
+          className="flex items-center gap-6"
         >
           <button
             type="button"
@@ -282,14 +365,20 @@ export function KhaoHome({
             aria-selected={viewMode === "kitchens"}
             data-testid="khao-tab-kitchens"
             onClick={() => setViewMode("kitchens")}
-            className={`inline-flex min-h-[40px] min-w-[106px] items-center justify-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand sm:text-sm ${
+            className={`relative inline-flex min-h-[44px] items-center gap-2 pb-2 text-sm font-semibold transition-colors touch-manipulation focus-visible:outline-none ${
               viewMode === "kitchens"
-                ? "bg-surface text-emerald-badge shadow-xs"
-                : "text-ink-secondary hover:text-ink"
+                ? "text-emerald-badge"
+                : "text-ink-muted hover:text-ink"
             }`}
           >
-            <Store className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Kitchens</span>
+            <Store className="h-4 w-4" aria-hidden="true" />
+            <span>Home Kitchens</span>
+            {viewMode === "kitchens" ? (
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-full bg-emerald-brand"
+              />
+            ) : null}
           </button>
 
           <button
@@ -298,53 +387,59 @@ export function KhaoHome({
             aria-selected={viewMode === "dishes"}
             data-testid="khao-tab-dishes"
             onClick={() => setViewMode("dishes")}
-            className={`inline-flex min-h-[40px] min-w-[106px] items-center justify-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand sm:text-sm ${
+            className={`relative inline-flex min-h-[44px] items-center gap-2 pb-2 text-sm font-semibold transition-colors touch-manipulation focus-visible:outline-none ${
               viewMode === "dishes"
-                ? "bg-surface text-emerald-badge shadow-xs"
-                : "text-ink-secondary hover:text-ink"
+                ? "text-emerald-badge"
+                : "text-ink-muted hover:text-ink"
             }`}
           >
-            <Utensils className="h-3.5 w-3.5" aria-hidden="true" />
+            <Utensils className="h-4 w-4" aria-hidden="true" />
             <span>All Dishes</span>
+            {viewMode === "dishes" ? (
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-full bg-emerald-brand"
+              />
+            ) : null}
           </button>
         </div>
 
         <Link
           href="/ojon"
-          className="tnum inline-flex min-h-[44px] items-center rounded-full bg-surface px-4 py-2 text-xs font-semibold text-ink-secondary transition-colors hover:text-ink"
+          className="tnum hidden text-xs font-medium text-ink-secondary hover:text-ink sm:inline"
         >
           {profile.weightKg} kg · {targets.goalMeta.shortLabel}
         </Link>
       </div>
 
-      {/* View A (Default): Kitchens-first feed with each kitchen's real meals below */}
+      {/* View A: Open-canvas Kitchen Rows separated by whitespace + soft horizontal hairline */}
       {viewMode === "kitchens" ? (
         <section
           aria-label="Home Kitchens and Meals"
           data-testid="khao-kitchens-feed"
-          className="mt-5 flex flex-col gap-5"
+          className="mt-2 divide-y divide-hairline"
         >
           {kitchenFeed.length > 0 ? (
             kitchenFeed.map(({ kitchen, previewMeals, totalMeals }, kitchenIdx) => (
               <article
                 key={kitchen.id}
                 data-testid={`kitchen-feed-card-${kitchen.slug}`}
-                className="card-organic overflow-hidden rounded-3xl"
+                className="py-6 sm:py-7"
               >
-                {/* Kitchen Header Row */}
+                {/* Flat Kitchen Header Row (no card box wrapping it) */}
                 <Link
                   href={`/kitchen/${kitchen.slug}`}
                   prefetch={false}
-                  className="group flex items-center gap-3.5 p-4 transition-colors hover:bg-subtle/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-brand sm:p-5"
+                  className="group flex items-center gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
                 >
-                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-subtle sm:h-[72px] sm:w-[72px]">
+                  <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-subtle sm:h-16 sm:w-16">
                     {kitchen.hero_image_url ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img
                         src={kitchen.hero_image_url}
                         alt={kitchen.name}
-                        width={144}
-                        height={144}
+                        width={128}
+                        height={128}
                         loading={kitchenIdx < 2 ? "eager" : "lazy"}
                         className="h-full w-full object-cover"
                       />
@@ -357,103 +452,99 @@ export function KhaoHome({
 
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="font-phunky truncate text-lg font-semibold text-ink sm:text-xl">
+                      <h2 className="font-phunky truncate text-lg font-semibold text-ink group-hover:text-emerald-badge sm:text-xl">
                         {kitchen.name}
                       </h2>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-mint-soft px-2.5 py-0.5 text-[11px] font-semibold text-emerald-badge">
-                        <BadgeCheck className="h-3 w-3" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-badge">
+                        <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{VERIFICATION_LABELS[kitchen.verification_tier]}</span>
                       </span>
                     </div>
 
-                    {kitchen.tagline ? (
-                      <p className="mt-0.5 line-clamp-1 bangla-safe text-xs text-ink-secondary sm:text-sm">
-                        {kitchen.tagline}
-                      </p>
-                    ) : null}
-
-                    <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-ink-muted">
-                      <span className="tnum inline-flex items-center gap-1 text-ink">
+                    <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-ink-secondary sm:text-[13px]">
+                      <span className="tnum inline-flex items-center gap-1 font-semibold text-ink">
                         <Star
-                          className="h-3.5 w-3.5 fill-amber-400 text-amber-400"
+                          className="h-3.5 w-3.5 fill-emerald-brand text-emerald-brand"
                           aria-hidden="true"
                         />
                         {kitchen.review_count > 0
                           ? `${kitchen.avg_rating.toFixed(1)} (${kitchen.review_count})`
-                          : "New kitchen"}
+                          : "New"}
                       </span>
+                      <span aria-hidden="true">·</span>
                       <span className="tnum">From ৳{kitchen.min_meal_price}</span>
                       {kitchen.demo_price !== null ? (
-                        <span className="tnum rounded-full bg-apricot-soft px-2.5 py-0.5 text-[11px] font-semibold text-terracotta-ink">
-                          Trial ৳{kitchen.demo_price}
-                        </span>
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="tnum font-semibold text-terracotta-ink">
+                            Trial ৳{kitchen.demo_price}
+                          </span>
+                        </>
                       ) : null}
                     </div>
                   </div>
 
-                  <span className="inline-flex min-h-[42px] shrink-0 items-center gap-1 rounded-full bg-canvas px-4 text-xs font-semibold text-ink transition-colors group-hover:bg-mint-soft group-hover:text-emerald-badge">
-                    <span className="hidden sm:inline">View menu</span>
+                  <span className="inline-flex shrink-0 items-center gap-0.5 text-xs font-semibold text-emerald-badge">
+                    <span className="hidden sm:inline">Menu</span>
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </Link>
 
-                {/* Inline Real Orderable Meals */}
+                {/* Naked horizontal swipeable dish shelf directly under kitchen header */}
                 {previewMeals.length > 0 ? (
-                  <div className="px-4 pb-5 pt-1 sm:px-5">
-                    <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-2 md:grid-cols-4">
+                  <div className="mt-4">
+                    <div className="flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                       {previewMeals.map((dish, dishIdx) => (
                         <Link
                           key={dish.id}
                           href={`/kitchen/${dish.kitchen_slug}#menu-${dish.id}`}
                           prefetch={false}
                           data-testid={`dish-card-${dish.kitchen_slug}`}
-                          className="group flex flex-col overflow-hidden rounded-2xl bg-canvas transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                          className="group w-[176px] shrink-0 snap-start sm:w-[210px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
                         >
-                          <div className="relative aspect-[4/3] w-full overflow-hidden bg-subtle">
+                          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-subtle">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               src={dish.resolved_image_url}
                               alt={dish.name}
-                              width={480}
-                              height={360}
+                              width={420}
+                              height={315}
                               loading={kitchenIdx === 0 && dishIdx < 2 ? "eager" : "lazy"}
                               className="h-full w-full object-cover"
                             />
-                            {dish.calories_est !== null ? (
-                              <span className="tnum absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-surface/95 px-2.5 py-0.5 text-[10px] font-semibold text-ink shadow-xs">
-                                <Flame
-                                  className="h-3 w-3 text-terracotta"
-                                  aria-hidden="true"
-                                />
-                                <span>{dish.calories_est} kcal</span>
-                              </span>
-                            ) : null}
-
-                            <span className="tnum absolute bottom-2 right-2 rounded-full bg-ink/90 px-2.5 py-0.5 text-xs font-semibold text-canvas">
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/65 to-transparent"
+                            />
+                            <span className="tnum absolute bottom-2 left-2.5 text-xs font-bold text-white sm:text-sm">
                               ৳{dish.price_bdt}
                             </span>
+                            {dish.calories_est !== null ? (
+                              <span className="tnum absolute bottom-2 right-2.5 inline-flex items-center gap-0.5 text-[10px] font-medium text-white/95">
+                                <Flame className="h-2.5 w-2.5" aria-hidden="true" />
+                                {dish.calories_est}
+                              </span>
+                            ) : null}
                           </div>
 
-                          <div className="flex flex-1 flex-col justify-between gap-1 p-3">
-                            <h3 className="line-clamp-2 font-display text-[13px] font-semibold leading-snug text-ink sm:text-sm">
-                              {dish.name}
-                            </h3>
-                            <p className="tnum text-[11px] font-medium text-ink-muted">
-                              {dish.protein_g_est !== null
-                                ? `${dish.protein_g_est}g protein · Direct`
-                                : "Direct order"}
-                            </p>
-                          </div>
+                          <h3 className="mt-2 line-clamp-1 font-display text-sm font-semibold text-ink group-hover:text-emerald-badge">
+                            {dish.name}
+                          </h3>
+                          <p className="tnum mt-0.5 text-[11px] text-ink-muted">
+                            {dish.protein_g_est !== null
+                              ? `${dish.protein_g_est}g protein`
+                              : "Direct order"}
+                          </p>
                         </Link>
                       ))}
                     </div>
 
                     {totalMeals > INLINE_MEAL_LIMIT ? (
-                      <div className="mt-3 flex justify-end">
+                      <div className="mt-2 flex justify-end">
                         <Link
                           href={`/kitchen/${kitchen.slug}`}
                           prefetch={false}
-                          className="inline-flex min-h-[44px] items-center gap-1 px-2 text-xs font-bold text-emerald-badge hover:underline"
+                          className="inline-flex min-h-[36px] items-center gap-1 text-xs font-semibold text-emerald-badge hover:underline"
                         >
                           <span>See all {totalMeals} dishes</span>
                           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -462,16 +553,16 @@ export function KhaoHome({
                     ) : null}
                   </div>
                 ) : (
-                  <div className="border-t border-hairline px-4 py-3 text-xs text-ink-muted sm:px-5">
+                  <p className="mt-3 text-xs text-ink-muted">
                     Menu items are being updated. Open this kitchen to check today&rsquo;s plates directly.
-                  </div>
+                  </p>
                 )}
               </article>
             ))
           ) : (
-            <div className="rounded-[24px] border border-hairline bg-surface p-8 text-center">
+            <div className="py-12 text-center">
               <Store className="mx-auto h-8 w-8 text-ink-muted" aria-hidden="true" />
-              <h2 className="mt-3 font-display text-lg font-extrabold text-ink">
+              <h2 className="font-phunky mt-3 text-xl font-semibold text-ink">
                 No active kitchens match right now
               </h2>
               <p className="mt-1.5 text-sm text-ink-secondary">
@@ -479,7 +570,7 @@ export function KhaoHome({
                   ? "Try clearing your filter or switching to All Dhaka to see available home kitchens."
                   : "Home kitchens are being verified and added soon."}
               </p>
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
                 {hasActiveFilter ? (
                   <button
                     type="button"
@@ -487,14 +578,14 @@ export function KhaoHome({
                       setCraving("all");
                       setAreaSlug(DEFAULT_AREA_SLUG);
                     }}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-5 text-xs font-bold text-white transition-colors hover:bg-emerald-deep"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-6 text-xs font-semibold text-white transition-colors hover:bg-emerald-deep"
                   >
                     Show all Dhaka kitchens
                   </button>
                 ) : null}
                 <Link
                   href="/list-your-kitchen"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-hairline bg-canvas px-5 text-xs font-bold text-ink transition-colors hover:bg-subtle"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-subtle px-6 text-xs font-semibold text-ink transition-colors hover:bg-surface"
                 >
                   List your kitchen
                 </Link>
@@ -503,58 +594,54 @@ export function KhaoHome({
           )}
         </section>
       ) : (
-        /* View B: All real orderable kitchen dishes (zero filler cards) */
+        /* View B: Open-canvas Dish Grid (Zomato / Swiggy borderless photo + naked caption) */
         <section
           aria-label="All Orderable Homemade Dishes"
           data-testid="khao-dishes-grid"
-          className="mt-5"
+          className="mt-6"
         >
           {filteredDishes.length > 0 ? (
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-x-3.5 gap-y-6 sm:gap-x-5 sm:gap-y-7 lg:grid-cols-4">
               {filteredDishes.map((dish, idx) => (
                 <Link
                   key={dish.id}
                   href={`/kitchen/${dish.kitchen_slug}#menu-${dish.id}`}
                   prefetch={false}
                   data-testid={`dish-card-${dish.kitchen_slug}`}
-                  className="card-organic group flex flex-col overflow-hidden rounded-3xl transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                  className="group flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
                 >
-                  <div className="relative aspect-square w-full overflow-hidden bg-subtle">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-subtle">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={dish.resolved_image_url}
                       alt={dish.name}
                       width={540}
-                      height={540}
+                      height={405}
                       loading={idx < 4 ? "eager" : "lazy"}
                       className="h-full w-full object-cover"
                     />
-                    {dish.calories_est !== null ? (
-                      <span className="tnum absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-surface/95 px-2.5 py-1 text-[11px] font-semibold text-ink shadow-xs">
-                        <Flame
-                          className="h-3 w-3 text-terracotta"
-                          aria-hidden="true"
-                        />
-                        <span>{dish.calories_est} kcal</span>
-                      </span>
-                    ) : null}
-
-                    <span className="tnum absolute bottom-2.5 right-2.5 rounded-full bg-ink/90 px-3 py-1 text-xs font-semibold text-canvas">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/65 to-transparent"
+                    />
+                    <span className="tnum absolute bottom-2 left-3 text-sm font-bold text-white">
                       ৳{dish.price_bdt}
                     </span>
+                    {dish.calories_est !== null ? (
+                      <span className="tnum absolute bottom-2 right-3 text-[11px] font-medium text-white/95">
+                        {dish.calories_est} kcal
+                      </span>
+                    ) : null}
                   </div>
 
-                  <div className="flex flex-1 flex-col justify-between gap-1.5 p-3.5">
-                    <div>
-                      <h2 className="line-clamp-2 font-display text-sm font-semibold leading-snug text-ink">
-                        {dish.name}
-                      </h2>
-                      <p className="mt-0.5 truncate text-[11px] font-medium text-emerald-badge">
-                        {dish.kitchen_name}
-                      </p>
-                    </div>
-
-                    <p className="tnum text-[11px] font-medium text-ink-muted">
+                  <div className="mt-2.5 px-0.5">
+                    <h2 className="line-clamp-1 font-display text-[15px] font-semibold leading-snug text-ink group-hover:text-emerald-badge">
+                      {dish.name}
+                    </h2>
+                    <p className="mt-0.5 truncate text-xs font-medium text-emerald-badge">
+                      {dish.kitchen_name}
+                    </p>
+                    <p className="tnum mt-0.5 text-[11px] text-ink-muted">
                       {dish.protein_g_est !== null
                         ? `${dish.protein_g_est}g protein · Direct`
                         : "Direct order"}
@@ -564,9 +651,9 @@ export function KhaoHome({
               ))}
             </div>
           ) : (
-            <div className="rounded-[24px] border border-hairline bg-surface p-8 text-center">
+            <div className="py-12 text-center">
               <Utensils className="mx-auto h-8 w-8 text-ink-muted" aria-hidden="true" />
-              <h2 className="mt-3 font-display text-lg font-extrabold text-ink">
+              <h2 className="font-phunky mt-3 text-xl font-semibold text-ink">
                 No dishes match this filter
               </h2>
               <p className="mt-1.5 text-sm text-ink-secondary">
@@ -574,7 +661,7 @@ export function KhaoHome({
                   ? "No active kitchen dishes match your current area or dietary choice. Reset filters to browse all available plates."
                   : "No orderable dishes are listed right now. Check back soon or browse our active kitchens."}
               </p>
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
                 {hasActiveFilter ? (
                   <button
                     type="button"
@@ -582,7 +669,7 @@ export function KhaoHome({
                       setCraving("all");
                       setAreaSlug(DEFAULT_AREA_SLUG);
                     }}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-5 text-xs font-bold text-white transition-colors hover:bg-emerald-deep"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-6 text-xs font-semibold text-white transition-colors hover:bg-emerald-deep"
                   >
                     Clear filters
                   </button>
@@ -590,7 +677,7 @@ export function KhaoHome({
                 <button
                   type="button"
                   onClick={() => setViewMode("kitchens")}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-hairline bg-canvas px-5 text-xs font-bold text-ink transition-colors hover:bg-subtle"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-subtle px-6 text-xs font-semibold text-ink transition-colors hover:bg-surface"
                 >
                   Browse kitchens
                 </button>
