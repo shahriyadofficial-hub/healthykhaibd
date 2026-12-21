@@ -268,7 +268,7 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
   const serializedJsonLd = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 
   return (
-    <main id="main-content" className="min-h-dvh bg-canvas">
+    <main id="main-content" className="min-h-dvh">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializedJsonLd }}
@@ -435,7 +435,7 @@ export default async function DhakaAreaPage({ params }: DhakaAreaPageProps) {
 
                   {pricing.tastedCount > 0 ? (
                     <span className="tnum inline-flex items-center rounded-full bg-mint-soft px-3 py-1 text-emerald-deep">
-                      {pricing.tastedCount} HealthyKhai Tasted
+                      {pricing.tastedCount} Taste Checked
                     </span>
                   ) : null}
                 </div>

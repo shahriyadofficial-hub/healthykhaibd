@@ -25,7 +25,7 @@ export default function CaloriesPage() {
   const todayDhaka = getDhakaDateString();
 
   return (
-    <main id="main-content" className="min-h-dvh bg-canvas">
+    <main id="main-content" className="min-h-dvh">
       {/* Locked Preview ribbon — users can look around and test freely */}
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 pt-4 sm:px-6">
         <Link

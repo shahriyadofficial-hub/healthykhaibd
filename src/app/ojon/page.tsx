@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function OjonPage() {
   return (
-    <main id="main-content" className="min-h-dvh bg-canvas">
+    <main id="main-content" className="min-h-dvh">
       <OjonProfilePageClient />
     </main>
   );

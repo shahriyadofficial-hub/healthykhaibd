@@ -72,7 +72,7 @@ export default async function DhakaAreaOpenGraphImage({ params }: AreaOgProps) {
 
   const primaryBadgeText =
     activeCount > 0
-      ? `${activeCount} Tasted ${activeCount === 1 ? "Kitchen" : "Kitchens"} Live`
+      ? `${activeCount} Healthy ${activeCount === 1 ? "Kitchen" : "Kitchens"} Live`
       : "Vote for your area";
 
   const secondaryBadgeText =
@@ -87,7 +87,7 @@ export default async function DhakaAreaOpenGraphImage({ params }: AreaOgProps) {
   const subtitleText =
     activeCount > 0
       ? `Clean, low-oil homemade meal boxes delivered in ${areaTitle}. Order directly from neighborhood home kitchens.`
-      : `Bringing taste-checked, low-oil homemade kitchens to ${areaTitle}. Request your neighborhood in one tap.`;
+      : `Bringing low-oil homemade kitchens to ${areaTitle}. Request your neighborhood in one tap.`;
 
   return new ImageResponse(
     (

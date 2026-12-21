@@ -74,7 +74,7 @@ export default function PrivacyPage() {
         className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] px-1 text-sm font-medium text-ink-secondary transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
       >
         <ArrowLeftIcon size={16} />
-        <span>Back to Khao</span>
+        <span>Back to Khaoa</span>
       </Link>
 
       <header className="card-organic mt-4 rounded-3xl p-6 sm:p-8">

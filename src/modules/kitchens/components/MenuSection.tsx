@@ -187,7 +187,7 @@ export function KitchenHeroMedia({
               strokeWidth={1.9}
               aria-hidden="true"
             />
-            <span>Kitchen Checked</span>
+            <span>Taste Checked</span>
           </span>
         ) : (
           <span className="surface-glass inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-semibold text-ink">

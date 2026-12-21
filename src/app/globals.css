@@ -48,13 +48,13 @@
 
 :root {
   color-scheme: light;
-  /* Fresh Linen & Botanical Herb light mode */
-  --hk-canvas: #F6F4EF;
+  /* Crisp Sunlit Porcelain & Botanical Ink light mode */
+  --hk-canvas: #F4F5F1;
   --hk-surface: #FFFFFF;
-  --hk-subtle: #EDEAE2;
-  --hk-ink: #17201B;
-  --hk-ink-secondary: #4D5A53;
-  --hk-ink-muted: #6C7872;
+  --hk-subtle: #EAECE6;
+  --hk-ink: #141D18;
+  --hk-ink-secondary: #48564E;
+  --hk-ink-muted: #66736C;
 
   /* Fresh Herbal Green & Warm Citrus Terracotta */
   --hk-emerald-brand: #156E52;
@@ -195,85 +195,145 @@ html[data-intro="1"] #main-content {
   visibility: hidden;
 }
 
-/* Smooth keyframes fallback for route transitions */
+/* Focus-settle entrance transition (precision settle inspired by Relay) */
 @keyframes hk-page-enter {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(14px) scale(0.992);
+    filter: blur(4px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+    filter: blur(0);
   }
 }
 
 .animate-page-enter {
-  animation: hk-page-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hk-page-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity, filter;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-page-enter {
     animation: none;
   }
-  .hk-leaf {
-    display: none;
-  }
 }
 
-/* Whisper-soft botanical brand ambient gradient (Light & Dark) */
-.hk-ambient-aura {
+/* Purposeful editorial monoline sketchbook icon strokes */
+.hk-sketch-group {
+  opacity: 0.92;
+}
+
+.hk-sketch-ghost {
+  stroke: rgba(20, 29, 24, 0.085);
+}
+
+.hk-sketch-emerald {
+  stroke: rgba(21, 110, 82, 0.42);
+}
+
+.hk-sketch-terracotta {
+  stroke: rgba(217, 85, 36, 0.36);
+}
+
+html.dark .hk-sketch-ghost {
+  stroke: rgba(242, 240, 235, 0.075);
+}
+
+html.dark .hk-sketch-emerald {
+  stroke: rgba(122, 209, 170, 0.38);
+}
+
+html.dark .hk-sketch-terracotta {
+  stroke: rgba(224, 106, 62, 0.34);
+}
+
+/* Signature editorial backdrop: sunlit morning wash + drafting dot matrix + plate contours */
+.hk-backdrop-wash {
   background-image:
-    radial-gradient(ellipse 70% 50% at 10% 0%, rgba(21, 110, 82, 0.085) 0%, transparent 65%),
-    radial-gradient(ellipse 60% 45% at 92% 14%, rgba(217, 85, 36, 0.055) 0%, transparent 60%);
+    radial-gradient(ellipse 68% 54% at 4% 2%, rgba(21, 110, 82, 0.115) 0%, rgba(21, 110, 82, 0.03) 42%, transparent 72%),
+    radial-gradient(ellipse 56% 52% at 98% 82%, rgba(217, 85, 36, 0.10) 0%, rgba(217, 85, 36, 0.025) 45%, transparent 72%),
+    radial-gradient(ellipse 46% 36% at 88% 8%, rgba(194, 120, 14, 0.075) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(244, 245, 241, 0) 40%, rgba(232, 236, 228, 0.45) 100%);
 }
 
-html.dark .hk-ambient-aura {
+html.dark .hk-backdrop-wash {
   background-image:
-    radial-gradient(ellipse 75% 55% at 12% 0%, rgba(36, 136, 102, 0.14) 0%, transparent 65%),
-    radial-gradient(ellipse 60% 45% at 90% 18%, rgba(224, 106, 62, 0.075) 0%, transparent 60%);
+    radial-gradient(ellipse 72% 55% at 6% 0%, rgba(36, 136, 102, 0.18) 0%, transparent 68%),
+    radial-gradient(ellipse 58% 50% at 96% 84%, rgba(224, 106, 62, 0.105) 0%, transparent 68%),
+    radial-gradient(ellipse 42% 32% at 86% 10%, rgba(229, 169, 76, 0.06) 0%, transparent 62%);
 }
 
-/* Pure-CSS slow drifting herb petals (compositor-only transform + opacity) */
-@keyframes hk-leaf-drift {
-  0% {
-    transform: translate3d(0, -10vh, 0) rotate(0deg);
-    opacity: 0;
-  }
-  12% {
-    opacity: var(--leaf-opacity, 0.22);
-  }
-  88% {
-    opacity: var(--leaf-opacity, 0.22);
-  }
-  100% {
-    transform: translate3d(var(--leaf-sway, 36px), 110vh, 0) rotate(220deg);
-    opacity: 0;
-  }
+.hk-backdrop-grid {
+  background-image: radial-gradient(circle, rgba(20, 29, 24, 0.085) 0.9px, transparent 1.1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 92% 86% at 50% 45%, rgba(0, 0, 0, 0.72) 20%, rgba(0, 0, 0, 1) 100%);
+  mask-image: radial-gradient(ellipse 92% 86% at 50% 45%, rgba(0, 0, 0, 0.72) 20%, rgba(0, 0, 0, 1) 100%);
 }
 
-.hk-leaf {
-  position: absolute;
-  top: 0;
-  border-radius: 70% 15% 70% 15%;
-  background: var(--hk-emerald-brand);
-  will-change: transform, opacity;
-  animation: hk-leaf-drift var(--leaf-dur, 18s) linear var(--leaf-delay, 0s) infinite;
+html.dark .hk-backdrop-grid {
+  background-image: radial-gradient(circle, rgba(242, 240, 235, 0.055) 0.9px, transparent 1.1px);
+  background-size: 26px 26px;
 }
 
-html.dark .hk-leaf {
-  background: var(--hk-mint-brand);
+.hk-contour-emerald {
+  stroke: rgba(21, 110, 82, 0.18);
 }
 
-.hk-leaf-1  { left: 6%;  width: 9px;  height: 9px;  --leaf-dur: 17s; --leaf-delay: -2s;  --leaf-sway: 34px;  --leaf-opacity: 0.18; }
-.hk-leaf-2  { left: 16%; width: 7px;  height: 7px;  --leaf-dur: 21s; --leaf-delay: -9s;  --leaf-sway: -28px; --leaf-opacity: 0.14; }
-.hk-leaf-3  { left: 28%; width: 11px; height: 11px; --leaf-dur: 24s; --leaf-delay: -5s;  --leaf-sway: 40px;  --leaf-opacity: 0.13; }
-.hk-leaf-4  { left: 41%; width: 8px;  height: 8px;  --leaf-dur: 19s; --leaf-delay: -13s; --leaf-sway: -22px; --leaf-opacity: 0.16; }
-.hk-leaf-5  { left: 53%; width: 10px; height: 10px; --leaf-dur: 22s; --leaf-delay: -1s;  --leaf-sway: 26px;  --leaf-opacity: 0.15; background: var(--hk-terracotta); }
-.hk-leaf-6  { left: 64%; width: 7px;  height: 7px;  --leaf-dur: 18s; --leaf-delay: -11s; --leaf-sway: -34px; --leaf-opacity: 0.16; }
-.hk-leaf-7  { left: 74%; width: 12px; height: 12px; --leaf-dur: 25s; --leaf-delay: -7s;  --leaf-sway: 30px;  --leaf-opacity: 0.12; }
-.hk-leaf-8  { left: 83%; width: 8px;  height: 8px;  --leaf-dur: 20s; --leaf-delay: -15s; --leaf-sway: -24px; --leaf-opacity: 0.17; background: var(--hk-terracotta); }
-.hk-leaf-9  { left: 91%; width: 9px;  height: 9px;  --leaf-dur: 23s; --leaf-delay: -4s;  --leaf-sway: -32px; --leaf-opacity: 0.14; }
-.hk-leaf-10 { left: 34%; width: 6px;  height: 6px;  --leaf-dur: 16s; --leaf-delay: -10s; --leaf-sway: 20px;  --leaf-opacity: 0.18; }
+.hk-contour-emerald-soft {
+  stroke: rgba(21, 110, 82, 0.09);
+}
+
+.hk-contour-terracotta {
+  stroke: rgba(217, 85, 36, 0.16);
+}
+
+.hk-contour-terracotta-soft {
+  stroke: rgba(217, 85, 36, 0.11);
+}
+
+.hk-contour-ink {
+  stroke: rgba(20, 29, 24, 0.075);
+}
+
+.hk-contour-tick {
+  stroke: rgba(21, 110, 82, 0.22);
+}
+
+html.dark .hk-contour-emerald {
+  stroke: rgba(122, 209, 170, 0.14);
+}
+
+html.dark .hk-contour-emerald-soft {
+  stroke: rgba(122, 209, 170, 0.07);
+}
+
+html.dark .hk-contour-terracotta {
+  stroke: rgba(224, 106, 62, 0.14);
+}
+
+html.dark .hk-contour-terracotta-soft {
+  stroke: rgba(224, 106, 62, 0.09);
+}
+
+html.dark .hk-contour-ink {
+  stroke: rgba(242, 240, 235, 0.06);
+}
+
+html.dark .hk-contour-tick {
+  stroke: rgba(122, 209, 170, 0.2);
+}
+
+.hk-backdrop-vignette {
+  background-image:
+    linear-gradient(180deg, rgba(244, 245, 241, 0) 78%, rgba(235, 238, 231, 0.55) 100%);
+}
+
+html.dark .hk-backdrop-vignette {
+  background-image:
+    linear-gradient(180deg, rgba(18, 21, 19, 0) 76%, rgba(12, 15, 13, 0.48) 100%);
+}
 
 /* Dark-mode safety net for any legacy hardcoded light-mode utility colors */
 html.dark .text-\[\#065F46\] {

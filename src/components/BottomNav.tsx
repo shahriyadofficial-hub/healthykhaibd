@@ -1,5 +1,5 @@
 /**
- * Floating organic capsule bottom navigation dock (`Khao`, `Adda`, `My Ojon`).
+ * Floating organic capsule bottom navigation dock (`Khaoa`, `Adda`, `My Ojon`).
  * Restores the floating pill dock with smooth `layoutId` spring indicator,
  * subtle lift shadow, and custom SVG glyphs.
  */
@@ -61,7 +61,7 @@ export function BottomNav({
   const pathname = usePathname() ?? "/";
 
   const slots: readonly NavSlot[] = [
-    { id: "khao", label: "Khao", href: "/" },
+    { id: "khao", label: "Khaoa", href: "/" },
     { id: "adda", label: "Adda", href: "/adda" },
     { id: "ojon", label: "My Ojon", href: "/ojon" },
   ];
@@ -96,7 +96,7 @@ export function BottomNav({
                   : "Dining table: profile, diet, calories, wallet and streaks";
             const linkAriaLabel =
               slot.id === "khao"
-                ? "Khao, browse Dhaka home kitchens"
+                ? "Khaoa, browse Dhaka home kitchens"
                 : slot.id === "adda"
                   ? "Adda, chat with health-minded strangers"
                   : "My Ojon, profile, diet plan, calorie track, wallet and streaks";

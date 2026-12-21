@@ -104,7 +104,7 @@ export default async function ReviewKitchenPage({
   const isTasted = kitchen.verification_tier === "tasted";
 
   return (
-    <main id="main-content" className="min-h-dvh bg-canvas pb-10">
+    <main id="main-content" className="min-h-dvh pb-10">
       {/* Daylight Editorial Top Band tailored for 36h WhatsApp knock mobile landing */}
       <section
         aria-labelledby="review-page-heading"
@@ -137,7 +137,7 @@ export default async function ReviewKitchenPage({
                   strokeWidth={1.9}
                   aria-hidden="true"
                 />
-                <span>HealthyKhai Tasted</span>
+                <span>Taste Checked</span>
               </span>
             ) : (
               <span className="inline-flex items-center rounded-full border border-hairline bg-surface px-3 py-1 text-xs font-semibold text-ink-secondary">

@@ -1181,6 +1181,6 @@ export function formatCheckedBadge(
   checkedMonth = "Dec 2026"
 ): string | null {
   if (tier === "verified_partner") return `Verified · ${checkedMonth}`;
-  if (tier === "tasted") return `Checked · ${checkedMonth}`;
+  if (tier === "tasted") return `Taste Checked · ${checkedMonth}`;
   return null;
 }

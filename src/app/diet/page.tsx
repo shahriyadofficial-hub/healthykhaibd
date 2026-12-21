@@ -45,7 +45,7 @@ const SAMPLE_SLOTS = [
 
 export default function DietPage() {
   return (
-    <main id="main-content" className="mx-auto min-h-dvh w-full max-w-3xl bg-canvas px-4 py-6 sm:px-6 sm:py-8">
+    <main id="main-content" className="mx-auto min-h-dvh w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
       <div className="mb-4 flex items-center justify-between gap-3">
         <Link
           href="/ojon"

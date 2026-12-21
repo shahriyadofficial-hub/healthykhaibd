@@ -869,7 +869,7 @@ function selectMealTemplates(
         baseCarbsG: 72,
         baseFatG: 17,
         baseCostBdt: 155,
-        swapTip: "Office lunch-e HealthyKhai tasted kitchen box niye try korte paren.",
+        swapTip: "Office lunch-e HealthyKhai homemade kitchen box niye try korte paren.",
       },
       {
         id: "snack",

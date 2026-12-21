@@ -16,7 +16,7 @@ import { KitchenApplyForm } from "@/modules/kitchens/components/KitchenApplyForm
 export const metadata: Metadata = {
   title: "List Your Kitchen · ৳0 Commission Dhaka Partner Onboarding",
   description:
-    "List your Dhaka healthy homemade kitchen on HealthyKhai for ৳0 commission. Keep 100% of direct bKash, Nagad, or COD orders and earn the Kitchen Checked badge.",
+    "List your Dhaka healthy homemade kitchen on HealthyKhai for ৳0 commission. Keep 100% of direct bKash, Nagad, or COD orders. Optional Taste Checked badge available after review.",
   openGraph: {
     title: "List Your Dhaka Kitchen on HealthyKhai · Free to list",
     description:
@@ -42,10 +42,10 @@ const PARTNER_PROMISES: ReadonlyArray<{
       "Verified Dhaka buyers unlock your WhatsApp with a Demo Code and confirm delivery slots directly with your kitchen.",
   },
   {
-    stat: "1 meal",
-    title: "HealthyKhai Tasted badge",
+    stat: "Optional",
+    title: "Taste Checked badge",
     detail:
-      "Before publishing, our team purchases and tastes 1 sample box so busy office workers and students order with real trust.",
+      "When our team tastes a sample box from your kitchen, we add the Taste Checked badge so buyers know it was personally tried.",
   },
   {
     stat: "Optional",
@@ -63,12 +63,12 @@ const ONBOARDING_STEPS: ReadonlyArray<{
   {
     step: "01",
     title: "Submit your draft menu & Dhaka areas",
-    body: "Takes under 3 minutes. Your listing stays private until we complete the taste-check together.",
+    body: "Takes under 3 minutes. Your listing stays private until our team reviews and approves it.",
   },
   {
     step: "02",
-    title: "1-meal sample taste-check",
-    body: "We message your owner WhatsApp to order 1 sample box, verify low-oil quality and packaging, and capture clean food details.",
+    title: "Quick review & optional taste-check",
+    body: "We message your owner WhatsApp to confirm menu details and pricing. If we taste a sample box, your listing receives the Taste Checked badge.",
   },
   {
     step: "03",
@@ -81,7 +81,7 @@ export default function ListYourKitchenPage() {
   return (
     <main
       id="main-content"
-      className="min-h-dvh bg-canvas text-ink"
+      className="min-h-dvh text-ink"
       style={{ backgroundImage: "var(--grad-hero-mesh)" }}
     >
       <div className="mx-auto w-full max-w-6xl px-4 pb-12 pt-5 sm:px-6 sm:pt-8">
@@ -102,7 +102,7 @@ export default function ListYourKitchenPage() {
             <p className="bangla-safe inline-flex flex-wrap items-center gap-2 rounded-full border border-[rgba(15,118,110,0.18)] bg-mint-soft px-3.5 py-1.5 text-xs font-semibold text-emerald-deep sm:text-sm">
               <UtensilsCrossed className="h-4 w-4 shrink-0 text-emerald-brand" />
               <span>
-                ৳0 Commission · Direct WhatsApp Orders · Kitchen Checked Badge
+                ৳0 Commission · Direct WhatsApp Orders · Optional Taste Checked Badge
               </span>
             </p>
 
@@ -163,8 +163,7 @@ export default function ListYourKitchenPage() {
                 How onboarding works
               </h2>
               <p className="mt-1 bangla-safe text-sm text-ink-secondary">
-                Listing er age amra 1 ta sample meal check kori jeno Dhaka buyer
-                ra apnar kitchen e first order ei bishwash pay.
+                Listing publish korar age amra menu ar details check kori. Sample meal taste korle apnar kitchen e Taste Checked badge add hobe.
               </p>
 
               <ol className="mt-5 space-y-4">

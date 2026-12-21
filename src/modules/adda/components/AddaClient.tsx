@@ -12,6 +12,7 @@
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { AnimatePresence, m } from "framer-motion";
 import {
+  ArrowRight,
   CheckCircle2,
   EyeOff,
   Flag,
@@ -19,7 +20,6 @@ import {
   RefreshCw,
   Send,
   SlidersHorizontal,
-  Sparkles,
   Target,
   UserPlus,
 } from "lucide-react";
@@ -765,31 +765,46 @@ export function AddaClient() {
             className="py-6 sm:py-10"
           >
             <div className="mx-auto max-w-xl text-center">
-              <h2 className="font-phunky text-[28px] font-semibold leading-tight text-ink sm:text-[36px]">
-                Chat with someone in Dhaka who gets the healthy grind
+              <h2 className="font-phunky text-[30px] font-semibold leading-[1.15] text-ink sm:text-[38px]">
+                Talk food &amp; habits with someone in Dhaka
               </h2>
 
               <p className="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
-                Pick a couple of quick answers to see how closely you match.
-                Nothing is saved when you leave the room.
+                Answer a couple of quick questions to see how closely you match.
+                Chats stay in memory and disappear when you leave.
               </p>
 
-              <div className="mx-auto mt-7 max-w-md border-t border-hairline pt-5 text-left">
-                <div className="flex items-center justify-between text-xs font-semibold">
-                  <span className="text-ink">Match Profile Ready</span>
+              <div className="card-organic mx-auto mt-7 max-w-md rounded-[20px] p-5 text-left">
+                <div className="flex items-center justify-between text-xs font-medium">
+                  <span className="text-ink">Match profile</span>
                   <span className="tnum text-emerald-badge">
-                    {completeness.answered}/{completeness.total} ({completeness.percent}%)
+                    {completeness.answered}/{completeness.total} · {completeness.percent}%
                   </span>
                 </div>
-                <div className="mt-2 h-2 overflow-hidden rounded-full bg-subtle">
-                  <div
-                    className="h-full rounded-full bg-emerald-brand transition-[width] duration-300"
-                    style={{ width: `${completeness.percent}%` }}
-                  />
+                <div
+                  className="mt-3 grid grid-cols-5 gap-1.5"
+                  role="progressbar"
+                  aria-valuenow={completeness.percent}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label="Match profile completion"
+                >
+                  {ADDA_QUESTIONS.map((q) => (
+                    <span
+                      key={q.key}
+                      className={`h-1.5 rounded-full transition-colors duration-200 ${
+                        addaProfile[q.key] ? "bg-emerald-brand" : "bg-subtle"
+                      }`}
+                    />
+                  ))}
                 </div>
-                <p className="mt-2 text-xs text-ink-muted">
-                  Messages disappear when you close this chat.
-                </p>
+                <div className="mt-3 flex items-center justify-between gap-2 text-xs text-ink-muted">
+                  <span className="inline-flex items-center gap-1.5">
+                    <EyeOff className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} aria-hidden="true" />
+                    <span>No login · nothing saved</span>
+                  </span>
+                  <span className="tnum">Dhaka rooms</span>
+                </div>
               </div>
 
               <div className="mt-6 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
@@ -800,26 +815,26 @@ export function AddaClient() {
                     setStage("question");
                   }}
                   data-testid="adda-start-gradual-btn"
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-emerald-brand px-6 text-sm font-bold text-white transition-colors hover:bg-emerald-deep sm:w-auto"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-emerald-brand px-6 text-sm font-semibold text-white transition-colors hover:bg-emerald-deep sm:w-auto"
                 >
-                  <Sparkles className="h-4 w-4" aria-hidden="true" />
                   <span>
                     {completeness.answered === 0
-                      ? "Answer 1 Quick Question"
+                      ? "Answer 1 quick question"
                       : completeness.nextMissingKey
-                        ? "Answer Next Question"
-                        : "Start Matching Now"}
+                        ? "Answer next question"
+                        : "Start matching"}
                   </span>
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setFullProfileOpen(true)}
                   data-testid="adda-full-profile-btn"
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-hairline bg-surface px-5 text-sm font-bold text-ink transition-colors hover:bg-subtle sm:w-auto"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-hairline bg-surface/95 px-5 text-sm font-medium text-ink transition-colors hover:bg-subtle sm:w-auto"
                 >
-                  <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-                  <span>Update Full Profile</span>
+                  <SlidersHorizontal className="h-4 w-4 text-ink-secondary" strokeWidth={1.6} aria-hidden="true" />
+                  <span>Edit full profile</span>
                 </button>
               </div>
             </div>
@@ -1222,10 +1237,10 @@ export function AddaClient() {
               setFullProfileOpen(false);
               startMatch(addaProfile, match?.stranger.id);
             }}
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-emerald-brand px-6 text-sm font-bold text-white hover:bg-emerald-deep"
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-emerald-brand px-6 text-sm font-semibold text-white hover:bg-emerald-deep"
           >
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
-            <span>Save &amp; Find HealthBuddy</span>
+            <span>Save &amp; find a buddy</span>
+            <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           </button>
         </div>
       </GlassSheet>

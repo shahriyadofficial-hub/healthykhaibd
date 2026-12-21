@@ -67,7 +67,7 @@ export function TopNav({
   const pathname = usePathname() ?? "/";
 
   const slots: readonly TopNavSlot[] = [
-    { id: "khao", label: "Khao", href: "/" },
+    { id: "khao", label: "Khaoa", href: "/" },
     { id: "adda", label: "Adda", href: "/adda" },
     { id: "ojon", label: "My Ojon", href: "/ojon" },
   ];
@@ -122,7 +122,7 @@ export function TopNav({
                     : "Dining table: profile, diet, calories, wallet and streaks";
               const linkAriaLabel =
                 slot.id === "khao"
-                  ? "Khao, browse Dhaka home kitchens"
+                  ? "Khaoa, browse Dhaka home kitchens"
                   : slot.id === "adda"
                     ? "Adda, chat with health-minded strangers"
                     : "My Ojon, profile, diet plan, calorie track, wallet and streaks";

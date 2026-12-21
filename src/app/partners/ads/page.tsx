@@ -145,7 +145,7 @@ export default async function PartnersAdPoolPage() {
   return (
     <main
       id="main-content"
-      className="min-h-dvh bg-canvas text-ink"
+      className="min-h-dvh text-ink"
       style={{ backgroundImage: "var(--grad-hero-mesh)" }}
     >
       <script

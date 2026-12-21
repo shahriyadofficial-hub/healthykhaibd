@@ -338,7 +338,7 @@ export default async function KitchenDetailPage({
   return (
     <main
       id="main-content"
-      className="min-h-dvh bg-canvas pb-24 md:pb-8"
+      className="min-h-dvh pb-24 md:pb-8"
     >
       <script
         type="application/ld+json"
@@ -422,7 +422,7 @@ export default async function KitchenDetailPage({
                       strokeWidth={1.9}
                       aria-hidden="true"
                     />
-                    <span>HealthyKhai Tasted</span>
+                    <span>Taste Checked</span>
                   </span>
                 ) : null}
 

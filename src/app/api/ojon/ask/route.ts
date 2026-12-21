@@ -97,7 +97,7 @@ export async function POST(request: Request): Promise<NextResponse> {
         ok: false,
         error: {
           code: "RATE_LIMITED",
-          message: "Daily Ask Ojon quota reached, use Khao filters or Calorie search anytime!",
+          message: "Daily Ask Ojon quota reached, use Khaoa filters or Calorie search anytime!",
         },
       },
       { status: 429, headers: rlHeaders }

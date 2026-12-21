@@ -200,7 +200,7 @@ export async function POST(request: Request): Promise<NextResponse> {
 
     const message = result.alreadyVoted
       ? `${result.areaName}-er jonno apnar vote agei count hoyeche! Aro bondhuder share korun.`
-      : `${result.areaName}-er jonno apnar vote count hoyeche! 10 jon holei amra okhane tasted kitchen onboard korbo.`;
+      : `${result.areaName}-er jonno apnar vote count hoyeche! 10 jon holei amra okhane healthy homemade kitchen onboard korbo.`;
 
     return NextResponse.json(
       {

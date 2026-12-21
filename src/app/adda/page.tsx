@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function AddaPage() {
   return (
-    <main id="main-content" className="min-h-dvh bg-canvas">
+    <main id="main-content" className="min-h-dvh">
       <AddaClient />
     </main>
   );

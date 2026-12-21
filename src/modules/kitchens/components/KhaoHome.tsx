@@ -75,8 +75,8 @@ const VERIFICATION_WEIGHT: Record<PublicKitchenDTO["verification_tier"], number>
 };
 
 const VERIFICATION_LABELS: Record<PublicKitchenDTO["verification_tier"], string> = {
-  verified_partner: "Verified",
-  tasted: "Tasted",
+  verified_partner: "Verified Partner",
+  tasted: "Taste Checked",
   listed: "Listed",
 };
 
@@ -355,7 +355,7 @@ export function KhaoHome({
       <div className="mt-8 flex items-center justify-between gap-4 border-b border-hairline">
         <div
           role="tablist"
-          aria-label="Khao view mode"
+          aria-label="Khaoa view mode"
           className="flex items-center gap-6"
         >
           <button
@@ -454,10 +454,13 @@ export function KhaoHome({
                       <h2 className="font-phunky truncate text-lg font-semibold text-ink group-hover:text-emerald-badge sm:text-xl">
                         {kitchen.name}
                       </h2>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-badge">
-                        <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{VERIFICATION_LABELS[kitchen.verification_tier]}</span>
-                      </span>
+                      {kitchen.verification_tier === "tasted" ||
+                      kitchen.verification_tier === "verified_partner" ? (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-badge">
+                          <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{VERIFICATION_LABELS[kitchen.verification_tier]}</span>
+                        </span>
+                      ) : null}
                     </div>
 
                     <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-ink-secondary sm:text-[13px]">

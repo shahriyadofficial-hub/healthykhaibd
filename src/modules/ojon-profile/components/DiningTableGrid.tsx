@@ -209,7 +209,7 @@ export function DiningTableGrid({
       boxHighlights: [
         "Zero-cost WhatsApp verification",
         "Required only for cloud sync & reviews",
-        "Never needed to browse Khao or Adda",
+        "Never needed to browse Khaoa or Adda",
       ],
       iconKind: "join",
       accentBg: "bg-mint-soft",

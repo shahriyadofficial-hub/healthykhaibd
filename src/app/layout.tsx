@@ -72,7 +72,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F6F4EF" },
+    { media: "(prefers-color-scheme: light)", color: "#F4F5F1" },
     { media: "(prefers-color-scheme: dark)", color: "#121513" },
   ],
 };
@@ -105,7 +105,9 @@ export default function RootLayout({
               Skip to main content
             </a>
             <AmbientBackdrop />
-            <AppShellChrome>{children}</AppShellChrome>
+            <div className="relative z-10">
+              <AppShellChrome>{children}</AppShellChrome>
+            </div>
             <PwaRegister />
           </MotionProvider>
         </ThemeProvider>

@@ -240,7 +240,7 @@ export function KitchenCard({
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
-              <span>Checked</span>
+              <span>Taste Checked</span>
             </span>
           ) : null}
         </div>

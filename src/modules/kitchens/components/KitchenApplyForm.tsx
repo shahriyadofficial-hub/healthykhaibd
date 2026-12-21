@@ -116,7 +116,7 @@ const RESPONSIBILITY_CLAUSES: readonly string[] = [
   "Cooking Hygiene & Freshness: Your kitchen is solely responsible for ingredient quality, clean preparation, accurate portioning, and food-safe packaging.",
   "Direct Delivery Ownership: Your kitchen arranges delivery (own rider, local courier parcel, or neighborhood drop-off) directly within your selected Dhaka neighborhoods.",
   "Direct Payment & ৳0 Commission: Buyers pay your kitchen directly via bKash, Nagad, or Cash on Delivery. HealthyKhai charges ৳0 commission and holds zero payment escrow.",
-  "Pre-Listing Sample Taste-Check & Compliance: Before your draft goes live, HealthyKhai will purchase and taste-check 1 sample meal. You confirm compliance with applicable local food safety standards.",
+  "Quality Review & Optional Taste-Check: HealthyKhai reviews your listing details before publishing. The Taste Checked badge is added only after our team actually tastes a sample meal. You confirm compliance with applicable local food safety standards.",
   "Trust & Fair Reviews: Self-reviews are blocked. Repeated verified hygiene or fulfillment complaints may result in immediate delisting to protect Dhaka buyers.",
 ];
 
@@ -463,7 +463,7 @@ export function KitchenApplyForm() {
           </div>
 
           <h2 className="mt-4 font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
-            Application Received, Taste-Check Scheduled!
+            Application Received!
           </h2>
 
           <p className="mt-3 bangla-safe text-base text-ink-secondary">
@@ -472,8 +472,8 @@ export function KitchenApplyForm() {
               {confirmation.kitchenName}
             </strong>
             -er draft application safe-bhabe save hoyeche. Listing public korar
-            age amader team WhatsApp-e jogajog kore 1-ta sample meal taste-check
-            schedule korbe.
+            age amader team WhatsApp-e jogajog kore details verify korbe. Sample
+            meal taste korle apnar listing-e Taste Checked badge add hobe.
           </p>
 
           <dl className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-hairline bg-canvas p-4 sm:grid-cols-3">
@@ -481,7 +481,7 @@ export function KitchenApplyForm() {
               <dt className="text-xs font-medium text-ink-muted">Status</dt>
               <dd className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-brand">
                 <span className="h-2 w-2 rounded-full bg-mint-brand" />
-                Pending Taste-Check
+                Pending Review
               </dd>
             </div>
             <div>
@@ -511,7 +511,7 @@ export function KitchenApplyForm() {
               strokeWidth={1.75}
             />
             <p className="bangla-safe">
-              Your kitchen stays hidden from public listings until taste-check
+              Your kitchen stays hidden from public listings until admin
               approval. Your owner WhatsApp number is stored inside our locked
               contact vault and is never exposed in public HTML.
             </p>
@@ -1369,7 +1369,7 @@ export function KitchenApplyForm() {
                     I confirm I own or manage this Dhaka kitchen and accept the{" "}
                     <strong>1-Page Kitchen Responsibility Acknowledgment</strong>{" "}
                     (direct cooking, delivery, direct bKash/Nagad/COD payments,
-                    and pre-listing sample taste-check).{" "}
+                    and listing review).{" "}
                     <span className="text-terracotta">*</span>
                   </span>
                 </label>
@@ -1385,7 +1385,7 @@ export function KitchenApplyForm() {
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="bangla-safe text-xs text-ink-muted">
-              Your kitchen stays private until our taste-check. Zero listing fees.
+              Your kitchen stays private until admin approval. Zero listing fees.
             </p>
             <m.button
               type="submit"
@@ -1395,7 +1395,7 @@ export function KitchenApplyForm() {
             >
               {submitting
                 ? "Submitting application..."
-                : "Submit Kitchen Application for Taste-Check"}
+                : "Submit Kitchen Application"}
             </m.button>
           </div>
         </m.form>

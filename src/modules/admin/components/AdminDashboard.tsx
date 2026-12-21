@@ -98,8 +98,8 @@ const DIET_TAG_LABELS: Readonly<Record<KitchenDietTagValue, string>> = {
 };
 
 const TIER_LABELS: Readonly<Record<KitchenVerificationTier, string>> = {
-  listed: "Listed",
-  tasted: "HealthyKhai Tasted",
+  listed: "Not taste checked",
+  tasted: "Taste Checked",
   verified_partner: "Verified Partner",
 };
 
@@ -189,7 +189,7 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
     KitchenDeliverySlotValue[]
   >(["lunch", "dinner"]);
   const [newKitchenTier, setNewKitchenTier] =
-    useState<KitchenVerificationTier>("tasted");
+    useState<KitchenVerificationTier>("listed");
   const [newKitchenActive, setNewKitchenActive] = useState(true);
   const [newKitchenWhatsapp, setNewKitchenWhatsapp] = useState("");
   const [isCreatingKitchen, setIsCreatingKitchen] = useState(false);
@@ -427,6 +427,7 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
       setNewKitchenTagline("");
       setNewKitchenDesc("");
       setNewKitchenWhatsapp("");
+      setNewKitchenTier("listed");
       setShowAddKitchen(false);
       showSuccess(`Created kitchen "${payload.data.kitchen.name}" and revalidated directory.`);
     } catch {
@@ -1138,22 +1139,28 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
                   />
                 </label>
 
-                <label className="block space-y-1">
+                <div className="flex flex-col justify-end space-y-1">
                   <span className="text-xs font-semibold text-ink-secondary">
-                    Verification tier
+                    Taste check status
                   </span>
-                  <select
-                    value={newKitchenTier}
-                    onChange={(e) =>
-                      setNewKitchenTier(e.target.value as KitchenVerificationTier)
-                    }
-                    className="min-h-[44px] w-full rounded-xl border border-ink/15 bg-canvas px-3.5 text-sm text-ink focus:border-emerald-brand focus:outline-none"
-                  >
-                    <option value="listed">Listed</option>
-                    <option value="tasted">HealthyKhai Tasted</option>
-                    <option value="verified_partner">Verified Partner</option>
-                  </select>
-                </label>
+                  <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-ink/15 bg-canvas px-3.5 text-sm font-semibold text-ink">
+                    <input
+                      type="checkbox"
+                      checked={
+                        newKitchenTier === "tasted" ||
+                        newKitchenTier === "verified_partner"
+                      }
+                      onChange={(e) =>
+                        setNewKitchenTier(e.target.checked ? "tasted" : "listed")
+                      }
+                      className="h-4 w-4 accent-emerald-brand"
+                    />
+                    <span>Taste checked (show badge)</span>
+                  </label>
+                  <p className="text-[11px] text-ink-muted">
+                    Only check if we have actually tasted this kitchen&apos;s food.
+                  </p>
+                </div>
               </div>
 
               {/* Dhaka Areas */}
@@ -1355,22 +1362,38 @@ export function AdminDashboard({ initialData, adminName }: AdminDashboardProps) 
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
-                        <select
-                          aria-label={`Verification tier for ${kitchen.name}`}
-                          disabled={isBusy}
-                          value={kitchen.verificationTier}
-                          onChange={(e) =>
-                            handleChangeKitchenTier(
-                              kitchen,
-                              e.target.value as KitchenVerificationTier
-                            )
-                          }
-                          className="min-h-[44px] rounded-full border border-ink/15 bg-surface px-3.5 text-xs font-semibold text-ink focus:border-emerald-brand focus:outline-none"
+                        <label
+                          className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border px-3.5 text-xs font-semibold transition-colors ${
+                            kitchen.verificationTier === "tasted" ||
+                            kitchen.verificationTier === "verified_partner"
+                              ? "border-emerald-brand/30 bg-mint-soft text-emerald-deep"
+                              : "border-ink/15 bg-surface text-ink-secondary"
+                          } ${isBusy ? "opacity-50" : ""}`}
                         >
-                          <option value="listed">Listed</option>
-                          <option value="tasted">HealthyKhai Tasted</option>
-                          <option value="verified_partner">Verified Partner</option>
-                        </select>
+                          <input
+                            type="checkbox"
+                            aria-label={`Taste checked for ${kitchen.name}`}
+                            disabled={isBusy}
+                            checked={
+                              kitchen.verificationTier === "tasted" ||
+                              kitchen.verificationTier === "verified_partner"
+                            }
+                            onChange={(e) =>
+                              handleChangeKitchenTier(
+                                kitchen,
+                                e.target.checked ? "tasted" : "listed"
+                              )
+                            }
+                            className="h-4 w-4 accent-emerald-brand"
+                          />
+                          <span>
+                            {kitchen.verificationTier === "verified_partner"
+                              ? "Verified Partner"
+                              : kitchen.verificationTier === "tasted"
+                                ? "Taste Checked"
+                                : "Taste checked"}
+                          </span>
+                        </label>
 
                         <button
                           type="button"

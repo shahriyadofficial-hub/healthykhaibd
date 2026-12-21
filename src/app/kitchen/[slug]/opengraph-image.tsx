@@ -13,7 +13,7 @@ import {
   listActiveAreas,
 } from "@/modules/kitchens/service";
 
-export const alt = "HealthyKhai (by Ojon), Tasted Dhaka Home Kitchen";
+export const alt = "HealthyKhai (by Ojon), Dhaka Home Kitchen";
 export const size = {
   width: 1200,
   height: 630,
@@ -47,13 +47,13 @@ export default async function KitchenOpenGraphImage({
   const kitchenTitle = kitchen?.name ?? "Dhaka Homemade Healthy Kitchen";
   const kitchenTagline =
     kitchen?.tagline ??
-    "Taste-checked low-oil homemade meal boxes in Dhaka with zero commission.";
+    "Low-oil homemade meal boxes in Dhaka with zero commission.";
 
   const verificationLabel =
     kitchen?.verification_tier === "verified_partner"
       ? "Verified Partner"
       : kitchen?.verification_tier === "tasted"
-        ? "HealthyKhai Tasted"
+        ? "Taste Checked"
         : "Dhaka Home Kitchen";
 
   const priceBadgeText = kitchen
