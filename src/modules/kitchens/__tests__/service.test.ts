@@ -230,9 +230,9 @@ describe("kitchens public service (T-07)", () => {
     ).toEqual(["k3", "k2", "k1"]);
   });
 
-  it("returns all 19 Dhaka neighborhoods when Supabase is unset", async () => {
+  it("returns all 29 Dhaka & Bangladesh areas when Supabase is unset", async () => {
     const areas = await listActiveAreas();
-    expect(areas).toHaveLength(19);
+    expect(areas).toHaveLength(29);
     expect(areas.map((a) => a.slug)).toEqual(FALLBACK_DHAKA_AREAS.map((a) => a.slug));
     expect(areas.some((a) => a.slug === "mirpur-10" && a.name_bn === "মিরপুর ১০")).toBe(
       true

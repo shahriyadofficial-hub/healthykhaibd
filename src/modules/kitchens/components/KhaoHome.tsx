@@ -37,94 +37,36 @@ type FeedViewMode = "kitchens" | "dishes";
 interface CravingChipMeta {
   readonly id: CravingFilter;
   readonly label: string;
-  readonly tintClass: string;
-  readonly iconColorClass: string;
+  readonly imageSrc: string;
 }
 
 const CRAVING_CHIPS: readonly CravingChipMeta[] = [
   {
     id: "all",
     label: "All Plates",
-    tintClass: "bg-mint-soft/80",
-    iconColorClass: "text-emerald-brand",
+    imageSrc: "/images/food/real/all-plates.jpg",
   },
   {
     id: "high_protein",
     label: "High Protein",
-    tintClass: "bg-apricot-soft",
-    iconColorClass: "text-terracotta",
+    imageSrc: "/images/food/real/high-protein.jpg",
   },
   {
     id: "low_oil",
     label: "Low Oil",
-    tintClass: "bg-emerald-tint",
-    iconColorClass: "text-emerald-deep",
+    imageSrc: "/images/food/real/low-oil.jpg",
   },
   {
     id: "budget_student",
     label: "Budget Clean",
-    tintClass: "bg-warn-soft",
-    iconColorClass: "text-turmeric",
+    imageSrc: "/images/food/real/budget-clean.jpg",
   },
   {
     id: "balanced_deshi",
     label: "Balanced Deshi",
-    tintClass: "bg-subtle",
-    iconColorClass: "text-ink",
+    imageSrc: "/images/food/real/balanced-deshi.jpg",
   },
 ] as const;
-
-/**
- * Hand-crafted editorial monoline plate illustrations for craving chips.
- * Replaces AI-generated food photos with crisp, honest, instant-loading SVG line art.
- */
-function CravingIllustration({ id }: { readonly id: CravingFilter }) {
-  switch (id) {
-    case "all":
-      return (
-        <svg viewBox="0 0 48 48" fill="none" className="h-9 w-9 sm:h-10 sm:w-10" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <circle cx="24" cy="24" r="16" />
-          <circle cx="24" cy="24" r="11" strokeDasharray="3 3" opacity="0.55" />
-          <path d="M18 19 v10 M24 17 v14 M30 19 v10" />
-        </svg>
-      );
-    case "high_protein":
-      return (
-        <svg viewBox="0 0 48 48" fill="none" className="h-9 w-9 sm:h-10 sm:w-10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M10 24 h28" />
-          <rect x="12" y="15" width="4" height="18" rx="1.5" />
-          <rect x="32" y="15" width="4" height="18" rx="1.5" />
-          <path d="M8 19 v10 M40 19 v10" />
-        </svg>
-      );
-    case "low_oil":
-      return (
-        <svg viewBox="0 0 48 48" fill="none" className="h-9 w-9 sm:h-10 sm:w-10" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M24 9 C17 19, 13 24, 13 30 a11 11 0 0 0 22 0 C35 24, 31 19, 24 9 Z" />
-          <path d="M19 31 a5 5 0 0 0 4 4" opacity="0.65" />
-          <path d="M24 18 v12 M24 23 l5 -3" />
-        </svg>
-      );
-    case "budget_student":
-      return (
-        <svg viewBox="0 0 48 48" fill="none" className="h-9 w-9 sm:h-10 sm:w-10" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M10 24 C10 34, 38 34, 38 24 Z" />
-          <path d="M8 24 h32" />
-          <path d="M18 34 l-2 4 h16 l-2 -4" />
-          <path d="M20 18 c0 -3, 3 -4, 3 -7 M28 18 c0 -3, 3 -4, 3 -7" opacity="0.7" />
-        </svg>
-      );
-    case "balanced_deshi":
-      return (
-        <svg viewBox="0 0 48 48" fill="none" className="h-9 w-9 sm:h-10 sm:w-10" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <circle cx="24" cy="24" r="15" />
-          <path d="M24 9 v30 M24 24 h15" />
-          <circle cx="17" cy="22" r="2" fill="currentColor" stroke="none" opacity="0.55" />
-          <path d="M29 17 h5 M29 30 h4" opacity="0.65" />
-        </svg>
-      );
-  }
-}
 
 const VERIFICATION_WEIGHT: Record<PublicKitchenDTO["verification_tier"], number> = {
   verified_partner: 3,
@@ -164,7 +106,7 @@ export function KhaoHome({
       ? activeAreaMeta.name_en
       : activeAreaMeta && "nameEn" in activeAreaMeta
         ? activeAreaMeta.nameEn
-        : "All Dhaka";
+        : "All Bangladesh";
 
   const dishesByKitchenId = useMemo(() => {
     const grouped = new Map<string, PublicDishDTO[]>();
@@ -244,7 +186,7 @@ export function KhaoHome({
   const spotlightDishes = filteredDishes.slice(0, 8);
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 pt-3 sm:px-6 sm:pt-6">
+    <div className="mx-auto w-full max-w-6xl px-4 pb-28 pt-3 sm:px-6 sm:pb-12 sm:pt-6">
       {/* Open-canvas greeting + desktop area selector */}
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -282,7 +224,7 @@ export function KhaoHome({
                 onChange={(e) => setAreaSlug(e.target.value)}
                 className="min-h-[44px] rounded-full bg-surface pl-10 pr-8 text-xs font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
               >
-                <option value="all">All Dhaka</option>
+                <option value="all">All Bangladesh</option>
                 {DHAKA_AREAS.map((area) => (
                   <option key={area.slug} value={area.slug}>
                     {area.nameEn}
@@ -296,12 +238,12 @@ export function KhaoHome({
         {askBarSlot ? <div className="mt-1">{askBarSlot}</div> : null}
       </div>
 
-      {/* Swiggy-style circular "What's on your mind?" craving rail (zero box borders) */}
+      {/* Real-photo circular craving rail with safe padding so active rings never clip */}
       <section aria-label="Filter dishes by dietary craving" className="mt-6">
         <div
           role="group"
           aria-label="Dietary cravings"
-          className="flex gap-5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-7"
+          className="-mx-2 flex gap-4 overflow-x-auto px-2 pb-3 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-7"
         >
           {CRAVING_CHIPS.map((chip) => {
             const active = craving === chip.id;
@@ -315,13 +257,20 @@ export function KhaoHome({
                 className="group flex shrink-0 flex-col items-center gap-2 focus-visible:outline-none"
               >
                 <span
-                  className={`relative flex h-[72px] w-[72px] items-center justify-center rounded-full border border-hairline ${chip.tintClass} ${chip.iconColorClass} shadow-[0_4px_14px_rgba(20,29,24,0.05)] transition-transform duration-200 group-active:scale-95 sm:h-[82px] sm:w-[82px] ${
+                  className={`relative block h-[72px] w-[72px] overflow-hidden rounded-full border border-hairline bg-subtle shadow-[0_4px_14px_rgba(20,29,24,0.06)] transition-transform duration-200 group-active:scale-95 sm:h-[84px] sm:w-[84px] ${
                     active
                       ? "ring-2 ring-emerald-brand ring-offset-2 ring-offset-canvas"
-                      : "group-hover:border-emerald-brand/35"
+                      : "group-hover:border-emerald-brand/40"
                   }`}
                 >
-                  <CravingIllustration id={chip.id} />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={chip.imageSrc}
+                    alt={chip.label}
+                    width={96}
+                    height={96}
+                    className="h-full w-full object-cover object-center"
+                  />
                 </span>
                 <span
                   className={`text-xs transition-colors sm:text-[13px] ${
@@ -623,7 +572,7 @@ export function KhaoHome({
               </h2>
               <p className="mt-1.5 text-sm text-ink-secondary">
                 {hasActiveFilter
-                  ? "Try clearing your filter or switching to All Dhaka to see available home kitchens."
+                  ? "Try clearing your filter or switching to All Bangladesh to see available home kitchens."
                   : "Home kitchens are being verified and added soon."}
               </p>
               <div className="mt-5 flex flex-wrap items-center justify-center gap-3">

@@ -737,7 +737,7 @@ export function AddaClient() {
             </span>
           </div>
           <p className="mt-0.5 text-xs text-ink-secondary sm:text-sm">
-            Anonymous chat with Dhaka locals who care about eating well
+            Anonymous chat with people across Bangladesh who care about eating well
           </p>
         </div>
 
@@ -770,7 +770,7 @@ export function AddaClient() {
               </h2>
 
               <p className="mt-1 text-sm font-medium text-ink-secondary sm:text-base">
-                Talk food &amp; habits with someone in Dhaka
+                Talk food &amp; habits with someone in Bangladesh
               </p>
 
               <p className="mt-2.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
@@ -807,7 +807,7 @@ export function AddaClient() {
                     <EyeOff className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} aria-hidden="true" />
                     <span>No login · nothing saved</span>
                   </span>
-                  <span className="tnum">Dhaka rooms</span>
+                  <span className="tnum">Bangladesh rooms</span>
                 </div>
               </div>
 

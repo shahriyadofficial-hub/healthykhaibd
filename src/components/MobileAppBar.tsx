@@ -1,7 +1,7 @@
 /**
  * Mobile sticky top app bar (`MobileAppBar`) — clean single row.
- * Right controls in order: Theme toggle, Notification bell (opens daily insights,
- * notifications, and streaks), and My Ojon.
+ * Right controls in order: Theme toggle and Notification bell (opens daily insights,
+ * notifications, and streaks). My Ojon lives cleanly in the bottom dock.
  */
 "use client";
 
@@ -29,11 +29,11 @@ export function MobileAppBar({
   const [areaSheetOpen, setAreaSheetOpen] = useState(false);
 
   const selectedArea = DHAKA_AREAS.find((a) => a.slug === profile.areaSlug);
-  const areaLabel = selectedArea ? selectedArea.nameEn : "All Dhaka";
+  const areaLabel = selectedArea ? selectedArea.nameEn : "All Bangladesh";
 
   return (
     <>
-      <header className="pt-safe sticky top-0 z-30 bg-canvas md:hidden">
+      <header className="pt-safe sticky top-0 z-30 bg-canvas/85 backdrop-blur-md md:hidden">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-3.5 py-2.5">
           <div className="flex min-w-0 items-center gap-2">
             <Link
@@ -65,7 +65,7 @@ export function MobileAppBar({
             </button>
           </div>
 
-          {/* Right action order: Theme toggle → Notification bell → My Ojon */}
+          {/* Right action order: Theme toggle → Notification bell */}
           <div className="flex shrink-0 items-center gap-1.5">
             <ThemeToggle />
 
@@ -84,14 +84,6 @@ export function MobileAppBar({
                 />
               ) : null}
             </button>
-
-            <Link
-              href="/ojon"
-              aria-label="Open My Ojon profile and habits"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
-            >
-              My Ojon
-            </Link>
           </div>
         </div>
       </header>
@@ -99,8 +91,8 @@ export function MobileAppBar({
       <GlassSheet
         isOpen={areaSheetOpen}
         onClose={() => setAreaSheetOpen(false)}
-        title="Pick Dhaka Neighborhood"
-        description="Kitchens and meals filter automatically to your selected area."
+        title="Pick Your City or Area"
+        description="Explore Dhaka areas or major cities across Bangladesh."
       >
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <button
@@ -115,9 +107,9 @@ export function MobileAppBar({
                 : "bg-canvas text-ink hover:bg-subtle"
             }`}
           >
-            <span>All Dhaka</span>
+            <span>All Bangladesh</span>
             <span lang="bn" className="bangla-safe text-xs text-ink-secondary">
-              সারা ঢাকা
+              সারা বাংলাদেশ
             </span>
           </button>
           {DHAKA_AREAS.map((area) => {

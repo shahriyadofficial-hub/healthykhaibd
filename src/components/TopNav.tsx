@@ -85,7 +85,7 @@ export function TopNav({
 
   return (
     <LazyMotion features={domMax} strict>
-      <header className="sticky top-0 z-40 hidden w-full bg-canvas md:flex">
+      <header className="sticky top-0 z-40 hidden w-full bg-canvas/85 backdrop-blur-md md:flex">
         <div className="mx-auto flex h-[68px] w-full max-w-6xl items-center justify-between gap-4 px-6">
           <Link
             href="/"

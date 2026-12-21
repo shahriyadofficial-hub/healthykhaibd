@@ -89,8 +89,8 @@ describe("goal & area normalization", () => {
     expect(normalizeOjonGoal("unknown_goal")).toBe("fat_loss");
   });
 
-  it("validates all 19 Dhaka areas and falls back to 'all' for unknown slugs", () => {
-    expect(DHAKA_AREAS).toHaveLength(19);
+  it("validates all 29 Dhaka & Bangladesh areas and falls back to 'all' for unknown slugs", () => {
+    expect(DHAKA_AREAS).toHaveLength(29);
     expect(normalizeAreaSlug("mirpur-10")).toBe("mirpur-10");
     expect(normalizeAreaSlug("dhanmondi")).toBe("dhanmondi");
     expect(normalizeAreaSlug("not-a-dhaka-area")).toBe(DEFAULT_AREA_SLUG);

@@ -220,49 +220,65 @@ html[data-intro="1"] #main-content {
   }
 }
 
-/* Purposeful editorial monoline sketchbook icon strokes */
+/* Purposeful editorial monoline sketchbook icon strokes — soft & transparent so content stays razor sharp */
 .hk-sketch-group {
-  opacity: 0.92;
+  opacity: 0.78;
 }
 
 .hk-sketch-ghost {
-  stroke: rgba(20, 29, 24, 0.085);
+  stroke: rgba(20, 29, 24, 0.055);
 }
 
 .hk-sketch-emerald {
-  stroke: rgba(21, 110, 82, 0.42);
+  stroke: rgba(21, 110, 82, 0.30);
 }
 
 .hk-sketch-terracotta {
-  stroke: rgba(217, 85, 36, 0.36);
+  stroke: rgba(217, 85, 36, 0.26);
+}
+
+.hk-sketch-emerald-mobile {
+  stroke: rgba(21, 110, 82, 0.24);
+}
+
+.hk-sketch-terracotta-mobile {
+  stroke: rgba(217, 85, 36, 0.21);
 }
 
 html.dark .hk-sketch-ghost {
-  stroke: rgba(242, 240, 235, 0.075);
+  stroke: rgba(242, 240, 235, 0.05);
 }
 
 html.dark .hk-sketch-emerald {
-  stroke: rgba(122, 209, 170, 0.38);
+  stroke: rgba(122, 209, 170, 0.26);
 }
 
 html.dark .hk-sketch-terracotta {
-  stroke: rgba(224, 106, 62, 0.34);
+  stroke: rgba(224, 106, 62, 0.22);
 }
 
-/* Signature editorial backdrop: sunlit morning wash + drafting dot matrix + plate contours */
+html.dark .hk-sketch-emerald-mobile {
+  stroke: rgba(122, 209, 170, 0.20);
+}
+
+html.dark .hk-sketch-terracotta-mobile {
+  stroke: rgba(224, 106, 62, 0.18);
+}
+
+/* Theme-specific atmospheric wash: sunlit porcelain in Light, serene moss-night in Dark */
 .hk-backdrop-wash {
   background-image:
-    radial-gradient(ellipse 68% 54% at 4% 2%, rgba(21, 110, 82, 0.115) 0%, rgba(21, 110, 82, 0.03) 42%, transparent 72%),
-    radial-gradient(ellipse 56% 52% at 98% 82%, rgba(217, 85, 36, 0.10) 0%, rgba(217, 85, 36, 0.025) 45%, transparent 72%),
-    radial-gradient(ellipse 46% 36% at 88% 8%, rgba(194, 120, 14, 0.075) 0%, transparent 65%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(244, 245, 241, 0) 40%, rgba(232, 236, 228, 0.45) 100%);
+    radial-gradient(ellipse 72% 48% at 8% 0%, rgba(21, 110, 82, 0.085) 0%, rgba(21, 110, 82, 0.02) 45%, transparent 74%),
+    radial-gradient(ellipse 58% 46% at 96% 86%, rgba(217, 85, 36, 0.075) 0%, rgba(217, 85, 36, 0.015) 48%, transparent 74%),
+    radial-gradient(ellipse 46% 32% at 88% 8%, rgba(194, 120, 14, 0.055) 0%, transparent 64%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(244, 245, 241, 0) 42%, rgba(232, 236, 228, 0.38) 100%);
 }
 
 html.dark .hk-backdrop-wash {
   background-image:
-    radial-gradient(ellipse 72% 55% at 6% 0%, rgba(36, 136, 102, 0.18) 0%, transparent 68%),
-    radial-gradient(ellipse 58% 50% at 96% 84%, rgba(224, 106, 62, 0.105) 0%, transparent 68%),
-    radial-gradient(ellipse 42% 32% at 86% 10%, rgba(229, 169, 76, 0.06) 0%, transparent 62%);
+    radial-gradient(ellipse 76% 52% at 6% 0%, rgba(36, 136, 102, 0.14) 0%, rgba(36, 136, 102, 0.03) 48%, transparent 74%),
+    radial-gradient(ellipse 58% 48% at 96% 86%, rgba(224, 106, 62, 0.085) 0%, transparent 70%),
+    radial-gradient(ellipse 42% 30% at 86% 10%, rgba(229, 169, 76, 0.045) 0%, transparent 62%);
 }
 
 .hk-backdrop-grid {

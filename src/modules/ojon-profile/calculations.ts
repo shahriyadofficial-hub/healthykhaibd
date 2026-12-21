@@ -190,6 +190,17 @@ export const DHAKA_AREAS: readonly DhakaAreaOption[] = [
   { slug: "khilgaon", nameEn: "Khilgaon", nameBn: "খিলগাঁও", clusterId: "cluster_central" },
   { slug: "rampura", nameEn: "Rampura", nameBn: "রামপুরা", clusterId: "cluster_central" },
   { slug: "bailey-road", nameEn: "Bailey Road", nameBn: "বেইলি রোড", clusterId: "cluster_central" },
+  // Major cities across Bangladesh
+  { slug: "chittagong", nameEn: "Chittagong", nameBn: "চট্টগ্রাম", clusterId: "cluster_bd_cities" },
+  { slug: "cumilla", nameEn: "Cumilla", nameBn: "কুমিল্লা", clusterId: "cluster_bd_cities" },
+  { slug: "brahmanbaria", nameEn: "Brahmanbaria", nameBn: "ব্রাহ্মণবাড়িয়া", clusterId: "cluster_bd_cities" },
+  { slug: "feni", nameEn: "Feni", nameBn: "ফেনী", clusterId: "cluster_bd_cities" },
+  { slug: "rajshahi", nameEn: "Rajshahi", nameBn: "রাজশাহী", clusterId: "cluster_bd_cities" },
+  { slug: "sylhet", nameEn: "Sylhet", nameBn: "সিলেট", clusterId: "cluster_bd_cities" },
+  { slug: "khulna", nameEn: "Khulna", nameBn: "খুলনা", clusterId: "cluster_bd_cities" },
+  { slug: "barishal", nameEn: "Barishal", nameBn: "বরিশাল", clusterId: "cluster_bd_cities" },
+  { slug: "rangpur", nameEn: "Rangpur", nameBn: "রংপুর", clusterId: "cluster_bd_cities" },
+  { slug: "mymensingh", nameEn: "Mymensingh", nameBn: "ময়মনসিংহ", clusterId: "cluster_bd_cities" },
 ] as const;
 
 export const FEATURED_AREA_SLUGS: readonly string[] = [

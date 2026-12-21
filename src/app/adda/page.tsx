@@ -9,9 +9,9 @@ import type { Metadata } from "next";
 import { AddaClient } from "@/modules/adda/components/AddaClient";
 
 export const metadata: Metadata = {
-  title: "Adda: Anonymous Dhaka Health & Food Chat | HealthyKhai",
+  title: "Adda: Anonymous Bangladesh Health & Food Chat | HealthyKhai",
   description:
-    "Chat anonymously with health, food, and fitness-minded strangers in Dhaka. No login, no chat history: answer a couple questions to get a HealthBuddy match percentage.",
+    "Chat anonymously with health, food, and fitness-minded strangers across Bangladesh. No login, no chat history: answer a couple questions to get a HealthBuddy match percentage.",
 };
 
 export default function AddaPage() {
