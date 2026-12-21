@@ -4,7 +4,7 @@
  */
 "use client";
 
-import { Sparkles } from "lucide-react";
+import { Sprout } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { DHAKA_AREAS } from "@/modules/ojon-profile/calculations";
@@ -12,10 +12,10 @@ import { AskOjonSheet } from "@/modules/ojon-profile/components/AskOjonSheet";
 import { useOjonProfile } from "@/modules/ojon-profile/store";
 
 const ROTATING_EXAMPLES = [
-  "Ask Ojon: high protein lunch under ৳200 in Mirpur…",
-  "Ask Ojon: calories in 2 atta ruti + dim bhaji…",
-  "Ask Ojon: low oil fish plate in Dhanmondi…",
-  "Ask Ojon: protein in bhuna khichuri + 2 dim…",
+  "Ask Gullu: high protein lunch under ৳200 in Mirpur…",
+  "Ask Gullu: calories in 2 atta ruti + dim bhaji…",
+  "Ask Gullu: low oil fish plate in Dhanmondi…",
+  "Ask Gullu: protein in bhuna khichuri + 2 dim…",
 ] as const;
 
 export interface AskOjonBarProps {
@@ -51,11 +51,11 @@ export function AskOjonBar({ compact = false }: AskOjonBarProps) {
       >
         <span className="flex min-w-0 flex-1 items-center gap-2.5">
           <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint-soft text-emerald-badge">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <Sprout className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
           </span>
           <span className="truncate text-xs font-medium text-ink-secondary sm:text-sm">
             {activeAreaLabel
-              ? `Ask Ojon (${activeAreaLabel}): lunch under ৳200 or calories…`
+              ? `Ask Gullu (${activeAreaLabel}): lunch under ৳200 or calories…`
               : ROTATING_EXAMPLES[exampleIdx]}
           </span>
         </span>

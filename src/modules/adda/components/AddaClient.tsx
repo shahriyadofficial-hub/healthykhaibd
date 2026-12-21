@@ -766,10 +766,14 @@ export function AddaClient() {
           >
             <div className="mx-auto max-w-xl text-center">
               <h2 className="font-phunky text-[30px] font-semibold leading-[1.15] text-ink sm:text-[38px]">
-                Talk food &amp; habits with someone in Dhaka
+                Cholo, Adda dei
               </h2>
 
-              <p className="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
+              <p className="mt-1 text-sm font-medium text-ink-secondary sm:text-base">
+                Talk food &amp; habits with someone in Dhaka
+              </p>
+
+              <p className="mt-2.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
                 Answer a couple of quick questions to see how closely you match.
                 Chats stay in memory and disappear when you leave.
               </p>

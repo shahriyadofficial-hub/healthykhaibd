@@ -89,14 +89,14 @@ export function AskOjonSheet({
     <GlassSheet
       isOpen={isOpen}
       onClose={onClose}
-      title="Ask Ojon"
-      description="Meal budget, Dhaka area, ba Deshi food macros jiggesh korun, instant lock in."
+      title="Ask Gullu"
+      description="Gullu-ke meal budget, Dhaka area, ba Deshi food macros jiggesh korun."
       maxWidthClassName="max-w-xl"
     >
       <div className="space-y-4">
         <form onSubmit={handleSubmit} className="flex items-center gap-2">
           <label htmlFor="ask-ojon-input" className="sr-only">
-            Ask Ojon about meals or calories
+            Ask Gullu about meals or calories
           </label>
           <input
             id="ask-ojon-input"
@@ -112,7 +112,7 @@ export function AskOjonSheet({
             type="submit"
             disabled={loading || prompt.trim().length < 3}
             data-testid="ask-ojon-submit"
-            aria-label="Send question to Ojon"
+            aria-label="Send question to Gullu"
             className="inline-flex h-[46px] w-[46px] min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full bg-emerald-brand text-surface transition-colors hover:bg-emerald-deep disabled:opacity-50 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
           >
             {loading ? (

@@ -546,10 +546,10 @@ export function OjonProfilePageClient() {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="truncate font-display text-2xl font-extrabold tracking-tight text-ink">
-                  My Ojon
+                  Health er Reality Check
                 </h1>
                 <span className="rounded-full bg-mint-soft px-2.5 py-0.5 text-xs font-bold text-emerald-badge">
-                  {resolvedName}
+                  My Ojon · {resolvedName}
                 </span>
               </div>
               <p className="mt-1 bangla-safe text-xs font-medium text-ink-secondary sm:text-sm">

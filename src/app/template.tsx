@@ -1,6 +1,6 @@
 /**
  * App Router route-transition template (`src/app/template.tsx`).
- * Remounts on every page navigation so switching between Khaoa, Adda, My Ojon,
+ * Remounts on every page navigation so switching between Khawa, Adda, My Ojon,
  * kitchens, calories, diet, and privacy glides smoothly without layout shift.
  */
 import type { ReactNode } from "react";

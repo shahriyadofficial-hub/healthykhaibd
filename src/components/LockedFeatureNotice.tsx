@@ -16,7 +16,7 @@ export function LockedFeatureNotice({
   title,
   message,
   backHref = "/",
-  backLabel = "Back to Khaoa",
+  backLabel = "Back to Khawa",
 }: LockedFeatureNoticeProps) {
   return (
     <main

@@ -158,7 +158,7 @@ export function buildNudges(input: BuildNudgesInput): HabitNudge[] {
       id: "khao-demo-box-nudge",
       tone: "helpful",
       title: "Try a Home Kitchen Tonight",
-      body: "Khaoa-te apnar area-r home kitchen-er menu dekhun. Kom teler plate pabe.",
+      body: "Khawa-te apnar area-r home kitchen-er menu dekhun. Kom teler plate pabe.",
       href: "/",
     });
   }

@@ -44,7 +44,7 @@ export default function OfflinePage() {
             href="/"
             className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-hairline bg-canvas px-5 py-2.5 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-subtle touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
           >
-            Back to Khaoa
+            Back to Khawa
           </Link>
         </div>
       </section>

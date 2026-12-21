@@ -37,7 +37,7 @@ export default function NotFound() {
           className="mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-emerald-brand px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-deep touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
         >
           <ArrowLeftIcon size={16} />
-          <span>Back to Khaoa</span>
+          <span>Back to Khawa</span>
         </Link>
       </div>
     </main>

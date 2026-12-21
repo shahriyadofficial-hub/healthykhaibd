@@ -97,7 +97,7 @@ export async function POST(request: Request): Promise<NextResponse> {
         ok: false,
         error: {
           code: "RATE_LIMITED",
-          message: "Daily Ask Ojon quota reached, use Khaoa filters or Calorie search anytime!",
+          message: "Daily Ask Gullu quota reached, use Khawa filters or Calorie search anytime!",
         },
       },
       { status: 429, headers: rlHeaders }
@@ -124,7 +124,7 @@ export async function POST(request: Request): Promise<NextResponse> {
         ok: false,
         error: {
           code: "VALIDATION_ERROR",
-          message: parsed.error.issues[0]?.message ?? "Invalid Ask Ojon query.",
+          message: parsed.error.issues[0]?.message ?? "Invalid Ask Gullu query.",
         },
       },
       { status: 400, headers: rlHeaders }

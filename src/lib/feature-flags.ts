@@ -72,7 +72,7 @@ export const UPCOMING_FEATURE_METADATA: Readonly<
     phase: "Phase 2",
     previewRoute: "/diet",
     lockedMessage:
-      "Diet Plan is coming soon. For now, use Calorie and Ask Ojon to check your meals.",
+      "Diet Plan is coming soon. For now, use Calorie and Ask Gullu to check your meals.",
   },
   healthyBuddy: {
     key: "healthyBuddy",

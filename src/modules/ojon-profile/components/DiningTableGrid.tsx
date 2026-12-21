@@ -12,6 +12,7 @@ import {
   ArrowRight,
   ChefHat,
   Flame,
+  Gamepad2,
   Lock,
   Settings2,
   TicketCheck,
@@ -35,6 +36,7 @@ export type DiningDishId =
   | "profile"
   | "diet"
   | "calorie"
+  | "games"
   | "wallet"
   | "streaks"
   | "join"
@@ -73,7 +75,7 @@ interface DishMeta {
   readonly boxDescription: string;
   readonly boxHighlights: readonly string[];
   readonly imageSrc?: string;
-  readonly iconKind?: "wallet" | "streaks" | "join" | "settings";
+  readonly iconKind?: "games" | "wallet" | "streaks" | "join" | "settings";
   readonly accentBg: string;
   readonly plateRing: string;
 }
@@ -178,6 +180,25 @@ export function DiningTableGrid({
       plateRing: "ring-[rgba(234,88,12,0.25)]",
     },
     {
+      id: "games",
+      name: "Games",
+      banglaLabel: "গেমস",
+      subtitle: "Nutrition mini-games",
+      badge: "Soon",
+      locked: true,
+      ctaLabel: "Coming Soon",
+      boxDescription:
+        "Fun nutrition & Dhaka food mini-games are cooking! Guess calories in singara vs ruti, build the highest-protein plate under ৳150, and earn Aura.",
+      boxHighlights: [
+        "Deshi food calorie guessing quiz",
+        "Under-৳150 protein plate challenge",
+        "Friendly weekly leaderboards (coming soon)",
+      ],
+      iconKind: "games",
+      accentBg: "bg-warn-soft",
+      plateRing: "ring-[rgba(194,120,14,0.22)]",
+    },
+    {
       id: "wallet",
       name: "Wallet",
       banglaLabel: "ওয়ালেট",
@@ -209,7 +230,7 @@ export function DiningTableGrid({
       boxHighlights: [
         "Zero-cost WhatsApp verification",
         "Required only for cloud sync & reviews",
-        "Never needed to browse Khaoa or Adda",
+        "Never needed to browse Khawa or Adda",
       ],
       iconKind: "join",
       accentBg: "bg-mint-soft",
@@ -258,6 +279,8 @@ export function DiningTableGrid({
             height={80}
             className="h-full w-full rounded-full object-cover p-1"
           />
+        ) : dish.iconKind === "games" ? (
+          <Gamepad2 className={`${iconDim} text-turmeric`} aria-hidden="true" />
         ) : dish.iconKind === "streaks" ? (
           <Flame className={`${iconDim} text-terracotta`} aria-hidden="true" />
         ) : dish.iconKind === "wallet" ? (
@@ -496,6 +519,15 @@ export function DiningTableGrid({
               >
                 <Zap className="h-4 w-4" aria-hidden="true" />
                 <span>{activeDish.ctaLabel}</span>
+              </button>
+            ) : activeDish.id === "games" ? (
+              <button
+                type="button"
+                onClick={() => setOpenDishId(null)}
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-hairline bg-subtle px-6 text-sm font-semibold text-ink-secondary transition-colors hover:text-ink"
+              >
+                <Lock className="h-4 w-4" aria-hidden="true" />
+                <span>Locked · Mini-games coming soon</span>
               </button>
             ) : activeDish.id === "join" ? (
               <button

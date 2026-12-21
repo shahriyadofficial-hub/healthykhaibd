@@ -37,36 +37,94 @@ type FeedViewMode = "kitchens" | "dishes";
 interface CravingChipMeta {
   readonly id: CravingFilter;
   readonly label: string;
-  readonly thumbUrl: string;
+  readonly tintClass: string;
+  readonly iconColorClass: string;
 }
 
 const CRAVING_CHIPS: readonly CravingChipMeta[] = [
   {
     id: "all",
     label: "All Plates",
-    thumbUrl: "/images/food/thumb/dal-sabzi-thali.webp",
+    tintClass: "bg-mint-soft/80",
+    iconColorClass: "text-emerald-brand",
   },
   {
     id: "high_protein",
     label: "High Protein",
-    thumbUrl: "/images/food/thumb/grilled-chicken-red-rice.webp",
+    tintClass: "bg-apricot-soft",
+    iconColorClass: "text-terracotta",
   },
   {
     id: "low_oil",
     label: "Low Oil",
-    thumbUrl: "/images/food/thumb/rui-fish-curry.webp",
+    tintClass: "bg-emerald-tint",
+    iconColorClass: "text-emerald-deep",
   },
   {
     id: "budget_student",
     label: "Budget Clean",
-    thumbUrl: "/images/food/thumb/bhuna-khichuri-egg.webp",
+    tintClass: "bg-warn-soft",
+    iconColorClass: "text-turmeric",
   },
   {
     id: "balanced_deshi",
     label: "Balanced Deshi",
-    thumbUrl: "/images/food/thumb/chickpea-chaat.webp",
+    tintClass: "bg-subtle",
+    iconColorClass: "text-ink",
   },
 ] as const;
+
+/**
+ * Hand-crafted editorial monoline plate illustrations for craving chips.
+ * Replaces AI-generated food photos with crisp, honest, instant-loading SVG line art.
+ */
+function CravingIllustration({ id }: { readonly id: CravingFilter }) {
+  switch (id) {
+    case "all":
+      return (
+        <svg viewBox="0 0 48 48" fill="none" className="h-9 w-9 sm:h-10 sm:w-10" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="24" cy="24" r="16" />
+          <circle cx="24" cy="24" r="11" strokeDasharray="3 3" opacity="0.55" />
+          <path d="M18 19 v10 M24 17 v14 M30 19 v10" />
+        </svg>
+      );
+    case "high_protein":
+      return (
+        <svg viewBox="0 0 48 48" fill="none" className="h-9 w-9 sm:h-10 sm:w-10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M10 24 h28" />
+          <rect x="12" y="15" width="4" height="18" rx="1.5" />
+          <rect x="32" y="15" width="4" height="18" rx="1.5" />
+          <path d="M8 19 v10 M40 19 v10" />
+        </svg>
+      );
+    case "low_oil":
+      return (
+        <svg viewBox="0 0 48 48" fill="none" className="h-9 w-9 sm:h-10 sm:w-10" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M24 9 C17 19, 13 24, 13 30 a11 11 0 0 0 22 0 C35 24, 31 19, 24 9 Z" />
+          <path d="M19 31 a5 5 0 0 0 4 4" opacity="0.65" />
+          <path d="M24 18 v12 M24 23 l5 -3" />
+        </svg>
+      );
+    case "budget_student":
+      return (
+        <svg viewBox="0 0 48 48" fill="none" className="h-9 w-9 sm:h-10 sm:w-10" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M10 24 C10 34, 38 34, 38 24 Z" />
+          <path d="M8 24 h32" />
+          <path d="M18 34 l-2 4 h16 l-2 -4" />
+          <path d="M20 18 c0 -3, 3 -4, 3 -7 M28 18 c0 -3, 3 -4, 3 -7" opacity="0.7" />
+        </svg>
+      );
+    case "balanced_deshi":
+      return (
+        <svg viewBox="0 0 48 48" fill="none" className="h-9 w-9 sm:h-10 sm:w-10" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="24" cy="24" r="15" />
+          <path d="M24 9 v30 M24 24 h15" />
+          <circle cx="17" cy="22" r="2" fill="currentColor" stroke="none" opacity="0.55" />
+          <path d="M29 17 h5 M29 30 h4" opacity="0.65" />
+        </svg>
+      );
+  }
+}
 
 const VERIFICATION_WEIGHT: Record<PublicKitchenDTO["verification_tier"], number> = {
   verified_partner: 3,
@@ -191,10 +249,13 @@ export function KhaoHome({
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="font-phunky text-[28px] font-semibold leading-tight text-ink sm:text-[38px]">
-              What&rsquo;s cooking in {activeAreaName}?
+            <h1 className="font-phunky text-[30px] font-semibold leading-tight text-ink sm:text-[40px]">
+              Ki khawa jay ?
             </h1>
-            <p className="mt-1 bangla-safe text-xs text-ink-secondary sm:text-sm">
+            <p className="mt-0.5 text-sm font-medium text-ink-secondary sm:text-base">
+              What&rsquo;s cooking in {activeAreaName}?
+            </p>
+            <p className="mt-1 bangla-safe text-xs text-ink-muted sm:text-[13px]">
               Tuned for{" "}
               <Link
                 href="/ojon"
@@ -254,20 +315,13 @@ export function KhaoHome({
                 className="group flex shrink-0 flex-col items-center gap-2 focus-visible:outline-none"
               >
                 <span
-                  className={`relative block h-[72px] w-[72px] overflow-hidden rounded-full bg-subtle transition-transform duration-200 group-active:scale-95 sm:h-[84px] sm:w-[84px] ${
+                  className={`relative flex h-[72px] w-[72px] items-center justify-center rounded-full border border-hairline ${chip.tintClass} ${chip.iconColorClass} shadow-[0_4px_14px_rgba(20,29,24,0.05)] transition-transform duration-200 group-active:scale-95 sm:h-[82px] sm:w-[82px] ${
                     active
                       ? "ring-2 ring-emerald-brand ring-offset-2 ring-offset-canvas"
-                      : ""
+                      : "group-hover:border-emerald-brand/35"
                   }`}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={chip.thumbUrl}
-                    alt=""
-                    width={96}
-                    height={96}
-                    className="h-full w-full object-cover"
-                  />
+                  <CravingIllustration id={chip.id} />
                 </span>
                 <span
                   className={`text-xs transition-colors sm:text-[13px] ${
@@ -355,7 +409,7 @@ export function KhaoHome({
       <div className="mt-8 flex items-center justify-between gap-4 border-b border-hairline">
         <div
           role="tablist"
-          aria-label="Khaoa view mode"
+          aria-label="Khawa view mode"
           className="flex items-center gap-6"
         >
           <button

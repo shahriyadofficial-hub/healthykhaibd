@@ -198,7 +198,7 @@ export function KitchenStudio({
         setNewName("");
         setNewDesc("");
         setNewImageUrl("");
-        onSuccess("New dish published to Khaoa & kitchen menu.");
+        onSuccess("New dish published to Khawa & kitchen menu.");
       } catch {
         onError("Network error while creating dish.");
       } finally {
