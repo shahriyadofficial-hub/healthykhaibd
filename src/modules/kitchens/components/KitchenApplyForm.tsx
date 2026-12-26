@@ -561,13 +561,23 @@ export function KitchenApplyForm() {
             <div
               ref={errorBannerRef}
               role="alert"
+              data-testid="kitchen-apply-error-banner"
               className="flex items-start gap-3 rounded-2xl border border-[rgba(220,38,38,0.22)] bg-danger-soft px-4 py-3.5 text-sm text-danger-ink"
             >
               <AlertCircle
                 className="mt-0.5 h-5 w-5 shrink-0 text-danger"
                 strokeWidth={1.75}
               />
-              <p className="bangla-safe font-medium">{formError}</p>
+              <div className="min-w-0 flex-1 space-y-1.5">
+                <p className="bangla-safe font-semibold">{formError}</p>
+                {Object.keys(fieldErrors).length > 1 ? (
+                  <ul className="list-disc space-y-0.5 pl-4 text-xs font-medium">
+                    {Object.entries(fieldErrors).map(([key, msg]) => (
+                      <li key={key}>{msg}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
             </div>
           ) : null}
 
@@ -579,11 +589,10 @@ export function KitchenApplyForm() {
               </span>
               <div>
                 <h2 className="font-display text-lg font-bold tracking-tight text-ink">
-                  Kitchen identity & cooking style
+                  Kitchen identity & cooking style · কিচেনের পরিচিতি
                 </h2>
                 <p className="mt-0.5 bangla-safe text-sm text-ink-secondary">
-                  Tell Dhaka buyers what makes your homemade meals clean and
-                  worth subscribing to.
+                  আপনার ঘরের খাবারের নাম ও সংক্ষিপ্ত বিবরণ লিখুন — Tell buyers what makes your homemade meals clean.
                 </p>
               </div>
             </div>
@@ -688,11 +697,10 @@ export function KitchenApplyForm() {
                 </span>
                 <div>
                   <h2 className="font-display text-lg font-bold tracking-tight text-ink">
-                    Dhaka areas, diet focus & pricing
+                    Delivery areas, diet focus & pricing · এলাকা ও দাম
                   </h2>
                   <p className="mt-0.5 bangla-safe text-sm text-ink-secondary">
-                    Select only neighborhoods you can deliver fresh lunch or
-                    dinner to reliably.
+                    যেসব এলাকায় নিয়মিত খাবার ডেলিভারি দিতে পারবেন সেগুলো বেছে নিন।
                   </p>
                 </div>
               </div>
@@ -951,11 +959,10 @@ export function KitchenApplyForm() {
                 </span>
                 <div>
                   <h2 className="font-display text-lg font-bold tracking-tight text-ink">
-                    Starter menu items (1–3 dishes)
+                    Starter menu items (1–3 dishes) · মেনু আইটেম ও দাম
                   </h2>
                   <p className="mt-0.5 bangla-safe text-sm text-ink-secondary">
-                    Add your signature demo box or weekly plan so buyers see
-                    real BDT prices immediately.
+                    অন্তত ১টি খাবার ও তার দাম (৳) যোগ করুন, যাতে ক্রেতারা সহজে দেখতে পারেন।
                   </p>
                 </div>
               </div>
@@ -1165,11 +1172,10 @@ export function KitchenApplyForm() {
               </span>
               <div>
                 <h2 className="font-display text-lg font-bold tracking-tight text-ink">
-                  Owner WhatsApp & Kitchen Responsibility Acknowledgment
+                  Owner WhatsApp & agreement · হোয়াটসঅ্যাপ ও শর্তাবলি
                 </h2>
                 <p className="mt-0.5 bangla-safe text-sm text-ink-secondary">
-                  Your phone number is locked in our private contact vault and
-                  unlocked only for WhatsApp-verified Dhaka buyers.
+                  আপনার নম্বর গোপন রাখা হবে — শুধুমাত্র যাচাইকৃত ক্রেতারা অর্ডারের জন্য দেখতে পারবেন।
                 </p>
               </div>
             </div>
