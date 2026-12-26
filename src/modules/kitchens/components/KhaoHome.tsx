@@ -19,6 +19,7 @@ import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
 
 import type { PublicKitchenDTO } from "@/lib/supabase/types";
+import { EmptyAreaVoteCard } from "@/modules/kitchens/components/EmptyAreaVoteCard";
 import type { KitchenDietTagValue } from "@/modules/kitchens/schemas";
 import type { PublicAreaDTO, PublicDishDTO } from "@/modules/kitchens/service";
 import { DEFAULT_AREA_SLUG, DHAKA_AREAS } from "@/modules/ojon-profile/calculations";
@@ -198,13 +199,24 @@ export function KhaoHome({
               What&rsquo;s cooking in {activeAreaName}?
             </p>
             <p className="mt-1 bangla-safe text-xs text-ink-muted sm:text-[13px]">
-              Tuned for{" "}
-              <Link
-                href="/ojon"
-                className="tnum font-semibold text-emerald-badge underline decoration-emerald-brand/30 underline-offset-2 hover:decoration-emerald-brand"
-              >
-                {targets.kcalTarget} kcal · {targets.proteinTargetG}g protein
-              </Link>
+              {profile.updatedAt ? (
+                <>
+                  Tuned for{" "}
+                  <Link
+                    href="/ojon"
+                    className="tnum font-semibold text-emerald-badge underline decoration-emerald-brand/30 underline-offset-2 hover:decoration-emerald-brand"
+                  >
+                    {targets.kcalTarget} kcal · {targets.proteinTargetG}g protein
+                  </Link>
+                </>
+              ) : (
+                <Link
+                  href="/ojon"
+                  className="font-semibold text-emerald-badge underline decoration-emerald-brand/30 underline-offset-2 hover:decoration-emerald-brand"
+                >
+                  Set your target →
+                </Link>
+              )}
             </p>
           </div>
 
@@ -236,6 +248,32 @@ export function KhaoHome({
         </div>
 
         {askBarSlot ? <div className="mt-1">{askBarSlot}</div> : null}
+
+        {/* Concise How HealthyKhai Works strip */}
+        <ol
+          aria-label="How HealthyKhai works"
+          data-testid="how-it-works-strip"
+          className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-hairline py-2.5 text-xs text-ink-secondary"
+        >
+          <li className="flex items-center gap-1.5">
+            <span className="tnum inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mint-soft text-[11px] font-bold text-emerald-badge">
+              1
+            </span>
+            <span>Browse homemade kitchens</span>
+          </li>
+          <li className="flex items-center gap-1.5">
+            <span className="tnum inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mint-soft text-[11px] font-bold text-emerald-badge">
+              2
+            </span>
+            <span>Message on WhatsApp directly</span>
+          </li>
+          <li className="flex items-center gap-1.5">
+            <span className="tnum inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mint-soft text-[11px] font-bold text-emerald-badge">
+              3
+            </span>
+            <span>Pay kitchen directly (bKash / Nagad / COD)</span>
+          </li>
+        </ol>
       </div>
 
       {/* Real-photo circular craving rail with safe padding so active rings never clip */}
@@ -410,7 +448,9 @@ export function KhaoHome({
           href="/ojon"
           className="tnum hidden text-xs font-medium text-ink-secondary hover:text-ink sm:inline"
         >
-          {profile.weightKg} kg · {targets.goalMeta.shortLabel}
+          {profile.updatedAt
+            ? `${profile.weightKg} kg · ${targets.goalMeta.shortLabel}`
+            : "Set your target"}
         </Link>
       </div>
 
@@ -565,18 +605,51 @@ export function KhaoHome({
               </article>
             ))
           ) : (
-            <div className="py-12 text-center">
-              <Store className="mx-auto h-8 w-8 text-ink-muted" aria-hidden="true" />
-              <h2 className="font-phunky mt-3 text-xl font-semibold text-ink">
-                No active kitchens match right now
-              </h2>
-              <p className="mt-1.5 text-sm text-ink-secondary">
-                {hasActiveFilter
-                  ? "Try clearing your filter or switching to All Bangladesh to see available home kitchens."
-                  : "Home kitchens are being verified and added soon."}
-              </p>
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-                {hasActiveFilter ? (
+            <div className="space-y-6 py-8">
+              {profile.areaSlug !== DEFAULT_AREA_SLUG ? (
+                <EmptyAreaVoteCard
+                  areaSlug={profile.areaSlug}
+                  areaName={activeAreaName}
+                  areaNameBn={
+                    activeAreaMeta && "name_bn" in activeAreaMeta
+                      ? activeAreaMeta.name_bn
+                      : activeAreaMeta && "nameBn" in activeAreaMeta
+                        ? activeAreaMeta.nameBn
+                        : undefined
+                  }
+                  onViewAllAreas={
+                    initialKitchens.length > 0
+                      ? () => {
+                          setCraving("all");
+                          setAreaSlug(DEFAULT_AREA_SLUG);
+                        }
+                      : undefined
+                  }
+                />
+              ) : (
+                <div className="py-6 text-center">
+                  <Store className="mx-auto h-8 w-8 text-ink-muted" aria-hidden="true" />
+                  <h2 className="font-phunky mt-3 text-xl font-semibold text-ink">
+                    No active kitchens match right now
+                  </h2>
+                  <p className="mt-1.5 text-sm text-ink-secondary">
+                    {craving !== "all" && initialKitchens.length > 0
+                      ? "Try clearing your craving filter to see available home kitchens."
+                      : "Home kitchens are being verified and added soon. Pick your area above to vote for launch first."}
+                  </p>
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                {profile.areaSlug !== DEFAULT_AREA_SLUG ? (
+                  <Link
+                    href={`/dhaka/${profile.areaSlug}`}
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-hairline bg-surface px-5 text-xs font-semibold text-ink transition-colors hover:bg-subtle"
+                  >
+                    Open {activeAreaName} page
+                  </Link>
+                ) : null}
+                {hasActiveFilter && initialKitchens.length > 0 ? (
                   <button
                     type="button"
                     onClick={() => {
@@ -585,7 +658,7 @@ export function KhaoHome({
                     }}
                     className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-6 text-xs font-semibold text-white transition-colors hover:bg-emerald-deep"
                   >
-                    Show all Dhaka kitchens
+                    Show all kitchens
                   </button>
                 ) : null}
                 <Link

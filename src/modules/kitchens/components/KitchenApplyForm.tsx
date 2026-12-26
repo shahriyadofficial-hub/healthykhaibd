@@ -48,6 +48,7 @@ const CLUSTER_LABELS: Readonly<Record<string, string>> = {
   cluster_gulshan: "Gulshan, Banani & North-East",
   cluster_uttara: "Uttara & Nikunja",
   cluster_central: "Motijheel, Khilgaon & Central",
+  cluster_bd_cities: "Outside Dhaka (Major Cities)",
 };
 
 const CLUSTER_ORDER = [
@@ -56,6 +57,7 @@ const CLUSTER_ORDER = [
   "cluster_gulshan",
   "cluster_uttara",
   "cluster_central",
+  "cluster_bd_cities",
 ] as const;
 
 const DHAKA_CLUSTER_GROUPS: readonly ClusterGroup[] = CLUSTER_ORDER.map(
@@ -190,14 +192,12 @@ export function KitchenApplyForm() {
   const [tagline, setTagline] = useState("");
   const [description, setDescription] = useState("");
 
-  // Step 2: Dhaka areas, diet style, slots, pricing
+  // Step 2: Areas, diet style, slots, pricing (start unchecked so nothing is submitted by assumption)
   const [areaSlugs, setAreaSlugs] = useState<string[]>([]);
-  const [dietTags, setDietTags] = useState<KitchenDietTagValue[]>([
-    "low_oil",
-  ]);
+  const [dietTags, setDietTags] = useState<KitchenDietTagValue[]>([]);
   const [deliverySlots, setDeliverySlots] = useState<
     KitchenDeliverySlotValue[]
-  >(["lunch"]);
+  >([]);
   const [minMealPrice, setMinMealPrice] = useState("");
   const [demoPrice, setDemoPrice] = useState("");
   const [demoOfferText, setDemoOfferText] = useState("");
@@ -297,8 +297,8 @@ export function KitchenApplyForm() {
     setTagline("");
     setDescription("");
     setAreaSlugs([]);
-    setDietTags(["low_oil"]);
-    setDeliverySlots(["lunch"]);
+    setDietTags([]);
+    setDeliverySlots([]);
     setMinMealPrice("");
     setDemoPrice("");
     setDemoOfferText("");
@@ -1385,7 +1385,7 @@ export function KitchenApplyForm() {
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="bangla-safe text-xs text-ink-muted">
-              Your kitchen stays private until admin approval. Zero listing fees.
+              Your kitchen stays private until admin approval. Free to list until the end of February 2027.
             </p>
             <m.button
               type="submit"

@@ -339,11 +339,12 @@ export function RegisterSheet({
               </div>
 
               {/* Honeypot field for bot filtering */}
-              <div className="hidden" aria-hidden="true">
+              <div hidden aria-hidden="true">
                 <input
                   name="company_website"
                   type="text"
                   tabIndex={-1}
+                  aria-hidden="true"
                   autoComplete="off"
                   value={honeypotInput}
                   onChange={(e) => setHoneypotInput(e.target.value)}
@@ -363,7 +364,11 @@ export function RegisterSheet({
                 <div className="space-y-2.5 rounded-2xl border border-[rgba(15,118,110,0.2)] bg-mint-soft/60 p-3.5">
                   <p className="flex items-center gap-1.5 text-xs font-bold text-emerald-badge">
                     <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>Send verification code on WhatsApp: {pendingState.nonce}</span>
+                    <span>
+                      {pendingState.waVerifyUrl
+                        ? `Send verification code on WhatsApp: ${pendingState.nonce}`
+                        : `Your verification code: ${pendingState.nonce}`}
+                    </span>
                   </p>
                   {pendingState.waVerifyUrl ? (
                     <a
@@ -376,7 +381,24 @@ export function RegisterSheet({
                       <span>Open WhatsApp to Verify</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
-                  ) : null}
+                  ) : (
+                    <div className="space-y-2">
+                      <p className="bangla-safe text-xs leading-relaxed text-ink-secondary">
+                        Our official WhatsApp verification number is being connected right now. Save this code — you can browse kitchens, track calories, and check your Ojon target freely without signing up.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (typeof navigator !== "undefined" && navigator.clipboard) {
+                            void navigator.clipboard.writeText(pendingState.nonce);
+                          }
+                        }}
+                        className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-emerald-brand/30 bg-surface px-4 py-2 text-xs font-semibold text-emerald-badge hover:bg-subtle"
+                      >
+                        Copy Code ({pendingState.nonce})
+                      </button>
+                    </div>
+                  )}
                 </div>
               ) : null}
 

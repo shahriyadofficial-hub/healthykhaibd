@@ -179,12 +179,13 @@ export function EmptyAreaVoteCard({
           className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-end"
         >
           {/* Hidden bot honeypot field */}
-          <div className="hidden" aria-hidden="true">
+          <div hidden aria-hidden="true">
             <input
               id={`vote-company-${areaSlug}`}
               name="company_website"
               type="text"
               tabIndex={-1}
+              aria-hidden="true"
               autoComplete="off"
               value={companyWebsite}
               onChange={(event) => setCompanyWebsite(event.currentTarget.value)}

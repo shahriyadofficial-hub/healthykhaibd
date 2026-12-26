@@ -335,7 +335,7 @@ export function useOjonStreaks() {
     topStreak,
     auraPoints: streaks.auraPoints,
     weightLog,
-    hasUnreadNudges: seenDate !== todayDhaka,
+    hasUnreadNudges: streaks.updatedAt !== null && seenDate !== todayDhaka,
     checkIn,
     checkInPhoto,
     logWeight,

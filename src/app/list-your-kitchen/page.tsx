@@ -99,10 +99,10 @@ export default function ListYourKitchenPage() {
         {/* Editorial Bilingual Hero Header */}
         <header className="rounded-[28px] border border-hairline bg-surface p-6 shadow-[0_8px_32px_rgba(17,24,21,0.04)] sm:p-8 lg:p-10">
           <div className="max-w-3xl">
-            <p className="bangla-safe inline-flex flex-wrap items-center gap-2 rounded-full border border-[rgba(15,118,110,0.18)] bg-mint-soft px-3.5 py-1.5 text-xs font-semibold text-emerald-deep sm:text-sm">
-              <UtensilsCrossed className="h-4 w-4 shrink-0 text-emerald-brand" />
+            <p className="bangla-safe inline-flex flex-wrap items-center gap-2 rounded-full border border-[rgba(15,118,110,0.2)] bg-mint-soft px-3.5 py-1.5 text-xs font-semibold text-emerald-badge sm:text-sm">
+              <UtensilsCrossed className="h-4 w-4 shrink-0 text-emerald-badge" />
               <span>
-                ৳0 Commission · Direct WhatsApp Orders · Optional Taste Checked Badge
+                Free to list until Feb 2027 · Direct WhatsApp Orders · Optional Taste Checked Badge
               </span>
             </p>
 

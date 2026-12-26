@@ -162,7 +162,7 @@ export function FitGuide() {
     <aside
       aria-label="Fit Guide"
       data-testid="fit-guide"
-      className="pointer-events-none fixed right-3 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-30 flex items-end justify-end md:right-6 md:bottom-6"
+      className="mx-auto mt-6 flex w-full max-w-3xl items-center justify-end px-4 sm:px-6"
     >
       <AnimatePresence mode="wait" initial={false}>
         {isDismissed ? (

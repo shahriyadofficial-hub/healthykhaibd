@@ -6,6 +6,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { GlassSheet } from "@/components/GlassSheet";
@@ -25,10 +26,18 @@ export function MobileAppBar({
   onOpenNotifications,
   hasUnreadNudges = true,
 }: MobileAppBarProps) {
+  const pathname = usePathname() ?? "/";
   const { profile, setAreaSlug } = useOjonProfile();
   const [areaSheetOpen, setAreaSheetOpen] = useState(false);
 
-  const selectedArea = DHAKA_AREAS.find((a) => a.slug === profile.areaSlug);
+  const routeAreaSlug = pathname.startsWith("/dhaka/")
+    ? pathname.slice("/dhaka/".length).split("/")[0] ?? null
+    : null;
+  const effectiveAreaSlug =
+    routeAreaSlug && DHAKA_AREAS.some((a) => a.slug === routeAreaSlug)
+      ? routeAreaSlug
+      : profile.areaSlug;
+  const selectedArea = DHAKA_AREAS.find((a) => a.slug === effectiveAreaSlug);
   const areaLabel = selectedArea ? selectedArea.nameEn : "All Bangladesh";
 
   return (

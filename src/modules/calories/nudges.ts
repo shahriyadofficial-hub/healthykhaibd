@@ -123,10 +123,10 @@ export function buildNudges(input: BuildNudgesInput): HabitNudge[] {
     });
   }
 
-  // 4. Weekly scale check reminder if > 7 days old
+  // 4. Weekly scale check reminder if > 7 days old (never for brand-new visitors)
   const lastScale = streaks.items.scale_check.lastDate;
-  const scaleGap = lastScale ? diffCalendarDays(lastScale, dateDhaka) : 9;
-  if (scaleGap >= 7) {
+  const scaleGap = lastScale ? diffCalendarDays(lastScale, dateDhaka) : 0;
+  if (lastScale && scaleGap >= 7) {
     nudges.push({
       id: "weekly-scale-check",
       tone: "helpful",

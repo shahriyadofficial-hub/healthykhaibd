@@ -37,6 +37,7 @@ export interface ParsedAskIntent {
   readonly slot: "breakfast" | "lunch" | "dinner" | null;
   readonly dietTags: readonly KitchenDietTagValue[];
   readonly isNutritionQuery: boolean;
+  readonly isMedicalQuery: boolean;
   readonly quantityMultiplier: number;
   readonly foodQuery: string;
 }
@@ -55,7 +56,7 @@ export interface AskFoodFact {
 }
 
 export interface AskOjonResult {
-  readonly kind: "dishes" | "kitchens" | "food_facts" | "tip";
+  readonly kind: "dishes" | "kitchens" | "food_facts" | "tip" | "medical_notice";
   readonly answer: string;
   readonly dishes: readonly PublicDishDTO[];
   readonly foods: readonly AskFoodFact[];
@@ -83,12 +84,18 @@ const DIET_TAG_PATTERNS: ReadonlyArray<{
   },
 ];
 
+const MEDICAL_QUERY_REGEX =
+  /\b(diabet(?:es|ic)?|blood\s*sugar|sugar\s*(?:patient|level|high|low)|hypertension|blood\s*pressure|\bbp\b|heart\s*(?:disease|patient|attack|problem)|cardiac|kidney|renal|liver|fatty\s*liver|thyroid|hypothyroid|hyperthyroid|pregnan(?:t|cy)|breastfeed(?:ing)?|postpartum|ulcer|gastritis|gout|pcos|pcod|cancer|tumou?r|insulin|medication|medicine|osudh|oshudh|fever|jwor|dengue|asthma|allergy|allergic|cholesterol|anemia|anaemia|illness|disease|symptom|chest\s*pain|faint(?:ing)?|dizzy|eat(?:ing)?\s*disorder|anorexi(?:a|c)|bulimi(?:a|c)|starv(?:e|ing)|self[\s-]*harm)\b|(?:ডায়াবেটিস|ডায়াবেটিস|প্রেসার|হার্ট|কিডনি|লিভার|থাইরয়েড|গর্ভবতী|আলসার|ক্যান্সার|ইনসুলিন|ওষুধ|জ্বর|ডেঙ্গু|হাঁপানি|কোলেস্টেরল|অ্যালার্জি|রোগ|অসুস্থ)/i;
+
 /**
  * Extracts structured Dhaka meal & calorie intent from a natural Banglish/English prompt.
  */
 export function parseAskIntent(prompt: string): ParsedAskIntent {
   const ascii = toAsciiDigits(prompt.trim());
   const lower = ascii.toLowerCase();
+
+  // Detect medical conditions early so health queries never return random food picks.
+  const isMedicalQuery = MEDICAL_QUERY_REGEX.test(prompt) || MEDICAL_QUERY_REGEX.test(lower);
 
   // Budget extraction: "under 200", "<= 180", "৳200", "200 taka", "200 tk", "200 bdt"
   let maxBudgetBdt: number | null = null;
@@ -183,6 +190,7 @@ export function parseAskIntent(prompt: string): ParsedAskIntent {
     slot,
     dietTags,
     isNutritionQuery: hasNutritionKeyword && !hasDiscoveryKeyword,
+    isMedicalQuery,
     quantityMultiplier,
     foodQuery: cleanedFoodQuery,
   };
@@ -197,6 +205,17 @@ export function answerAsk(
   foods: readonly DeshiFoodItem[],
   fallbackAreaSlug?: string
 ): AskOjonResult {
+  // 0. Medical safety gate: never suggest random meals for clinical conditions or illness.
+  if (intent.isMedicalQuery) {
+    return {
+      kind: "medical_notice",
+      answer:
+        "Gullu can't give medical or clinical diet advice. For health conditions like diabetes, blood pressure, pregnancy, allergies, or illness, please ask a qualified doctor or registered dietitian before changing what you eat.",
+      dishes: [],
+      foods: [],
+    };
+  }
+
   // 1. Try matching Deshi food macro queries first when user asks about calories/macros.
   // Score full-phrase matches above partial token overlaps so "bhuna khichuri" ranks
   // Bhuna Khichuri ahead of Chicken Bhuna.

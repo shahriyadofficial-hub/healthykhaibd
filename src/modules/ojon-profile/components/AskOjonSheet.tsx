@@ -4,20 +4,14 @@
  */
 "use client";
 
-import { ArrowRight, Flame, Loader2, Send, Sparkles } from "lucide-react";
+import { ArrowRight, Flame, Loader2, Send, ShieldAlert, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useState, type FormEvent } from "react";
+import { useCallback, useMemo, useState, type FormEvent } from "react";
 
 import { GlassSheet } from "@/components/GlassSheet";
 import type { AskOjonResult } from "@/modules/ojon-profile/ask-service";
+import { DHAKA_AREAS } from "@/modules/ojon-profile/calculations";
 import { useOjonProfile } from "@/modules/ojon-profile/store";
-
-const SUGGESTION_PROMPTS = [
-  "High protein lunch under ৳200 in Mirpur",
-  "Calories in 2 atta ruti + dim bhaji",
-  "Low oil fish meal for fat loss",
-  "Protein in bhuna khichuri",
-] as const;
 
 export interface AskOjonSheetProps {
   readonly isOpen: boolean;
@@ -31,6 +25,22 @@ export function AskOjonSheet({
   initialPrompt = "",
 }: AskOjonSheetProps) {
   const { profile } = useOjonProfile();
+
+  const areaLabel =
+    profile.areaSlug !== "all"
+      ? DHAKA_AREAS.find((a) => a.slug === profile.areaSlug)?.nameEn ?? "Dhaka"
+      : "Dhaka";
+
+  const suggestionPrompts = useMemo(
+    () =>
+      [
+        `High protein lunch under ৳200 in ${areaLabel}`,
+        "Calories in 2 atta ruti + dim bhaji",
+        "Low oil fish meal for fat loss",
+        "Protein in bhuna khichuri",
+      ] as const,
+    [areaLabel]
+  );
 
   const [prompt, setPrompt] = useState(initialPrompt);
   const [loading, setLoading] = useState(false);
@@ -125,7 +135,7 @@ export function AskOjonSheet({
 
         {/* Quick suggestion chips */}
         <div className="flex flex-wrap gap-2">
-          {SUGGESTION_PROMPTS.map((suggestion) => (
+          {suggestionPrompts.map((suggestion) => (
             <button
               key={suggestion}
               type="button"
@@ -151,15 +161,31 @@ export function AskOjonSheet({
 
         {result ? (
           <div className="space-y-3" data-testid="ask-ojon-results">
-            <div className="rounded-[20px] border border-[rgba(15,118,110,0.2)] bg-mint-soft/65 p-4">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-badge">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Ojon Pick</span>
+            {result.kind === "medical_notice" ? (
+              <div
+                role="note"
+                data-testid="ask-medical-notice"
+                className="rounded-[20px] border border-[rgba(234,88,12,0.28)] bg-apricot-soft/75 p-4"
+              >
+                <div className="flex items-center gap-1.5 text-xs font-bold text-terracotta-ink">
+                  <ShieldAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Ask a doctor first</span>
+                </div>
+                <p className="mt-1.5 bangla-safe text-sm font-medium leading-relaxed text-ink">
+                  {result.answer}
+                </p>
               </div>
-              <p className="mt-1.5 bangla-safe text-sm font-medium leading-relaxed text-ink">
-                {result.answer}
-              </p>
-            </div>
+            ) : (
+              <div className="rounded-[20px] border border-[rgba(15,118,110,0.2)] bg-mint-soft/65 p-4">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-badge">
+                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Gullu Pick</span>
+                </div>
+                <p className="mt-1.5 bangla-safe text-sm font-medium leading-relaxed text-ink">
+                  {result.answer}
+                </p>
+              </div>
+            )}
 
             {result.foods.length > 0 ? (
               <div className="grid grid-cols-1 gap-2.5">

@@ -417,6 +417,25 @@ describe("POST /api/areas/vote", () => {
     expect(dupJson.data.alreadyVoted).toBe(true);
     expect(dupJson.data.totalVotes).toBe(1);
 
+    // Repeat vote from a DIFFERENT IP using the same phone number must NOT inflate vote count.
+    const dupPhoneRes = await postAreaVote(
+      makeVoteRequest(
+        {
+          areaName: "Uttara",
+          whatsapp: "01712345678",
+        },
+        "103.55.10.99"
+      )
+    );
+    expect(dupPhoneRes.status).toBe(200);
+    const dupPhoneJson = (await dupPhoneRes.json()) as {
+      ok: boolean;
+      data: { alreadyVoted: boolean; totalVotes: number };
+    };
+    expect(dupPhoneJson.ok).toBe(true);
+    expect(dupPhoneJson.data.alreadyVoted).toBe(true);
+    expect(dupPhoneJson.data.totalVotes).toBe(1);
+
     // Distinct IP increments totalVotes cleanly.
     const secondIpRes = await postAreaVote(
       makeVoteRequest({ areaName: "Uttara" }, "103.55.10.2")

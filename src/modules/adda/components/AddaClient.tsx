@@ -116,9 +116,43 @@ function saveLocalAddaProfile(profile: AddaProfile): void {
   }
 }
 
+const ADDA_AGE_STORAGE_KEY = "hk_adda_age_verified_v1";
+
+/**
+ * Detects minor-age disclosures, starvation/eating-disorder signals, or self-harm language
+ * so Adda never answers a vulnerable message with a cheerful scripted demo reply.
+ */
+function detectAddaSafetyConcern(text: string): "minor" | "wellbeing" | null {
+  const lower = text.toLowerCase();
+  const wellbeingRegex =
+    /\b(ate\s+nothing|haven'?t\s+eaten|didn'?t\s+eat|not\s+eating|starv(?:e|ing)|skip(?:ped)?\s+all\s+meals|purge|purging|vomit\s+after|anorexi(?:a|c)|bulimi(?:a|c)|hurt\s+myself|self[\s-]*harm|kill\s+myself|suicid(?:e|al)|don'?t\s+want\s+to\s+live)\b|(?:কিছু\s+খাই\s*নি|খাইনি|না\s+খেয়ে|না\s+খেয়ে)/i;
+  if (wellbeingRegex.test(lower)) {
+    return "wellbeing";
+  }
+
+  const minorRegex =
+    /\b(?:i'?m|i\s+am|age|boyosh)\s*(?:1[0-7]|[5-9])\b|\b(?:1[0-7])\s*(?:yrs?|years?\s*old|yo)\b|\bunder\s*18\b|\bminor\b/i;
+  if (minorRegex.test(lower)) {
+    return "minor";
+  }
+
+  return null;
+}
+
+function readLocalAgeVerified(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem(ADDA_AGE_STORAGE_KEY) === "18plus";
+  } catch {
+    return false;
+  }
+}
+
 export function AddaClient() {
   const { profile: ojonProfile, targets } = useOjonProfile();
 
+  const [ageVerified, setAgeVerified] = useState(false);
+  const [underageBlocked, setUnderageBlocked] = useState(false);
   const [addaProfile, setAddaProfile] = useState<AddaProfile>({});
   const [stage, setStage] = useState<AddaStage>("lobby");
   const [activeQuestionKey, setActiveQuestionKey] = useState<AddaQuestionKey>("goal");
@@ -183,6 +217,7 @@ export function AddaClient() {
   useEffect(() => {
     queueMicrotask(() => {
       setAddaProfile(readLocalAddaProfile());
+      setAgeVerified(readLocalAgeVerified());
     });
     if (!peerIdRef.current) {
       peerIdRef.current =
@@ -249,7 +284,7 @@ export function AddaClient() {
         {
           id: "sys-start-preview",
           sender: "system",
-          text: `Preview match (${result.scorePercent}%). Ephemeral session — leaving clears this chat completely.`,
+          text: "Demo chat (scripted bot). No live person is connected — leaving clears this conversation completely.",
         },
         {
           id: `stranger-open-${result.stranger.id}`,
@@ -588,6 +623,22 @@ export function AddaClient() {
     setMessages((prev) => [...prev, { id: msgId, sender: "me", text: trimmed }]);
     setDraft("");
 
+    const safetyConcern = detectAddaSafetyConcern(trimmed);
+    if (safetyConcern) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `sys-safety-${Date.now()}`,
+          sender: "system",
+          text:
+            safetyConcern === "wellbeing"
+              ? "Please take care of yourself — skipping meals or starving isn't safe for your body. If you're struggling with eating or stress, consider talking to a trusted adult, doctor, or Kaan Pete Roi helpline (09612-119911, Bangladesh). Adda is a peer chat and can't give health advice."
+              : "Adda is only for adults aged 18 and older. For nutrition or weight advice as a teen, please talk with a parent, guardian, or qualified doctor rather than anonymous chat.",
+        },
+      ]);
+      return;
+    }
+
     if (roomMode === "live" && roomChannelRef.current) {
       void roomChannelRef.current.send({
         type: "broadcast",
@@ -754,8 +805,72 @@ export function AddaClient() {
       </header>
 
       <AnimatePresence mode="wait">
+        {/* ================= 18+ AGE GATE ================= */}
+        {!ageVerified ? (
+          <m.section
+            key="age-gate"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22 }}
+            data-testid="adda-age-gate"
+            className="mx-auto my-6 max-w-md rounded-[28px] border border-hairline bg-surface p-6 text-center shadow-[0_8px_28px_rgba(17,24,21,0.04)] sm:p-8"
+          >
+            {underageBlocked ? (
+              <>
+                <h2 className="font-phunky text-2xl font-semibold text-ink">
+                  Adda is for adults (18+)
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+                  To keep anonymous chat safe, Adda is only open to visitors aged 18 or older. For nutrition or health questions, please talk with a parent, guardian, or qualified doctor.
+                </p>
+                <a
+                  href="/calories"
+                  className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-6 text-sm font-semibold text-white transition-colors hover:bg-emerald-deep"
+                >
+                  Explore Deshi Food Guide
+                </a>
+              </>
+            ) : (
+              <>
+                <h2 className="font-phunky text-2xl font-semibold text-ink">
+                  Confirm you are 18+
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+                  Adda connects anonymous adults across Bangladesh to talk about everyday healthy food and habits. Never share your phone number or personal details.
+                </p>
+                <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+                  <button
+                    type="button"
+                    data-testid="adda-age-confirm-btn"
+                    onClick={() => {
+                      setAgeVerified(true);
+                      try {
+                        window.localStorage.setItem(ADDA_AGE_STORAGE_KEY, "18plus");
+                      } catch {
+                        // Ignore private browsing storage blocks.
+                      }
+                    }}
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-6 text-sm font-semibold text-white transition-colors hover:bg-emerald-deep"
+                  >
+                    Yes, I&rsquo;m 18 or older
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="adda-age-decline-btn"
+                    onClick={() => setUnderageBlocked(true)}
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-hairline bg-canvas px-6 text-sm font-semibold text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
+                  >
+                    I&rsquo;m under 18
+                  </button>
+                </div>
+              </>
+            )}
+          </m.section>
+        ) : null}
+
         {/* ================= OPEN-CANVAS LOBBY VIEW ================= */}
-        {stage === "lobby" ? (
+        {ageVerified && stage === "lobby" ? (
           <m.section
             key="lobby"
             initial={{ opacity: 0, y: 10 }}
@@ -846,7 +961,7 @@ export function AddaClient() {
         ) : null}
 
         {/* ================= GRADUAL 1-BY-1 QUESTION CARD ================= */}
-        {stage === "question" ? (
+        {ageVerified && stage === "question" ? (
           <m.section
             key={`q-${currentQuestion.key}`}
             initial={{ opacity: 0, x: 16 }}
@@ -930,7 +1045,7 @@ export function AddaClient() {
         ) : null}
 
         {/* ================= MATCHING TRANSITION ================= */}
-        {stage === "matching" ? (
+        {ageVerified && stage === "matching" ? (
           <m.section
             key="matching"
             initial={{ opacity: 0, scale: 0.98 }}
@@ -948,7 +1063,7 @@ export function AddaClient() {
             </h2>
             <p className="mt-1 max-w-sm text-xs font-medium text-ink-secondary">
               {waitingFallbackReady
-                ? "Keep waiting for a live stranger, or jump in with a preview stranger right now."
+                ? "Keep waiting for a live stranger, or try a scripted demo chat right now."
                 : "Matching via live ephemeral lobby · zero chat history stored."}
             </p>
 
@@ -960,7 +1075,7 @@ export function AddaClient() {
                   data-testid="adda-preview-fallback-btn"
                   className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-brand px-5 text-xs font-bold text-white hover:bg-emerald-deep"
                 >
-                  Chat with Preview Stranger
+                  Try Demo Chat (Scripted)
                 </button>
                 <button
                   type="button"
@@ -986,7 +1101,7 @@ export function AddaClient() {
         ) : null}
 
         {/* ================= EPHEMERAL CHAT ROOM ================= */}
-        {stage === "chat" && match ? (
+        {ageVerified && stage === "chat" && match ? (
           <m.section
             key={`chat-${match.stranger.id}`}
             initial={{ opacity: 0, y: 10 }}
@@ -1002,14 +1117,16 @@ export function AddaClient() {
                     <h2 className="font-display text-base font-extrabold text-ink">
                       {match.stranger.codename}
                     </h2>
-                    <span
-                      data-testid="adda-match-percent"
-                      className="tnum inline-flex items-center gap-1 rounded-full bg-emerald-brand px-2.5 py-0.5 text-[11px] font-extrabold text-white"
-                    >
-                      {match.scorePercent}% Match
-                    </span>
-                    <span className="rounded-full bg-subtle px-2 py-0.5 text-[10px] font-bold text-ink-secondary">
-                      {roomMode === "live" ? "Live" : "Preview"}
+                    {roomMode === "live" ? (
+                      <span
+                        data-testid="adda-match-percent"
+                        className="tnum inline-flex items-center gap-1 rounded-full bg-emerald-brand px-2.5 py-0.5 text-[11px] font-extrabold text-white"
+                      >
+                        {match.scorePercent}% Match
+                      </span>
+                    ) : null}
+                    <span className="rounded-full bg-subtle px-2 py-0.5 text-[11px] font-bold text-ink-secondary">
+                      {roomMode === "live" ? "Live" : "Demo Chat · Scripted"}
                     </span>
                   </div>
                   <p className="mt-0.5 text-xs text-ink-secondary">{match.stranger.bio}</p>

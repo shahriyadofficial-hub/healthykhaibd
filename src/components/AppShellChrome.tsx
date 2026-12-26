@@ -121,9 +121,8 @@ export function AppShellChrome({ children }: AppShellChromeProps) {
         }
       >
         {children}
+        {showFitGuide ? <FitGuide /> : null}
       </div>
-
-      {showFitGuide ? <FitGuide /> : null}
 
       {!isAdminRoute && !isKitchenDetailRoute ? (
         <BottomNav

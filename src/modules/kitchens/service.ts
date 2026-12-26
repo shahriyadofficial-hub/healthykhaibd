@@ -729,7 +729,11 @@ export async function submitAreaVote(
   if (!hasAdminSupabaseEnv()) {
     const store = getMemoryAreaVoteStore();
     const existing = store.find(
-      (entry) => entry.area_key === areaKey && entry.ip_hash === input.ipHash
+      (entry) =>
+        entry.area_key === areaKey &&
+        (entry.ip_hash === input.ipHash ||
+          (Boolean(input.whatsappOptional) &&
+            entry.whatsapp_optional === input.whatsappOptional))
     );
 
     if (existing) {
@@ -765,21 +769,38 @@ export async function submitAreaVote(
 
   const supabaseAdmin = createSupabaseAdminClient();
 
-  // Dedupe repeat clicks from the same IP hash for the same neighborhood so 1 visitor
-  // cannot inflate demand counts toward the 10-vote expansion threshold.
-  // Escape ILIKE wildcards (`%`, `_`, `\`) so untrusted area names cannot match arbitrary rows.
-  const { data: existingRows, error: lookupError } = await supabaseAdmin
-    .from("area_requests")
-    .select("id, area_name")
-    .ilike("area_name", escapedAreaPattern)
-    .eq("ip_hash", input.ipHash)
-    .limit(1);
+  // Dedupe repeat votes from the same phone number OR IP hash for the same neighborhood
+  // so 1 person cannot inflate demand counts toward the 10-vote expansion threshold.
+  // Separate exact `.eq(...)` queries avoid PostgREST `.or()` parsing quirks with `+880` phones.
+  let existing: { id: string; area_name: string } | undefined;
 
-  if (lookupError) {
-    throw new Error(`Area vote lookup failed: ${lookupError.message}`);
+  if (input.whatsappOptional) {
+    const { data: phoneRows, error: phoneLookupError } = await supabaseAdmin
+      .from("area_requests")
+      .select("id, area_name")
+      .ilike("area_name", escapedAreaPattern)
+      .eq("whatsapp_optional", input.whatsappOptional)
+      .limit(1);
+
+    if (phoneLookupError) {
+      throw new Error(`Area vote phone lookup failed: ${phoneLookupError.message}`);
+    }
+    existing = phoneRows?.[0];
   }
 
-  const existing = existingRows?.[0];
+  if (!existing) {
+    const { data: ipRows, error: lookupError } = await supabaseAdmin
+      .from("area_requests")
+      .select("id, area_name")
+      .ilike("area_name", escapedAreaPattern)
+      .eq("ip_hash", input.ipHash)
+      .limit(1);
+
+    if (lookupError) {
+      throw new Error(`Area vote lookup failed: ${lookupError.message}`);
+    }
+    existing = ipRows?.[0];
+  }
   if (existing) {
     const { count } = await supabaseAdmin
       .from("area_requests")

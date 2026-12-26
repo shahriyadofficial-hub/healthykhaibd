@@ -93,4 +93,18 @@ describe("Ojon Streaks & Brutal-but-Kind Habit Nudges", () => {
       }
     }
   });
+
+  it("never shows '7 din hoye geche' to brand-new visitors with no logged scale check", () => {
+    const emptyState = createEmptyStreaksState();
+    const nudges = buildNudges({
+      dateDhaka: "2026-12-26",
+      hourDhaka: 10,
+      streaks: emptyState,
+      todayTotals: { kcal: 0, proteinG: 0 },
+      targets: { kcalTarget: 1750, proteinTargetG: 120 },
+      profile: { weightKg: 68, goal: "fat_loss", areaSlug: "all" },
+    });
+    expect(nudges.some((n) => n.id === "weekly-scale-check")).toBe(false);
+    expect(nudges.some((n) => /7 din hoye geche/i.test(n.body))).toBe(false);
+  });
 });

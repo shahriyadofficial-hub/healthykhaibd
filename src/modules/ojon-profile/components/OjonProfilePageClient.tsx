@@ -532,7 +532,7 @@ export function OjonProfilePageClient() {
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
-      {/* Compact Header Hero + Completeness Ring */}
+        {/* Compact Header Hero + Completeness Ring */}
       <section
         aria-label="Ojon Profile Summary"
         style={{ backgroundImage: "var(--grad-hero-mesh)" }}
@@ -545,7 +545,7 @@ export function OjonProfilePageClient() {
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="truncate font-display text-2xl font-extrabold tracking-tight text-ink">
+                <h1 className="font-display text-xl font-extrabold leading-tight tracking-tight text-ink sm:text-2xl">
                   Health er Reality Check
                 </h1>
                 <span className="rounded-full bg-mint-soft px-2.5 py-0.5 text-xs font-bold text-emerald-badge">
@@ -604,6 +604,17 @@ export function OjonProfilePageClient() {
           </span>
         </div>
       </section>
+
+      {targets.lowWeightWarning ? (
+        <div
+          role="note"
+          data-testid="low-weight-warning"
+          className="mt-4 rounded-2xl border border-[rgba(234,88,12,0.28)] bg-apricot-soft/75 px-4 py-3 text-xs font-medium leading-relaxed text-ink sm:text-sm"
+        >
+          <strong className="font-bold text-terracotta-ink">Health note: </strong>
+          {targets.lowWeightWarning}
+        </div>
+      ) : null}
 
       {/* ================= DINING TABLE UI ================= */}
       <DiningTableGrid
@@ -1079,7 +1090,7 @@ export function OjonProfilePageClient() {
                       <h3 className="font-display text-sm font-bold text-ink">
                         {meta.title}
                       </h3>
-                      <span className="rounded-full bg-subtle px-2 py-0.5 text-[10px] font-bold text-ink-secondary">
+                      <span className="rounded-full bg-subtle px-2 py-0.5 text-xs font-bold text-ink-secondary">
                         {meta.cadenceLabel}
                       </span>
                     </div>
@@ -1092,7 +1103,7 @@ export function OjonProfilePageClient() {
                     <p className="font-display text-lg font-extrabold text-terracotta">
                       {activeCount}d
                     </p>
-                    <p className="text-[10px] font-semibold text-ink-muted">
+                    <p className="text-xs font-semibold text-ink-muted">
                       Best {rec.best}d
                     </p>
                   </div>

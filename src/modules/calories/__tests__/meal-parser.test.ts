@@ -32,4 +32,9 @@ describe("parseNaturalMealText", () => {
     expect(parsed[0]?.servings).toBe(2);
     expect(parsed[0]?.caloriesKcal).toBe(156);
   });
+
+  it("rejects implausible quantities above 20 servings and nonsense text instead of defaulting to 1", () => {
+    expect(parseNaturalMealText("500 plate kacchi", FOODS)).toEqual([]);
+    expect(parseNaturalMealText("xzqvwy foo bar", FOODS)).toEqual([]);
+  });
 });

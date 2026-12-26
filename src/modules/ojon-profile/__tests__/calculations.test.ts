@@ -129,6 +129,10 @@ describe("calculateOjonTargets & toMacroRingProps", () => {
     const maintain = calculateOjonTargets({ weightKg: 70, goal: "maintain" });
     const everyday = calculateOjonTargets({ weightKg: 70, goal: "everyday_fit" });
     expect(maintain).toEqual(everyday);
+
+    expect(exactLow.lowWeightCaution).toBe(true);
+    expect(exactLow.lowWeightWarning).toBeTruthy();
+    expect(exactLow.kcalTarget).toBeGreaterThanOrEqual(1500);
   });
 
   it("adapts targets into MacroRing props for both 0-logged and 1-meal preview modes", () => {

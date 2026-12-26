@@ -97,6 +97,10 @@ export interface OjonMacroTargets {
   recommendedDietTag: KitchenDietTag;
   budgetTier: MealBudgetTier;
   budgetLabel: string;
+  /** True when user selects fat_loss at a low body weight (<= 45 kg) or underweight BMI (< 18.5). */
+  lowWeightCaution: boolean;
+  /** Supportive safety message shown when fat loss deficit is paused for low weight. */
+  lowWeightWarning: string | null;
 }
 
 export interface MacroRingConsumed {
@@ -470,9 +474,23 @@ export function calculateOjonTargets(input: OjonTargetInput): OjonMacroTargets {
   );
   const tdeeKcal = Math.round(bmrKcal * activityFactor);
 
+  const bmi = hasFullBiometrics
+    ? weightKg / ((heightCm / 100) * (heightCm / 100))
+    : null;
+  const lowWeightCaution =
+    goal === "fat_loss" && (weightKg <= 45 || (bmi !== null && bmi < 18.5));
+  const lowWeightWarning = lowWeightCaution
+    ? "At this weight, a fat-loss deficit may not be safe. We've shown an estimated maintenance target instead — please talk to a doctor or registered dietitian before trying to lose weight."
+    : null;
+
   // Round to nearest 10 kcal for clean, human-readable Dhaka meal-plan targets.
-  const rawKcal = Math.round((tdeeKcal + config.kcalDelta) / 10) * 10;
-  const kcalTarget = clampNumber(rawKcal, config.minKcal, config.maxKcal);
+  const effectiveDelta = lowWeightCaution ? 0 : config.kcalDelta;
+  const rawKcal = Math.round((tdeeKcal + effectiveDelta) / 10) * 10;
+  const kcalTarget = clampNumber(
+    rawKcal,
+    lowWeightCaution ? Math.max(1500, config.minKcal) : config.minKcal,
+    config.maxKcal
+  );
 
   const proteinTargetG = clampNumber(
     Math.round(weightKg * config.proteinPerKg),
@@ -509,6 +527,8 @@ export function calculateOjonTargets(input: OjonTargetInput): OjonMacroTargets {
     recommendedDietTag: goalMeta.recommendedDietTag,
     budgetTier: goalMeta.budgetTier,
     budgetLabel: goalMeta.budgetLabel,
+    lowWeightCaution,
+    lowWeightWarning,
   };
 }
 

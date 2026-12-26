@@ -1100,6 +1100,14 @@ export function CalorieTracker({ initialDate }: CalorieTrackerProps) {
                 </span>
               ))}
             </div>
+          ) : quickTypeInput.trim().length >= 3 ? (
+            <p
+              role="status"
+              data-testid="quick-type-no-match"
+              className="mt-2.5 text-xs font-medium text-ink-secondary"
+            >
+              No matching food found. Try something like &ldquo;2 atta ruti, 1 dim bhaji&rdquo; (max 20 servings per item).
+            </p>
           ) : null}
         </section>
 

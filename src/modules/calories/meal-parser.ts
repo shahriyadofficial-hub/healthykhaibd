@@ -52,9 +52,10 @@ export function parseNaturalMealText(
       queryPart = halfMatch[1].replace(QUANTITY_UNIT_WORDS, "").trim();
     } else if (numMatch?.[1] && numMatch[2]) {
       const parsedNum = Number(numMatch[1]);
-      if (Number.isFinite(parsedNum) && parsedNum > 0 && parsedNum <= 20) {
-        servings = Math.round(parsedNum * 2) / 2; // snap to 0.5 steps
+      if (!Number.isFinite(parsedNum) || parsedNum <= 0 || parsedNum > 20) {
+        continue;
       }
+      servings = Math.round(parsedNum * 2) / 2; // snap to 0.5 steps
       queryPart = numMatch[2].replace(QUANTITY_UNIT_WORDS, "").trim();
     }
 

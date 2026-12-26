@@ -12,9 +12,9 @@ import { AskOjonSheet } from "@/modules/ojon-profile/components/AskOjonSheet";
 import { useOjonProfile } from "@/modules/ojon-profile/store";
 
 const ROTATING_EXAMPLES = [
-  "Ask Gullu: high protein lunch under ৳200 in Mirpur…",
+  "Ask Gullu: high protein lunch under ৳200…",
   "Ask Gullu: calories in 2 atta ruti + dim bhaji…",
-  "Ask Gullu: low oil fish plate in Dhanmondi…",
+  "Ask Gullu: low oil fish plate near me…",
   "Ask Gullu: protein in bhuna khichuri + 2 dim…",
 ] as const;
 

@@ -104,6 +104,23 @@ describe("Ask Ojon intent parser & deterministic responder", () => {
     expect(strictRes.dishes.every((d) => d.price_bdt <= 100)).toBe(true);
   });
 
+  it("refuses medical advice and returns zero random food picks for diabetes or illness queries", async () => {
+    const dishes = await listPublicDishFeed();
+    for (const q of [
+      "Amar diabetes ache, ki khabo?",
+      "আমার ডায়াবেটিস আছে, কী খাবো?",
+      "I have high blood pressure and kidney issues",
+    ]) {
+      const intent = parseAskIntent(q);
+      expect(intent.isMedicalQuery).toBe(true);
+      const res = answerAsk(intent, dishes, DESHI_FOODS);
+      expect(res.kind).toBe("medical_notice");
+      expect(res.dishes).toEqual([]);
+      expect(res.foods).toEqual([]);
+      expect(res.answer.toLowerCase()).toContain("doctor");
+    }
+  });
+
   it("POST /api/ojon/ask validates input with Zod, falls back cleanly without GEMINI_API_KEY, and enforces 30/day rate limit", async () => {
     const badRes = await postAskOjon(
       new Request("http://localhost:3000/api/ojon/ask", {

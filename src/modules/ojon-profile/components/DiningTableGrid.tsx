@@ -146,16 +146,16 @@ export function DiningTableGrid({
       name: "Calorie Track",
       banglaLabel: "ক্যালোরি",
       subtitle: "85+ Deshi foods",
-      badge: "Preview",
-      locked: true,
+      badge: "Open",
+      locked: false,
       href: "/calories",
-      ctaLabel: "Look Inside Calorie Track",
+      ctaLabel: "Open Calorie Track",
       boxDescription:
-        "Auto-sync and cloud history are locked for now — tap inside to explore the 85+ Bangladeshi food lookup, rings, and meal slots freely.",
+        "Explore the 85+ Bangladeshi food lookup, daily macro rings, water log, and meal slots right now — saved locally on your phone.",
       boxHighlights: [
         "Bhat, dal, ruti, dim, singara & dudh cha",
         "Quick-type natural meal parser",
-        "Preview mode with Fit Guide in the corner",
+        "Water tracker & 7-day mini rings",
       ],
       imageSrc: "/images/mindmap/calorie-dumbbell.webp",
       accentBg: "bg-emerald-tint",
@@ -336,7 +336,7 @@ export function DiningTableGrid({
               >
                 <div className="relative">
                   {renderDishArtwork(dish, "sm")}
-                  <span className="tnum absolute -right-1 -top-1 rounded-full bg-emerald-brand px-2 py-0.5 text-[10px] font-semibold text-white">
+                  <span className="tnum absolute -right-1 -top-1 rounded-full bg-emerald-brand px-2 py-0.5 text-xs font-semibold leading-none text-white">
                     {dish.badge}
                   </span>
                 </div>
@@ -371,7 +371,7 @@ export function DiningTableGrid({
                   {renderDishArtwork(dish, "sm")}
                   {dish.badge && !dish.locked ? (
                     <span
-                      className={`tnum absolute -right-1 -top-1 inline-flex items-center rounded-full px-1.5 py-0.5 text-[9px] font-semibold leading-none ${
+                      className={`tnum absolute -right-1 -top-1 inline-flex items-center rounded-full px-1.5 py-0.5 text-xs font-semibold leading-none ${
                         dish.id === "streaks"
                           ? "bg-terracotta text-white"
                           : "bg-mint-soft text-emerald-badge"
@@ -386,7 +386,7 @@ export function DiningTableGrid({
                   <p className="font-display text-xs font-semibold text-ink group-hover:text-emerald-badge sm:text-sm">
                     {dish.name}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-ink-muted">
+                  <p className="mt-0.5 text-xs text-ink-muted">
                     {dish.locked ? "Preview" : dish.subtitle}
                   </p>
                 </div>
@@ -430,7 +430,7 @@ export function DiningTableGrid({
             <div className="flex flex-col items-center rounded-3xl border border-hairline bg-canvas p-5 text-center">
               {renderDishArtwork(activeDish, "lg")}
               {activeDish.locked ? (
-                <span className="mt-3 inline-flex items-center gap-1 rounded-full border border-[rgba(234,88,12,0.24)] bg-apricot-soft px-3 py-1 text-[11px] font-bold text-terracotta-ink">
+                <span className="mt-3 inline-flex items-center gap-1 rounded-full border border-[rgba(234,88,12,0.24)] bg-apricot-soft px-3 py-1 text-xs font-bold text-terracotta-ink">
                   <Lock className="h-3 w-3" aria-hidden="true" />
                   <span>Locked · Open Preview</span>
                 </span>
